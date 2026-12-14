@@ -75,6 +75,7 @@ const CUSTOMER_TYPES=[
 ]
 
 function customerTypeOf(g){
+ if(g.course)return {...CUSTOMER_TYPES[9],badge:'🏅',name:academyVIP[g.course][2],desc:'Khách VIP · '+academyVIP[g.course][3].map(k=>getDish(k).name).join(' · ')}
  const idx=guests.indexOf(g)
  if(idx===17)return CUSTOMER_TYPES[9]
  if(idx===16)return CUSTOMER_TYPES[8]
@@ -137,6 +138,7 @@ function meoReviewPanel(){
   <div class="row"><b>${ico('star',18)} MèoReview · ${avg.toFixed(1)} ★</b><small>${followers} Follow</small></div>
   ${hot?`<div class="hotStamp">${uiSvg('stamp_hot')}</div>`:''}
   <div class="revList">${comments}</div>
+  <div class="revFoot">${btn(tr('Xem toàn bộ Nhật ký Quầy →','View Full Diner Journal →'),"go('journal')",'chip')}</div>
  </section>`
 }
 
@@ -153,17 +155,21 @@ function streakStrip(){
  return `<div class="streakStrip">${cells}</div>`
 }
 
-// Golden Hour Voucher Status (07-09 / 11:30-13:30 / 18-21)
+// Golden Hour Voucher Status (07-09 / 11:30-13:30 / 18-21) with real Claim & Wallet
 function goldenHourCard(){
- const now=new Date(),mins=now.getHours()*60+now.getMinutes()
- const slots=[
-  ['Chợ Sáng','07:00–09:00',420,540,'Giảm 20% Chợ Mua Sỉ'],
-  ['Cơm Trưa','11:30–13:30',690,810,'Giảm 15% Cửa Hàng Bếp'],
-  ['Bữa Tối','18:00–21:00',1080,1260,'Ưu đãi Quay Bí Kíp']
- ]
- const active=slots.find(([,,a,b])=>mins>=a&&mins<=b)
+ const active=activeGoldenSlot(),today=dayNo(),claimed=db.voucherClaimed||{}
+ const isClaimed=active?claimed[active.id]===today:claimed.anytime===today
+ const slotsRow=VOUCHER_SLOTS.map(s=>{
+  const on=active&&active.id===s.id,got=claimed[s.id]===today
+  return `<div class="ghSlot ${on?'live':''} ${got?'got':''}"><b>${tr(s.nameVi,s.nameEn)}</b><span>${s.window}</span><small>-${Math.round(s.pct*100)}%${got?' ✓':''}</small></div>`
+ }).join('')
+ const actionBtn=active
+  ? btn(isClaimed?tr('✓ Đã nhận mã khung giờ này','✓ Slot Voucher Claimed'):tr(`🎟 Nhận ngay ${active.descVi}`,`🎟 Claim ${active.descEn}`),`claimGoldenVoucher('${active.id}')`,isClaimed?'line':'cta')
+  : btn(isClaimed?tr('✓ Đã nhận mã tập sự hôm nay','✓ Daily Starter Claimed'):tr('🎟 Nhận mã Chợ Ngày (-10% Chợ Sỉ)','🎟 Claim Daily Market Pass (-10%)'),`claimGoldenVoucher('')`,isClaimed?'line':'cta')
  return `<section class="card voucherCard">
-  <div class="row">${uiSvg('voucher_badge','vBadge')}<div><b>Voucher Khung Giờ Vàng</b><small>${active?`${active[0]} đang mở · ${active[4]}`:'Săn mã vào 07:00, 11:30 & 18:00 mỗi ngày'}</small></div></div>
+  <div class="row">${uiSvg('voucher_badge','vBadge')}<div><b>${tr('Săn Voucher Khung Giờ Vàng','Golden Hour Vouchers')}</b><small>${active?tr(`${active.nameVi} đang mở · ${active.descVi}`,`${active.nameEn} live · ${active.descEn}`):tr('Mở săn miễn phí lúc 07:00, 11:30 & 18:00 mỗi ngày','Free vouchers daily at 07:00, 11:30 & 18:00')}</small></div></div>
+  <div class="ghGrid">${slotsRow}</div>
+  ${actionBtn}
  </section>`
 }
 

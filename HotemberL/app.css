@@ -984,3 +984,245 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
  .sideFishSauce .sideArt{width:38px;height:56px}
  .sideTasteBowl .sideArt{width:54px;height:44px}
 }
+
+/* FTUE 90s Spotlight Banner & Just-in-Time Tips */
+.homeFtueWrap{position:absolute;bottom:52px;left:8px;right:8px;z-index:4;pointer-events:none}
+.homeFtueWrap .ftueCard{pointer-events:auto;margin:0}
+.ftueCard{margin:6px 0 8px;padding:9px 11px;background:linear-gradient(180deg,#fffdf2,#fcebc4);border:2px solid #d4943e;border-radius:15px;box-shadow:0 4px 10px #5e331229}
+.ftueCard.done{background:linear-gradient(180deg,#f2fae8,#e1f3ce);border-color:#689e52}
+.ftueHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.ftueBadge{font-size:.78em;font-weight:800;color:#7a3e14}
+.ftueSkip{padding:2px 8px;font-size:.72em;border-radius:999px;background:#fff8e8;border:1px solid #d5ab77;color:#7c5231}
+.ftueDots{display:flex;gap:4px;margin:2px 0 6px}
+.ftueDots i{flex:1;height:4px;border-radius:999px;background:#e4cba2}
+.ftueDots i.ok{background:#689e52}
+.ftueDots i.cur{background:#d4772e}
+.ftueCard p{margin:0 0 7px;font-size:.78em;line-height:1.35;color:#513221}
+.ftueNameRow{margin-bottom:6px}
+.ftueNameRow input{margin:0;padding:7px 10px;font-size:.86em;background:#fffdf8}
+.ftueFoot .ftueBtn{margin:0;padding:8px 12px;font-size:.84em}
+.jitTip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 8px;padding:8px 10px;background:#fff8e6;border:1.5px dashed #d39c57;border-radius:13px}
+.jitTip b{display:block;font-size:.8em;color:#733d18}
+.jitTip small{display:block;font-size:.72em;color:#6c4c30;line-height:1.3;margin-top:2px}
+.jitTip .chip{flex:none;font-size:.74em;padding:5px 9px}
+
+/* Golden Hour Vouchers & Wallet */
+.ghGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.ghSlot{padding:6px 4px;text-align:center;background:#fffbf0;border:1.5px solid #e0c194;border-radius:11px}
+.ghSlot.live{background:#fff1cc;border-color:#d58525;box-shadow:0 0 0 2px #f5b94744}
+.ghSlot.got{background:#eef8e4;border-color:#6ca355}
+.ghSlot b{display:block;font-size:.74em;color:#513221}
+.ghSlot span{display:block;font-size:.66em;color:#7d5635;margin:1px 0}
+.ghSlot small{display:block;font-size:.72em;font-weight:800;color:#b44d24}
+.ghSlot.got small{color:#3c6e2c}
+.vWallet{display:flex;flex-direction:column;gap:6px}
+.vList{display:flex;flex-direction:column;gap:6px}
+.vItem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:#fffaf0;border:1px solid #e2c191;border-radius:11px}
+.vItem b{display:block;font-size:.8em;color:#513221}
+.vItem small{display:block;font-size:.72em;color:#7a5332}
+.vNotice{margin:4px 0 6px;padding:5px 9px;border-radius:10px;background:#eef8e4;border:1px solid #76ab5e;color:#2f6322;font-size:.76em;font-weight:700;text-align:center}
+
+/* Full Diner Journal & MèoReview */
+.revFoot{margin-top:8px;display:flex;justify-content:flex-end}
+.jSummary{padding:10px 11px}
+.jKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;text-align:center;margin-bottom:8px}
+.jKpi>div{padding:6px 3px;background:#fffaf0;border:1px solid #e5c99f;border-radius:11px}
+.jKpi b{display:block;font-size:.94em;color:#8e441e}
+.jKpi small{display:block;font-size:.68em;color:#7b5536}
+.jTotals{padding-top:6px;border-top:1px dashed #e2c397;font-size:.82em}
+.jList{display:flex;flex-direction:column;gap:8px}
+.jRow{margin:0;padding:9px 10px}
+.jRow.g2{border-color:#78ad5f;background:#f8fdf2}
+.jRow.g0{border-color:#dd9c88;background:#fff8f5}
+.jTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jWho{display:flex;align-items:center;gap:8px;min-width:0}
+.jWho b{display:block;font-size:.86em;color:#513221}
+.jWho small{display:block;font-size:.72em;color:#7c5638}
+.jMeta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0 4px;font-size:.76em;flex-wrap:wrap}
+.jStars{color:#d88e1d;letter-spacing:1px;font-weight:700}
+.jTag{padding:2px 7px;border-radius:999px;font-weight:700;font-size:.9em}
+.jTag.g2{background:#dff3d2;color:#2e6622}
+.jTag.g1{background:#fff0cc;color:#875415}
+.jTag.g0{background:#fde4dc;color:#a8331c}
+.jPay{font-weight:700;color:#6e3c1b}
+.jCmt{display:block;font-style:italic;color:#745032;font-size:.76em}
+
+/* Settings: Language Toggle & Export/Import Save */
+.langToggle{display:flex;gap:5px}
+.langToggle .chip.on{background:#ae5028;color:#fff;border-color:#8a3c1b}
+.saveBtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.saveBtns button{margin:0;font-size:.82em;padding:9px 8px}
+.filePickBtn{display:block;text-align:center;padding:9px 12px;margin:6px 0 8px;background:#fff6e2;border:1.5px dashed #c89152;border-radius:12px;font-weight:700;font-size:.84em;color:#6b3c1b;cursor:pointer}
+.filePickBtn input{display:none}
+.importBox{width:100%;box-sizing:border-box;padding:8px;border:1.5px solid #d9b584;border-radius:11px;background:#fffdf8;font:11.5px/1.35 Consolas,monospace;color:#4a2b14;margin-bottom:8px}
+
+/* Wholesale Market Cart & 3D River Bridge */
+.m3dCallout{margin:6px 0}
+.m3dCallout .cta{margin:0;background:linear-gradient(180deg,#5ba972,#3c8353);border-color:#2b633d;box-shadow:0 3px 0 #2b633d}
+.m3dWrap{display:flex;flex-direction:column;gap:8px}
+.m3dSub{margin:0;font-size:.78em;color:#6b4628;text-align:center}
+.m3dFrame{width:100%;height:56vh;min-height:320px;border:2px solid #b57d47;border-radius:14px;background:#b7e3f4}
+.m3dFoot button{margin:0}
+.cartPanel{padding:9px 10px;border-width:1.5px}
+.cartPanel.active{border-color:#689e52;background:#f6fcef}
+.unitRow{display:flex;gap:4px}
+.unitRow .chip{padding:3px 8px;font-size:.74em}
+.unitRow .chip.on{background:#ae5028;color:#fff;border-color:#8a3c1b}
+.cartItems{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.cPill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:#fff8e8;border:1px solid #d5ab77;border-radius:999px;font-size:.74em;color:#513221}
+.cPill i{font-style:normal;font-weight:800;color:#b23b20;cursor:pointer;padding:0 2px}
+.cartPayRow{margin-top:6px;padding-top:6px;border-top:1px dashed #d7bb91;font-size:.82em;gap:6px}
+.cartPayRow s{color:#9a7554;margin-right:3px}
+.cartBtns{display:flex;gap:5px;align-items:center}
+.cartBtns .cta{margin:0;padding:7px 11px;font-size:.82em;width:auto}
+.mktCard{display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #d1a57338}
+.mktCard.inCart{border-color:#689e52;background:#f3fae9}
+.mktMain{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 5px 6px;background:transparent;border:0;text-align:center;color:inherit}
+.mktMain span{font-size:.82em;font-weight:700;line-height:1.2;margin-top:3px}
+.mktMain small{font-size:.72em;color:#7a5536;margin-top:2px}
+.mktAdd{padding:5px 4px;border:0;border-top:1px solid #e7cca4;background:#fff3da;color:#7b411b;font-size:.74em;font-weight:800}
+.mktCard.inCart .mktAdd{background:#dff3d2;color:#2c6220;border-top-color:#98c784}
+
+/* Redesigned Bear Shopkeeper Market Stage (3-Layer 60fps Sandwich) */
+.marketStage{position:relative;aspect-ratio:16/9.8;border-radius:18px;border:4px solid #8a5329;overflow:hidden;background:url(assets/market_bg.jpg) center/cover no-repeat,#f4d9ad;box-shadow:inset 0 0 0 2px #f6d7a0,0 5px 12px #4e280d30;margin:4px 0 8px}
+.mktLantern{position:absolute;top:17%;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#fff5b899 0%,#f7b94444 45%,transparent 72%);pointer-events:none;z-index:2;animation:lanternPulse 2.8s ease-in-out infinite alternate}
+.mktLantern.l{left:30%}.mktLantern.r{right:5%;animation-delay:.9s}
+@keyframes lanternPulse{0%{opacity:.55;transform:scale(.92)}100%{opacity:1;transform:scale(1.12)}}
+.bearActor{position:absolute;right:12%;bottom:14%;width:43%;max-width:154px;padding:0;border:0;background:transparent;z-index:2;cursor:pointer;filter:drop-shadow(0 4px 6px #4a240c38);transform-origin:50% 100%}
+.bearActor svg{display:block;width:100%;height:auto;overflow:visible}
+.mktCounterFg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;max-height:56%;object-fit:contain;object-position:center bottom;z-index:3;pointer-events:none;filter:drop-shadow(0 -2px 5px #42210b26)}
+.marketCat{position:absolute;left:1%;bottom:-4%;width:33%;max-width:118px;z-index:4;cursor:pointer;filter:drop-shadow(0 4px 5px #45210a38)}
+.marketCat .pet{width:100%;height:auto;display:block}
+.bearSpeech{position:absolute;top:7px;left:8px;max-width:66%;z-index:5;padding:5px 10px;background:#fffdf6f2;border:1.5px solid #c9965c;border-radius:12px;font-size:.71em;font-weight:700;line-height:1.25;color:#513221;box-shadow:0 3px 7px #47240c29;pointer-events:none}
+.bearSpeech:after{content:'';position:absolute;right:16px;bottom:-6px;width:10px;height:10px;background:#fffdf6;border-right:1.5px solid #c9965c;border-bottom:1.5px solid #c9965c;transform:rotate(45deg)}
+.bearSpeech.pop{animation:speechPop .28s cubic-bezier(.34,1.45,.64,1)}
+@keyframes speechPop{0%{opacity:.4;transform:translateY(5px) scale(.92)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.mktTapCue{position:absolute;right:7px;top:7px;z-index:5;padding:2px 8px;border-radius:999px;background:#513221cc;color:#ffeeb5;font-size:.64em;font-weight:700;pointer-events:none}
+
+/* ui_market_checkout.jpg Styled Ingredient Tiles & Checkout Bar */
+.mktFilterRow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6px;margin:4px 0 6px}
+.mktFilterRow input,.mktFilterRow select{margin:0;padding:8px 9px;font-size:.82em;min-width:0;width:100%;box-sizing:border-box}
+.mktGrid{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0}
+.mktTile{position:relative;display:flex;flex-direction:column;min-width:0;background:#fffdf6;border:1.5px solid #e4c79c;border-radius:16px;padding:8px 8px 7px;box-shadow:0 3px 0 #c99d6a2e;transition:border-color .15s,background .15s}
+.m3dMiniBtn{background:linear-gradient(180deg,#5ba972,#3c8353);color:#fff;border-color:#2b633d;font-weight:700}
+.mktTile.inCart{border-color:#689e52;background:#f5fceb;box-shadow:0 3px 0 #5b8f4733}
+.mktUnitBadge{position:absolute;top:7px;right:7px;padding:1.5px 6px;border-radius:7px;background:#f7ead3;border:1px solid #d9b584;font-size:.68em;font-weight:700;color:#7a4f2b;pointer-events:none}
+.mktGrid .mktTileBody{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 6px;border:0;background:transparent;box-shadow:none;color:inherit;cursor:pointer;width:100%;min-height:0}
+.mktTileBody b{font-size:.84em;line-height:1.2;color:#513221;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mktStock{font-size:.68em;color:#886240;margin-top:2px}
+.mktTileFoot{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-top:6px;border-top:1px dashed #e9d2b0;margin-top:auto}
+.mktPrice{display:inline-flex;align-items:center;gap:2px;font-size:.76em;font-weight:800;color:#6e3c1b;white-space:nowrap}
+.mktStep{display:inline-flex;align-items:center;gap:2px;background:#f9eedb;border:1px solid #d8b483;border-radius:9px;padding:1.5px;flex:none}
+.mktGrid .stepBtn{width:24px;height:24px;min-width:0;min-height:0;padding:0;margin:0;border:0;box-shadow:none;border-radius:7px;background:#fffaf0;color:#6e3c1b;font-weight:900;font-size:.9em;line-height:1;display:grid;place-items:center;flex:none}
+.mktGrid .stepBtn.plus{background:#c55c2e;color:#fff}
+.mktGrid .stepBtn:disabled{opacity:.38}
+.stepNum{min-width:16px;text-align:center;font-size:.78em;font-weight:800;color:#513221}
+.mktCheckoutBar{margin:6px 0}
+.mktSumLine span{display:block;font-size:.88em;color:#513221}
+.mktSumLine b{color:#a8441e;font-size:1.05em}
+.mktSumLine s{color:#9a7554;font-size:.86em;margin-left:3px}
+.mktSumLine small{display:block;font-size:.72em;color:#7a5434;margin-top:1px}
+.mktVoucherPills{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px}
+.mvPill{display:inline-block;padding:2px 8px;border-radius:999px;background:#ffefc2;border:1.5px solid #d9a036;color:#7b4710;font-size:.72em;font-weight:800}
+.mktPayRow{display:flex;gap:6px;align-items:center;margin-top:7px}
+.mktPayBtn{margin:0;flex:1;padding:10px 12px;font-size:.88em}
+@media(max-width:345px){
+ .mktTile{padding:6px}
+ .mktPrice{font-size:.7em}
+ .stepBtn{width:20px;height:20px}
+}
+
+
+/* Classroom and inline illustrated lessons */
+.certCard b,.certCard small{overflow-wrap:anywhere;white-space:normal}
+.lessonClass .classDoc{bottom:36px}
+.lessonClass .classBg{bottom:31px}
+.boardPrint{position:absolute;right:19%;top:18%;width:27%;height:35%;background:#fff3d8;border-radius:4px;display:grid;place-items:center}
+.boardPrint .docSvg,.lessonPin .docSvg,.lessonPic .docSvg,.focusPicture .docSvg,.dishDrawing .docSvg,.foodLayer .docSvg{width:100%;height:100%}
+.boardPrint .docSvg{position:absolute;inset:0}
+.lessonClass .captionBar{font-size:.82em}
+.guestQuestion,.sceneMentor{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.guestQuestion p{margin:3px 0;font-size:.86em}
+.guestQuestion .pet{flex:none}
+.lessonPin,.lessonPic,.focusPicture,.dishDrawing,.foodLayer{display:flex;align-items:center;justify-content:center;position:relative;min-width:0}
+.lessonPin svg,.lessonPic svg,.focusPicture svg,.dishDrawing svg,.foodLayer svg{width:100%;height:100%;object-fit:contain}
+.lessonPin{width:60px;height:56px;flex:none}
+.lessonPic{width:100%;height:56px}
+.lessonBoard .causeBox{height:100%;margin:0;min-height:80px}
+.lessonBoard .causeBox b{overflow-wrap:anywhere}
+.separatePics{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.focusScene{display:flex;flex-direction:column;align-items:center;position:relative;margin-top:10px;padding:3px 2px 6px;border-radius:13px;background:radial-gradient(ellipse at center,#fffdf8 25%,#fff4ce);border:1px solid #e5bd84}
+.focusPicture{width:clamp(144px,23vh,220px);max-width:100%;aspect-ratio:1}
+.focusPicture .ingSvg{position:absolute;right:-10px;bottom:6px}
+.focusPicture.needles,.focusPicture.swelling{width:min(100%,240px);aspect-ratio:1.4;overflow:hidden}
+.focusPicture.needles img,.focusPicture.swelling img{object-fit:cover}
+.focusPicture.needles:after,.focusPicture.swelling:after,.focusPicture[class*="loop"]:after{content:"";position:absolute;left:56%;top:26%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px dashed #087f83;border-radius:50%;background:#a4ffff28;box-shadow:0 0 0 3px #fffc}
+.focusPicture.swelling:after{width:29%;border-color:#d03f28;background:#ff563745;box-shadow:0 0 16px #ec6b44}
+.focusPicture.loop0:after{left:50%;top:25%;width:32%}
+.focusPicture.loop1:after{left:80%;top:48%;border-color:#c54625}
+.focusPicture.loop2:after{left:21%;top:48%}
+.focusTag{font-size:.83em;font-weight:700;color:#774121;text-align:center;line-height:1.25}
+.lessonBoard .popBody p{font-size:.89em}
+.lessonBoard .popHead{align-items:center}
+.layerFlare{position:absolute;inset:0}
+.miniMeter{display:inline-block;color:#ffe29b;background:#423020;border:3px solid #c89a6e;border-radius:11px;padding:4px 11px;font:bold 1.1em/1.15 monospace;text-align:right}
+.focusPicture .miniMeter{font-size:2.2em;padding:12px 25px}
+.oilPair{display:flex;align-items:center;width:100%;height:90%;justify-content:center}
+.oilPair .docSvg{width:42%}
+.reading,.demoLabel,.mealMath{margin-top:7px;text-align:center;background:#fffaf0;border-radius:10px;border:1px solid #dcb786;padding:6px}
+.reading b{font-size:1.15em;color:#80634b;padding:2px 6px;border-radius:6px}
+.reading .lit{background:#3c2719;color:#ffe58c}
+.demoLabel small,.demoLabel b,.mealMath b,.mealMath small,.sceneMentor small{display:block}
+.demoLabel b,.mealMath b{color:#944320;margin:3px 0}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.samples .sliderBlock,.sampleCard{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;font-size:.86em;gap:4px}
+.samples .sliderBlock b,.sampleCard b{margin:auto 0}
+.measureBar{display:flex;align-items:center;gap:6px;margin:6px 0}
+.measureBar i{height:10px;flex:1;border-radius:12px;background:#fff2;overflow:hidden}
+.measureBar em{display:block;height:100%;background:#f5bf5b;border-radius:10px}
+.measureBar+.measureBar em{background:#90cfab}
+.measureBar strong{font-size:1em;min-width:70px;text-align:right}
+.foodScene{position:relative;width:100%;max-width:120px;aspect-ratio:1}
+.foodScene .plateBase,.foodLayer{position:absolute;inset:0;width:100%;height:100%}
+.foodScene .plateBase+.foodLayer{inset:10%;width:80%;height:80%}
+.samples input{min-height:28px}
+.gameShelf{background:#ffefd4}
+.sceneMentor small{margin-top:4px}
+.sceneMentor .gameTool{width:50px;height:50px}
+.sceneMentor b{font-size:.88em}
+.sampleCard{background:#fffcf5;border:2px solid #d69b60;border-radius:12px 12px 4px 4px;padding:10px 4px 5px}
+.sampleAdjust{display:flex;gap:4px;align-items:center;justify-content:center;width:100%}
+.sampleAdjust button{background:#f9ecd1;border:1px solid #debd89;border-radius:12px;font-size:1.3em;min-height:36px;width:32%;padding:0;margin:0}
+.sampleAdjust strong{min-width:28px}
+.sampleCard .cta{padding:9px 4px;width:94%;margin:4px 0}
+.sampleCard button:disabled{opacity:.48}
+.shelfBeam{height:12px;border:2px solid #945632;border-radius:4px;background:linear-gradient(#ffda93,#bd6d36)}
+.gameReply{border:1px dashed #c97a39;border-radius:10px;padding:10px;margin:10px 0 0;background:#fffaf0;font-size:.9em}
+.gameReply.pass{color:#305427;background:#f0f8dd;border-color:#80a369}
+.trayMeal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:18px;padding:6px;background:#edc18d;border:2px solid #b77740}
+.mealDish{margin:0;min-width:0;display:flex;align-items:center;flex-direction:column;padding:3px 1px 6px;background:#fffbec;border-radius:12px;border:2px solid transparent}
+.mealDish b{font-size:.78em;color:#623614}
+.dishDrawing{width:100%;aspect-ratio:1}
+.selectedDish{border-color:#d06226;background:#ffefb9}
+.lessFood{transform:scale(.7);opacity:.65}
+.mealNotes p{font-size:.89em;padding:8px;border-radius:10px;background:#edf6df;margin:5px 0}
+.mealNotes p:nth-child(2){background:#ffe7dc}
+.mealNotes p:last-child{background:#fff1c8}
+.lessonPrizes{display:flex;justify-content:space-around;gap:5px}
+.lessonPrizes>div{width:48%;text-align:center}
+.lessonPrizes .prizeFood{width:76px;height:64px;display:block;margin:auto}
+body:not(.still) .focusPicture{animation:lessonReveal .24s ease-out}
+@keyframes lessonReveal{from{transform:translateY(3px) scale(.96);opacity:.7}to{transform:none;opacity:1}}
+@media(max-width:340px){.lessonPic{height:42px}.lessonBoard .causeBox{min-height:70px}.sceneMentor .gameTool{display:none}.lessonBoard .popBody p{font-size:.84em}}
+.market .row:has(#mktWallet){flex-wrap:wrap}
+.market .m3dMiniBtn{white-space:normal;max-width:100%}
+
+.inflamedIcon:after{content:"";position:absolute;inset:27% 23%;background:radial-gradient(ellipse,#dc422c99,transparent 70%);pointer-events:none}
+.basketScene{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.basketScene>div{display:flex;gap:1px;align-items:center;justify-content:center;background:#fffaf0;border-radius:8px;padding:3px 0;color:#853e22}
+.basketItem,.basketItem .docSvg{display:block;width:25px;height:25px}
+.basketItem.halfServing{clip-path:inset(0 50% 0 0)}
+.lessonClass .boardPrint{right:18%;width:28%;top:17%;height:37%}
+.lessonBoard .focusPicture .docSvg img{max-width:100%}
+.samples .foodScene .plateBase+.foodLayer{inset:1%;width:98%;height:98%}
+@media(max-width:340px){.basketItem,.basketItem .docSvg{width:21px;height:21px}}

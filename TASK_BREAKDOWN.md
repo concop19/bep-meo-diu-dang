@@ -42,24 +42,24 @@
 
 ### Sprint 1 — Playable Core Loop (Mở/Đóng Quán $\rightarrow$ Tủ Lạnh $\rightarrow$ Cắt $\rightarrow$ Ướp $\rightarrow$ Nhận Cá)
 *Mục tiêu: Chơi được trọn vẹn 1 vòng lặp đón khách và chế biến ngay trên trình duyệt!*
-- [ ] **T1.1 — Home & Sảnh Quán 2.5D (`NEW-06`) + Công tắc `Mở cửa / Đóng cửa` theo Ca:**
+- [x] **T1.1 — Home & Sảnh Quán 2.5D (`NEW-06`) + Công tắc `Mở cửa / Đóng cửa` theo Ca:**
   - Giao diện **Sảnh Quán 2.5D** (`2 cột × 3 hàng`, tối đa **6 bàn**; khởi đầu 2 bàn vuông: 1 Thường + 1 VIP thảm vàng).
   - **Tài sản góc nhìn phía sau lưng thực khách (`Back-View`):** Xây dựng bộ hình ảnh/Lottie góc nhìn sau lưng cho các thực khách để hiển thị tự nhiên khi khách **đi từ cửa dưới màn hình lên bàn** và khi khách **ngồi ở ghế phía dưới/gần của Bàn Đôi & Bàn Tròn** (quay mặt đúng vào bàn ăn thay vì quay lưng vào đĩa món).
   - Nút toggle **Mở cửa (bắt đầu 1 Ca)** / **Đóng cửa**, nút **`🔔 Rung chuông mời khách`**, và nhịp khách vào tỷ lệ thuận số chỗ trống (`2–3s` khi trống nhiều, `8–12s` khi còn 1 chỗ) + đợt đông khách giữa Ca (`+20% Tip`).
   - Tích hợp **Hũ tiền Tip** (`+6 Cá/giờ`, tối đa 8h) và lưới chống kẹt game (2 nguyên liệu vườn nhà miễn phí + ứng `100 Cá`).
-- [ ] **T1.2 — Màn hình Đơn Hàng Khách (`UI-07`):** Carousel xem chi tiết từng khách đang ngồi quầy, khẩu vị yêu cầu, 2 tim kiên nhẫn và nút `Vào chế biến`.
-- [ ] **T1.3 — Màn hình Tủ Lạnh theo Gram (`UI-03`, `UI-04`):** Hiển thị số `gram` tồn kho của từng nguyên liệu, **thanh dung tích tủ lạnh (`Đang dùng / Tối đa`, khởi đầu `3,000g`)**, nút nâng cấp nhanh và nút **"Cho Mèo ăn phần lẻ (<50g)"** đổi lấy `EXP Mèo`.
-- [ ] **T1.4 — Màn hình Làm Món 1: Thớt Cắt (`NEW-04`):**
+- [x] **T1.2 — Màn hình Đơn Hàng Khách (`UI-07`):** Carousel xem chi tiết từng khách đang ngồi quầy, khẩu vị yêu cầu, 2 tim kiên nhẫn và nút `Vào chế biến`.
+- [x] **T1.3 — Màn hình Tủ Lạnh theo Gram (`UI-03`, `UI-04`):** Hiển thị số `gram` tồn kho của từng nguyên liệu, **thanh dung tích tủ lạnh (`Đang dùng / Tối đa`, khởi đầu `3,000g`)**, nút nâng cấp nhanh và nút **"Cho Mèo ăn phần lẻ (<50g)"** đổi lấy `EXP Mèo`.
+- [x] **T1.4 — Màn hình Làm Món 1: Thớt Cắt (`NEW-04`):**
   - Dùng `SVG clipPath` cho phép người chơi kéo vạch dao cắt miếng nguyên liệu theo tỷ lệ `%` (VD: mục tiêu `200g ± 20g`).
   - Tự động trừ gram đã cắt và cất phần dư về `Tủ lạnh`.
-- [ ] **T1.5 — Màn hình Làm Món 2: Nồi Rắc Gia Vị 7 Chiều & Chấm điểm 3 tầng (`NEW-05`):**
+- [x] **T1.5 — Màn hình Làm Món 2: Nồi Rắc Gia Vị 7 Chiều & Chấm điểm 3 tầng (`NEW-05`):**
   - Ánh xạ **Vector 7 mùi vị (`sweet, sour, salty, bitter, umami, spicy, astringent`)**: Bước Cắt đóng góp sẵn 65% vị nền + vị tự nhiên (`bitter`, `astringent`); màn hình hiện Top 3–4 thanh vị (scale `0.00–0.50` $\rightarrow$ `0–100%`).
   - **5 Hũ Gia Vị** (`Muối, Đường, Chanh/Me, Ớt/Tiêu, Nước mắm` tăng kép `umami + salty`) thao tác **Hold (rót liên tục) / Tap (rắc 1 nhúm)** + **Gáo Nước Lọc cứu món (`× 0.85`, 1 lần/nồi)** + âm thanh tăng cao độ & hạt rơi.
   - Chấm điểm 3 tầng (`💖 Hoàn Hảo +50% Tip`, `🟢 Đạt Chuẩn`, `🚨 Chưa Đạt -1 Kiên nhẫn`) + hiệu ứng cộng `Cá` & `EXP Mèo`.
-- [ ] **T1.6 — Luồng Onboarding 90 giây (`07_ONBOARDING_FTUE.md`):**
+- [x] **T1.6 — Luồng Onboarding 90 giây (`07_ONBOARDING_FTUE.md`):**
   - Chế độ Guest không bắt đăng nhập (`Zero Login Wall`), kịch bản 5 bước Spotlight (*Đặt tên $\rightarrow$ Mở Cửa $\rightarrow$ Cắt $\rightarrow$ Rắc 2 hũ + Cứu món nếu lố $\rightarrow$ Thu Cá & MèoReview 5★ $\rightarrow$ Quay Gacha 100% trúng 4★*).
   - Hệ thống mở khóa tính năng dần (`seenJitTips`) cho Đi Chợ 3D, Nâng Bàn/Tủ lạnh, Bản tin ngày và Tab Bác Sĩ Mèo + gắn 6 event Analytics phễu Marketing.
-- [ ] **T1.7 — Biểu đồ Cột Khẩu Vị (Mặn / Ngọt / Chua / Cay) & Trạng Thái Hài Lòng cho 10 Nhóm Khách Hàng:**
+- [x] **T1.7 — Biểu đồ Cột Khẩu Vị (Mặn / Ngọt / Chua / Cay) & Trạng Thái Hài Lòng cho 10 Nhóm Khách Hàng:**
   - Phân nhóm thực khách thành **10 Type of Customer** (mỗi nhóm có hồ sơ ngưỡng khẩu vị riêng: *Mặn, Ngọt, Chua, Cay/Umami*).
   - **Biểu đồ cột (Bar Chart) trên Hồ sơ khách & Màn Kết Quả Phục Vụ:** Vẽ các cột vị của món vừa nấu đối chiếu trực tiếp với **vạch ngưỡng mục tiêu** của vị khách đó.
   - **Trạng thái Vượt Ngưỡng & Hài Lòng:**
@@ -71,12 +71,12 @@
 
 ### Sprint 2 — Hành trình Đi Chợ Qua Sông 3D & Chợ Mua Sỉ
 *Mục tiêu: Hoàn thiện vòng lặp thiếu đồ $\rightarrow$ vượt đường/sông đi chợ $\rightarrow$ mua sỉ & thanh toán với Ông Chủ Chợ.*
-- [ ] **T2.1 — Nâng cấp `Mèo đầu bếp qua đường.html`:**
+- [x] **T2.1 — Nâng cấp `Mèo đầu bếp qua đường.html`:**
   - Thêm đích đến **Cổng Chợ** ở hàng `15–25`.
   - Rải vật phẩm `Cá` và **Phiếu Giảm Giá `-10%`** trên đường/cầu.
   - Thêm màn kết quả: qua đích $\rightarrow$ gửi `postMessage({ collectedFish, discount: 0.1 })` về Web App; va chạm $\rightarrow$ chọn *Thử lại* hoặc *Đi thẳng tới Chợ (0% giảm giá)*.
-- [ ] **T2.2 — Tích hợp Lazy-Load vào Web App:** Chỉ tải scene Babylon.js khi người chơi bấm `Đi Chợ` (không làm chậm lúc mở trang chủ).
-- [ ] **T2.3 — Màn hình Chợ Mua Sỉ & Thanh toán (`NEW-03`, `UI-05`):**
+- [x] **T2.2 — Tích hợp Lazy-Load vào Web App:** Chỉ tải scene Babylon.js khi người chơi bấm `Đi Chợ` (không làm chậm lúc mở trang chủ).
+- [x] **T2.3 — Màn hình Chợ Mua Sỉ & Thanh toán (`NEW-03`, `UI-05`):**
   - Cảnh Mèo gặp Ông Chủ Chợ, lưới chọn mua sỉ `500g / 1kg` theo danh mục.
   - Hiển thị thanh dung tích tủ lạnh trống; chặn mua nếu vượt sức chứa (gợi ý nâng cấp Tủ lạnh ở `Cửa hàng Bếp`).
   - Giỏ hàng tự động áp mã `-10% Qua cầu` (và Voucher Chợ Sáng nếu có), bấm `Thanh toán bằng Cá` $\rightarrow$ trừ `Cá` và cộng dồn gram vào `Tủ lạnh`.
@@ -85,37 +85,37 @@
 
 ### Sprint 3 — Meta Progression (Cửa hàng, Công thức, Gacha, Mua Khách, Tiến hóa Mèo, Lịch sử)
 *Mục tiêu: Tạo chiều sâu chơi dài hạn và động lực kiếm `Cá` / `Chuông`.*
-- [ ] **T3.1 — Cửa Hàng Bếp (`UI-02`), Nâng Cấp 6 Bàn & 5 Cấp Tủ Lạnh:**
+- [x] **T3.1 — Cửa Hàng Bếp (`UI-02`), Nâng Cấp 6 Bàn & 5 Cấp Tủ Lạnh:**
   - Mua `Tạp dề & Mũ`, `Đồ dùng bếp`, `Nội thất` (Sở hữu = Nhận Buff vĩnh viễn).
   - **Mua mở rộng tối đa 6 bàn** trên Sảnh Quán + **Nâng cấp kiểu bàn** (`Bàn Vuông 1 chỗ` $\rightarrow$ `Bàn Đôi 2 chỗ` $\rightarrow$ `Bàn Tròn 3–4 chỗ`, nâng tổng sức chứa lên `18–24 chỗ`).
   - **5 cấp Tủ Lạnh** (`3kg` $\rightarrow$ `6kg` $\rightarrow$ `10kg` $\rightarrow$ `16kg Tủ Xanh Bơ` $\rightarrow$ `25kg Tủ Hoàng Gia`).
-- [ ] **T3.2 — Sổ Tay Công Thức & Máy Quay Bí Kíp (Gacha):**
+- [x] **T3.2 — Sổ Tay Công Thức & Máy Quay Bí Kíp (Gacha):**
   - Mua công thức cơ bản bằng `Cá` (`200–800 Cá`).
   - Nâng sao Thông thạo `1★–5★` (`3★` mở nút **Cắt & Ướp Tự Động**).
   - Máy Quay Gacha (`150 Cá` hộp thường / `5 Chuông` hoặc `1 Vé` hộp cao cấp), thanh Pity `10 / 30` lượt, tự đổi món trùng thành `Mảnh + Gia Vị Vạn Năng`.
-- [ ] **T3.3 — Sổ Thực Khách & Mua Khách Mới (`UI-08`):**
+- [x] **T3.3 — Sổ Thực Khách & Mua Khách Mới (`UI-08`):**
   - Hiển thị đủ **10 nhóm (type) khách hàng** (khách có sẵn & khách đang khóa) kèm **Biểu đồ cột Khẩu vị (Mặn / Ngọt / Chua / Cay)** đặc trưng của từng nhóm; nút **`+ Mua khách mới`** bằng `Cá`/`Chuông`.
   - Theo dõi **Bond `Lv 1–5`** (Lv 3 tặng công thức tủ, Lv 5 tặng gói nguyên liệu).
   - Cài đặt **Ghế VIP cố định** + **Bảng Lure** chống loãng pool khách.
-- [ ] **T3.4 — Hồ sơ Đầu Bếp Mèo (`UI-09`):** 3 cấp Tiến hóa Mèo (mở dần 2 $\rightarrow$ 3 $\rightarrow$ 4 ghế), cho Mèo ăn `Cá` lên EXP, 4 nhánh Kỹ năng Đầu bếp (`Lv 1–5`) & Đổi ngoại hình.
-- [ ] **T3.5 — Màn hình Lịch Sử (`Nhật ký Quầy` & `MèoReview`):** Lưu & hiển thị danh sách khách đã phục vụ + **bảng Nhận xét theo thời gian (`1★–5★`)**, tính **Điểm Sao Quán (`shopRating`)** tăng tốc độ khách/VIP khi `≥ 4.5★` và **Tổng Follow tích lũy** mở khóa bàn 5–6.
+- [x] **T3.4 — Hồ sơ Đầu Bếp Mèo (`UI-09`):** 3 cấp Tiến hóa Mèo (mở dần 2 $\rightarrow$ 3 $\rightarrow$ 4 ghế), cho Mèo ăn `Cá` lên EXP, 4 nhánh Kỹ năng Đầu bếp (`Lv 1–5`) & Đổi ngoại hình.
+- [x] **T3.5 — Màn hình Lịch Sử (`Nhật ký Quầy` & `MèoReview`):** Lưu & hiển thị danh sách khách đã phục vụ + **bảng Nhận xét theo thời gian (`1★–5★`)**, tính **Điểm Sao Quán (`shopRating`)** tăng tốc độ khách/VIP khi `≥ 4.5★` và **Tổng Follow tích lũy** mở khóa bàn 5–6.
 
 ---
 
 ### Sprint 4 — Giữ chân Hàng ngày, Tab Bác Sĩ Mèo & Cài Đặt
 *Mục tiêu: Tạo thói quen quay lại mỗi ngày và hoàn thiện hệ thống mở khóa Khách VIP Bệnh lý.*
 - [ ] **T4.1 — GitHub Actions Tự động (`06:00` sáng hàng ngày):** Script lấy/tổng hợp tin dinh dưỡng tạo cặp `daily_feed.json` (chứa `title`, `bonus_ingredient`, `quiz`) + `YYYY-MM-DD.html` đẩy lên GitHub Pages.
-- [ ] **T4.2 — Màn hình Bản Tin Hàng Ngày (`NEW-01`) & Săn Voucher Khung Giờ Vàng:**
+- [x] **T4.2 — Màn hình Bản Tin Hàng Ngày (`NEW-01`) & Săn Voucher Khung Giờ Vàng:**
   - Đọc bài (`+20 Cá`), Mini-Quiz 1 câu (`+20 Cá + 1 Vé Bí Kíp`), kích hoạt **Buff `+30% Tip Cá` trong 24h** cho `bonus_ingredient`, và **Chuỗi Điểm Danh 7 Ngày** (ngày 7 nhận `+5 Chuông + 1 Vé Cao Cấp`).
   - **Hệ thống Săn Voucher theo Khung Giờ (3 khung giờ ăn trong ngày):**
     - `07:00 – 09:00` (*Chợ Sáng*): Voucher giảm `15%–25%` tại `Chợ Mua Sỉ`.
     - `11:30 – 13:30` (*Cơm Trưa*): Voucher giảm `15%–20%` tại `Cửa Hàng Bếp` / `Sổ Công Thức`.
     - `18:00 – 21:00` (*Bữa Tối*): Voucher giảm giá `Gacha` hoặc gói ưu đãi Cửa hàng.
   - **Túi Voucher (Voucher Wallet):** Lưu các voucher đã săn (hạn dùng 24h–72h) và cho phép chọn áp mã giảm giá trực tiếp ở bước thanh toán trong `Chợ Mua Sỉ` & `Cửa Hàng Bếp`.
-- [ ] **T4.3 — Tab Bác Sĩ Mèo & Bài Test Chứng Chỉ 30 Câu (`DOC-01..07`):**
+- [x] **T4.3 — Tab Bác Sĩ Mèo & Bài Test Chứng Chỉ 30 Câu (`DOC-01..07`):**
   - Tách riêng khỏi bếp nấu; hiển thị bài học, sơ đồ, mini-game chọn đồ ăn.
   - Thêm **Bài Test Chứng Chỉ 30 câu (chia 3 chặng 10 câu)** $\rightarrow$ Đỗ (≥ 80%) cấp Chứng chỉ + tặng 1–2 công thức + mở khóa nhóm **Khách VIP Bệnh lý** tới Quầy.
-- [ ] **T4.4 — Màn hình Cài Đặt:** Bật/tắt âm thanh (ASMR cắt/sôi) & nhạc nền, chọn ngôn ngữ **`Tiếng Việt / English`** (để chuẩn bị kéo khách quốc tế), Export/Import Save JSON.
+- [x] **T4.4 — Màn hình Cài Đặt:** Bật/tắt âm thanh (ASMR cắt/sôi) & nhạc nền, chọn ngôn ngữ **`Tiếng Việt / English`** (để chuẩn bị kéo khách quốc tế), Export/Import Save JSON.
 
 ---
 

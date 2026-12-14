@@ -1,4 +1,23 @@
-const key='hotember.diner.v1'
+const key='hotember.diner.academy.v2'
+const academyVIP={
+ duong_phen:['man_senior_tra','Cụ Ông Đường Phèn','Đường Phèn',['ginger','gardenTofu']],
+ gout:['grandpa','Ông Cụ An Khang','Gút',['pumpkinPot','silkTofu']],
+ huyet_ap:['woman_senior_mai','Cụ Bà Hoa Mai','Tăng huyết áp',['herbFish','greenSoup']],
+ tim_mach:['grandma','Bà Cụ Dịu Dàng','Tim mạch',['steamFish','tomatoTofu']]
+}
+const academyMeals=new Set(Object.values(academyVIP).flatMap(v=>v[3]))
+const visitPending=g=>db.welcome?.includes(g.id)
+function awardCourse(id){
+ if(db.certificates.includes(id))return
+ const [who,name,,meals]=academyVIP[id]
+ db.certificates.push(id)
+ if(!db.unlockedCustomers.includes(who))db.unlockedCustomers.push(who)
+ ;(db.welcome??=[]).push(who)
+ meals.forEach(grant)
+ db.currencies.bell+=10
+ save()
+ toast('+10 Chuông · 2 công thức · '+name)
+}
 const book={
  fish:['Cá hấp gừng',6,65,{ca_tuoi:200},1,0,'15592682'],
  soup:['Canh rau củ thanh mát',12,48,{rau_cu:150},1,0,'10904151'],
@@ -8,6 +27,13 @@ const book={
  shrimp:['Tôm hấp sả',8,95,{tom:200},3,0,'16192534'],
  squid:['Mực xào rau củ',9,115,{muc:150,rau_cu:100},4,0,'25406513'],
  crab:['Cua hấp hoàng gia',4,160,{cua:250},5,0,'16987193'],
+ gardenTofu:['Đậu phụ hấp rau xanh',11,86,{dau_phu:120,rau_cai:100},2,0],
+ pumpkinPot:['Rau củ hầm thanh',12,88,{rau_cu:180},2,0],
+ silkTofu:['Đậu mềm nấu rau củ',11,92,{dau_phu:100,rau_cu:100},2,0],
+ herbFish:['Cá hấp thảo mộc ít muối',6,96,{ca_tuoi:150},2,0],
+ greenSoup:['Canh cải cà chua ít muối',12,86,{rau_cai:100,ca_chua:80},2,0],
+ steamFish:['Cá hấp rau củ',6,98,{ca_tuoi:120,rau_cu:80},2,0],
+ tomatoTofu:['Đậu phụ om cà chua tươi',11,92,{dau_phu:120,ca_chua:80},2,0],
  ginger:['Cá gừng Đường Phèn',6,94,{ca_tuoi:150},2,0,'17023931']
 }
 const dishMap=new Map(dishCatalog.map(r=>[r[0],r]))
@@ -40,6 +66,10 @@ const guests=Object.keys(cats).map((cat,i)=>({
  taste:[[3,1,2,0],[1,3,0,1],[2,0,3,1],[2,1,0,3]][i%4],
  vip:i>=14,price:i<3?0:i*40
 }))
+for(const [course,[id,name]] of Object.entries(academyVIP)){
+ const g=guests.find(x=>x.id===id)
+ Object.assign(g,{name,course,vip:true})
+}
 const guest=id=>guests.find(x=>x.id===id)
 const costs=[10,20,40,80]
 const FRIDGE_TIERS=[
@@ -51,7 +81,8 @@ const FRIDGE_TIERS=[
 ]
 const makeRecipe=(stars=1)=>({stars,shards:0})
 const makeShift=(n=0)=>({open:false,active:false,number:n,served:0,maxGuests:8,fish:0,bell:0,xp:0,perfect:0,rush:false,rushAnnounced:false,reviews:[]})
-const makeLearn=()=>({done:[],reward:false,step1:0,giTab:0})
+const makeLearn=()=>({done:[],reward:false,step1:0,giTab:0,courses:{}})
+const makeFtue=()=>({step:0,done:false,dismissed:false,jit:[],events:[]})
 const WEATHER_LIST=[
  {id:'sunny',icon:'☀️',short:'Nắng',name:'Nắng đẹp',temp:'31°C',tip:'Trời nắng trong, hợp món canh rau củ thanh mát!'},
  {id:'cloudy',icon:'⛅',short:'Mây',name:'Mây dịu',temp:'26°C',tip:'Trời mát mẻ dịu nhẹ, khách ghé quán rất đông.'},
@@ -71,7 +102,7 @@ function newGame(){
  owned:['fish_apron','chef_hat','steel','fridge-3','chair-1','table-1'],
  look:{outfit:'fish_apron',headwear:'chef_hat',fridge:'fridge-3',chair:'chair-1',table:'table-1',pot:'steel'},
  dailyStreak:{date:'',count:0,quiz:false,buff:0},tipsSince:Date.now(),draws:0,
- exam:{index:0,correct:0},learn:makeLearn(),weather:'sunny',history:[],served:0,settings:{motion:true,large:false,sound:true}}
+ exam:{index:0,correct:0},courseExams:{},learn:makeLearn(),ftue:makeFtue(),vouchers:[],voucherClaimed:{},weather:'sunny',history:[],served:0,settings:{motion:true,large:false,sound:true,lang:'vi'}}
 }
 let db,storageOK=true
 try{
@@ -96,6 +127,8 @@ const fridgeFree=()=>Math.max(0,fridgeCap()-fridgeUsed())
 const nextFridgeTier=()=>FRIDGE_TIERS.find(t=>t.tier>fridgeTier().tier)||null
 const ensureShift=()=>db.shift??=makeShift(0)
 const ensureLearn=()=>db.learn??=makeLearn()
+const ensureFtue=()=>db.ftue??=makeFtue()
+const ensureVouchers=()=>{db.vouchers??=[];db.voucherClaimed??={};return db.vouchers}
 const currentWeather=()=>WEATHER_LIST.find(w=>w.id===(db.weather||'sunny'))||WEATHER_LIST[0]
 const grant=id=>{const d=getDish(id);if(d)db.recipes[d.key]??=makeRecipe(d.stars)}
 function pay(n,coin='fish'){
@@ -103,19 +136,21 @@ function pay(n,coin='fish'){
  db.currencies[coin]-=n;return true
 }
 function assignOrder(i,g){
- const choices=Object.keys(db.recipes).filter(k=>k!=='ginger'&&getDish(k))
+ const choices=Object.keys(db.recipes).filter(k=>!academyMeals.has(k)&&getDish(k))
  const ready=choices.filter(k=>Object.entries(getDish(k).req).every(([id,n])=>grams(id)>=n))
  const pool=ready.length?ready:choices
  const wId=db.weather||'sunny'
  const weatherPref=pool.filter(k=>{const d=getDish(k);return wId==='sunny'?d.coolScore>=.55:(wId==='rainy'||wId==='snowy'||wId==='stormy')?d.coolScore<=.45:false})
- const recipe=g===guests[17]?'ginger':pickOne(weatherPref.length&&Math.random()<.55?weatherPref:pool)
+ const meals=g.course?academyVIP[g.course][3]:[]
+ const stocked=meals.filter(k=>Object.entries(getDish(k).req).every(([id,n])=>grams(id)>=n))
+ const recipe=g.course?pickOne(stocked.length?stocked:meals):pickOne(weatherPref.length&&Math.random()<.55?weatherPref:pool)
  queue()[i]={guest:g.id,recipe,strikes:0}
  }
 function refill(forceVIP=false){
  const c=db.counter,q=c.queue
  const seats=2+Number(level()>=6)+Number(c.extra||level()>=16)
  while(q.length<seats)q.push(null)
- const pool=guests.filter(g=>db.unlockedCustomers.includes(g.id))
+ const pool=guests.filter(g=>!visitPending(g)&&db.unlockedCustomers.includes(g.id))
  const eligible=vip=>pool.filter(g=>g.vip===vip&&!q.some(o=>o?.guest===g.id))
  for(let i=0;i<seats;i++){
  if(i===1||q[i])continue
@@ -141,7 +176,7 @@ function resolveOrder(i,grade){
  if(grade){
  const prior=bond(g.id),sh=ensureShift()
  const fridgePerk=db.owned.includes('fridge-1')?1.05:1
- const rushBonus=sh.active&&sh.rush?.2:0
+ const rushBonus=(sh.active&&sh.rush?.2:0)
  const base=d.base*fridgePerk*(1+[0,.1,.25,.3,.4,.5][r.stars]+(level()>=6?.1:0)+(g.price?.15:0)+s[1]*.03+(id==='soup'&&s[0]?(.15+(s[0]-1)*.0375):0))
  const bonus=(perfect?.5*(g.vip?3:1)*(1+warmth()/1000+s[3]*.04+(Date.now()<db.dailyStreak.buff&&d.req.ca_tuoi?.3:0)):0)+rushBonus
  fish=Math.round(base*(1+bonus)*(c.blessing?1.2:1))

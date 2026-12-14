@@ -31,12 +31,42 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         (root/'game-preview').mkdir(exist_ok=True)
         def shot(name):
             time.sleep(.48)
+            if '--no-shots' in sys.argv:return
             (root/'game-preview'/(name+'.png')).write_bytes(base64.b64decode(call('Page.captureScreenshot')['data']))
         call('Runtime.enable')
         size(1300,870)
         call('Page.navigate',url=(root/'index.html').as_uri())
         time.sleep(1)
 
+        if '--lesson-preview' in sys.argv:
+            size(360,800)
+            run("db=newGame();db.ftue.done=true;go('doctor')")
+            for course in ['gout','huyet_ap','tim_mach']:
+                run(f"openExtraCourse('{course}','courseIntro')")
+                shot('view-'+course+'-intro')
+                run("openDoc('course')")
+                shot('view-'+course)
+                count=run('studyContext().count')
+                for stage in range(count):
+                    run(f"studyContext().t.done=Array.from({{length:{stage}}},(_,i)=>i);studyOpen({stage})")
+                    if stage<count-2:run("studyTab(1)")
+                    shot('view-'+course+str(stage))
+                    if stage==count-2:
+                        run('startStudyGame();gameAdjust(0,1)')
+                        shot('view-'+course+'-game')
+            sys.exit(0)
+        if '--academy' in sys.argv:
+            size(320,640)
+            run("db=newGame();db.ftue.done=true;go('doctor');document.querySelectorAll('.certCard')[1].click();studyOpen(0);studyTab(2);openExtraCourse('tim_mach');studyOpen(0);studyTab(1);location.reload()")
+            for _ in range(100):
+                time.sleep(.1)
+                if run("typeof db==='object' && !!db.learn?.courses?.gout"): break
+            assert run("db.learn.courses.gout.tab===2&&db.learn.courses.tim_mach.tab===1")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                assert run("db=newGame();go('market');$('view').scrollWidth<=$('view').clientWidth")
+                print('academy',w,run((root/'check_academy.js').read_text(encoding='utf8')))
+            sys.exit(0)
         shot('desktop')
         size(360,800)
         shot('home')

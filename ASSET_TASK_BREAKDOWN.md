@@ -28,25 +28,24 @@
 | **Tủ Lạnh Mở (11 ngăn hitbox) & 20 mẫu Tủ Lạnh / Bàn / Ghế / Tủ Y tế** | **✅ Xong 100%** | `HotemberL/fridge.js`, `files/studio/kitchen/*/draw.js` (192 món Cửa hàng) |
 | **Biểu đồ cột Khẩu vị 10 nhóm khách + Cảnh báo Vượt ngưỡng + MèoReview + Chuỗi 7 ngày + Voucher Giờ Vàng + Đồ thị GI** | **✅ Xong 100%** | `HotemberL/visuals.js`, `diner.js`, `cook.js`, `progress.js`, `doctor.js` |
 | **Mini-game 3D Đi Chợ (`Cổng Chợ Đích`, `5 Cá 3D`, `Phiếu -10%`, Pháo hoa, HUD & JS Bridge)** | **✅ Xong 100%** | `Mèo đầu bếp qua đường.html` (Babylon.js procedural) |
-| **Món ăn thành phẩm & Bộ icon 400 nguyên liệu ngoài** | **⏳ Đưa vào sau** | Đã có nguồn ngoài của chủ dự án; sẵn công cụ hỗ trợ `tools/slice_flow_grid.py` & `HotemberL/ingredient-audit.csv` |
+| **Món ăn thành phẩm & Bộ icon 414 nguyên liệu thật** | **✅ Xong 100%** | Đã tích hợp `2.347` món thật dùng ảnh `food_anime/dish_<id>.jpg` (có fallback CDN + local) & `414/414` nguyên liệu dùng SVG từ `HotemberL/assets/ingredients-by-id/` + 7 SVG nhóm |
+| **Bộ hình ảnh mới: 13 PNG Bác sĩ Mèo, Vỏ + 11 Ngăn Tủ lạnh, 7 Trời Thời tiết, 5 Icon Tab bar, Sân khấu Gacha & Bàn bếp Nêm nếm + 8 Lọ gia vị PNG** | **✅ Xong 100%** | `HotemberL/assets/doctor/`, `fridge/`, `weathers/`, `icons/nav_*.png`, `gacha_bg.jpg`, `seasoning/` |
 
 ---
 
 ## 3. Checklist Chi Tiết Theo Wave
 
-- [x] **Wave A0 (`[CODE]`):** 36 SVG icon (`HotemberL/assets/icons/`) + 7 SVG UI Chrome (`HotemberL/assets/ui/`).
-- [x] **Wave A1 (`[CODE]`):** Quầy ăn `counter.svg`, Sảnh 2.5D + 6 bàn 3 cấp + Blueprint bàn khóa (`hall.js`), **18 khách Lottie `Back-View` (`customer/back/*.json`)** gắn cho ghế dưới (`seat3`), Biểu đồ cột Khẩu vị 10 nhóm khách + Vượt ngưỡng (`visuals.js`).
-- [x] **Wave A2 (`[CODE]`):** `fish_sauce.svg`, `knife.svg`, `lid.svg` + 5 hũ gia vị + nước lọc (`seasoning.js`) + **133 SVG thớt cắt** chuẩn `[data-mass]` (`slicing.js`).
-- [x] **Wave A3 (`[CODE]`):** Tủ lạnh 11 ngăn (`fridge.js`) + 20 skin tủ lạnh (`files/studio/kitchen/fridge/`) + script cắt lưới `tools/slice_flow_grid.py` *(chờ ghép nguồn ảnh món ăn & icon nguyên liệu ngoài đưa vào sau)*.
-- [x] **Wave A4 (`[CODE]`):** 3D Cổng Chợ Đích + 5 Cá xoay + Phiếu `-10%` + HUD & `postMessage` trong `Mèo đầu bếp qua đường.html` + **Banner Sạp Chợ & NPC Ông Chủ Chợ Gấu (`market_stall.svg`)** gắn vào `market()`.
-- [x] **Wave A5 (`[CODE]`):** Đủ 60fps rig + 13 hoạt cảnh bếp (`files/studio/cat/animation.js`, `scenes.js`) + `royal.svg`, `straw_hat.svg`, `strawberry_hat.svg`, `bowl_chopsticks.svg` + **Máy Quay Gacha Bí Kíp (`gacha_machine.svg`)** gắn vào `draw()` + MèoReview & khung thẻ độ hiếm `4★/5★`.
-- [x] **Wave A6 (`[CODE]`):** Chuỗi 7 ngày + Voucher Khung Giờ Vàng + **4 Tấm Bằng Chứng Chỉ dấu sáp đỏ (`cert_diabetes/cough/stomach/hypertension.svg`)** gắn vào `doctor()` + Đồ thị `GI Cao / GI Thấp` + **Icon PWA (`pwa_icon.svg`) & `HotemberL/manifest.json`**.
+- [x] **Wave A0 (`[CODE]`):** 36 SVG icon + 5 icon Tab bar PNG (`HotemberL/assets/icons/`) + 14 SVG UI Chrome (`HotemberL/assets/ui/`).
+- [x] **Wave A1 (`[CODE]`):** Quầy ăn `counter.svg`, Sảnh 2.5D + 6 bàn 3 cấp + Mèo lén nhìn khung truyền món + 7 bầu trời thời tiết + **18 khách Lottie `Back-View` (`customer/back/*.json`)** + Biểu đồ cột Khẩu vị 10 nhóm khách.
+- [x] **Wave A2 (`[CODE]`):** Bàn bếp Nêm nếm full-bleed (`cook_bench_bg.jpg` + 8 đạo cụ PNG + `pot.svg` sôi 60fps + Chọn–Lắc–Đổi 2 bước) + **317 SVG thớt cắt `[data-mass]`** & **414/414 icon nguyên liệu SVG**.
+- [x] **Wave A3 (`[CODE]`):** Tủ lạnh mở mô-đun (`shell.jpg` + 11 khay PNG trong suốt) khớp 1:1 `414` nguyên liệu + 5 cấp dung tích (`3kg → 25kg`) + 20 skin tủ lạnh.
+- [x] **Wave A4 (`[CODE]`):** 3D Cổng Chợ Đích + 5 Cá xoay + Phiếu `-10%` + `postMessage` bridge nối thẳng từ `HotemberL/cook.js` (Giỏ mua sỉ cộng dồn Voucher) + Banner Sạp Chợ & NPC Ông Chủ Chợ Gấu (`market_stall.svg`).
+- [x] **Wave A5 (`[CODE]`):** Đủ 60fps rig + 13 hoạt cảnh bếp + Sân khấu Gacha xào bóng vật lý 2D (`gacha_bg.jpg`) + Kho 2.347 món ăn ảnh thật `food_anime` + Nhật ký Quầy & MèoReview.
+- [x] **Wave A6 (`[CODE]`):** Chuỗi 7 ngày + Săn & Áp Voucher Khung Giờ Vàng + Túi Voucher + **Trọn bộ 4/4 Chứng chỉ Bệnh lý** (Đường Phèn, Hô Hấp, Dạ Dày, Tim Mạch DASH) kèm 13 PNG Doctor + FTUE 90s + Export/Import Save + Song ngữ VN/EN.
 
 ---
 
-## 4. Việc Còn Lại (Thuần Ghép Nối Tính Năng & Nguồn Ngoài — Không Còn Thiếu Asset Code)
+## 4. Việc Còn Lại (Chỉ còn Giai đoạn Production / Thương Mại Hóa — Sprint 4–5)
 
-1. **Ghép nguồn ảnh ngoài khi sẵn sàng:** Chép bộ ảnh món ăn thành phẩm & bộ icon `ingredient_*.webp` vào `HotemberL/assets/` rồi map vào `book` và `ingredients.json`.
-2. **Kết nối tính năng gameplay giai đoạn sau (Sprint 2–5):**
-   - Nối nút `Đi Chợ` trong `HotemberL` mở `Mèo đầu bếp qua đường.html` và nhận `postMessage` cộng Cá + mã `-10%`.
-   - Thêm thanh dung tích Tủ lạnh (`3kg → 25kg`), mở khóa 3 bài test Chứng chỉ bệnh lý còn lại (Ho, Dạ dày, Cao huyết áp), Onboarding 90s Spotlight, và cổng thanh toán VietQR / PayPal (Sprint 5).
+1. **T4.1:** GitHub Actions tự tạo `daily_feed.json` bản tin hàng ngày lúc `06:00`.
+2. **T5.1–T5.4:** Service Worker PWA (`sw.js`), Backend `Cloudflare Workers + D1` (Cloud Save + giờ chuẩn Server) và cổng thanh toán **VietQR / PayPal**.

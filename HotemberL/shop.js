@@ -20,7 +20,8 @@ const owns=id=>db.owned.includes(id)||Object.values(initialLook).includes(id)
 let shopTab=0,trial=0,thumbs=[]
 const room='<iframe title="Gian bếp tương tác" id="kitchen"></iframe>'
 function shop(){
- return head('Cửa hàng bếp',`<b class="money">🐟 ${db.currencies.fish}　🔔 ${db.currencies.bell}</b>`)+
+ return head(tr('Cửa hàng bếp','Kitchen Shop'),`<b class="money">🐟 ${db.currencies.fish}　🔔 ${db.currencies.bell}</b>`)+
+ jitTip('shop','Mẹo Cửa Hàng Bếp','Mua thêm đồ bếp & nội thất tăng Độ Ấm Cúng (+% Tip vĩnh viễn) và nâng cấp Tủ lạnh lên tới 25kg!','Shop Tip','Owned decor permanently boosts Warmth (+% Tips) and upgrades Fridge capacity up to 25kg!')+
  `<section class="preview">${room}<small id="trying"></small></section><div id="departments"></div><div id="stockGrid" class="grid"></div><div id="checkout"></div>`
 }
 function chooseGroup(tab,key=Object.keys(departments[tab][1])[0],focusId=''){
@@ -51,9 +52,12 @@ function paintShop(){
 function paintTrial(){
  const [,title,k,id,cost,coin]=goods[trial]
  const ft=k==='fridge'?FRIDGE_TIERS.find(t=>t.id===id):null
+ const sv=!owns(id)&&coin==='fish'?bestVoucher('shop'):null
+ const finalCost=sv?Math.max(1,Math.round(cost*(1-sv.pct))):cost
  $('trying').textContent='Đang thử · '+(ft?`${ft.name} (${ft.perk})`:title)
  document.querySelector('.preview').dataset.kind=k
- $('checkout').innerHTML=btn(owns(id)?(db.look[k]===id?'Đang trang bị · Về bếp':'Trang bị ngay'):'Mua & trang bị · '+cost+(coin==='bell'?' 🔔':' 🐟'),'equip()','cta')
+ $('checkout').innerHTML=(sv?`<div class="vNotice">🎟 Tự áp ${esc(sv.label)} (-${Math.round(sv.pct*100)}%: ${cost} → ${finalCost} 🐟)</div>`:'')+
+  btn(owns(id)?(db.look[k]===id?'Đang trang bị · Về bếp':'Trang bị ngay'):'Mua & trang bị · '+finalCost+(coin==='bell'?' 🔔':' 🐟')+(sv?' 🎟':''),'equip()','cta')
 }
 function tryItem(i){
  $('thumb'+trial).parentElement.classList.remove('selected')
@@ -70,8 +74,11 @@ function sendLook(){
 function equip(){
  const [,,k,id,cost,coin='fish']=goods[trial]
  if(!owns(id)){
- if(db.currencies[coin]<cost)return toast('Chưa đủ tiền trong ví')
- db.currencies[coin]-=cost;db.owned.push(id)
+  const sv=coin==='fish'?bestVoucher('shop'):null
+  const finalCost=sv?Math.max(1,Math.round(cost*(1-sv.pct))):cost
+  if(db.currencies[coin]<finalCost)return toast('Chưa đủ tiền trong ví')
+  db.currencies[coin]-=finalCost;db.owned.push(id)
+  if(sv)consumeVoucher(sv.id)
  }
  db.look[k]=id;go('home');toast('Đã trang bị')
 }

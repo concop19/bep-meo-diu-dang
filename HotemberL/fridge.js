@@ -44,10 +44,12 @@ function shelfButton(b,i){
  <span class="binLabel"><b>${b.title}</b><small>${b.ids.length} loại${total?' · '+weigh(total):''}</small></span></button>`
 }
 function fridge(){
- return head('Tủ lạnh của tôi')+fridgeCapBar()+
- `<div class="fridgeQuery"><input type="search" id="fridgeSearch" aria-label="Tìm ngăn hoặc nguyên liệu" placeholder="Tìm nguyên liệu (tôm, bí, xoài…)" oninput="filterBins()"></div>
+ return head(tr('Tủ lạnh của tôi','My Fridge'))+
+ jitTip('fridge','Mẹo Tủ Lạnh 5 Cấp','Mở từng ngăn để xem 414 nguyên liệu & chỉ số GI thật. Phần lẻ < 50g có thể cho Mèo ăn lấy EXP, hoặc nâng cấp tủ lên tới 25 kg!','Fridge Tip','Tap any tray to browse 414 real ingredients & GI ratings. Feed scraps <50g to Chef Cat for EXP!')+
+ fridgeCapBar()+
+ `<div class="fridgeQuery"><input type="search" id="fridgeSearch" aria-label="Tìm ngăn hoặc nguyên liệu" placeholder="${tr('Tìm nguyên liệu (tôm, bí, xoài…)','Search ingredients…')}" oninput="filterBins()"></div>
  <div class="icebox">${bins.map(shelfButton).join('')}<div id="binHint" aria-live="polite"></div></div>
- <div class="fridgeTools">${link('Chợ mua sỉ','market','chip')}<b>${ico('fish',15)} ${db.currencies.fish}</b>${link('Về quầy','orders','chip')}</div>`+rescue()
+ <div class="fridgeTools">${link(tr('Chợ mua sỉ','Market'),'market','chip')}<b>${ico('fish',15)} ${db.currencies.fish}</b>${btn(tr('🚶 Đi Chợ 3D','🚶 3D Run'),'openMarket3D()','chip')}</div>`+rescue()
 }
 function filterBins(){
  const q=fold($('fridgeSearch').value)

@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280">
+  <defs>
+    <!-- Soft Lineless 2D Gradients matching Chef Cat Studio quality -->
+    <radialGradient id="bearFur" cx="0.38" cy="0.28" r="0.88">
+      <stop offset="0%" stop-color="#DDA26F"/>
+      <stop offset="50%" stop-color="#BA7947"/>
+      <stop offset="100%" stop-color="#915429"/>
+    </radialGradient>
+    <radialGradient id="bearCore" gradientUnits="userSpaceOnUse" cx="148" cy="96" r="102">
+      <stop offset="0.58" stop-color="#7A3E18" stop-opacity="0"/>
+      <stop offset="0.86" stop-color="#7A3E18" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5E2D0F" stop-opacity="0.46"/>
+    </radialGradient>
+    <radialGradient id="bearBounce" gradientUnits="userSpaceOnUse" cx="112" cy="148" r="44">
+      <stop offset="0%" stop-color="#FFE4BE" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFE4BE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bearSheen">
+      <stop offset="0%" stop-color="#FFF9EE" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#FFF9EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bearEarIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5C3A2"/>
+      <stop offset="100%" stop-color="#DC8D6E"/>
+    </linearGradient>
+    <radialGradient id="bearMuzzle" cx="0.46" cy="0.34" r="0.78">
+      <stop offset="0%" stop-color="#FFFBF2"/>
+      <stop offset="62%" stop-color="#F8E3C6"/>
+      <stop offset="100%" stop-color="#E6C29A"/>
+    </radialGradient>
+    <radialGradient id="bearNose" cx="0.38" cy="0.32" r="0.72">
+      <stop offset="0%" stop-color="#6E442C"/>
+      <stop offset="100%" stop-color="#3A2012"/>
+    </radialGradient>
+    <linearGradient id="bearShirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8E8"/>
+      <stop offset="65%" stop-color="#F2DFBE"/>
+      <stop offset="100%" stop-color="#DFC49C"/>
+    </linearGradient>
+    <linearGradient id="bearApron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A5F38"/>
+      <stop offset="55%" stop-color="#7F4926"/>
+      <stop offset="100%" stop-color="#633519"/>
+    </linearGradient>
+    <linearGradient id="bearApronPocket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#AA6D44"/>
+      <stop offset="100%" stop-color="#844E2B"/>
+    </linearGradient>
+    <linearGradient id="bearLens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#FFF6DF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F7D494" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="bearGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2C879"/>
+      <stop offset="55%" stop-color="#C6873A"/>
+      <stop offset="100%" stop-color="#8C541F"/>
+    </linearGradient>
+    <filter id="bearBlush" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <clipPath id="bearLensClipL"><circle cx="131" cy="108" r="19"/></clipPath>
+    <clipPath id="bearLensClipR"><circle cx="189" cy="108" r="19"/></clipPath>
+  </defs>
+
+  <!-- HIERARCHICAL 60FPS LINELESS BEAR SHOPKEEPER RIG -->
+  <g id="bear-root">
+
+    <!-- LEFT ARM (Viewer's Left — waves or adjusts glasses) -->
+    <g id="bear-arm-l">
+      <!-- Cream shirt sleeve -->
+      <path d="M 110 166 C 84 176, 72 204, 78 222 C 88 228, 108 224, 118 206 Z" fill="url(#bearShirt)"/>
+      <path d="M 80 218 C 90 223, 104 220, 114 206" fill="none" stroke="#CFAF84" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+      <!-- Soft furry forearm & round paw -->
+      <path d="M 82 214 C 74 232, 78 250, 94 252 C 109 253, 118 238, 114 216 Z" fill="url(#bearFur)"/>
+      <ellipse cx="94" cy="242" rx="11" ry="8" fill="#E8C299" opacity="0.82"/>
+      <circle cx="88" cy="233" r="3" fill="#E8C299" opacity="0.82"/>
+      <circle cx="96" cy="231" r="3.1" fill="#E8C299" opacity="0.82"/>
+      <circle cx="103" cy="234" r="2.8" fill="#E8C299" opacity="0.82"/>
+    </g>
+
+    <!-- RIGHT ARM (Viewer's Right — waves hello, packs groceries, cheers) -->
+    <g id="bear-arm-r">
+      <!-- Cream shirt sleeve -->
+      <path d="M 210 166 C 236 176, 248 204, 242 222 C 232 228, 212 224, 202 206 Z" fill="url(#bearShirt)"/>
+      <path d="M 240 218 C 230 223, 216 220, 206 206" fill="none" stroke="#CFAF84" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+      <!-- Soft furry forearm & round paw -->
+      <path d="M 238 214 C 246 232, 242 250, 226 252 C 211 253, 202 238, 206 216 Z" fill="url(#bearFur)"/>
+      <ellipse cx="226" cy="242" rx="11" ry="8" fill="#E8C299" opacity="0.82"/>
+      <circle cx="217" cy="234" r="2.8" fill="#E8C299" opacity="0.82"/>
+      <circle cx="224" cy="231" r="3.1" fill="#E8C299" opacity="0.82"/>
+      <circle cx="232" cy="233" r="3" fill="#E8C299" opacity="0.82"/>
+    </g>
+
+    <!-- TORSO + SHIRT + MARKET APRON -->
+    <g id="bear-body">
+      <!-- Broad cozy bear shoulders & cream shirt -->
+      <path d="M 96 176 C 98 156, 126 146, 160 146 C 194 146, 222 156, 224 176 L 234 274 C 210 282, 110 282, 86 274 Z" fill="url(#bearShirt)"/>
+      <!-- Soft collar & neck shadow -->
+      <path d="M 128 150 Q 160 166 192 150 Q 186 174 160 178 Q 134 174 128 150 Z" fill="#C9A87E" opacity="0.45"/>
+      <path d="M 132 152 Q 148 168 158 162 L 154 174 Q 136 168 132 152 Z" fill="#FFFDF6"/>
+      <path d="M 188 152 Q 172 168 162 162 L 166 174 Q 184 168 188 152 Z" fill="#FFFDF6"/>
+      <!-- Warm terracotta neckerchief knot -->
+      <path d="M 149 164 Q 160 174 171 164 Q 168 178 160 181 Q 152 178 149 164 Z" fill="#D96B3D"/>
+      <circle cx="160" cy="171" r="4.5" fill="#EE8757"/>
+
+      <!-- Brown Canvas Market Apron -->
+      <!-- Straps -->
+      <path d="M 118 155 L 130 156 L 128 192 L 116 192 Z" fill="url(#bearApron)"/>
+      <path d="M 202 155 L 190 156 L 192 192 L 204 192 Z" fill="url(#bearApron)"/>
+      <!-- Main bib & skirt -->
+      <path d="M 110 184 C 110 178, 210 178, 210 184 L 222 274 C 196 282, 124 282, 98 274 Z" fill="url(#bearApron)"/>
+      <!-- Soft highlight fold on apron -->
+      <path d="M 120 192 L 112 266 C 122 269, 134 271, 146 271 L 146 192 Z" fill="#B87A4E" opacity="0.22"/>
+      <!-- Apron wooden buttons -->
+      <circle cx="122" cy="187" r="4.4" fill="#E8C289"/>
+      <circle cx="122" cy="187" r="2.2" fill="#A66D39"/>
+      <circle cx="198" cy="187" r="4.4" fill="#E8C289"/>
+      <circle cx="198" cy="187" r="2.2" fill="#A66D39"/>
+      <!-- Front apron pocket with cute embroidered carrot/fish patch & wooden stitch -->
+      <rect x="131" y="210" width="58" height="36" rx="10" fill="url(#bearApronPocket)"/>
+      <path d="M 135 215 H 185" stroke="#DFB584" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.72"/>
+      <!-- Little smiling fish emblem on pocket -->
+      <path d="M 150 229 C 155 223, 166 223, 171 229 C 166 235, 155 235, 150 229 Z" fill="#F6DFB5" opacity="0.88"/>
+      <path d="M 170 229 L 176 224 V 234 Z" fill="#F6DFB5" opacity="0.88"/>
+      <circle cx="155" cy="228.5" r="1.4" fill="#633519"/>
+    </g>
+
+    <!-- HEAD + EARS + FACE + ROUND GOLD GLASSES -->
+    <g id="bear-head">
+      <!-- Left Ear -->
+      <g id="bear-ear-l">
+        <circle cx="104" cy="64" r="24" fill="url(#bearFur)"/>
+        <circle cx="105" cy="66" r="13.5" fill="url(#bearEarIn)"/>
+      </g>
+      <!-- Right Ear -->
+      <g id="bear-ear-r">
+        <circle cx="216" cy="64" r="24" fill="url(#bearFur)"/>
+        <circle cx="215" cy="66" r="13.5" fill="url(#bearEarIn)"/>
+      </g>
+
+      <!-- Rounded Cozy Bear Head (Lineless with soft cheek fullness) -->
+      <path d="M 92 108 C 92 66, 122 48, 160 48 C 198 48, 228 66, 228 108 C 228 144, 198 164, 160 164 C 122 164, 92 144, 92 108 Z" fill="url(#bearFur)"/>
+      <!-- Fluffy cheek fur tufts (lineless softness) -->
+      <ellipse cx="96" cy="118" rx="10" ry="8" fill="#BD7C4B"/>
+      <ellipse cx="224" cy="118" rx="10" ry="8" fill="#A8693A"/>
+      <!-- Top fluffy hair tuft -->
+      <path d="M 150 50 Q 157 38 165 48 Q 172 41 174 52 Z" fill="#CD905D"/>
+      <!-- Soft 3D volume shading & bounce light -->
+      <path d="M 92 108 C 92 66, 122 48, 160 48 C 198 48, 228 66, 228 108 C 228 144, 198 164, 160 164 C 122 164, 92 144, 92 108 Z" fill="url(#bearCore)"/>
+      <ellipse cx="114" cy="144" rx="28" ry="16" fill="url(#bearBounce)"/>
+      <ellipse cx="144" cy="68" rx="26" ry="11" fill="url(#bearSheen)"/>
+
+      <!-- Warm Cream Muzzle -->
+      <ellipse cx="160" cy="126" rx="34" ry="25" fill="url(#bearMuzzle)"/>
+      <!-- Soft Rosy Cheeks -->
+      <ellipse cx="112" cy="123" rx="13" ry="7.5" fill="#F08B7D" opacity="0.62" filter="url(#bearBlush)"/>
+      <ellipse cx="208" cy="123" rx="13" ry="7.5" fill="#F08B7D" opacity="0.62" filter="url(#bearBlush)"/>
+
+      <!-- DYNAMIC FACE LAYER (Swapped cleanly at 60fps like Cat Rig) -->
+      <g id="bear-face"></g>
+
+      <!-- Nose (Always sits warmly above mouth) -->
+      <path d="M 150 116 C 150 110, 170 110, 170 116 C 170 122, 164 126, 160 126 C 156 126, 150 122, 150 116 Z" fill="url(#bearNose)"/>
+      <ellipse cx="156" cy="114.5" rx="4.2" ry="2.2" fill="#FFF7EB" opacity="0.65"/>
+
+      <!-- ROUND GOLD-RIMMED GLASSES + ANIMATED DEAL GLINT -->
+      <g id="bear-glasses">
+        <!-- Translucent Lenses -->
+        <circle cx="131" cy="108" r="19" fill="url(#bearLens)"/>
+        <circle cx="189" cy="108" r="19" fill="url(#bearLens)"/>
+        <!-- Specular Glint Sweep (animated on 'deal' & subtle on 'idle') -->
+        <g id="bear-glass-glint" opacity="0">
+          <g clip-path="url(#bearLensClipL)">
+            <rect id="bear-glint-l" x="104" y="84" width="12" height="52" transform="rotate(24 131 108)" fill="#FFFFFF" opacity="0.82"/>
+          </g>
+          <g clip-path="url(#bearLensClipR)">
+            <rect id="bear-glint-r" x="162" y="84" width="12" height="52" transform="rotate(24 189 108)" fill="#FFFFFF" opacity="0.82"/>
+          </g>
+        </g>
+        <!-- Subtle resting lens reflection dots -->
+        <path d="M 119 100 A 14 14 0 0 1 128 94" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+        <path d="M 177 100 A 14 14 0 0 1 186 94" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+        <!-- Gold Frames & Bridge -->
+        <circle cx="131" cy="108" r="19" fill="none" stroke="url(#bearGold)" stroke-width="3.4"/>
+        <circle cx="189" cy="108" r="19" fill="none" stroke="url(#bearGold)" stroke-width="3.4"/>
+        <path d="M 150 107 Q 160 102 170 107" fill="none" stroke="url(#bearGold)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M 112 106 L 97 101 M 208 106 L 223 101" fill="none" stroke="url(#bearGold)" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- CELEBRATION / SPARKLE / HEART VFX -->
+    <g id="bear-vfx" opacity="0">
+      <path id="bv-star1" d="M 62 72 L 66 80 L 74 84 L 66 88 L 62 96 L 58 88 L 50 84 L 58 80 Z" fill="#FFE066"/>
+      <path id="bv-star2" d="M 256 64 L 259 71 L 266 74 L 259 77 L 256 84 L 253 77 L 246 74 L 253 71 Z" fill="#FFE066"/>
+      <path id="bv-heart" d="M 250 112 C 250 105, 260 102, 264 109 C 268 102, 278 105, 278 112 C 278 121, 264 130, 264 130 C 264 130, 250 121, 250 112 Z" fill="#FF7B7B"/>
+    </g>
+  </g>
+</svg>

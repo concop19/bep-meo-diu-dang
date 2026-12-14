@@ -120,7 +120,7 @@ function recipes(){
   return `<section class="card ${rarityClass(st)}">
    <div class="recRow" onclick="inspectDish('${k}')">${dishImg(k,60)}<div class="recMeta"><b>${d.name}</b><small>${d.base} Cá · ${'★'.repeat(st)}${d.kcal?' · '+d.kcal+' kcal':''}</small><div class="hTagRow">${dishHealthTags(d)}</div></div></div>
    <div class="recActs">${r?(r.stars<5?btn('Nâng sao · '+r.shards+'/'+costs[r.stars-1]+' mảnh',`upgrade('${k}')`,'line'):'<span class="maxBadge">★ Đã tối đa</span>')+btn('Nấu ngay',`cookCatalogDish('${k}')`,'chip')
-   :d.price?btn('Mua · '+d.price+' Cá',`unlockCatalogDish('${k}')`,'chip'):k==='ginger'?link('Thi chứng chỉ','doctor','chip'):link('Quay bí kíp','draw','chip')}</div>
+   :d.price?btn('Mua · '+d.price+' Cá',`unlockCatalogDish('${k}')`,'chip'):academyMeals.has(k)?link('Thi chứng chỉ','doctor','chip'):link('Quay bí kíp','draw','chip')}</div>
   </section>`
  }
  return head('Sổ công thức')+row(wallet(),link('Máy quay','draw','chip'))+tabs+
@@ -503,16 +503,18 @@ function draw(){
    }).join('')}
   </div>
   <div class="gachaDivider"><span>QUAY 1 LẦN</span></div>
+  ${(()=>{const gv=bestVoucher('draw');const p1=gv?Math.round(150*(1-gv.pct)):150,p10=gv?Math.round(1350*(1-gv.pct)):1350;return (gv?`<div class="vNotice">🎟 Đang áp ${esc(gv.label)} (-${Math.round(gv.pct*100)}%) cho lượt quay bằng Cá!</div>`:'')+`
   <div class="rollRow1">
-   ${btn(`${ico('fish',16)} 150 Cá`,"roll('fish',150,1)",'gBtn gold')}
+   ${btn(`${ico('fish',16)} ${p1} Cá${gv?' 🎟':''}`,"roll('fish',150,1)",'gBtn gold')}
    ${btn(`${ico('ticket',16)} 1 Vé`,"roll('ticket',1,1)",'gBtn mint')}
    ${btn(`${ico('bell',16)} 5 Chuông`,"roll('bell',5,1)",'gBtn coral')}
   </div>
   <div class="gachaDivider"><span>QUAY 10 LẦN</span></div>
   <div class="rollRow10">
-   ${btn(`<em class="tagSave">Tiết kiệm</em><span class="gBtnMain">${ico('fish',18)} 1350 Cá</span><em class="tagSale">Giảm giá</em>`,"roll('fish',1350,10)",'gBtn gold big')}
-   ${btn(`<em class="tagSave">Tiết kiệm</em><span class="gBtnMain">${ico('bell',18)} 45 Chuông</span>`,"roll('bell',45,10)",'gBtn red big')}
-  </div>
+   ${btn(`<em class="tagSave">${gv?'-'+Math.round(gv.pct*100)+'%':'Tiết kiệm'}</em><span class="gBtnMain">${ico('fish',18)} ${p10} Cá</span><em class="tagSale">Giảm giá</em>`,"roll('fish',1350,10)",'gBtn gold big')}
+   ${btn(`<em class="tagSave">Tiết kiệm</em><span class="gBtnMain">${ico('bell',18)} 45 Chuông</span>`, "roll('bell',45,10)",'gBtn red big')}
+  </div>`})()}
+  ${ftueBanner('draw')}
   ${next('Xem Sổ công thức','recipes')}
  </section>`
 }
@@ -524,12 +526,16 @@ function pickGachaDish(tier){
 }
 function roll(c,n,t){
  if(gachaSpin)return
- if(!pay(n,c))return
+ const gv=c==='fish'?bestVoucher('draw'):null
+ const finalCost=gv?Math.max(1,Math.round(n*(1-gv.pct))):n
+ if(!pay(finalCost,c))return
+ if(gv){consumeVoucher(gv.id);toast(`🎟 Đã áp mã giảm ${Math.round(gv.pct*100)}% (còn ${finalCost} Cá)!`)}
  const pulls=[]
  let bestStars=3
  while(t--){
   const r=Math.random(),j=++db.draws
-  const tier=j%30===0||r<.05?5:j%10===0||r<.25?4:3
+  // Guaranteed 4★+ on the player's very first Gacha pull (FTUE T1.6)
+  const tier=j===1?(r<.05?5:4):(j%30===0||r<.05?5:j%10===0||r<.25?4:3)
   const id=pickGachaDish(tier)
   const d=getDish(id)
   const stars=d.stars
@@ -560,8 +566,10 @@ function roll(c,n,t){
 const dayNo=()=>Math.floor((Date.now()+7*3600000)/86400000)
 function daily(){
  const d=db.dailyStreak
- return head('Bản tin quán')+note('Hôm nay bếp có cá tươi! Đọc tin để được tăng 30% tiền tip món cá trong 24 giờ.','market')+
- panel('<b>Chuỗi điểm danh · '+d.count+' ngày</b>'+streakStrip()+'<small>Ngày thứ 7 nhận 5 Chuông và 1 Vé Bí Kíp.</small>')+goldenHourCard()+
+ return head(tr('Bản tin quán','Daily News'))+
+ jitTip('daily','Mẹo Bản Tin Ngày','Điểm danh + trả lời Mini-Quiz mỗi ngày để nhận +40 Cá, +1 Vé Bí Kíp và săn Voucher Khung Giờ Vàng!','Daily News Tip','Check in + answer the daily quiz for +40 Fish, +1 Ticket, and claim Golden Hour Vouchers!')+
+ note('Hôm nay bếp có cá tươi! Đọc tin để được tăng 30% tiền tip món cá trong 24 giờ.','market')+
+ panel('<b>Chuỗi điểm danh · '+d.count+' ngày</b>'+streakStrip()+'<small>Ngày thứ 7 nhận 5 Chuông và 1 Vé Bí Kíp.</small>')+goldenHourCard()+voucherWalletPanel()+
  (d.date!==dayNo()?btn('Điểm danh & đọc · +20 Cá','checkin()','cta'):d.quiz?panel('Đã nhận thưởng đố vui hôm nay'):panel('Món nào dùng cá tươi?'+btn('Cá hấp gừng','dailyWin()','cta')+btn('Thịt kho',"toast('Thử lại nhé')",'line')))+next('Đến quầy','orders')
 }
 function checkin(){

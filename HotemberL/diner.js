@@ -10,7 +10,8 @@ function collect(){
 function home(){
  const w=currentWeather()
  return `<section class="room">${room}<div class="homeTop">${btn('☰','menu()','round')}${link(wallet(),'daily','chip')}${btn(w.icon+' '+w.short,'openWeatherPicker()','chip weatherChip')}${link('⚙','settings','round')}</div>
- <div class="utility">${link('Lv '+level()+' · Đầu bếp','chef')}${btn('Hũ tip +'+tips()*6,'collect()')}${link('Bản tin','daily')}${link('Sảnh quán','hall')}</div><div id="serviceDemo"></div></section>`
+ <div class="homeFtueWrap">${ftueBanner('home')}</div>
+ <div class="utility">${link('Lv '+level()+' · '+tr('Đầu bếp','Chef'),'chef')}${btn(tr('Hũ tip +','Tip +')+tips()*6,'collect()')}${link(tr('Bản tin','Daily'),'daily')}${link(tr('Sảnh quán','Hall'),'hall')}</div><div id="serviceDemo"></div></section>`
 }
 function openWeatherPicker(){
  const cur=currentWeather()
@@ -73,7 +74,7 @@ function orders(){
  const vip=queue()[1]
  const skyHref=weatherSkies[currentWeather().id]||weatherSkies.sunny
  const counterRoom=diningRoom.replace('<rect width="112" height="170" fill="url(#sky)"/>',`<image x="-28" y="16" width="136" height="154" preserveAspectRatio="xMidYMax slice" href="${skyHref}"/>`).replace(/<circle cx="69" cy="85"[\s\S]*?<path fill="#73986d"[^/]*\/>/,'')
- return head('Đơn hàng',link('Sảnh quán','hall','chip'))+
+ return head(tr('Đơn hàng','Orders'),link(tr('Sảnh quán','Hall'),'hall','chip'))+ftueBanner('orders')+
  `<section id="orderScene">${counterRoom}
  ${!vip?vipSeat():''}
  <div class="speaker">${icon(g.id,240)}</div>
@@ -102,12 +103,12 @@ function visit(i){
  const g=guests[i],has=db.unlockedCustomers.includes(g.id),tp=customerTypeOf(g)
  show(g.name,icon(g.id,132)+panel(`<b>${tp.badge} ${tp.name}</b><small>${tp.desc}</small>${tasteChart(g.taste)}`)+(has?
  'Thân thiết Lv '+bond(g.id)+' · '+(db.customersBond[g.id]||0)+' ♥'+next('Xem quầy','orders'):
- i===17?next('Thi chứng chỉ Đường Phèn','doctor'):i===14&&warmth()<20?next('Cần 20 ấm cúng','shop'):
+ g.course?next('Thi chứng chỉ '+academyVIP[g.course][2],'doctor'):i===14&&warmth()<20?next('Cần 20 ấm cúng','shop'):
  btn('Mở khóa · '+g.price+' Cá','unlock('+i+')','cta')))
 }
 function unlock(i){
  const g=guests[i]
- if(!g||db.unlockedCustomers.includes(g.id)||i===17||i===14&&warmth()<20||!pay(g.price))return
+ if(!g||db.unlockedCustomers.includes(g.id)||g.course||i===14&&warmth()<20||!pay(g.price))return
  db.unlockedCustomers.push(g.id);refill(g.vip);render(true)
 }
 const prices=[100,250,500,1000,2000]
@@ -120,10 +121,16 @@ function chef(){
 }
 function skill(i){let v=db.cat.skills[i];if(v<5&&pay(prices[v])){db.cat.skills[i]++;render(true)}}
 function settings(){
- return head('Cài đặt')+panel(`<label>Tên chủ quán<input maxlength="24" value="${esc(db.player.name)}" onchange="db.player.name=this.value.trim()||'Chủ quán';render()"></label><small>${db.player.id}</small>`)+
- ['motion','large','sound'].map((k,i)=>row(['Chuyển động','Chữ lớn','Âm thanh'][i],btn(db.settings[k]?'Bật':'Tắt',`db.settings.${k}=!db.settings.${k};render()`,'chip'))).join('')+
- panel(row('Ngôn ngữ hiển thị',`<span>${ico('flag_vn',20)} Tiếng Việt · ${ico('flag_en',20)} EN</span>`))+
- btn('Xem toàn bộ trò chơi','menu()','cta')+btn('Chơi lại từ đầu',"show('Xóa tiến trình quán?',btn('Xác nhận chơi lại','restart()','cta'))",'line')
+ const curLang=db.settings.lang||'vi'
+ return head(tr('Cài đặt','Settings'))+
+ panel(`<label>${tr('Tên chủ quán','Chef Name')}<input maxlength="24" value="${esc(db.player.name)}" onchange="db.player.name=this.value.trim()||'Chủ quán';render()"></label><small>ID: ${db.player.id}</small>`)+
+ ['motion','large','sound'].map((k,i)=>row([tr('Chuyển động','Motion'),tr('Chữ lớn','Large Text'),tr('Âm thanh','Sound FX')][i],btn(db.settings[k]?tr('Bật','On'):tr('Tắt','Off'),`db.settings.${k}=!db.settings.${k};render()`,'chip'))).join('')+
+ panel(row(tr('Ngôn ngữ hiển thị','Language'),`<div class="langToggle">${btn(`${ico('flag_vn',16)} Tiếng Việt`,"setLang('vi')",'chip'+(curLang==='vi'?' on':''))}${btn(`${ico('flag_en',16)} English`,"setLang('en')",'chip'+(curLang==='en'?' on':''))}</div>`))+
+ panel(`<b>💾 ${tr('Sao lưu & Khôi phục Save JSON','Backup & Restore Save JSON')}</b><small>${tr('Dung lượng Save hiện tại: ','Current Save size: ')}<b>${JSON.stringify(db).length.toLocaleString('vi-VN')} bytes</b></small><div class="saveBtns">${btn(tr('⬇ Xuất Save JSON','⬇ Export JSON'),'exportSave()','cta')}${btn(tr('⬆ Nhập Save JSON','⬆ Import JSON'),'openImportSave()','line')}</div>`)+
+ panel(`<div class="row"><div><b>✨ ${tr('Hướng dẫn Tân thủ 90 giây','90s Onboarding Guide')}</b><small>${tr('Xem lại chuỗi 5 bước mở quán & mẹo nhanh','Replay the 5-step starter guide & tips')}</small></div>${btn(tr('Xem lại','Replay'),'replayFtue()','chip')}</div>`)+
+ btn(tr('Nhật ký Quầy & MèoReview','Diner Journal & Reviews'),"go('journal')",'line')+
+ btn(tr('Xem toàn bộ trò chơi','Open Full Menu'),'menu()','cta')+
+ btn(tr('Chơi lại từ đầu','Reset Progress'),`show('${tr('Xóa tiến trình quán?','Reset all progress?')}',btn('${tr('Xác nhận chơi lại','Confirm Reset')}','restart()','cta'))`,'line')
 }
 function restart(){db=newGame();seatIndex=0;go('home')}
 

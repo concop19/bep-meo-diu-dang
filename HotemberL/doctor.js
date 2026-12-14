@@ -38,7 +38,7 @@ const questions=[
 const LESSON_SLIDES=[
  {t:'00:00',title:'Phần 1 · Hiểu cơ chế đường huyết',cap:'“Insulin giống chiếc chìa khóa mở cửa tế bào để đường glucose tạo năng lượng.”'},
  {t:'01:00',title:'Phần 2 · Bí kíp Chỉ số GI (≤ 55)',cap:'“Thực phẩm GI thấp giúp đường huyết lên êm dịu, không gây tăng vọt sau bữa ăn.”'},
- {t:'02:00',title:'Phần 3 · Thực đơn 50–25–25 & Khách VIP',cap:'“Hoàn thành 4 chặng nhận +50 Cá, thi đỗ nhận Bằng Đường Phèn đón Khách VIP Mai!”'}
+ {t:'02:00',title:'Phần 3 · Thực đơn 50–25–25 & Khách VIP',cap:'“Hoàn thành 4 chặng nhận +50 Cá, thi đỗ nhận Bằng Đường Phèn đón Khách VIP Cụ Ông Đường Phèn!”'}
 ]
 
 const CAUSES=[
@@ -94,7 +94,7 @@ const GI_GROUPS=[
  },
  {
   key:'high',cls:'giHigh',tab:'GI Cao (≥ 70)',sub:'Hạn chế',
-  advice:'“Cẩn thận! Nhóm GI Cao làm đường huyết tăng vọt rất nhanh. Tuyệt đối tránh nêm nhiều đường hay dùng cho khách VIP Mai!”',
+  advice:'“Cẩn thận! Nhóm GI Cao làm đường huyết tăng vọt rất nhanh. Tuyệt đối tránh nêm nhiều đường hay dùng cho khách VIP Cụ Ông Đường Phèn!”',
   items:[
    {name:'Bánh mì trắng',gi:'GI ~75–100',foodIdx:14,badge:'✕ Hạn chế',desc:'Tinh bột tinh chế hấp thu cực nhanh'},
    {name:'Nước ngọt có gas',gi:'GI ~85',emoji:'🥤',badge:'✕ Hạn chế',desc:'Đường lỏng gây tăng đỉnh đường huyết'},
@@ -199,6 +199,8 @@ function stageProgress(activeStage){
 }
 
 // Route #doctor dispatcher
+let activeExtraId='gout',extraExamLast=''
+function openExtraCourse(id,view='course'){activeExtraId=id;extraExamLast='';openDoc(view)}
 function doctor(){
  if(docView!=='lesson')stopLessonTimer()
  if(docView==='lesson')return docLesson()
@@ -210,6 +212,11 @@ function doctor(){
  if(docView==='s3game')return docStage3Game(false)
  if(docView==='s4')return docStage4()
  if(docView==='exam')return docExam()
+ if(docView==='courseIntro')return courseIntro()
+ if(docView==='practiceStage')return practiceStage()
+ if(docView==='courseGame')return courseGame()
+ if(docView==='course')return docExtraCourse()
+ if(docView==='courseExam')return docExtraExam()
  return docHub()
 }
 
@@ -219,25 +226,24 @@ function docHub(){
  const hasCert=db.certificates.includes('duong_phen')
  const doneCount=l.done.length
  const certs=[
-  ['cert_diabetes','duong_phen','Đường Phèn (GI Thấp)','Mở VIP Mai · 2.5x–3.5x Cá',true],
-  ['cert_cough','ho_hap','Chăm Sóc Hô Hấp','Khóa tiếp theo · Sắp mở',false],
-  ['cert_stomach','da_day','Dinh Dưỡng Dạ Dày','Khóa tiếp theo · Sắp mở',false],
-  ['cert_hypertension','huyet_ap','Tim Mạch Ít Muối','Khóa tiếp theo · Sắp mở',false]
+  ['cert_diabetes','duong_phen','Đái tháo đường · Đường Phèn','Mở VIP Cụ Ông Đường Phèn · 2.5x–3.5x Cá'],
+  ...Object.values(EXTRA_COURSES).map(c=>[c.art,c.id,c.title,courseProgress(c)])
  ]
- const certHtml=`<section class="card"><b>4 Chứng chỉ VIP Bệnh lý</b><div class="certGrid">${certs.map(([artKey,id,title,sub,avail])=>{
+ const certHtml=`<section class="card"><b>${tr('4 Chứng chỉ VIP Bệnh lý','4 Pathology Certificates')} (${db.certificates.length}/4)</b><div class="certGrid">${certs.map(([artKey,id,title,sub])=>{
   const ok=db.certificates.includes(id)
-  const act=avail?"openDoc('lesson')":`toast('${title} sẽ mở ở khóa tiếp theo!')`
-  return `<button class="certCard ${ok?'earned':avail?'avail':'locked'}" onclick="${act}">${uiSvg(artKey,'certSvg')}<b>${title}</b><small>${ok?'✓ Đã đạt bằng':avail?'▶ Đang mở học':'🔒 '+sub}</small></button>`
+  const act=id==='duong_phen'?"openDoc('lesson')":`openExtraCourse('${id}','courseIntro')`
+  return `<button class="certCard ${ok?'earned':'avail'}" onclick="${act}">${uiSvg(artKey,'certSvg')}<b>${title}</b><small>${ok?'✓ Đã đạt bằng':'▶ '+sub}</small></button>`
  }).join('')}</div></section>`
 
- return head('Học viện Bác Sĩ Mèo')+
+ return head(tr('Học viện Bác Sĩ Mèo','Dr. Cat Academy'))+
+ jitTip('doctor','Mẹo Học Viện Bác Sĩ Mèo','Hoàn thành bài học & vượt qua 24/30 câu ở mỗi khóa để nhận +10 Chuông, 2 công thức và khách VIP!','Dr. Cat Tip','Pass 24/30 questions in each pathology course for +10 Bells, two recipes and a VIP guest!')+
  `<section class="woodFrame hubHero">
   <div class="hubTop">
    <div class="hubMascot">${mascot('doctor',96)}</div>
    <div class="hubIntro">
     <span class="pillTag">${hasCert?'✓ Đã cấp chứng chỉ':'Khóa VIP #1'}</span>
     <h3>Chứng chỉ Đường Phèn</h3>
-    <p>Học 4 chặng trực quan (+50 Cá) và vượt qua bài thi 30 câu để mở khóa <b>Khách VIP Mai</b>!</p>
+    <p>Học 4 chặng trực quan (+50 Cá) và vượt qua bài thi 30 câu để mở khóa <b>Khách VIP Cụ Ông Đường Phèn</b>!</p>
    </div>
   </div>
   <div class="hubMeters">
@@ -283,7 +289,7 @@ function docLesson(){
   <ul class="spiralList">
    <li><b>Hiểu đúng về Insulin &amp; Đường huyết:</b> Thiếu insulin làm đường tích tụ trong máu, cần bảo vệ tim, thận và thị lực.</li>
    <li><b>Chỉ số GI là kim chỉ nam:</b> Ưu tiên thực phẩm <b>GI Thấp (≤ 55)</b> để đường huyết tăng êm dịu.</li>
-   <li><b>Hành trình 4 chặng +50 Cá:</b> Hoàn thành đủ 4 chặng học và thi đỗ 24/30 câu để mở <b>Khách VIP Mai</b>.</li>
+   <li><b>Hành trình 4 chặng +50 Cá:</b> Hoàn thành đủ 4 chặng học và thi đỗ 24/30 câu để mở <b>Khách VIP Cụ Ông Đường Phèn</b>.</li>
   </ul>
  </section>`+
  btn('Xem hành trình 4 chặng →',"openDoc('map')",'cta')+
@@ -323,7 +329,7 @@ function docMap(){
    ${uiSvg('cert_diabetes','gateCert')}
    <div>
     <b>${hasCert?'🏅 Đã đạt Chứng chỉ Đường Phèn':'🎓 Đài Thi Chứng Chỉ (30 câu)'}</b>
-    <small>${hasCert?'Đúng '+e.correct+'/30 · Đã mở VIP Mai':'3 chặng × 10 câu · Đúng ≥ 24 câu nhận Bằng & +10 Chuông'}</small>
+    <small>${hasCert?'Đúng '+e.correct+'/30 · Đã mở VIP Cụ Ông Đường Phèn':'3 chặng × 10 câu · Đúng ≥ 24 câu nhận Bằng & +10 Chuông'}</small>
    </div>
   </button>
  </section>`+
@@ -604,11 +610,11 @@ function docExam(){
    <p>Bạn đã vượt qua kỳ thi với <b>${e.correct}/30 câu đúng</b> và chính thức sở hữu <b>Chứng chỉ Đường Phèn</b>.</p>
    <div class="awardPerks">
     <span>${ico('bell',16)} +10 Chuông</span>
-    <span>🐟 Công thức Cá gừng Đường Phèn</span>
-    <span>🩺 Mở khóa VIP Mai</span>
+    <span>🐟 Cá gừng Đường Phèn · Đậu phụ hấp rau xanh</span>
+    <span>🩺 Mở khóa VIP Cụ Ông Đường Phèn</span>
    </div>
   </section>`+
-  btn('Gặp VIP Mai ở Sổ Thực Khách →',"go('customers')",'cta')+
+  btn('Gặp VIP Cụ Ông Đường Phèn ở Sổ Thực Khách →',"go('customers')",'cta')+
   btn('‹ Về Học viện Bác Sĩ Mèo',"openDoc('hub')",'line')
  }
  const i=e.index,q=questions[i]
@@ -635,7 +641,7 @@ function examPage(){openDoc('exam')}
 
 function answer(i,j){
  const e=db.exam
- if(i!==e.index||db.certificates.length)return
+ if(i!==e.index||db.certificates.includes('duong_phen'))return
  const q=questions[i]
  if(j===1){e.correct++;examLast='✓ Chính xác! '+q[1]}
  else{examLast='💡 Đáp án đúng là: '+q[1]}
@@ -646,13 +652,83 @@ function answer(i,j){
  }
  examLast=''
  if(e.correct>=24){
-  db.certificates.push('duong_phen')
-  if(!db.unlockedCustomers.includes(guests[17].id))db.unlockedCustomers.push(guests[17].id)
-  grant('ginger');db.currencies.bell+=10;refill(true)
-  toast('+10 Chuông · Đã mở VIP Mai')
+  awardCourse('duong_phen')
  }else{
   toast(e.correct+'/30 · Cần ≥ 24 câu, hãy thử lại nhé!')
   e.index=e.correct=0
+ }
+ render()
+}
+
+// =========================================================================
+function ensureCourseExam(id){
+ db.courseExams??={}
+ db.courseExams[id]??={index:0,correct:0}
+ return db.courseExams[id]
+}
+
+function docExtraExam(){
+ const c=EXTRA_COURSES[activeExtraId]
+ const has=db.certificates.includes(c.id),ex=ensureCourseExam(c.id)
+ if(!has&&!trackCourse(c).reward)return docExtraCourse()
+ if(has){
+  const all4=db.certificates.length>=4
+  return docHead('Bằng '+c.title,'Đã cấp dấu sáp đỏ trong game','hub')+
+  `<section class="woodFrame awardFrame">
+   <div class="awardTop">${uiSvg(c.art,'awardCert')}${mascot('doctor',96)}</div>
+   <h3>🎉 ${all4?'Đại Sư Dinh Dưỡng (4/4)!':'Chúc mừng Chủ Quán!'}</h3>
+   <p>Bạn đã vượt qua kỳ thi với <b>${ex.correct||24}/30 câu đúng</b> và chính thức sở hữu chứng chỉ <b>${c.title}</b>.</p>
+   <div class="awardPerks">
+    <span>${ico('bell',16)} +10 Chuông</span>
+    <span>⭐ ${academyVIP[c.id][1]}</span>
+    <div class="lessonPrizes">${academyVIP[c.id][3].map((k,i)=>`<div>${docSvg(academyBoards[c.id].meal[i][0],'prizeFood')}<small>${getDish(k).name}</small></div>`).join('')}</div>
+    <span>🏅 ${db.certificates.length}/4 Chứng chỉ</span>
+   </div>
+  </section>`+
+  (ex.last?'<p class="examFeedback">'+ex.last+'</p>':'')+
+  btn('Gặp '+academyVIP[c.id][1],"go('customers')",'line')+
+  btn('‹ Về Học viện Bác Sĩ Mèo',"openDoc('hub')",'cta')
+ }
+ const i=ex.index,q=c.qs[i]
+ if(!q)return docExtraCourse()
+ const stage=1+Math.floor(i/10)
+ const order=ex.flip?[1,2]:[2,1]
+ return docHead('Thi '+c.title,`Chặng ${stage}/3 · Câu ${i+1}/30`,'course')+
+ `<section class="card examMeter">
+  <div class="row"><b>Chặng ${stage}/3 · ${c.title}</b><span>Đúng: <b>${ex.correct}</b>/${i} · Mốc đỗ 24/30</span></div>
+  ${pawProgress(i,30)}
+ </section>`+
+ (extraExamLast?`<div class="examFeedback">${extraExamLast}</div>`:'')+
+ `<section class="woodFrame examCard">
+  <div class="examHead">${mascot('doctor',88)}<div class="examQ"><span>Câu ${i+1} / 30</span><h3>${q[0]}</h3></div></div>
+  <div class="examOpts">
+   ${order.map(j=>btn(q[j],`answerExtra('${c.id}',${i},${j})`,'cta examOpt')).join('')}
+  </div>
+ </section>`+
+ btn('‹ Quay lại ôn kiến thức',"openExtraCourse('"+c.id+"','course')",'line')
+}
+
+function answerExtra(id,i,j){
+ const c=EXTRA_COURSES[id],ex=ensureCourseExam(id)
+ if(!c||!trackCourse(c).reward||i!==ex.index||db.certificates.includes(id))return
+ const q=c.qs[i]
+ ex.flip=Math.random()<.5
+ if(j===1){ex.correct++;extraExamLast='✓ Chính xác! '+q[1]}
+ else{extraExamLast='💡 Đáp án đúng là: '+q[1]}
+ extraExamLast+=' · '+q[3]
+ if(i===29)ex.last=extraExamLast
+ ex.index++;save()
+ if(ex.index<30){
+  if(route==='doctor'&&docView==='courseExam')render(true)
+  return
+ }
+ extraExamLast=''
+ if(ex.correct>=24){
+  awardCourse(id)
+ }else{
+  extraExamLast='Kết quả '+ex.correct+'/30 · Cần 24 câu đúng để đỗ. Câu cuối · '+ex.last
+  toast(ex.correct+'/30 · Cần ≥ 24 câu, hãy thử lại nhé!')
+  ex.index=ex.correct=0
  }
  render()
 }

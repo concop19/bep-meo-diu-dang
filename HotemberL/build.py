@@ -160,6 +160,7 @@ def compile_real_data():
             fam_code,
             reg_code,
             int(x.get('cook_time_minutes') or 20),
+            *[x.get(k + '_per_serving') for k in ('purine','sodium','saturated_fat','fiber')],
         ])
 
     return items_out, dishes_out, id_to_slug
@@ -187,6 +188,8 @@ css = read('app.css').replace('assets/food.png', 'data:image/png;base64,' + base
 css = css.replace('assets/fridge.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/fridge/shell.jpg').read_bytes()).decode())
 css = css.replace('assets/gacha_bg.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/ui/gacha_bg.jpg').read_bytes()).decode())
 css = css.replace('assets/cook_bench_bg.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/seasoning/cook_bench_bg.jpg').read_bytes()).decode())
+if (root / 'assets/market/market_bg.jpg').exists():
+    css = css.replace('assets/market_bg.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/market/market_bg.jpg').read_bytes()).decode())
 drawer_path = next((root.parent / 'ui').glob('1796962056746*.jpg'))
 css = css.replace('assets/drawer.jpg', 'data:image/jpeg;base64,' + base64.b64encode(drawer_path.read_bytes()).decode())
 css = css.replace('assets/hall.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root.parent / 'ui/new/ui_dining_hall.jpg').read_bytes()).decode())
@@ -239,8 +242,16 @@ scripts.append('const docArt=' + js(doc_png))
 fridge_bins = {p.stem: 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((root / 'assets/fridge').glob('bin_*.png'))}
 scripts.append('const fridgeBins=' + js(fridge_bins))
 scripts.append('const weatherSkies=' + js(weathers))
+market_art = {}
+mkt_dir = root / 'assets/market'
+if mkt_dir.exists():
+    for p in sorted(mkt_dir.glob('*.svg')):
+        market_art[p.stem] = p.read_text(encoding='utf-8-sig')
+    for p in sorted(mkt_dir.glob('*.png')):
+        market_art[p.stem] = 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
+scripts.append('const marketArt=' + js(market_art))
 
-scripts += [read(p + '.js') for p in ('model', 'app', 'visuals', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'cook', 'fridge', 'progress', 'doctor', 'shop', 'start')]
+scripts += [read(p + '.js') for p in ('model', 'app', 'visuals', 'extras', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('HotemberL/index.html', len(cats), 'characters', len(items), 'ingredients', len(dish_catalog), 'dishes')

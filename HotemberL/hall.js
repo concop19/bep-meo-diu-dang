@@ -105,6 +105,7 @@ function spawnHallGuest(preferVIP=false){
  if(demo)return false
  const sh=ensureShift()
  if(sh.active&&sh.served+hallOrders().length>=sh.maxGuests)return false
+ if(welcomeGuest())return true
  // 1. Seat an already-queued guest if possible
  const waiting=queue().find(o=>o&&!o.place&&freePlace(o))
  if(waiting){
@@ -114,7 +115,7 @@ function spawnHallGuest(preferVIP=false){
   return true
  }
  // 2. Pick an eligible unlocked customer not currently in queue
- const pool=guests.filter(g=>db.unlockedCustomers.includes(g.id)&&!queue().some(o=>o?.guest===g.id)&&freePlace({guest:g.id}))
+ const pool=guests.filter(g=>!visitPending(g)&&db.unlockedCustomers.includes(g.id)&&!queue().some(o=>o?.guest===g.id)&&freePlace({guest:g.id}))
  if(!pool.length)return false
  const vips=pool.filter(g=>g.vip),regs=pool.filter(g=>!g.vip)
  const pick=(preferVIP||db.counter.lure)&&vips.length?pickOne(vips):(vips.length&&Math.random()<.28?pickOne(vips):pickOne(regs.length?regs:vips))
@@ -126,6 +127,20 @@ function spawnHallGuest(preferVIP=false){
  arriving=o;focusedDiner=o;seatIndex=slot
  return true
 }
+function welcomeGuest(){
+ const sh=ensureShift(),id=db.welcome?.[0]
+ if(!id||!sh.open||sh.welcomed||sh.served+hallOrders().length>=sh.maxGuests)return false
+ const place=freePlace({guest:id})
+ if(!place)return false
+ const slot=queue()[1]?queue().length:1
+ assignOrder(slot,guest(id))
+ arriving=focusedDiner=queue()[slot]
+ arriving.place=place
+ seatIndex=slot
+ db.welcome.shift()
+ sh.welcomed=true
+ return true
+}
 function toggleRealShift(){
  if(demo)return
  const sh=ensureShift()
@@ -135,7 +150,8 @@ function toggleRealShift(){
   }else{
    sh.open=true
   }
-  if(!hallOrders().length)spawnHallGuest()
+  db.shift.welcomed=false
+  if(!welcomeGuest()&&!hallOrders().length)spawnHallGuest()
   save();render(true)
   toast(`Đã mở cửa Ca #${db.shift.number} · Tối đa ${db.shift.maxGuests} khách!`)
   return
@@ -152,13 +168,14 @@ function ringBell(){
  if(!sh.active){
   db.shift={...makeShift((sh.number||0)+1),open:true,active:true,maxGuests:calcShiftMax()}
  }else if(!sh.open){
+  sh.welcomed=false
   sh.open=true
  }
  if(sh.served+hallOrders().length>=sh.maxGuests){
   toast('Đã đủ khách cho Ca này! Phục vụ nốt để Tổng kết Ca nhé.')
   return
  }
- if(spawnHallGuest(true)){
+ if(welcomeGuest()||spawnHallGuest(true)){
   save();render(true);toast('🔔 Khách mới vừa bước vào sảnh!')
  }else{
   toast('Sảnh đã kín chỗ phù hợp! Phục vụ khách hoặc mở thêm bàn.')
@@ -251,7 +268,7 @@ function hallNext(){
  if(demo)return go('home')
  let n=queue().findIndex(o=>o&&!o.place&&freePlace(o))
  if(n<0){
-   const g=guests.find(a=>db.unlockedCustomers.includes(a.id)&&!queue().some(o=>o?.guest===a.id)&&freePlace({guest:a.id}))
+   const g=guests.find(a=>!visitPending(a)&&db.unlockedCustomers.includes(a.id)&&!queue().some(o=>o?.guest===a.id)&&freePlace({guest:a.id}))
    if(g){
      n=queue().findIndex((o,i)=>!o&&(i===1)===g.vip)
      if(n<0)n=queue().length
@@ -343,5 +360,5 @@ function hall(){
  <div class="hallStats"><b>${demo?'Ca thử':ico('fish',15)+' '+db.currencies.fish+'　'+ico('bell',15)+' '+db.currencies.bell}</b><b>${list.length} / ${totalCap} chỗ</b></div>
  <div class="hallDoor"></div>${room}</div>
  <section class="hallInfo">${o?`<div class="hallDish">${dishImg(o.recipe,44)}<div><small>Bàn ${o.place[0]+1} · ${guest(o.guest).name}</small><b>${getDish(o.recipe).name}</b></div></div>`:'<b>Chưa có khách ngồi bàn</b>'}
- <div class="hallButtons">${action}${btn(demo?'Quầy · '+demo.line.length+' khách':guests.some(g=>db.unlockedCustomers.includes(g.id)&&!list.some(a=>a.guest===g.id)&&freePlace({guest:g.id}))?'Đón khách':'Về quầy','hallNext()')}</div></section>${demo?'':meoReviewPanel()}`
+ <div class="hallButtons">${action}${btn(demo?'Quầy · '+demo.line.length+' khách':guests.some(g=>!visitPending(g)&&db.unlockedCustomers.includes(g.id)&&!list.some(a=>a.guest===g.id)&&freePlace({guest:g.id}))?'Đón khách':'Về quầy','hallNext()')}</div></section>${demo?'':meoReviewPanel()}`
 }
