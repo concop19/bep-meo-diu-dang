@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 104">
+<g stroke="#513221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Wooden lid & knob -->
+  <circle cx="40" cy="14" r="6" fill="#d19352"/>
+  <rect x="20" y="19" width="40" height="12" rx="6" fill="#bf7e42"/>
+  <!-- Chubby glass jar -->
+  <path d="M24 31 C13 40 12 76 20 90 C25 97 55 97 60 90 C68 76 67 40 56 31 Z" fill="#fff3d1"/>
+  <!-- Warm golden sugar inside -->
+  <path d="M16 54 Q40 48 64 54 C65 70 63 84 58 89 C52 95 28 95 22 89 C17 84 15 70 16 54 Z" fill="#f3c669" stroke="none"/>
+  <!-- Shine -->
+  <path d="M22 46 C19 57 19 73 23 83" fill="none" stroke="#fffdf5" stroke-width="3.5" opacity=".75"/>
+  <!-- Label with sugar cubes -->
+  <rect x="23" y="55" width="34" height="24" rx="7" fill="#fff8e3" stroke="#513221" stroke-width="2.2"/>
+  <rect x="30" y="63" width="9" height="9" rx="2" fill="#f5d17d" stroke="#8a5620" stroke-width="1.6"/>
+  <rect x="41" y="61" width="9" height="9" rx="2" fill="#ffe7a8" stroke="#8a5620" stroke-width="1.6"/>
+</g>
+</svg>

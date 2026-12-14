@@ -1,0 +1,82 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chợ ven sông · Xưởng mô hình</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf6ea;color:#382e26;font:15px/1.5 "Segoe UI",sans-serif}button,select,input,a{border:1px solid #d7ccba;border-radius:10px;font:inherit;color:inherit;background:#fffdf7;padding:9px 13px;text-decoration:none;cursor:pointer}input{cursor:text;min-width:0;width:100%}button:hover,a:hover{border-color:#a74723}button.active,.cta{background:#235747;color:#fff9e9;border-color:#235747}header,.bar,.row,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;padding:18px 3vw;border-bottom:1px solid #dacdb7}small{color:#865334;letter-spacing:.09em;font:bold 12px/1.5 system-ui}h1,h2{font:700 34px Georgia,serif;margin:0;color:#245342}main{display:grid;grid-template-columns:265px 1fr;max-width:1580px;margin:auto;padding:20px 3vw;gap:24px}aside,article{min-width:0}aside select{margin:8px 0;width:100%}#library{height:calc(100dvh - 275px);overflow:auto;padding-right:6px}#library button{text-align:left;display:block;width:100%;border:0;margin:3px 0;padding:8px;background:transparent}#library button.active{background:#235747}#library button:hover:not(.active){background:#f1e6ce}#library b{display:inline-block;width:34px;opacity:.7;font-size:12px}#stage{position:relative;overflow:hidden;border-radius:20px;background:#e7dcbc;height:clamp(310px,54vh,820px);margin:12px 0;box-shadow:0 0 0 1px #e2d5bd}canvas,#art{width:100%;height:100%;display:block;touch-action:none;outline:none}canvas{cursor:grab}#art{position:absolute;inset:0;object-fit:contain}#sound{position:absolute;top:48%;width:80%;left:10%}[hidden]{display:none!important}#badge{position:absolute;left:13px;top:13px;background:#fff9e7db;padding:5px 10px;border-radius:12px;font-weight:600;pointer-events:none}.bar{justify-content:space-between}h2{font-size:28px}#desc{margin:10px 0}footer{color:#75553b;font-size:13px;margin-top:10px}#variant{max-width:100%}#file{background:#aa4826;color:white;border-color:transparent}p{margin:6px 0}#info{color:#84664e}#meter{position:absolute;bottom:10px;left:14px;color:#654e3a;pointer-events:none}#meter.night{color:#fff}
+@media(max-width:790px){main{display:flex;flex-direction:column;gap:12px}#library{height:80px}header{padding:12px}main{padding:11px}h1{font-size:27px}h2{font-size:23px}button,select,a,input{font-size:14px;padding:7px}#stage{height:44vh;min-height:275px}aside{display:grid;grid-template-columns:1fr 1fr;gap:5px}aside select{margin:0;min-width:0}#library{grid-column:1/-1}#library button{margin:0}#art{padding:15px}}
+</style>
+<header><div><small>BẾP MÈO DỊU DÀNG　 /　 77 HẠNG MỤC</small><h1>Chợ ven sông</h1></div><div class="row"><a href="ChoVenSong.blend" download>Bản Blender</a><a class="cta" href="play.html">Đi chợ 3D　→</a></div></header>
+<main><aside><input id="search" type="search" placeholder="Tìm mã hoặc tên…" aria-label="Tìm mẫu"><select id="category" aria-label="Nhóm"><option value="">Tất cả các nhóm</option></select><div id="library"></div></aside>
+<article><div class="bar"><div><small id="tag"></small><h2 id="title">Đang mở xưởng…</h2></div><div class="row"><button id="prev" aria-label="Mẫu trước">←</button><select id="variant" aria-label="Biến thể"></select><button id="next" aria-label="Mẫu sau">→</button></div></div>
+<div id="stage"><canvas id="view"></canvas><img hidden id="art" alt="Bản mẫu giao diện"><audio id="sound" controls hidden></audio><span id="badge"></span><span id="meter"></span></div>
+<div class="bar"><div class="row" id="controls"><button id="spin">Tự xoay</button><button id="motion">Dừng động</button><button id="reset">Góc gốc</button><select id="time" aria-label="Ánh sáng"><option>Sáng</option><option>Chiều</option><option>Sau mưa</option><option>Tối</option></select></div><a download id="file">Tải mẫu</a></div>
+<div id="desc"></div><p id="info"></p><footer>Chọn mẫu ở danh sách. Kéo để xoay, cuộn để phóng to. Dùng phím ← → để đổi mẫu.</footer></article></main>
+<script src="engine.js"></script><script src="catalog.js"></script><script src="models.js"></script><script src="viewer.js"></script>
+<script>
+const $=id=>document.getElementById(id),assets=marketData.assets
+let selected=64,v=0,world,o,yaw,pitch,zoom,spin=false,motion=true,t=0,drag,subset=assets
+function filter(){
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+ subset=assets.filter(a=>(!$('category').value||$('category').value===a.category)&&norm(a.code+' '+a.label+' '+a.features).includes(norm($('search').value)))
+ $('library').replaceChildren(...subset.map(a=>{let b=document.createElement('button');b.innerHTML='<b>'+a.code.slice(-3)+'</b>'+a.label;b.dataset.id=a.id;b.classList.toggle('active',selected===a.id);b.onclick=()=>show(a.id);return b}))
+}
+function reset(){
+ yaw=.56;pitch=.46;zoom=1
+ if([1,2,5,6,7,8,9,10,12,13,14,15,16,17,18,20,22,62,65].includes(selected)){pitch=.91;yaw=.32}
+}
+function show(i,k=0){
+ if(o)o.dispose();o=null;selected=i;v=k;reset()
+ const a=assets[i-1],m=a.variants[k]
+ $('sound').pause();$('sound').hidden=$('art').hidden=true;$('view').hidden=$('controls').hidden=!m.triangles
+ $('meter').textContent='';$('variant').replaceChildren(...a.variants.map((x,j)=>new Option(x.label,j,false,j===v)))
+ $('tag').textContent=a.code+'　/　'+a.category+'　/　'+a.stage
+ $('title').textContent=a.label;$('badge').textContent=a.footprint+(a.footprint.includes('×')?' ô':'')
+ $('desc').textContent=a.features+' · '+a.role
+ $('file').href=m.file;$('file').textContent='Tải '+m.file.split('.').pop().toUpperCase()
+ $('info').textContent=m.triangles?m.triangles.toLocaleString('vi')+' tam giác · '+m.parts.length+' phần · '+(m.motion.length?'Có chuyển động':'Tĩnh'):m.seconds?m.seconds.toFixed(2)+' giây · 24 kHz'+(m.loop?' · Lặp':''):'SVG · 320 × 240'
+ if(m.triangles){o=world.create(i,k);frame()}
+ else if(m.seconds){$('sound').src=m.file;$('sound').hidden=false;$('sound').loop=m.loop}
+ else{$('art').src=m.file;$('art').hidden=false;if(i===74&&v===1)$('meter').textContent='Đã tắt hiệu ứng'}
+ for(const b of $('library').children)b.classList.toggle('active',+b.dataset.id===i)
+ location.hash=a.code+'_'+k
+}
+function frame(){
+ if(!o)return
+ const [a,b]=o.variant.bounds,size=b.map((x,j)=>x-a[j])
+ const aspect=world.engine.getRenderWidth()/world.engine.getRenderHeight()
+ const radius=Math.hypot(...size)
+ let sx=Math.abs(Math.cos(yaw))*size[0]+Math.abs(Math.sin(yaw))*size[1]
+ let sy=(Math.abs(Math.sin(yaw))*size[0]+Math.abs(Math.cos(yaw))*size[1])*Math.sin(pitch)+size[2]*Math.cos(pitch)
+ if(selected===64)sy+=.26
+ if(selected===67||selected===66)sy+=v?.8:.13
+ const span=Math.max(.22,spin?radius*Math.max(1,aspect):Math.max(sx,sy*aspect,radius*.47))*1.24/zoom
+ world.look((a[0]+b[0])/2,(a[2]+b[2])/2,(a[1]+b[1])/2,span,yaw,pitch)
+ o.animate(t);world.frame()
+}
+function step(d){
+ if(!subset.length)return
+ show(subset[(subset.findIndex(a=>a.id===selected)+d+subset.length)%subset.length].id)
+ $('library').querySelector('.active')?.scrollIntoView({block:'nearest'})
+}
+async function boot(){
+ world=await openMarketScene($('view'))
+ for(const c of new Set(assets.map(a=>a.category)))$('category').add(new Option(c,c))
+ filter()
+ const match=location.hash.match(/^#MC(\d+)_([0-9]+)$/)
+ show(match?+match[1]:64,match?+match[2]:0)
+ $('library').querySelector('.active')?.scrollIntoView({block:'nearest'})
+ $('search').oninput=$('category').onchange=filter
+ $('variant').onchange=e=>show(selected,+e.target.value)
+ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+ window.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
+ $('reset').onclick=reset
+ $('time').onchange=e=>world.light(e.target.selectedIndex)
+ $('spin').onclick=()=>{spin=!spin;$('spin').classList.toggle('active',spin)}
+ $('motion').onclick=()=>{motion=!motion;$('motion').textContent=motion?'Dừng động':'Chạy động'}
+ $('view').onpointerdown=e=>{drag=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)}
+ $('view').onpointermove=e=>{if(!drag)return;yaw+=(drag[0]-e.clientX)*.012;pitch=Math.min(1.54,Math.max(-1.25,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]}
+ $('view').onlostpointercapture=()=>drag=null
+ $('view').onwheel=e=>{e.preventDefault();zoom=Math.min(5,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)))}
+ world.engine.runRenderLoop(()=>{const dt=Math.min(.1,world.engine.getDeltaTime()/1000);if(spin)yaw+=dt*.42;if(motion)t+=dt;frame()})
+ window.ready=true
+}
+boot().catch(e=>{$('title').textContent='Không mở được WebGL';$('desc').textContent=e.message;console.error(e)})
+</script></html>

@@ -1,0 +1,178 @@
+﻿game_id,name_vi,category,status,notes
+ca_tuoi,Cá tươi,Cá,needs_review,"Giữ mẫu cá chung, không gán một loài cụ thể."
+ca_hoi,Cá hồi,Cá,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+ca_chim,Cá chim,Cá,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+ca_khoai,Cá khoai,Cá,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+ca_duoi,Cá đuối,Cá,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+so_diep,Sò điệp,Hải sản,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+so_huyet,Sò huyết,Hải sản,needs_review,1361 cũng có thể là sò lông.
+tom_hum,Tôm hùm,Hải sản,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+tom_cang,Tôm càng,Hải sản,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+oc_huong,Ốc hương,Hải sản,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+tu_hai,Tu hài,Hải sản,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bao_ngu,Bào ngư,Hải sản,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+cau_gai,Cầu gai,Hải sản,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+thit_de,Thịt dê,Thịt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+thit_cuu,Thịt cừu,Thịt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+duoi_bo,Đuôi bò,Thịt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+xuong_ong,Xương ống,Thịt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+vai_heo,Vai heo,Thịt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mong_gio,Móng giò,Thịt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+thit_bo_xay,Thịt bò xay,Thịt,needs_review,7671 chưa rõ loại thịt.
+thit_ngong,Thịt ngỗng,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+chim_cut,Chim cút,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bo_cau,Bồ câu,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+ga_ac,Gà ác,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+ga_tay,Gà tây,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+luon_vit,Lườn vịt,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dui_vit,Đùi vịt,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+xuong_ga,Xương gà,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+tim_ga,Tim gà,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+gan_ga,Gan gà,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+me_ga,Mề gà,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+uc_ga_tay,Ức gà tây,Gia cầm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+thit_ga_xay,Thịt gà xay,Gia cầm,needs_review,7671 chưa rõ loại thịt.
+bap_cai_tim,Bắp cải tím,Rau lá,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+rau_can,Rau cần,Rau lá,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+rau_cu,Rau củ,Củ,needs_review,Giữ mẫu đại diện cà rốt. ID 81 dùng cho ca_rot.
+cu_mai,Củ mài,Củ,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+cu_nang,Củ năng,Củ,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+khoai_so,Khoai sọ,Củ,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_dui_ga,Nấm đùi gà,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_thong,Nấm thông,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_tram,Nấm tràm,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_moi,Nấm mối,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_linh_chi,Nấm linh chi,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_so_nau,Nấm sò nâu,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_truc,Nấm trúc,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_bung_de,Nấm bụng dê,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_san_ho,Nấm san hô,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_hai_san,Nấm hải sản,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_hoang_de,Nấm hoàng đế,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_chan_dai,Nấm chân dài,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nam_ngoc_cham,Nấm ngọc châm,Nấm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nho,Nho,Trái cây,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+kiwi,Kiwi,Trái cây,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dao,Đào,Trái cây,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+man,Mận,Trái cây,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+thanh_long,Thanh long,Trái cây,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+vai,Vải,Trái cây,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hong,Hồng,Trái cây,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+sau_rieng,Sầu riêng,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+chom_chom,Chôm chôm,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nhan,Nhãn,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+na,Na,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mang_cut,Măng cụt,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dua_luoi,Dưa lưới,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mam_xoi,Mâm xôi,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bo_sap,Bơ sáp,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hong_xiem,Hồng xiêm,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nhot,Nhót,Quả vườn,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dau_lang,Đậu lăng,Đậu,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dau_tam,Đậu tằm,Đậu,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dau_cove,Đậu cove,Đậu,needs_review,52 đã gán cho dau_que.
+tau_hu_ky,Tàu hũ ky,Đậu,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+tuong_dau,Tương đậu,Đậu,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dau_phu_chien,Đậu phụ chiên,Đậu,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dau_nanh_non,Đậu nành non,Đậu,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+gao_te,Gạo tẻ,Ngũ cốc,needs_review,612 chưa rõ loại gạo.
+gao_tim,Gạo tím,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+gao_basmati,Gạo basmati,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+gao_thom,Gạo thơm,Ngũ cốc,needs_review,612 chưa rõ giống.
+nep_than,Nếp than,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nep_cam,Nếp cẩm,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nep_cai,Nếp cái,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+lua_mach,Lúa mạch,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+lua_mi,Lúa mì,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+kieu_mach,Kiều mạch,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+cao_luong,Cao lương,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bap_nep,Bắp nếp,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bo_bo,Bo bo,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+tam,Tấm,Ngũ cốc,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bun_kho,Bún khô,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+banh_canh,Bánh canh,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+banh_hoi,Bánh hỏi,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+banh_da,Bánh đa,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+banh_uot,Bánh ướt,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mi_quang,Mì Quảng,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mi_gao,Mì gạo,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mi_udon,Mì udon,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mi_ramen,Mì ramen,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mien_dong,Miến dong,Bún mì,needs_review,1211 chưa rõ tinh bột.
+mien_dau,Miến đậu,Bún mì,needs_review,1211 chưa rõ tinh bột.
+banh_da_cua,Bánh đa cua,Bún mì,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bot_san_day,Bột sắn dây,Bột,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bot_khoai_tay,Bột khoai tây,Bột,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bot_dau_xanh,Bột đậu xanh,Bột,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bot_hanh_nhan,Bột hạnh nhân,Bột,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bot_chien_gion,Bột chiên giòn,Bột,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bot_tra_xanh,Bột trà xanh,Bột,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bot_cacao,Bột cacao,Bột,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bot_que,Bột quế,Bột,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+trung_muoi,Trứng muối,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+trung_ngong,Trứng ngỗng,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+long_do,Lòng đỏ,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+long_trang,Lòng trắng,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+sua_tuoi,Sữa tươi,Trứng sữa,needs_review,2246 ghi chung là sữa.
+sua_dac,Sữa đặc,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+sua_bot,Sữa bột,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+sua_de,Sữa dê,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+sua_chua_hy_lap,Sữa chua Hy Lạp,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+bo_lat,Bơ lạt,Trứng sữa,needs_review,766 chưa rõ độ mặn.
+pho_mai,Phô mai,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+pho_mai_kem,Phô mai kem,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+parmesan,Parmesan,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+cheddar,Cheddar,Trứng sữa,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hanh_nhan,Hạnh nhân,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mac_ca,Mắc ca,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_sen,Hạt sen,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_chia,Hạt chia,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_huong_duong,Hạt hướng dương,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+me_den,Mè đen,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_phi,Hạt phỉ,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_de,Hạt dẻ,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_de_cuoi,Hạt dẻ cười,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_dua,Hạt dưa,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_e,Hạt é,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_gai_dau,Hạt gai dầu,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_thong,Hạt thông,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_doi,Hạt dổi,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hat_bi_xanh,Hạt bí xanh,Hạt,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hung_que,Húng quế,Rau thơm,needs_review,7566 ghi basil chưa rõ giống.
+hung_lui,Húng lủi,Rau thơm,needs_review,691 ghi húng láng.
+la_chanh,Lá chanh,Rau thơm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+la_dua,Lá dứa,Rau thơm,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+muoi,Muối,Gia vị,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+duong_phen,Đường phèn,Gia vị,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+duong_thot_not,Đường thốt nốt,Gia vị,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+hoa_hoi,Hoa hồi,Gia vị,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dinh_huong,Đinh hương,Gia vị,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+thao_qua,Thảo quả,Gia vị,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+sa_te,Sa tế,Gia vị,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+muc_kho,Mực khô,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+ca_kho,Cá khô,Đồ khô,needs_review,11920 là cá muối.
+cha_bong,Chà bông,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+lap_xuong,Lạp xưởng,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+cha_lua,Chả lụa,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+cha_ca,Chả cá,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+cha_bo,Chả bò,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+ca_hop,Cá hộp,Đồ khô,needs_review,731 chỉ có cá ngừ.
+cu_kieu,Củ kiệu,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mang_kho,Măng khô,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nho_kho,Nho khô,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+tao_do,Táo đỏ,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+ky_tu,Kỷ tử,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+long_nhan,Long nhãn,Đồ khô,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dau_dua,Dầu dừa,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dau_huong_duong,Dầu hướng dương,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dau_dau_phong,Dầu đậu phộng,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+dau_gac,Dầu gấc,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+mo_heo,Mỡ heo,Dầu và đồ uống,needs_review,5715 ghi chung là mỡ.
+sua_hat,Sữa hạt,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+sua_yen_mach,Sữa yến mạch,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+ca_phe,Cà phê,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+tra_den,Trà đen,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+tra_hoa_cuc,Trà hoa cúc,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nuoc_ep_cam,Nước ép cam,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nuoc_ep_tao,Nước ép táo,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.
+nuoc_mia,Nước mía,Dầu và đồ uống,needs_review,Chưa có ảnh nguồn khớp chắc chắn.

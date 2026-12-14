@@ -1,0 +1,401 @@
+﻿Mã game,Nguyên liệu,Dùng trong 9 công thức,Đối chiếu tên Việt,ID ảnh trùng tên,Đường dẫn icon tương đối
+ca_tuoi,Cá tươi,Có,Cần đối chiếu,,
+tom,Tôm,Có,Trùng tên,357,icon/ingredient_357.webp
+muc,Mực,Có,Trùng tên,4485,icon/ingredient_4485.webp
+cua,Cua,Có,Trùng tên,41,icon/ingredient_41.webp
+thit_heo,Thịt heo,Có,Trùng tên,149,icon/ingredient_149.webp
+thit_bo,Thịt bò,Có,Trùng tên,142,icon/ingredient_142.webp
+rau_cai,Rau cải,Có,Cần đối chiếu,,
+rau_cu,Rau củ,Có,Cần đối chiếu,,
+ca_chua,Cà chua,Có,Trùng tên,9,icon/ingredient_9.webp
+dau_phu,Đậu phụ,Có,Cần đối chiếu,,
+ca_ro_phi,Cá rô phi,,Trùng tên,859,icon/ingredient_859.webp
+ca_ngu,Cá ngừ,,Trùng tên,1041,icon/ingredient_1041.webp
+ca_com,Cá cơm,,Trùng tên,791,icon/ingredient_791.webp
+ca_hoi,Cá hồi,,Cần đối chiếu,,
+ca_thu,Cá thu,,Trùng tên,573,icon/ingredient_573.webp
+ca_basa,Cá basa,,Cần đối chiếu,,
+ca_tre,Cá trê,,Trùng tên,630,icon/ingredient_630.webp
+ca_chep,Cá chép,,Trùng tên,4690,icon/ingredient_4690.webp
+ca_bong,Cá bống,,Trùng tên,1062,icon/ingredient_1062.webp
+ca_chim,Cá chim,,Cần đối chiếu,,
+ca_mu,Cá mú,,Trùng tên,8790,icon/ingredient_8790.webp
+ca_loc,Cá lóc,,Trùng tên,611,icon/ingredient_611.webp
+ca_tram,Cá trắm,,Trùng tên,1464,icon/ingredient_1464.webp
+ca_saba,Cá saba,,Trùng tên,7230,icon/ingredient_7230.webp
+ca_nuc,Cá nục,,Trùng tên,888,icon/ingredient_888.webp
+ca_doi,Cá đối,,Trùng tên,934,icon/ingredient_934.webp
+ca_keo,Cá kèo,,Trùng tên,1099,icon/ingredient_1099.webp
+ca_khoai,Cá khoai,,Cần đối chiếu,,
+ca_duoi,Cá đuối,,Cần đối chiếu,,
+ghe,Ghẹ,,Trùng tên,1791,icon/ingredient_1791.webp
+so_diep,Sò điệp,,Cần đối chiếu,,
+hau,Hàu,,Trùng tên,641,icon/ingredient_641.webp
+so_huyet,Sò huyết,,Cần đối chiếu,,
+ngheu,Nghêu,,Trùng tên,383,icon/ingredient_383.webp
+vem,Vẹm,,Trùng tên,9944,icon/ingredient_9944.webp
+bach_tuoc,Bạch tuộc,,Trùng tên,878,icon/ingredient_878.webp
+sua,Sứa,,Trùng tên,7953,icon/ingredient_7953.webp
+tom_hum,Tôm hùm,,Cần đối chiếu,,
+tom_su,Tôm sú,,Trùng tên,4516,icon/ingredient_4516.webp
+tom_cang,Tôm càng,,Cần đối chiếu,,
+tep,Tép,,Trùng tên,554,icon/ingredient_554.webp
+oc_huong,Ốc hương,,Cần đối chiếu,,
+tu_hai,Tu hài,,Cần đối chiếu,,
+bao_ngu,Bào ngư,,Cần đối chiếu,,
+cau_gai,Cầu gai,,Cần đối chiếu,,
+rong_bien,Rong biển,,Trùng tên,1071,icon/ingredient_1071.webp
+thit_de,Thịt dê,,Cần đối chiếu,,
+thit_trau,Thịt trâu,,Trùng tên,4452,icon/ingredient_4452.webp
+thit_be,Thịt bê,,Trùng tên,7581,icon/ingredient_7581.webp
+thit_cuu,Thịt cừu,,Cần đối chiếu,,
+ba_chi,Ba chỉ,,Cần đối chiếu,,
+suon_non,Sườn non,,Trùng tên,11896,icon/ingredient_11896.webp
+bap_bo,Bắp bò,,Trùng tên,7722,icon/ingredient_7722.webp
+than_bo,Thăn bò,,Trùng tên,2638,icon/ingredient_2638.webp
+nam_bo,Nạm bò,,Trùng tên,133,icon/ingredient_133.webp
+duoi_bo,Đuôi bò,,Cần đối chiếu,,
+gan_bo,Gân bò,,Trùng tên,1192,icon/ingredient_1192.webp
+xuong_ong,Xương ống,,Cần đối chiếu,,
+gio_heo,Giò heo,,Trùng tên,273,icon/ingredient_273.webp
+vai_heo,Vai heo,,Cần đối chiếu,,
+than_heo,Thăn heo,,Trùng tên,2285,icon/ingredient_2285.webp
+mong_gio,Móng giò,,Cần đối chiếu,,
+thit_heo_xay,Thịt heo xay,,Cần đối chiếu,,
+thit_bo_xay,Thịt bò xay,,Cần đối chiếu,,
+thit_ga,Thịt gà,,Trùng tên,3044,icon/ingredient_3044.webp
+thit_vit,Thịt vịt,,Trùng tên,3878,icon/ingredient_3878.webp
+thit_ngan,Thịt ngan,,Trùng tên,1624,icon/ingredient_1624.webp
+thit_ngong,Thịt ngỗng,,Cần đối chiếu,,
+chim_cut,Chim cút,,Cần đối chiếu,,
+bo_cau,Bồ câu,,Cần đối chiếu,,
+ga_ac,Gà ác,,Cần đối chiếu,,
+ga_tay,Gà tây,,Cần đối chiếu,,
+uc_ga,Ức gà,,Trùng tên,1518,icon/ingredient_1518.webp
+dui_ga,Đùi gà,,Trùng tên,564,icon/ingredient_564.webp
+canh_ga,Cánh gà,,Trùng tên,458,icon/ingredient_458.webp
+chan_ga,Chân gà,,Trùng tên,1498,icon/ingredient_1498.webp
+luon_vit,Lườn vịt,,Cần đối chiếu,,
+dui_vit,Đùi vịt,,Cần đối chiếu,,
+xuong_ga,Xương gà,,Cần đối chiếu,,
+tim_ga,Tim gà,,Cần đối chiếu,,
+gan_ga,Gan gà,,Cần đối chiếu,,
+me_ga,Mề gà,,Cần đối chiếu,,
+uc_ga_tay,Ức gà tây,,Cần đối chiếu,,
+thit_ga_xay,Thịt gà xay,,Cần đối chiếu,,
+cai_thia,Cải thìa,,Trùng tên,136,icon/ingredient_136.webp
+cai_xoan,Cải xoăn,,Trùng tên,387,icon/ingredient_387.webp
+cai_thao,Cải thảo,,Trùng tên,1642,icon/ingredient_1642.webp
+rau_muong,Rau muống,,Trùng tên,289,icon/ingredient_289.webp
+rau_den,Rau dền,,Trùng tên,1639,icon/ingredient_1639.webp
+rau_ngot,Rau ngót,,Trùng tên,11835,icon/ingredient_11835.webp
+mong_toi,Mồng tơi,,Trùng tên,843,icon/ingredient_843.webp
+rau_lang,Rau lang,,Trùng tên,2682,icon/ingredient_2682.webp
+xa_lach,Xà lách,,Cần đối chiếu,,
+cai_ngot,Cải ngọt,,Trùng tên,2661,icon/ingredient_2661.webp
+cai_be_xanh,Cải bẹ xanh,,Trùng tên,1419,icon/ingredient_1419.webp
+bap_cai,Bắp cải,,Trùng tên,4917,icon/ingredient_4917.webp
+bap_cai_tim,Bắp cải tím,,Cần đối chiếu,,
+rau_day,Rau đay,,Trùng tên,1263,icon/ingredient_1263.webp
+rau_ma,Rau má,,Trùng tên,65,icon/ingredient_65.webp
+rau_sam,Rau sam,,Trùng tên,11836,icon/ingredient_11836.webp
+cai_cuc,Cải cúc,,Trùng tên,651,icon/ingredient_651.webp
+cai_bo_xoi,Cải bó xôi,,Trùng tên,164,icon/ingredient_164.webp
+rau_can,Rau cần,,Cần đối chiếu,,
+ca_rot,Cà rốt,,Trùng tên,81,icon/ingredient_81.webp
+cu_cai_trang,Củ cải trắng,,Cần đối chiếu,,
+cu_cai_do,Củ cải đỏ,,Trùng tên,600,icon/ingredient_600.webp
+cu_den,Củ dền,,Trùng tên,601,icon/ingredient_601.webp
+su_hao,Su hào,,Trùng tên,324,icon/ingredient_324.webp
+cu_sen,Củ sen,,Trùng tên,783,icon/ingredient_783.webp
+cu_mai,Củ mài,,Cần đối chiếu,,
+cu_nang,Củ năng,,Cần đối chiếu,,
+cu_san,Củ sắn,,Cần đối chiếu,,
+khoai_lang,Khoai lang,,Trùng tên,2571,icon/ingredient_2571.webp
+khoai_tay,Khoai tây,,Trùng tên,215,icon/ingredient_215.webp
+khoai_so,Khoai sọ,,Cần đối chiếu,,
+khoai_tu,Khoai từ,,Trùng tên,7283,icon/ingredient_7283.webp
+khoai_mon,Khoai môn,,Trùng tên,7753,icon/ingredient_7753.webp
+khoai_mo,Khoai mỡ,,Trùng tên,8485,icon/ingredient_8485.webp
+san,Sắn,,Trùng tên,1037,icon/ingredient_1037.webp
+gung,Gừng,,Trùng tên,39,icon/ingredient_39.webp
+nghe,Nghệ,,Cần đối chiếu,,
+rieng,Riềng,,Trùng tên,1091,icon/ingredient_1091.webp
+ca_tim,Cà tím,,Trùng tên,2487,icon/ingredient_2487.webp
+ca_phao,Cà pháo,,Trùng tên,2089,icon/ingredient_2089.webp
+dua_leo,Dưa leo,,Trùng tên,245,icon/ingredient_245.webp
+bi_do,Bí đỏ,,Trùng tên,309,icon/ingredient_309.webp
+bi_dao,Bí đao,,Cần đối chiếu,,
+bi_ngoi,Bí ngòi,,Trùng tên,3635,icon/ingredient_3635.webp
+kho_qua,Khổ qua,,Cần đối chiếu,,
+dau_bap,Đậu bắp,,Trùng tên,956,icon/ingredient_956.webp
+bau,Bầu,,Trùng tên,195,icon/ingredient_195.webp
+muop,Mướp,,Trùng tên,366,icon/ingredient_366.webp
+su_su,Su su,,Trùng tên,191,icon/ingredient_191.webp
+mang_tay,Măng tây,,Trùng tên,1501,icon/ingredient_1501.webp
+bap_non,Bắp non,,Trùng tên,11884,icon/ingredient_11884.webp
+bong_cai_xanh,Bông cải xanh,,Cần đối chiếu,,
+sup_lo_trang,Súp lơ trắng,,Cần đối chiếu,,
+ot_chuong,Ớt chuông,,Trùng tên,457,icon/ingredient_457.webp
+dau_que,Đậu que,,Trùng tên,52,icon/ingredient_52.webp
+dau_rong,Đậu rồng,,Trùng tên,799,icon/ingredient_799.webp
+ot_xanh,Ớt xanh,,Trùng tên,3111,icon/ingredient_3111.webp
+nam_huong,Nấm hương,,Trùng tên,1330,icon/ingredient_1330.webp
+nam_rom,Nấm rơm,,Trùng tên,354,icon/ingredient_354.webp
+nam_meo,Nấm mèo,,Trùng tên,26,icon/ingredient_26.webp
+nam_kim_cham,Nấm kim châm,,Trùng tên,865,icon/ingredient_865.webp
+nam_tuyet,Nấm tuyết,,Trùng tên,1502,icon/ingredient_1502.webp
+nam_bao_ngu,Nấm bào ngư,,Trùng tên,985,icon/ingredient_985.webp
+nam_dui_ga,Nấm đùi gà,,Cần đối chiếu,,
+nam_thong,Nấm thông,,Cần đối chiếu,,
+nam_mo,Nấm mỡ,,Trùng tên,11967,icon/ingredient_11967.webp
+nam_tram,Nấm tràm,,Cần đối chiếu,,
+nam_moi,Nấm mối,,Cần đối chiếu,,
+nam_linh_chi,Nấm linh chi,,Cần đối chiếu,,
+nam_so_nau,Nấm sò nâu,,Cần đối chiếu,,
+nam_truc,Nấm trúc,,Cần đối chiếu,,
+nam_bung_de,Nấm bụng dê,,Cần đối chiếu,,
+nam_san_ho,Nấm san hô,,Cần đối chiếu,,
+nam_hai_san,Nấm hải sản,,Cần đối chiếu,,
+nam_hoang_de,Nấm hoàng đế,,Cần đối chiếu,,
+nam_chan_dai,Nấm chân dài,,Cần đối chiếu,,
+nam_ngoc_cham,Nấm ngọc châm,,Cần đối chiếu,,
+tao,Táo,,Trùng tên,109,icon/ingredient_109.webp
+le,Lê,,Trùng tên,1425,icon/ingredient_1425.webp
+anh_dao,Anh đào,,Cần đối chiếu,,
+chuoi,Chuối,,Trùng tên,1117,icon/ingredient_1117.webp
+nho,Nho,,Cần đối chiếu,,
+cam,Cam,,Trùng tên,499,icon/ingredient_499.webp
+dua_hau,Dưa hấu,,Trùng tên,1334,icon/ingredient_1334.webp
+dua,Dứa,,Trùng tên,28,icon/ingredient_28.webp
+dau_tay,Dâu tây,,Trùng tên,4619,icon/ingredient_4619.webp
+kiwi,Kiwi,,Cần đối chiếu,,
+dao,Đào,,Cần đối chiếu,,
+xoai,Xoài,,Trùng tên,203,icon/ingredient_203.webp
+man,Mận,,Cần đối chiếu,,
+thanh_long,Thanh long,,Cần đối chiếu,,
+luu,Lựu,,Cần đối chiếu,,
+vai,Vải,,Cần đối chiếu,,
+khe,Khế,,Trùng tên,1563,icon/ingredient_1563.webp
+du_du,Đu đủ,,Trùng tên,3608,icon/ingredient_3608.webp
+dua_2,Dừa,,Trùng tên,531,icon/ingredient_531.webp
+hong,Hồng,,Cần đối chiếu,,
+oi,Ổi,,Trùng tên,2407,icon/ingredient_2407.webp
+chanh,Chanh,,Trùng tên,67,icon/ingredient_67.webp
+chanh_day,Chanh dây,,Trùng tên,1780,icon/ingredient_1780.webp
+coc,Cóc,,Trùng tên,82,icon/ingredient_82.webp
+mo,Mơ,,Trùng tên,421,icon/ingredient_421.webp
+mit,Mít,,Trùng tên,9993,icon/ingredient_9993.webp
+sau_rieng,Sầu riêng,,Cần đối chiếu,,
+chom_chom,Chôm chôm,,Cần đối chiếu,,
+nhan,Nhãn,,Cần đối chiếu,,
+na,Na,,Cần đối chiếu,,
+buoi,Bưởi,,Trùng tên,9067,icon/ingredient_9067.webp
+quyt,Quýt,,Trùng tên,9170,icon/ingredient_9170.webp
+tac,Tắc,,Trùng tên,1411,icon/ingredient_1411.webp
+mang_cut,Măng cụt,,Cần đối chiếu,,
+dua_luoi,Dưa lưới,,Cần đối chiếu,,
+viet_quat,Việt quất,,Cần đối chiếu,,
+mam_xoi,Mâm xôi,,Cần đối chiếu,,
+bo_sap,Bơ sáp,,Cần đối chiếu,,
+hong_xiem,Hồng xiêm,,Cần đối chiếu,,
+nhot,Nhót,,Cần đối chiếu,,
+dau_xanh,Đậu xanh,,Trùng tên,360,icon/ingredient_360.webp
+dau_do,Đậu đỏ,,Trùng tên,1470,icon/ingredient_1470.webp
+dau_den,Đậu đen,,Trùng tên,63,icon/ingredient_63.webp
+dau_trang,Đậu trắng,,Trùng tên,1556,icon/ingredient_1556.webp
+dau_ga,Đậu gà,,Trùng tên,3552,icon/ingredient_3552.webp
+dau_lang,Đậu lăng,,Cần đối chiếu,,
+dau_ngu,Đậu ngự,,Trùng tên,5492,icon/ingredient_5492.webp
+dau_phong,Đậu phộng,,Trùng tên,206,icon/ingredient_206.webp
+dau_nanh,Đậu nành,,Trùng tên,8180,icon/ingredient_8180.webp
+dau_ha_lan,Đậu Hà Lan,,Trùng tên,351,icon/ingredient_351.webp
+dau_tam,Đậu tằm,,Cần đối chiếu,,
+dau_cove,Đậu cove,,Cần đối chiếu,,
+dau_hu_non,Đậu hũ non,,Trùng tên,11939,icon/ingredient_11939.webp
+chao,Chao,,Trùng tên,8147,icon/ingredient_8147.webp
+tau_hu_ky,Tàu hũ ky,,Cần đối chiếu,,
+tuong_dau,Tương đậu,,Cần đối chiếu,,
+gia_do,Giá đỗ,,Cần đối chiếu,,
+dau_phu_chien,Đậu phụ chiên,,Cần đối chiếu,,
+dau_nanh_non,Đậu nành non,,Cần đối chiếu,,
+gao_te,Gạo tẻ,,Cần đối chiếu,,
+gao_nep,Gạo nếp,,Trùng tên,1184,icon/ingredient_1184.webp
+gao_lut,Gạo lứt,,Trùng tên,2316,icon/ingredient_2316.webp
+gao_tim,Gạo tím,,Cần đối chiếu,,
+gao_basmati,Gạo basmati,,Cần đối chiếu,,
+gao_thom,Gạo thơm,,Cần đối chiếu,,
+nep_than,Nếp than,,Cần đối chiếu,,
+nep_cam,Nếp cẩm,,Cần đối chiếu,,
+nep_cai,Nếp cái,,Cần đối chiếu,,
+yen_mach,Yến mạch,,Trùng tên,2472,icon/ingredient_2472.webp
+lua_mach,Lúa mạch,,Cần đối chiếu,,
+lua_mi,Lúa mì,,Cần đối chiếu,,
+ke,Kê,,Cần đối chiếu,,
+diem_mach,Diêm mạch,,Cần đối chiếu,,
+kieu_mach,Kiều mạch,,Cần đối chiếu,,
+cao_luong,Cao lương,,Cần đối chiếu,,
+bap_ngot,Bắp ngọt,,Trùng tên,78,icon/ingredient_78.webp
+bap_nep,Bắp nếp,,Cần đối chiếu,,
+bo_bo,Bo bo,,Cần đối chiếu,,
+tam,Tấm,,Cần đối chiếu,,
+bun_tuoi,Bún tươi,,Cần đối chiếu,,
+bun_kho,Bún khô,,Cần đối chiếu,,
+banh_pho,Bánh phở,,Trùng tên,1881,icon/ingredient_1881.webp
+banh_canh,Bánh canh,,Cần đối chiếu,,
+banh_hoi,Bánh hỏi,,Cần đối chiếu,,
+banh_da,Bánh đa,,Cần đối chiếu,,
+banh_trang,Bánh tráng,,Trùng tên,837,icon/ingredient_837.webp
+banh_uot,Bánh ướt,,Cần đối chiếu,,
+hu_tieu,Hủ tiếu,,Trùng tên,2255,icon/ingredient_2255.webp
+nui,Nui,,Trùng tên,856,icon/ingredient_856.webp
+mi_y,Mì Ý,,Cần đối chiếu,,
+mi_quang,Mì Quảng,,Cần đối chiếu,,
+mi_trung,Mì trứng,,Cần đối chiếu,,
+mi_gao,Mì gạo,,Cần đối chiếu,,
+mi_udon,Mì udon,,Cần đối chiếu,,
+mi_soba,Mì soba,,Trùng tên,11898,icon/ingredient_11898.webp
+mi_ramen,Mì ramen,,Cần đối chiếu,,
+mien_dong,Miến dong,,Cần đối chiếu,,
+mien_dau,Miến đậu,,Cần đối chiếu,,
+banh_da_cua,Bánh đa cua,,Cần đối chiếu,,
+bot_mi,Bột mì,,Trùng tên,1100,icon/ingredient_1100.webp
+bot_gao,Bột gạo,,Trùng tên,1406,icon/ingredient_1406.webp
+bot_nep,Bột nếp,,Trùng tên,1585,icon/ingredient_1585.webp
+bot_nang,Bột năng,,Trùng tên,11883,icon/ingredient_11883.webp
+bot_bap,Bột bắp,,Cần đối chiếu,,
+bot_san_day,Bột sắn dây,,Cần đối chiếu,,
+bot_khoai_tay,Bột khoai tây,,Cần đối chiếu,,
+bot_yen_mach,Bột yến mạch,,Trùng tên,7178,icon/ingredient_7178.webp
+bot_dau_xanh,Bột đậu xanh,,Cần đối chiếu,,
+bot_hanh_nhan,Bột hạnh nhân,,Cần đối chiếu,,
+bot_chien_gion,Bột chiên giòn,,Cần đối chiếu,,
+bot_chien_xu,Bột chiên xù,,Cần đối chiếu,,
+bot_no,Bột nở,,Trùng tên,11781,icon/ingredient_11781.webp
+bot_tra_xanh,Bột trà xanh,,Cần đối chiếu,,
+bot_cacao,Bột cacao,,Cần đối chiếu,,
+bot_que,Bột quế,,Cần đối chiếu,,
+bot_nghe,Bột nghệ,,Trùng tên,587,icon/ingredient_587.webp
+bot_toi,Bột tỏi,,Trùng tên,120,icon/ingredient_120.webp
+bot_hanh,Bột hành,,Trùng tên,11832,icon/ingredient_11832.webp
+bot_ca_ri,Bột cà ri,,Trùng tên,11888,icon/ingredient_11888.webp
+trung,Trứng,,Cần đối chiếu,,
+trung_cut,Trứng cút,,Trùng tên,5932,icon/ingredient_5932.webp
+trung_vit,Trứng vịt,,Trùng tên,840,icon/ingredient_840.webp
+trung_muoi,Trứng muối,,Cần đối chiếu,,
+trung_ngong,Trứng ngỗng,,Cần đối chiếu,,
+long_do,Lòng đỏ,,Cần đối chiếu,,
+long_trang,Lòng trắng,,Cần đối chiếu,,
+sua_tuoi,Sữa tươi,,Cần đối chiếu,,
+sua_dac,Sữa đặc,,Cần đối chiếu,,
+sua_bot,Sữa bột,,Cần đối chiếu,,
+sua_chua,Sữa chua,,Trùng tên,1535,icon/ingredient_1535.webp
+sua_de,Sữa dê,,Cần đối chiếu,,
+sua_chua_hy_lap,Sữa chua Hy Lạp,,Cần đối chiếu,,
+kem_sua,Kem sữa,,Cần đối chiếu,,
+bo_lat,Bơ lạt,,Cần đối chiếu,,
+pho_mai,Phô mai,,Cần đối chiếu,,
+pho_mai_kem,Phô mai kem,,Cần đối chiếu,,
+mozzarella,Mozzarella,,Cần đối chiếu,,
+parmesan,Parmesan,,Cần đối chiếu,,
+cheddar,Cheddar,,Cần đối chiếu,,
+hat_dieu,Hạt điều,,Trùng tên,355,icon/ingredient_355.webp
+hanh_nhan,Hạnh nhân,,Cần đối chiếu,,
+oc_cho,Óc chó,,Cần đối chiếu,,
+mac_ca,Mắc ca,,Cần đối chiếu,,
+hat_sen,Hạt sen,,Cần đối chiếu,,
+hat_chia,Hạt chia,,Cần đối chiếu,,
+hat_lanh,Hạt lanh,,Trùng tên,11127,icon/ingredient_11127.webp
+hat_huong_duong,Hạt hướng dương,,Cần đối chiếu,,
+me_trang,Mè trắng,,Cần đối chiếu,,
+me_den,Mè đen,,Cần đối chiếu,,
+hat_phi,Hạt phỉ,,Cần đối chiếu,,
+hat_de,Hạt dẻ,,Cần đối chiếu,,
+hat_de_cuoi,Hạt dẻ cười,,Cần đối chiếu,,
+hat_dua,Hạt dưa,,Cần đối chiếu,,
+hat_bi,Hạt bí,,Trùng tên,11032,icon/ingredient_11032.webp
+hat_e,Hạt é,,Cần đối chiếu,,
+hat_gai_dau,Hạt gai dầu,,Cần đối chiếu,,
+hat_thong,Hạt thông,,Cần đối chiếu,,
+hat_doi,Hạt dổi,,Cần đối chiếu,,
+hat_bi_xanh,Hạt bí xanh,,Cần đối chiếu,,
+hanh_la,Hành lá,,Trùng tên,16,icon/ingredient_16.webp
+hanh_tim,Hành tím,,Trùng tên,83,icon/ingredient_83.webp
+hanh_tay,Hành tây,,Trùng tên,166,icon/ingredient_166.webp
+sa,Sả,,Trùng tên,31,icon/ingredient_31.webp
+toi,Tỏi,,Trùng tên,29,icon/ingredient_29.webp
+ngo_ri,Ngò rí,,Cần đối chiếu,,
+ngo_gai,Ngò gai,,Trùng tên,2985,icon/ingredient_2985.webp
+hung_que,Húng quế,,Cần đối chiếu,,
+hung_lui,Húng lủi,,Cần đối chiếu,,
+bac_ha,Bạc hà,,Trùng tên,139,icon/ingredient_139.webp
+kinh_gioi,Kinh giới,,Trùng tên,692,icon/ingredient_692.webp
+thi_la,Thì là,,Trùng tên,350,icon/ingredient_350.webp
+rau_ram,Rau răm,,Trùng tên,21,icon/ingredient_21.webp
+tia_to,Tía tô,,Trùng tên,887,icon/ingredient_887.webp
+la_lot,Lá lốt,,Trùng tên,150,icon/ingredient_150.webp
+la_chanh,Lá chanh,,Cần đối chiếu,,
+la_dua,Lá dứa,,Cần đối chiếu,,
+ngai_cuu,Ngải cứu,,Trùng tên,1604,icon/ingredient_1604.webp
+huong_thao,Hương thảo,,Cần đối chiếu,,
+xa_huong,Xạ hương,,Cần đối chiếu,,
+muoi,Muối,,Cần đối chiếu,,
+duong,Đường,,Trùng tên,2387,icon/ingredient_2387.webp
+tieu,Tiêu,,Cần đối chiếu,,
+ot,Ớt,,Trùng tên,24,icon/ingredient_24.webp
+me,Me,,Trùng tên,1050,icon/ingredient_1050.webp
+nuoc_mam,Nước mắm,,Trùng tên,465,icon/ingredient_465.webp
+nuoc_tuong,Nước tương,,Trùng tên,11828,icon/ingredient_11828.webp
+dau_hao,Dầu hào,,Trùng tên,8161,icon/ingredient_8161.webp
+mat_ong,Mật ong,,Trùng tên,11900,icon/ingredient_11900.webp
+duong_phen,Đường phèn,,Cần đối chiếu,,
+duong_thot_not,Đường thốt nốt,,Cần đối chiếu,,
+hoa_hoi,Hoa hồi,,Cần đối chiếu,,
+que,Quế,,Trùng tên,11829,icon/ingredient_11829.webp
+dinh_huong,Đinh hương,,Cần đối chiếu,,
+thao_qua,Thảo quả,,Cần đối chiếu,,
+giam,Giấm,,Cần đối chiếu,,
+tuong_ot,Tương ớt,,Trùng tên,6801,icon/ingredient_6801.webp
+tuong_ca,Tương cà,,Cần đối chiếu,,
+sa_te,Sa tế,,Cần đối chiếu,,
+mam_tom,Mắm tôm,,Trùng tên,12002,icon/ingredient_12002.webp
+tom_kho,Tôm khô,,Trùng tên,11907,icon/ingredient_11907.webp
+muc_kho,Mực khô,,Cần đối chiếu,,
+ca_kho,Cá khô,,Cần đối chiếu,,
+cha_bong,Chà bông,,Cần đối chiếu,,
+lap_xuong,Lạp xưởng,,Cần đối chiếu,,
+cha_lua,Chả lụa,,Cần đối chiếu,,
+cha_ca,Chả cá,,Cần đối chiếu,,
+cha_bo,Chả bò,,Cần đối chiếu,,
+xuc_xich,Xúc xích,,Trùng tên,11609,icon/ingredient_11609.webp
+ca_hop,Cá hộp,,Cần đối chiếu,,
+thit_nguoi,Thịt nguội,,Trùng tên,4417,icon/ingredient_4417.webp
+dua_cai,Dưa cải,,Cần đối chiếu,,
+kim_chi,Kim chi,,Trùng tên,312,icon/ingredient_312.webp
+cu_kieu,Củ kiệu,,Cần đối chiếu,,
+mang_kho,Măng khô,,Cần đối chiếu,,
+mang_tuoi,Măng tươi,,Cần đối chiếu,,
+nho_kho,Nho khô,,Cần đối chiếu,,
+tao_do,Táo đỏ,,Cần đối chiếu,,
+ky_tu,Kỷ tử,,Cần đối chiếu,,
+long_nhan,Long nhãn,,Cần đối chiếu,,
+dau_an,Dầu ăn,,Trùng tên,11827,icon/ingredient_11827.webp
+dau_me,Dầu mè,,Cần đối chiếu,,
+dau_o_liu,Dầu ô liu,,Trùng tên,395,icon/ingredient_395.webp
+dau_dua,Dầu dừa,,Cần đối chiếu,,
+dau_huong_duong,Dầu hướng dương,,Cần đối chiếu,,
+dau_dau_phong,Dầu đậu phộng,,Cần đối chiếu,,
+dau_gac,Dầu gấc,,Cần đối chiếu,,
+mo_heo,Mỡ heo,,Cần đối chiếu,,
+nuoc_dua,Nước dừa,,Trùng tên,285,icon/ingredient_285.webp
+nuoc_cot_dua,Nước cốt dừa,,Cần đối chiếu,,
+sua_dau_nanh,Sữa đậu nành,,Trùng tên,1656,icon/ingredient_1656.webp
+sua_hat,Sữa hạt,,Cần đối chiếu,,
+sua_yen_mach,Sữa yến mạch,,Cần đối chiếu,,
+ca_phe,Cà phê,,Cần đối chiếu,,
+tra_xanh,Trà xanh,,Trùng tên,5191,icon/ingredient_5191.webp
+tra_den,Trà đen,,Cần đối chiếu,,
+tra_hoa_cuc,Trà hoa cúc,,Cần đối chiếu,,
+nuoc_ep_cam,Nước ép cam,,Cần đối chiếu,,
+nuoc_ep_tao,Nước ép táo,,Cần đối chiếu,,
+nuoc_mia,Nước mía,,Cần đối chiếu,,

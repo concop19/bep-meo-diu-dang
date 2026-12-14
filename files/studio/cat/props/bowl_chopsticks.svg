@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 110 125 150">
+  <g stroke="#513221" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wooden chopsticks -->
+    <path d="M 52 178 L 116 146" stroke="#b97b45" stroke-width="4.2"/>
+    <path d="M 52 178 L 116 146" stroke="#513221" stroke-width="1.6"/>
+    <path d="M 54 184 L 120 158" stroke="#c88d56" stroke-width="4.2"/>
+    <path d="M 54 184 L 120 158" stroke="#513221" stroke-width="1.6"/>
+    <!-- Steaming mound of rice -->
+    <path d="M 54 196 C 58 176, 108 176, 112 196 Z" fill="#fffdf6"/>
+    <!-- Ceramic rice bowl -->
+    <path d="M 50 196 H 116 C 114 218, 100 228, 83 228 C 66 228, 52 218, 50 196 Z" fill="#f7e6c9"/>
+    <path d="M 60 206 Q 83 213 106 206" fill="none" stroke="#d97b4c" stroke-width="2.4"/>
+    <rect x="69" y="227" width="28" height="6" rx="2.5" fill="#e5c89e"/>
+  </g>
+</svg>

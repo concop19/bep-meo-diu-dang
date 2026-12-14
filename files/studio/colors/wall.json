@@ -1,0 +1,102 @@
+[
+  {
+    "id": "wall-1",
+    "name": "Kem sữa",
+    "color": "#FAF1E0"
+  },
+  {
+    "id": "wall-2",
+    "name": "Vani",
+    "color": "#F8EDCB"
+  },
+  {
+    "id": "wall-3",
+    "name": "Đào phấn",
+    "color": "#F8DFCF"
+  },
+  {
+    "id": "wall-4",
+    "name": "Hồng vỏ sò",
+    "color": "#F2DADC"
+  },
+  {
+    "id": "wall-5",
+    "name": "Mơ nhạt",
+    "color": "#F7E0BF"
+  },
+  {
+    "id": "wall-6",
+    "name": "Vàng rơm",
+    "color": "#F3E7BC"
+  },
+  {
+    "id": "wall-7",
+    "name": "Trắng ngà",
+    "color": "#F8F4E8"
+  },
+  {
+    "id": "wall-8",
+    "name": "Yến mạch",
+    "color": "#EEE6D7"
+  },
+  {
+    "id": "wall-9",
+    "name": "Xám ngọc",
+    "color": "#E5E9DE"
+  },
+  {
+    "id": "wall-10",
+    "name": "Mây bạc",
+    "color": "#E6E8E6"
+  },
+  {
+    "id": "wall-11",
+    "name": "Sương biển",
+    "color": "#DCECE9"
+  },
+  {
+    "id": "wall-12",
+    "name": "Lam sứ",
+    "color": "#DDEBF2"
+  },
+  {
+    "id": "wall-13",
+    "name": "Da trời",
+    "color": "#E3EDF8"
+  },
+  {
+    "id": "wall-14",
+    "name": "Trà xanh",
+    "color": "#E5ECD8"
+  },
+  {
+    "id": "wall-15",
+    "name": "Hạt dẻ cười",
+    "color": "#EAF0D4"
+  },
+  {
+    "id": "wall-16",
+    "name": "Lá non",
+    "color": "#E0EBD9"
+  },
+  {
+    "id": "wall-17",
+    "name": "Oải hương",
+    "color": "#EBE4F1"
+  },
+  {
+    "id": "wall-18",
+    "name": "Phấn hồng",
+    "color": "#F4E5E9"
+  },
+  {
+    "id": "wall-19",
+    "name": "Cà phê sữa",
+    "color": "#EBDDCD"
+  },
+  {
+    "id": "wall-20",
+    "name": "Trắng phấn",
+    "color": "#F6F3EC"
+  }
+]

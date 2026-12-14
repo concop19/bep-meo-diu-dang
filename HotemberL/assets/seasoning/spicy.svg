@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 104">
+<g stroke="#513221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Red spice cap -->
+  <path d="M25 23 C25 11 55 11 55 23 Z" fill="#d95836"/>
+  <rect x="22" y="22" width="36" height="9" rx="4" fill="#b84224"/>
+  <!-- Glass body -->
+  <path d="M24 31 L18 47 C15 56 15 82 20 91 C24 97 56 97 60 91 C65 82 65 56 62 47 L56 31 Z" fill="#ffe9df"/>
+  <!-- Chili flakes fill -->
+  <path d="M18 57 Q40 52 62 57 C64 72 63 85 58 90 C53 95 27 95 22 90 C17 85 16 72 18 57 Z" fill="#e5633e" stroke="none"/>
+  <g fill="#ffcf70" stroke="none">
+    <circle cx="28" cy="82" r="2"/><circle cx="52" cy="84" r="1.8"/><circle cx="38" cy="87" r="2"/>
+  </g>
+  <!-- Shine -->
+  <path d="M23 47 C20 58 20 74 23 84" fill="none" stroke="#ffffff" stroke-width="3.5" opacity=".7"/>
+  <!-- Label with chili pepper -->
+  <rect x="24" y="55" width="32" height="24" rx="7" fill="#fff4e4" stroke="#513221" stroke-width="2.2"/>
+  <path d="M34 72 C36 65 42 61 48 63 C46 70 40 74 34 72 Z" fill="#d94528" stroke="#513221" stroke-width="1.8"/>
+  <path d="M47 63 Q49 60 51 61" fill="none" stroke="#4d823b" stroke-width="2"/>
+</g>
+</svg>

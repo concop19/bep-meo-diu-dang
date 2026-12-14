@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 175 120 100">
+  <g data-fit="1">
+  <path d="M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z" fill="#B79B8A"/>
+  <path d="M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z" fill="#8f796c" opacity="0.5"/>
+  <path d="M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z" fill="url(#panelSheen)"/>
+  <path d="M119 192Q112 212 114 234" fill="none" stroke="#d0beb3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  </g>
+  <g id="turnFrontDetails">
+  <path d="M137 183 160 211 184 183 178 182 160 199 143 182Z" fill="#FFF1D9"/>
+  <path d="M160 211v49" fill="none" stroke="#917A6D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="165" cy="230" r="3" fill="#FFF4DF"/>
+  </g>
+</svg>

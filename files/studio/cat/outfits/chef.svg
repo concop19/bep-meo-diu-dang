@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 175 120 100">
+  <g data-fit="1" data-sleeve="#F5EADA">
+  <path d="M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z" fill="#F5EADA"/>
+  <path d="M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z" fill="#bfb7aa" opacity="0.5"/>
+  <path d="M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z" fill="url(#panelSheen)"/>
+  <path d="M119 192Q112 212 114 234" fill="none" stroke="#f9f1e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+  </g>
+  <g id="turnFrontDetails">
+  <path d="M141 186l9 17h28v53" fill="none" stroke="#C2B9AC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="146" cy="211" r="2.7" fill="#84634F"/>
+  <circle cx="170" cy="211" r="2.7" fill="#84634F"/>
+  <circle cx="146" cy="225" r="2.7" fill="#84634F"/>
+  <circle cx="170" cy="225" r="2.7" fill="#84634F"/>
+  <circle cx="146" cy="239" r="2.7" fill="#84634F"/>
+  <circle cx="170" cy="239" r="2.7" fill="#84634F"/>
+  </g>
+</svg>

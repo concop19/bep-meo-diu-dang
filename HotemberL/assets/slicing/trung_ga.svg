@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<g stroke="#6b4b32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path data-mass="" fill="#fff7e6" d="M58 72 C58 34 106 18 164 18 C224 18 264 40 264 72 C264 104 224 126 164 126 C106 126 58 110 58 72 Z"/>
+  <path fill="#f2dfc1" stroke="none" d="M72 96 C112 120 210 124 252 94 C222 118 124 124 72 96 Z"/>
+  <!-- Golden yolk center peek -->
+  <circle cx="152" cy="72" r="34" fill="#f7b731" stroke="#c97d18" stroke-width="2.4"/>
+  <circle cx="142" cy="62" r="10" fill="#ffe484" stroke="none" opacity=".8"/>
+</g></svg>

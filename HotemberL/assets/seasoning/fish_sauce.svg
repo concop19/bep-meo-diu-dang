@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 104">
+<g stroke="#513221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Cork stopper & neck -->
+  <rect x="31" y="7" width="18" height="10" rx="3" fill="#c78b4e"/>
+  <rect x="29" y="16" width="22" height="6" rx="2.5" fill="#9c5a2a"/>
+  <path d="M31 22 L29 35 L18 48 C15 53 15 84 19 92 C23 97 57 97 61 92 C65 84 65 53 62 48 L51 35 L49 22 Z" fill="#c96523"/>
+  <!-- Deep amber liquid fill -->
+  <path d="M18 52 Q40 48 62 52 C64 68 63 86 59 91 C54 95 26 95 21 91 C17 86 16 68 18 52 Z" fill="#8f3b11" stroke="none"/>
+  <!-- Amber glass highlight -->
+  <path d="M23 51 C20 62 20 77 23 86" fill="none" stroke="#ffbd73" stroke-width="3.5" opacity=".7"/>
+  <!-- Vintage cream label with fish emblem -->
+  <rect x="21" y="55" width="38" height="27" rx="7" fill="#fff4d8" stroke="#513221" stroke-width="2.2"/>
+  <path d="M28 68 C33 61 44 61 50 68 C44 75 33 75 28 68 Z" fill="#7ba9c4" stroke="#513221" stroke-width="1.8"/>
+  <path d="M50 68 L55 63 V73 Z" fill="#7ba9c4" stroke="#513221" stroke-width="1.8"/>
+  <circle cx="33" cy="67" r="1.4" fill="#513221" stroke="none"/>
+</g>
+</svg>

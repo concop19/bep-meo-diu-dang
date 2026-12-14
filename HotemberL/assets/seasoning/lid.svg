@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 66">
+<g stroke="#513221" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="70" cy="48" rx="60" ry="13" fill="#b44a24"/>
+  <path d="M12 46 C22 22 46 16 70 16 C94 16 118 22 128 46 C108 55 32 55 12 46 Z" fill="#df7141"/>
+  <path d="M30 34 C46 25 76 23 102 31" fill="none" stroke="#ffb380" stroke-width="4" opacity=".6"/>
+  <ellipse cx="70" cy="41" rx="44" ry="8" fill="none" stroke="#a64320" stroke-width="2"/>
+  <!-- Cast iron knob -->
+  <rect x="64" y="11" width="12" height="9" rx="3" fill="#4f372a"/>
+  <ellipse cx="70" cy="10" rx="13" ry="5" fill="#6b5040"/>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 64">
+<g stroke="#513221" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Steel blade -->
+  <path d="M10 38 C28 16 70 11 114 14 V38 C80 42 38 43 10 38 Z" fill="#dde8ee"/>
+  <path d="M18 35 C42 20 76 16 110 18 V24 C76 23 42 27 18 35 Z" fill="#ffffff" stroke="none" opacity=".75"/>
+  <path d="M14 37 C46 41 82 40 112 36" fill="none" stroke="#99b1bf" stroke-width="2"/>
+  <!-- Bolster -->
+  <rect x="112" y="13" width="10" height="25" rx="3" fill="#b7c8d1"/>
+  <!-- Wooden handle with brass rivets -->
+  <path d="M122 15 L164 18 C170 19 172 24 170 30 C168 35 162 38 156 37 L122 35 Z" fill="#a86a3d"/>
+  <path d="M124 19 L162 21" stroke="#cf9361" stroke-width="2.4" opacity=".6"/>
+  <circle cx="136" cy="26" r="2.6" fill="#f3cd7a" stroke="#513221" stroke-width="1.6"/>
+  <circle cx="154" cy="27" r="2.6" fill="#f3cd7a" stroke="#513221" stroke-width="1.6"/>
+</g>
+</svg>

@@ -1,0 +1,347 @@
+let focusedDiner=null,arriving=null,hallTimer=null,peekRaf=null,peekTime=0,peekLastTs=0,peekFaceKey=''
+const peekPose={rootX:0,rootY:125,rootRot:0,bodySx:1,bodySy:1,headRot:0,headY:0,earDroop:0,armLRot:0,armRRot:0,tailRot:0}
+const hallTables=()=>demo?demo.tables:(db.counter.tables||[1,1,0,0,0,0])
+const hallOrders=()=>demo?demo.seated:queue().filter(o=>o?.place)
+const tableSize=t=>[0,1,2,4][t]
+const hallTotalSeats=()=>hallTables().reduce((n,t)=>n+tableSize(t),0)
+const specialTable=i=>i===1||i===5
+const stopHallPeek=()=>{if(peekRaf){cancelAnimationFrame(peekRaf);peekRaf=null}}
+const stopHallTimer=()=>{if(hallTimer){clearTimeout(hallTimer);hallTimer=null};stopHallPeek()}
+function computeHallPeekPose(t){
+ const p=(t%7.2)/7.2,b=Math.sin(t*2.2)
+ const target={rootX:0,rootY:84,rootRot:0,bodySx:1-b*.014,bodySy:1+b*.022,headRot:0,headY:-b*1.8,earDroop:0,armLRot:0,armRRot:0,tailRot:Math.sin(t*2.6)*9}
+ let expr='happy'
+ if(p<0.14){
+  target.rootY=84
+  target.earDroop=Math.sin(t*7)*6
+ }else if(p<0.36){
+  target.rootY=24+Math.sin(t*3)*2.5
+  target.rootX=-5
+  target.headRot=-8+Math.sin(t*2)*2
+  target.earDroop=-4
+  target.armLRot=58;target.armRRot=-58
+ }else if(p<0.56){
+  target.rootY=20+Math.sin(t*3)*2.5
+  target.rootX=5
+  target.headRot=8+Math.sin(t*2)*2
+  target.earDroop=p>0.46?-6:0
+  target.armLRot=62;target.armRRot=-62
+  if(p>0.47&&p<0.54)expr='wink'
+ }else if(p<0.76){
+  const hop=Math.abs(Math.sin(t*5))
+  target.rootY=-14-hop*5
+  target.rootRot=Math.sin(t*5)*2.5
+  target.headRot=-5+Math.sin(t*5)*3.5
+  target.armRRot=-126+Math.sin(t*14)*20
+  target.armLRot=22+hop*8
+  target.tailRot=Math.sin(t*10)*16
+  expr='joy'
+ }else{
+  target.rootY=84
+  target.earDroop=Math.sin(t*6)*4
+ }
+ return {target,expr}
+}
+function applyHallPeekFrame(host,t,instant=false){
+ const prefix=host.dataset.rig
+ if(!prefix)return
+ const {target,expr}=computeHallPeekPose(t)
+ const s=instant?1:0.18
+ for(const k in target)peekPose[k]+=(target[k]-peekPose[k])*s
+ const byId=id=>document.getElementById(prefix+id)
+ const setT=(id,v)=>{const el=byId(id);if(el)el.setAttribute('transform',v)}
+ setT('rig-root',`translate(${peekPose.rootX.toFixed(2)}, ${peekPose.rootY.toFixed(2)}) rotate(${peekPose.rootRot.toFixed(2)}, 160, 224)`)
+ setT('rig-body',`translate(160, 224) scale(${peekPose.bodySx.toFixed(3)}, ${peekPose.bodySy.toFixed(3)}) translate(-160, -224)`)
+ setT('rig-head',`translate(0, ${peekPose.headY.toFixed(2)}) rotate(${peekPose.headRot.toFixed(2)}, 160, 178)`)
+ setT('rig-ear-l',`rotate(${(-peekPose.earDroop).toFixed(2)}, 118, 80)`)
+ setT('rig-ear-r',`rotate(${(peekPose.earDroop).toFixed(2)}, 202, 80)`)
+ setT('rig-arm-l',`rotate(${peekPose.armLRot.toFixed(2)}, 120, 194)`)
+ setT('rig-arm-r',`rotate(${peekPose.armRRot.toFixed(2)}, 200, 194)`)
+ setT('rig-tail',`rotate(${peekPose.tailRot.toFixed(2)}, 194, 236)`)
+ const blink=expr==='happy'&&(t%3.6)>3.46
+ const fKey=prefix+expr+'_'+blink
+ if(fKey!==peekFaceKey){
+  peekFaceKey=fKey
+  const z2=byId('layer-z2')
+  if(z2)z2.innerHTML=mascot.face(expr,blink,prefix)
+ }
+}
+function startHallPeek(){
+ stopHallPeek()
+ const host=document.querySelector('#view .hallPeekRig')
+ if(!host)return
+ peekFaceKey=''
+ if(!db.settings.motion){applyHallPeekFrame(host,1.8,true);return}
+ peekLastTs=0
+ const loop=ts=>{
+  if(route!=='hall'||!host.isConnected){stopHallPeek();return}
+  if(!peekLastTs)peekLastTs=ts
+  const dt=Math.min(0.05,(ts-peekLastTs)/1000)
+  peekLastTs=ts;peekTime+=dt
+  applyHallPeekFrame(host,peekTime,false)
+  peekRaf=requestAnimationFrame(loop)
+ }
+ applyHallPeekFrame(host,peekTime,true)
+ peekRaf=requestAnimationFrame(loop)
+}
+function calcShiftMax(){
+ const bReview=db.history.length>=3&&hallRating()>=4.5?2:0
+ return 4+hallTotalSeats()*2+bReview
+}
+function playBellSfx(){
+ if(!db.settings.sound||!window.AudioContext)return
+ try{
+  const ctx=new AudioContext(),now=ctx.currentTime
+  ;[880,1318].forEach((freq,k)=>{
+   const osc=ctx.createOscillator(),g=ctx.createGain()
+   osc.type='triangle';osc.frequency.setValueAtTime(freq,now+k*.08)
+   g.gain.setValueAtTime(.08,now+k*.08);g.gain.exponentialRampToValueAtTime(.001,now+k*.08+.32)
+   osc.connect(g).connect(ctx.destination);osc.start(now+k*.08);osc.stop(now+k*.08+.34)
+   if(k===1)osc.onended=()=>ctx.close()
+  })
+ }catch{}
+}
+function spawnHallGuest(preferVIP=false){
+ if(demo)return false
+ const sh=ensureShift()
+ if(sh.active&&sh.served+hallOrders().length>=sh.maxGuests)return false
+ // 1. Seat an already-queued guest if possible
+ const waiting=queue().find(o=>o&&!o.place&&freePlace(o))
+ if(waiting){
+  waiting.place=freePlace(waiting)
+  arriving=waiting;focusedDiner=waiting
+  seatIndex=queue().indexOf(waiting)
+  return true
+ }
+ // 2. Pick an eligible unlocked customer not currently in queue
+ const pool=guests.filter(g=>db.unlockedCustomers.includes(g.id)&&!queue().some(o=>o?.guest===g.id)&&freePlace({guest:g.id}))
+ if(!pool.length)return false
+ const vips=pool.filter(g=>g.vip),regs=pool.filter(g=>!g.vip)
+ const pick=(preferVIP||db.counter.lure)&&vips.length?pickOne(vips):(vips.length&&Math.random()<.28?pickOne(vips):pickOne(regs.length?regs:vips))
+ let slot=queue().findIndex((o,i)=>!o&&(i===1)===pick.vip)
+ if(slot<0)slot=queue().length
+ assignOrder(slot,pick)
+ const o=queue()[slot]
+ o.place=freePlace(o)
+ arriving=o;focusedDiner=o;seatIndex=slot
+ return true
+}
+function toggleRealShift(){
+ if(demo)return
+ const sh=ensureShift()
+ if(!sh.open){
+  if(!sh.active){
+   db.shift={...makeShift((sh.number||0)+1),open:true,active:true,maxGuests:calcShiftMax()}
+  }else{
+   sh.open=true
+  }
+  if(!hallOrders().length)spawnHallGuest()
+  save();render(true)
+  toast(`Đã mở cửa Ca #${db.shift.number} · Tối đa ${db.shift.maxGuests} khách!`)
+  return
+ }
+ sh.open=false;stopHallTimer();save()
+ if(!hallOrders().length){endRealShift();return}
+ render(true)
+ toast(`Đã đóng cửa ngừng đón mới · Còn ${hallOrders().length} khách đang ngồi.`)
+}
+function ringBell(){
+ if(demo)return
+ playBellSfx()
+ const sh=ensureShift()
+ if(!sh.active){
+  db.shift={...makeShift((sh.number||0)+1),open:true,active:true,maxGuests:calcShiftMax()}
+ }else if(!sh.open){
+  sh.open=true
+ }
+ if(sh.served+hallOrders().length>=sh.maxGuests){
+  toast('Đã đủ khách cho Ca này! Phục vụ nốt để Tổng kết Ca nhé.')
+  return
+ }
+ if(spawnHallGuest(true)){
+  save();render(true);toast('🔔 Khách mới vừa bước vào sảnh!')
+ }else{
+  toast('Sảnh đã kín chỗ phù hợp! Phục vụ khách hoặc mở thêm bàn.')
+ }
+}
+function scheduleHallArrival(){
+ stopHallTimer()
+ if(route!=='hall')return
+ startHallPeek()
+ if(demo)return
+ const sh=ensureShift()
+ if(!sh.active)return
+ if(sh.rush&&!sh.rushAnnounced){
+  sh.rushAnnounced=true;save()
+  toast('✨ Giờ ăn đông khách! Toàn bộ đơn +20% Tip Cá!')
+  if(sh.open){
+   hallTimer=setTimeout(()=>{
+    if(route==='hall'&&!demo&&ensureShift().open&&spawnHallGuest()){save();render(true)}
+   },180)
+   return
+  }
+ }
+ if(!sh.open)return
+ const seated=hallOrders().length
+ if(sh.served+seated>=sh.maxGuests)return
+ const empty=hallTotalSeats()-seated
+ if(empty<=0)return
+ const baseDelay=empty>=4?2500:empty>=2?4500:9500
+ const r=hallRating()
+ const rateMul=db.history.length>=3&&r>=4.5?.75:(r>0&&r<3.5?1.3:1)
+ const rushMul=sh.rush?.7:1
+ hallTimer=setTimeout(()=>{
+  if(route!=='hall'||demo||!ensureShift().open)return
+  if(spawnHallGuest()){save();render(true)}
+ },Math.round(baseDelay*rateMul*rushMul))
+}
+function endRealShift(){
+ stopHallTimer()
+ const sh=ensureShift()
+ const snap={number:sh.number||1,served:sh.served,maxGuests:sh.maxGuests,perfect:sh.perfect,fish:sh.fish,bell:sh.bell,xp:sh.xp,reviews:sh.reviews.slice(0,3)}
+ db.shift=makeShift(snap.number)
+ save();render(true)
+ const r=hallRating()||5.0
+ const revHtml=snap.reviews.length?snap.reviews.map(rv=>`<div class="revItem"><b>${rv.guest}</b> <span class="revStars">${rv.grade===2?'★★★★★':rv.grade===1?'★★★★☆':'★★☆☆☆'}</span><small>${rv.dish}</small></div>`).join(''):'<small>Chưa có đánh giá trong ca này.</small>'
+ show(`Tổng kết Ca #${snap.number}`,`
+  <div class="shiftGrid">
+   <div><small>Phục vụ</small><b>${snap.served} / ${snap.maxGuests}</b></div>
+   <div><small>Hoàn hảo</small><b>${snap.perfect} món</b></div>
+   <div><small>Doanh thu</small><b>${ico('fish',15)} +${snap.fish}</b></div>
+   <div><small>Thưởng thêm</small><b>${ico('bell',15)} +${snap.bell} · +${snap.xp} EXP</b></div>
+  </div>
+  <section class="card reviewCard">
+   <div class="row"><b>${ico('star',16)} MèoReview · ${r.toFixed(1)} ★</b><small>${r>=4.5?'Quán Hot (+25% tốc độ)':''}</small></div>
+   ${r>=4.5&&db.history.length>=3?`<div class="hotStamp">${uiSvg('stamp_hot')}</div>`:''}
+   <div class="revList">${revHtml}</div>
+  </section>
+  ${btn('Mở Ca mới ngay','closeSheet();toggleRealShift()','cta')}
+  ${btn('Về Gian Bếp',"closeSheet();go('home')",'line')}
+ `)
+}
+function freePlace(o){
+ const levels=hallTables()
+ for(let i=0;i<6;i++){
+   if(specialTable(i)!==guest(o.guest).vip)continue
+   for(let j=0;j<tableSize(levels[i]);j++){
+     if(!hallOrders().some(a=>a.place[0]===i&&a.place[1]===j))return [i,j]
+   }
+ }
+}
+function admit(o){
+ if(!o)return
+ if(!o.place){
+   const place=freePlace(o)
+   if(!place){go('hall');toast('Hết chỗ phù hợp. Hãy phục vụ khách hoặc mở thêm bàn.');return}
+   o.place=place
+   arriving=o
+   if(demo){
+     demo.seated.push(o)
+     const slot=demo.index,replacement=demo.line.splice(demo.capacity,1)
+     demo.line.splice(slot,1,...replacement)
+     demo.index=0
+     demo.lastRight=!replacement.length&&slot===0&&!!demo.line.length
+   }
+ }
+ focusedDiner=o
+ if(!demo)seatIndex=queue().indexOf(o)
+ go('hall')
+}
+function hallNext(){
+ if(demo)return go('home')
+ let n=queue().findIndex(o=>o&&!o.place&&freePlace(o))
+ if(n<0){
+   const g=guests.find(a=>db.unlockedCustomers.includes(a.id)&&!queue().some(o=>o?.guest===a.id)&&freePlace({guest:a.id}))
+   if(g){
+     n=queue().findIndex((o,i)=>!o&&(i===1)===g.vip)
+     if(n<0)n=queue().length
+     assignOrder(n,g)
+   }
+ }
+ if(n>=0){seatIndex=n;go('orders')}
+ else go('home')
+}
+function pickSeat(i){
+ focusedDiner=hallOrders()[i]
+ if(!demo)seatIndex=queue().indexOf(focusedDiner)
+ render(true)
+}
+function trialResponse(value){
+ if(!demo||!demo.seated.includes(focusedDiner))return
+ focusedDiner.reaction=value
+ render(true)
+}
+function clearTrial(){
+ if(!demo||!demo.seated.includes(focusedDiner))return
+ demo[focusedDiner.reaction?'happy':'sad']++
+ demo.seated.splice(demo.seated.indexOf(focusedDiner),1)
+ focusedDiner=null
+ if(!demo.seated.length)go('home')
+ else render(true)
+}
+function hallRating(){
+ const recent=db.history.slice(0,20)
+ return recent.length?recent.reduce((n,h)=>n+[1,4,5][h.grade],0)/recent.length:0
+}
+function tableOffer(i){
+ const tier=hallTables()[i]
+ if(demo){
+   demo.tables[i]=Math.min(3,tier+1)
+   return render(true)
+ }
+ const min=[1,1,1,6,1,16][i]
+ const locked=!tier&&(level()<min?'Cần đầu bếp Lv '+min:i===4&&!(hallRating()>=4.3)?'Cần 4,3 ★ · Điểm tạm tính '+hallRating().toFixed(1)+' ★':'')
+ const prices=tier===3?[]:tier===2?[1200,12]:tier===1?[500]:[[0],[0],[400],[800],[1500,15],[0,25]][i]
+ show('Bàn '+(i+1)+(specialTable(i)?' · VIP':''),panel(['Mở bàn vuông · 1 chỗ','Nâng lên bàn đôi · 2 chỗ','Nâng lên bàn tròn · 4 chỗ','Bàn gia đình · 4 chỗ'][tier])+
+ (locked||prices.map((n,k)=>n?btn((tier?'Nâng cấp':'Mở bàn')+' · '+n+(k?' Chuông':' Cá'),`buyTable(${i},${tier},${n},'${k?'bell':'fish'}')`,'cta'):'').join('')))
+}
+function buyTable(i,tier,n,coin){
+ if(demo||hallTables()[i]!==tier||!pay(n,coin))return
+ db.counter.tables=hallTables()
+ db.counter.tables[i]++
+ render(true)
+}
+function hallTable(t,i,list){
+ const vip=specialTable(i)
+ const x=i%2?74:26,y=36+Math.floor(i/2)*23
+ const style=`left:${x}%;top:${y}%`
+ if(!t)return `<button class="futureTable" style="${style}" onclick="tableOffer(${i})">${uiSvg('blueprint_table','bpTable')}<b>＋ Bàn ${i+1}</b><span>${demo?'Mở thử':['','','400 Cá','Lv 6','4,3 ★','VIP · Lv 16'][i]}</span></button>`
+ const seats=[[],[[0,-32]],[[-21,-32],[21,-32]],[[0,-35],[-35,-10],[35,-10],[0,17]]][t]
+ const diners=seats.map(([dx,dy],j)=>{
+   const idx=list.findIndex(a=>a.place[0]===i&&a.place[1]===j)
+   const o=list[idx],front=j===3
+   const position=`left:${50+dx}%;top:${50+dy}%;--walkX:${50-x-dx*.42}cqw;--walkY:${(94-y)*1.33-dy*.266}cqw`
+   if(!o)return `<i class="hallChair" style="${position}"></i>`
+   const g=guest(o.guest),dish=getDish(o.recipe)
+   return `<button aria-label="${g.name} · ${dish.name}" onclick="pickSeat(${idx})" class="hallGuest seat${j} ${front?'near':''} ${o===focusedDiner?'picked':''} ${o===arriving?'entering':''}" style="${position}">
+    ${icon(o.guest,72,front)}<span>${o.reaction==null?dishImg(o.recipe,28,'miniDish'):o.reaction?'♥':'…'}</span></button>`
+ })
+ return `<div class="hallTable tier${t} ${vip?'goldRug':''}" style="${style}">
+ ${diners.join('')}
+ <div class="hallLegs"></div><button class="tableTop" onclick="tableOffer(${i})" aria-label="Bàn ${i+1}"><b>${vip?ico('crown_vip',15)+' ':''}${i+1}</b></button></div>`
+}
+function hall(){
+ const list=hallOrders(),tables=hallTables()
+ if(!list.includes(focusedDiner))focusedDiner=list.find(o=>!demo&&o===current())||list[0]
+ const o=focusedDiner
+ if(o&&!demo)seatIndex=queue().indexOf(o)
+ const room=tables.map((t,i)=>hallTable(t,i,list)).join('')
+ arriving=null
+ const action=!o?'':!demo?link(o.prep?'Nấu tiếp':'Cắt & Nấu','cook','on'):o.reaction===null?
+ btn('Hài lòng','trialResponse(true)','on')+btn('Chưa hài lòng','trialResponse(false)'):btn('Dọn bàn','clearTrial()','on')
+ const sh=ensureShift(),totalCap=hallTotalSeats()
+ const shiftBar=demo?'':`<div class="hallShiftBar">
+  ${btn(sh.open?`Đang mở · ${sh.served}/${sh.maxGuests}`:sh.active?'Mở lại Ca':'Mở cửa Ca','toggleRealShift()',sh.open?'shiftOpen':'shiftClosed')}
+  ${btn(`${ico('bell',15)} Mời khách`,'ringBell()','bellBtn')}
+  ${sh.active&&(!sh.open||sh.served>=sh.maxGuests)?btn('Tổng kết Ca','endRealShift()','chip'):''}
+ </div>${sh.active&&sh.rush?`<div class="rushBanner">✨ Giờ ăn đông khách! Toàn bộ đơn nhận <b>+20% Tip Cá</b></div>`:''}`
+ const peekCatHtml=mascot('chef',104,{outfit:db.look.outfit,headwear:db.look.headwear,prop:null,expr:'happy',noShadow:true,cls:'hallPeekRig'})
+ const hallSky=weatherSkies[currentWeather().id]||weatherSkies.sunny
+ const passBg=uiSvg('hall_pass_window','passArt').replaceAll('__HALL_SKY__',hallSky)
+ return head('Sảnh quán',btn('Về bếp',"go('home')",'chip'))+shiftBar+
+ `<div class="hallScene"><div class="passWindow">${passBg}<div class="passCatClip">${peekCatHtml}</div>${uiSvg('hall_pass_counter','passFg')}${demo?'<b class="passTip">THỬ</b>':btn('+'+tips()*6+' Cá','collect()','passTip')}</div>
+ <div class="hallStats"><b>${demo?'Ca thử':ico('fish',15)+' '+db.currencies.fish+'　'+ico('bell',15)+' '+db.currencies.bell}</b><b>${list.length} / ${totalCap} chỗ</b></div>
+ <div class="hallDoor"></div>${room}</div>
+ <section class="hallInfo">${o?`<div class="hallDish">${dishImg(o.recipe,44)}<div><small>Bàn ${o.place[0]+1} · ${guest(o.guest).name}</small><b>${getDish(o.recipe).name}</b></div></div>`:'<b>Chưa có khách ngồi bàn</b>'}
+ <div class="hallButtons">${action}${btn(demo?'Quầy · '+demo.line.length+' khách':guests.some(g=>db.unlockedCustomers.includes(g.id)&&!list.some(a=>a.guest===g.id)&&freePlace({guest:g.id}))?'Đón khách':'Về quầy','hallNext()')}</div></section>${demo?'':meoReviewPanel()}`
+}

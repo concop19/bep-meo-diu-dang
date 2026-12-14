@@ -1,0 +1,5208 @@
+[
+ {
+  "id": 1,
+  "code": "MC001",
+  "category": "Nền",
+  "zone": "Sân",
+  "label": "Sân đất nện",
+  "stage": "P0",
+  "footprint": "1×5",
+  "features": "viền cỏ, dấu chân, đất khô",
+  "role": "Dừng và đổi hướng",
+  "module": "A",
+  "collision": "stand",
+  "variants": [
+   {
+    "key": "MC001_0",
+    "label": "sáng",
+    "triangles": 1412,
+    "bounds": [
+     [
+      -2.5,
+      -0.5688624382019043,
+      -0.1899999976158142
+     ],
+     [
+      2.510497808456421,
+      0.5688624382019043,
+      0.03400000184774399
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC001_0.glb",
+    "mobile": "models/mobile/MC001_0.glb"
+   },
+   {
+    "key": "MC001_1",
+    "label": "sau mưa",
+    "triangles": 1580,
+    "bounds": [
+     [
+      -2.5,
+      -0.5688624382019043,
+      -0.1899999976158142
+     ],
+     [
+      2.5324652194976807,
+      0.5688624382019043,
+      0.03400000184774399
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC001_1.glb",
+    "mobile": "models/mobile/MC001_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "code": "MC002",
+  "category": "Nền",
+  "zone": "Sân",
+  "label": "Đất quanh gốc",
+  "stage": "P0",
+  "footprint": "0.8×0.8",
+  "features": "vòng đất, rễ nổi trong chân",
+  "role": "Báo ô chặn",
+  "module": "B",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC002_0",
+    "label": "tròn",
+    "triangles": 120,
+    "bounds": [
+     [
+      -0.3646073341369629,
+      -0.3686095178127289,
+      0.0
+     ],
+     [
+      0.3799999952316284,
+      0.3686095178127289,
+      0.13837850093841553
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC002_0.glb",
+    "mobile": "models/mobile/MC002_0.glb"
+   },
+   {
+    "key": "MC002_1",
+    "label": "dài",
+    "triangles": 120,
+    "bounds": [
+     [
+      -0.3646073341369629,
+      -0.2896217405796051,
+      0.0
+     ],
+     [
+      0.3799999952316284,
+      0.2896217405796051,
+      0.13837850093841553
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC002_1.glb",
+    "mobile": "models/mobile/MC002_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "code": "MC003",
+  "category": "Nền",
+  "zone": "Sân",
+  "label": "Cỏ thấp",
+  "stage": "P0",
+  "footprint": "0.35×0.3",
+  "features": "chụm ba lá dưới cổ chân",
+  "role": "Đi xuyên",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC003_0",
+    "label": "xanh",
+    "triangles": 60,
+    "bounds": [
+     [
+      -0.1202719509601593,
+      -0.024793384596705437,
+      0.0006560000474564731
+     ],
+     [
+      0.1202719509601593,
+      0.057858508080244064,
+      0.11500000208616257
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC003_0.glb",
+    "mobile": "models/mobile/MC003_0.glb"
+   },
+   {
+    "key": "MC003_1",
+    "label": "vàng",
+    "triangles": 60,
+    "bounds": [
+     [
+      -0.1202719509601593,
+      -0.024793384596705437,
+      0.0006560000474564731
+     ],
+     [
+      0.1202719509601593,
+      0.057858508080244064,
+      0.11500000208616257
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC003_1.glb",
+    "mobile": "models/mobile/MC003_1.glb"
+   },
+   {
+    "key": "MC003_2",
+    "label": "bạc",
+    "triangles": 60,
+    "bounds": [
+     [
+      -0.1202719509601593,
+      -0.024793384596705437,
+      0.0006560000474564731
+     ],
+     [
+      0.1202719509601593,
+      0.057858508080244064,
+      0.11500000208616257
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC003_2.glb",
+    "mobile": "models/mobile/MC003_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "code": "MC004",
+  "category": "Nền",
+  "zone": "Sân",
+  "label": "Hoa lề",
+  "stage": "P0",
+  "footprint": "0.3×0.2",
+  "features": "đầu hoa lệch, không lấp lánh",
+  "role": "Đi xuyên",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC004_0",
+    "label": "cúc",
+    "triangles": 168,
+    "bounds": [
+     [
+      -0.07322806864976883,
+      -0.051880914717912674,
+      -0.002813926665112376
+     ],
+     [
+      0.09603172540664673,
+      0.051880914717912674,
+      0.1636199951171875
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC004_0.glb",
+    "mobile": "models/mobile/MC004_0.glb"
+   },
+   {
+    "key": "MC004_1",
+    "label": "xuyến chi",
+    "triangles": 168,
+    "bounds": [
+     [
+      -0.07322806864976883,
+      -0.051880914717912674,
+      -0.002813926665112376
+     ],
+     [
+      0.09603172540664673,
+      0.051880914717912674,
+      0.1636199951171875
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC004_1.glb",
+    "mobile": "models/mobile/MC004_1.glb"
+   },
+   {
+    "key": "MC004_2",
+    "label": "cỏ tím",
+    "triangles": 168,
+    "bounds": [
+     [
+      -0.07322806864976883,
+      -0.051880914717912674,
+      -0.002813926665112376
+     ],
+     [
+      0.09603172540664673,
+      0.051880914717912674,
+      0.1636199951171875
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC004_2.glb",
+    "mobile": "models/mobile/MC004_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "code": "MC005",
+  "category": "Nền",
+  "zone": "Đường",
+  "label": "Lòng đường đất",
+  "stage": "P0",
+  "footprint": "1×5",
+  "features": "đôi rãnh lốp, mép liền",
+  "role": "Xe cắt ngang",
+  "module": "C",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC005_0",
+    "label": "khô",
+    "triangles": 300,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.017500000074505806
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC005_0.glb",
+    "mobile": "models/mobile/MC005_0.glb"
+   },
+   {
+    "key": "MC005_1",
+    "label": "ẩm",
+    "triangles": 300,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.017500000074505806
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC005_1.glb",
+    "mobile": "models/mobile/MC005_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "code": "MC006",
+  "category": "Nền",
+  "zone": "Đường",
+  "label": "Lòng đường lát",
+  "stage": "P1",
+  "footprint": "1×5",
+  "features": "gạch xếp so le, viền đá",
+  "role": "Xe cắt ngang",
+  "module": "F",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC006_0",
+    "label": "đỏ gạch",
+    "triangles": 732,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.039500001817941666
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC006_0.glb",
+    "mobile": "models/mobile/MC006_0.glb"
+   },
+   {
+    "key": "MC006_1",
+    "label": "xám ấm",
+    "triangles": 732,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.039500001817941666
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC006_1.glb",
+    "mobile": "models/mobile/MC006_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "code": "MC007",
+  "category": "Nền",
+  "zone": "Đường",
+  "label": "Đường nhựa mịn",
+  "stage": "P1",
+  "footprint": "1×5",
+  "features": "hai mép sáng, vạch ngắt giữa hai làn",
+  "role": "Xe cắt ngang",
+  "module": "L",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC007_0",
+    "label": "ngày",
+    "triangles": 180,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.017500000074505806
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC007_0.glb",
+    "mobile": "models/mobile/MC007_0.glb"
+   },
+   {
+    "key": "MC007_1",
+    "label": "tối",
+    "triangles": 180,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.017500000074505806
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC007_1.glb",
+    "mobile": "models/mobile/MC007_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "code": "MC008",
+  "category": "Nền",
+  "zone": "Đường",
+  "label": "Vỉa chờ",
+  "stage": "P0",
+  "footprint": "1×5",
+  "features": "gạch ngang, chốt trắng",
+  "role": "Dừng an toàn",
+  "module": "C",
+  "collision": "stand",
+  "variants": [
+   {
+    "key": "MC008_0",
+    "label": "đất",
+    "triangles": 1716,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.07000000029802322
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC008_0.glb",
+    "mobile": "models/mobile/MC008_0.glb"
+   },
+   {
+    "key": "MC008_1",
+    "label": "đá",
+    "triangles": 1716,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.07000000029802322
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC008_1.glb",
+    "mobile": "models/mobile/MC008_1.glb"
+   },
+   {
+    "key": "MC008_2",
+    "label": "gỗ",
+    "triangles": 1716,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.07000000029802322
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC008_2.glb",
+    "mobile": "models/mobile/MC008_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "code": "MC009",
+  "category": "Nền",
+  "zone": "Đường",
+  "label": "Nêm chỉ hướng",
+  "stage": "P0",
+  "footprint": "0.34×0.6",
+  "features": "hai đầu nhọn cùng hướng xe",
+  "role": "Báo dòng tới",
+  "module": "C",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC009_0",
+    "label": "trái",
+    "triangles": 64,
+    "bounds": [
+     [
+      -0.23761925101280212,
+      -0.16203415393829346,
+      -0.014335919171571732
+     ],
+     [
+      0.24061927199363708,
+      0.15687109529972076,
+      0.05033591762185097
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC009_0.glb",
+    "mobile": "models/mobile/MC009_0.glb"
+   },
+   {
+    "key": "MC009_1",
+    "label": "phải",
+    "triangles": 64,
+    "bounds": [
+     [
+      -0.24061927199363708,
+      -0.15687109529972076,
+      -0.014335919171571732
+     ],
+     [
+      0.23761926591396332,
+      0.16203415393829346,
+      0.05033591762185097
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC009_1.glb",
+    "mobile": "models/mobile/MC009_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "code": "MC010",
+  "category": "Nền",
+  "zone": "Đường",
+  "label": "Đảo nghỉ",
+  "stage": "P1",
+  "footprint": "1×5",
+  "features": "hai bó vỉa, lõi cỏ",
+  "role": "Nghỉ giữa làn",
+  "module": "F",
+  "collision": "stand",
+  "variants": [
+   {
+    "key": "MC010_0",
+    "label": "hoa thấp",
+    "triangles": 2104,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.07355999946594238
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC010_0.glb",
+    "mobile": "models/mobile/MC010_0.glb"
+   },
+   {
+    "key": "MC010_1",
+    "label": "gạch lá",
+    "triangles": 1376,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.07000000029802322
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC010_1.glb",
+    "mobile": "models/mobile/MC010_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "code": "MC011",
+  "category": "Nền",
+  "zone": "Đường",
+  "label": "Đèn cổng ngõ",
+  "stage": "P1",
+  "footprint": "0.42×0.4",
+  "features": "bàn chân và thanh ngang",
+  "role": "Báo dừng, nhả xe",
+  "module": "K",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC011_0",
+    "label": "Đi",
+    "triangles": 352,
+    "bounds": [
+     [
+      -0.22499999403953552,
+      -0.1850000023841858,
+      0.0
+     ],
+     [
+      0.22499999403953552,
+      0.1850000023841858,
+      1.2999999523162842
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC011_0.glb",
+    "mobile": "models/mobile/MC011_0.glb"
+   },
+   {
+    "key": "MC011_1",
+    "label": "Dừng",
+    "triangles": 252,
+    "bounds": [
+     [
+      -0.22499999403953552,
+      -0.1850000023841858,
+      0.0
+     ],
+     [
+      0.22499999403953552,
+      0.1850000023841858,
+      1.2999999523162842
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC011_1.glb",
+    "mobile": "models/mobile/MC011_1.glb"
+   },
+   {
+    "key": "MC011_2",
+    "label": "Chuyển pha",
+    "triangles": 384,
+    "bounds": [
+     [
+      -0.22499999403953552,
+      -0.1850000023841858,
+      0.0
+     ],
+     [
+      0.22499999403953552,
+      0.1850000023841858,
+      1.2999999523162842
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC011_2.glb",
+    "mobile": "models/mobile/MC011_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "code": "MC012",
+  "category": "Nền",
+  "zone": "Đường",
+  "label": "Vòm qua đường",
+  "stage": "P2",
+  "footprint": "1×2",
+  "features": "mặt gỗ phẳng, vòm bên dưới",
+  "role": "Lối an toàn tách lớp xe",
+  "module": "N",
+  "collision": "stand",
+  "variants": [
+   {
+    "key": "MC012_0",
+    "label": "tre",
+    "triangles": 2292,
+    "bounds": [
+     [
+      -1.0190000534057617,
+      -0.5,
+      -0.9358341097831726
+     ],
+     [
+      1.0190000534057617,
+      0.5,
+      0.26192188262939453
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC012_0.glb",
+    "mobile": "models/mobile/MC012_0.glb"
+   },
+   {
+    "key": "MC012_1",
+    "label": "đá",
+    "triangles": 2292,
+    "bounds": [
+     [
+      -1.0190000534057617,
+      -0.5,
+      -0.9358341097831726
+     ],
+     [
+      1.0190000534057617,
+      0.5,
+      0.26192188262939453
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC012_1.glb",
+    "mobile": "models/mobile/MC012_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "code": "MC013",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Mặt dòng",
+  "stage": "P0",
+  "footprint": "1×5",
+  "features": "dải gợn ngang, lùa theo dòng",
+  "role": "Rơi nếu hụt bè",
+  "module": "E",
+  "collision": "water",
+  "variants": [
+   {
+    "key": "MC013_0",
+    "label": "kênh",
+    "triangles": 216,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.00800000037997961
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC013_0.glb",
+    "mobile": "models/mobile/MC013_0.glb"
+   },
+   {
+    "key": "MC013_1",
+    "label": "sông rộng",
+    "triangles": 216,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.00800000037997961
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC013_1.glb",
+    "mobile": "models/mobile/MC013_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "code": "MC014",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Mép bờ",
+  "stage": "P0",
+  "footprint": "0.18×5",
+  "features": "viền cắt sáng có chân đất",
+  "role": "Ranh giới đáp",
+  "module": "E",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC014_0",
+    "label": "đất",
+    "triangles": 732,
+    "bounds": [
+     [
+      -2.502000093460083,
+      -0.08900000154972076,
+      -0.1599999964237213
+     ],
+     [
+      2.501333236694336,
+      0.08900000154972076,
+      0.01600000075995922
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC014_0.glb",
+    "mobile": "models/mobile/MC014_0.glb"
+   },
+   {
+    "key": "MC014_1",
+    "label": "gạch",
+    "triangles": 732,
+    "bounds": [
+     [
+      -2.502000093460083,
+      -0.08900000154972076,
+      -0.1599999964237213
+     ],
+     [
+      2.501333236694336,
+      0.08900000154972076,
+      0.01600000075995922
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC014_1.glb",
+    "mobile": "models/mobile/MC014_1.glb"
+   },
+   {
+    "key": "MC014_2",
+    "label": "cọc",
+    "triangles": 588,
+    "bounds": [
+     [
+      -2.5,
+      -0.10431728512048721,
+      -0.20000000298023224
+     ],
+     [
+      2.502333402633667,
+      0.10431728512048721,
+      0.07999999821186066
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC014_2.glb",
+    "mobile": "models/mobile/MC014_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "code": "MC015",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Cầu gỗ",
+  "stage": "P0",
+  "footprint": "1×2",
+  "features": "ván ngang có đinh hai phía",
+  "role": "Đứng cố định",
+  "module": "D",
+  "collision": "stand",
+  "variants": [
+   {
+    "key": "MC015_0",
+    "label": "ván sẫm",
+    "triangles": 1044,
+    "bounds": [
+     [
+      -1.0190000534057617,
+      -0.5,
+      -0.24500000476837158
+     ],
+     [
+      1.0190000534057617,
+      0.5,
+      0.24500000476837158
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC015_0.glb",
+    "mobile": "models/mobile/MC015_0.glb"
+   },
+   {
+    "key": "MC015_1",
+    "label": "ván mật",
+    "triangles": 1044,
+    "bounds": [
+     [
+      -1.0190000534057617,
+      -0.5,
+      -0.24500000476837158
+     ],
+     [
+      1.0190000534057617,
+      0.5,
+      0.24500000476837158
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC015_1.glb",
+    "mobile": "models/mobile/MC015_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "code": "MC016",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Bè tre",
+  "stage": "P0",
+  "footprint": "0.75×3",
+  "features": "đai mây, mặt chẻ phẳng, vệt đuôi",
+  "role": "Chở ngang",
+  "module": "E",
+  "collision": "ride",
+  "variants": [
+   {
+    "key": "MC016_0",
+    "label": "tre non",
+    "triangles": 876,
+    "bounds": [
+     [
+      -1.6125832796096802,
+      -0.37299999594688416,
+      -0.11299999058246613
+     ],
+     [
+      1.503000020980835,
+      0.37299999594688416,
+      0.023000000044703484
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC016_0.glb",
+    "mobile": "models/mobile/MC016_0.glb"
+   },
+   {
+    "key": "MC016_1",
+    "label": "tre già",
+    "triangles": 876,
+    "bounds": [
+     [
+      -1.6125832796096802,
+      -0.37299999594688416,
+      -0.11299999058246613
+     ],
+     [
+      1.503000020980835,
+      0.37299999594688416,
+      0.023000000044703484
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC016_1.glb",
+    "mobile": "models/mobile/MC016_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "code": "MC017",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Gỗ trôi",
+  "stage": "P0",
+  "footprint": "0.75×3",
+  "features": "vòng năm đầu khúc, dải đứng khô",
+  "role": "Chở ngang",
+  "module": "E",
+  "collision": "ride",
+  "variants": [
+   {
+    "key": "MC017_0",
+    "label": "rêu",
+    "triangles": 684,
+    "bounds": [
+     [
+      -1.6125832796096802,
+      -0.31299999356269836,
+      -0.46399998664855957
+     ],
+     [
+      1.5190000534057617,
+      0.32899999618530273,
+      0.15000000596046448
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC017_0.glb",
+    "mobile": "models/mobile/MC017_0.glb"
+   },
+   {
+    "key": "MC017_1",
+    "label": "gỗ sáng",
+    "triangles": 696,
+    "bounds": [
+     [
+      -1.6125832796096802,
+      -0.31299999356269836,
+      -0.46399998664855957
+     ],
+     [
+      1.5190000534057617,
+      0.32899999618530273,
+      0.15000000596046448
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC017_1.glb",
+    "mobile": "models/mobile/MC017_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "code": "MC018",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Bến phụ",
+  "stage": "P2",
+  "footprint": "1×2",
+  "features": "trụ thấp, hai mép trắng",
+  "role": "Đứng cố định",
+  "module": "O",
+  "collision": "stand",
+  "variants": [
+   {
+    "key": "MC018_0",
+    "label": "bến chờ",
+    "triangles": 1056,
+    "bounds": [
+     [
+      -1.0190000534057617,
+      -0.5,
+      -0.24500000476837158
+     ],
+     [
+      1.0190000534057617,
+      0.5,
+      0.24500000476837158
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC018_0.glb",
+    "mobile": "models/mobile/MC018_0.glb"
+   },
+   {
+    "key": "MC018_1",
+    "label": "bến chuyển",
+    "triangles": 1056,
+    "bounds": [
+     [
+      -1.0190000534057617,
+      -0.5,
+      -0.24500000476837158
+     ],
+     [
+      1.0190000534057617,
+      0.5,
+      0.24500000476837158
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC018_1.glb",
+    "mobile": "models/mobile/MC018_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "code": "MC019",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Cọc hướng nước",
+  "stage": "P0",
+  "footprint": "0.25×0.25",
+  "features": "vạch chéo, chóp tam giác",
+  "role": "Báo trôi",
+  "module": "E",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC019_0",
+    "label": "xuôi",
+    "triangles": 90,
+    "bounds": [
+     [
+      -0.1420000046491623,
+      -0.1420000046491623,
+      -0.013000000268220901
+     ],
+     [
+      0.1420000046491623,
+      0.1420000046491623,
+      0.5950000286102295
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC019_0.glb",
+    "mobile": "models/mobile/MC019_0.glb"
+   },
+   {
+    "key": "MC019_1",
+    "label": "ngược",
+    "triangles": 90,
+    "bounds": [
+     [
+      -0.1420000046491623,
+      -0.1420000046491623,
+      -0.013000000268220901
+     ],
+     [
+      0.1420000046491623,
+      0.1420000046491623,
+      0.5950000286102295
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC019_1.glb",
+    "mobile": "models/mobile/MC019_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "code": "MC020",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Doi đất",
+  "stage": "P1",
+  "footprint": "1×5",
+  "features": "hai mép đất, rễ bần",
+  "role": "Nghỉ giữa dòng",
+  "module": "H",
+  "collision": "stand",
+  "variants": [
+   {
+    "key": "MC020_0",
+    "label": "sen",
+    "triangles": 2852,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      0.34266403317451477
+     ]
+    ],
+    "parts": [
+     "body",
+     "flower"
+    ],
+    "motion": [
+     "flower"
+    ],
+    "file": "models/MC020_0.glb",
+    "mobile": "models/mobile/MC020_0.glb"
+   },
+   {
+    "key": "MC020_1",
+    "label": "cỏ",
+    "triangles": 2540,
+    "bounds": [
+     [
+      -2.5,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.5,
+      0.5,
+      1.028311848640442
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC020_1.glb",
+    "mobile": "models/mobile/MC020_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "code": "MC021",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Lục bình xa",
+  "stage": "P1",
+  "footprint": "0.4×0.6",
+  "features": "lá nhỏ thưa, cắt khỏi luồng",
+  "role": "Chỉ ngoài vùng đáp",
+  "module": "H",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC021_0",
+    "label": "tím",
+    "triangles": 292,
+    "bounds": [
+     [
+      -0.25363144278526306,
+      -0.16540585458278656,
+      -0.006000000052154064
+     ],
+     [
+      0.2639230489730835,
+      0.16540585458278656,
+      0.14292000234127045
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC021_0.glb",
+    "mobile": "models/mobile/MC021_0.glb"
+   },
+   {
+    "key": "MC021_1",
+    "label": "xanh",
+    "triangles": 292,
+    "bounds": [
+     [
+      -0.25363144278526306,
+      -0.16540585458278656,
+      -0.006000000052154064
+     ],
+     [
+      0.2639230489730835,
+      0.16540585458278656,
+      0.14292000234127045
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC021_1.glb",
+    "mobile": "models/mobile/MC021_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "code": "MC022",
+  "category": "Nền",
+  "zone": "Nước",
+  "label": "Bè hàng",
+  "stage": "P2",
+  "footprint": "0.75×3.5",
+  "features": "sọt ngoài hai đầu, mặt đứng sạch",
+  "role": "Chở ngang",
+  "module": "O",
+  "collision": "ride",
+  "variants": [
+   {
+    "key": "MC022_0",
+    "label": "rau",
+    "triangles": 2676,
+    "bounds": [
+     [
+      -1.8625832796096802,
+      -0.37299999594688416,
+      -0.11299999058246613
+     ],
+     [
+      1.753000020980835,
+      0.37299999594688416,
+      0.40130001306533813
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC022_0.glb",
+    "mobile": "models/mobile/MC022_0.glb"
+   },
+   {
+    "key": "MC022_1",
+    "label": "gốm",
+    "triangles": 1492,
+    "bounds": [
+     [
+      -1.8625832796096802,
+      -0.37299999594688416,
+      -0.11299999058246613
+     ],
+     [
+      1.753000020980835,
+      0.37299999594688416,
+      0.3944000005722046
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC022_1.glb",
+    "mobile": "models/mobile/MC022_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "code": "MC023",
+  "category": "Thực vật",
+  "zone": "V",
+  "label": "Bưởi",
+  "stage": "P0",
+  "footprint": "0.8×0.8",
+  "features": "thân chạc Y, ba cụm tán, quả xanh",
+  "role": "Chặn một ô",
+  "module": "B",
+  "collision": "block",
+  "variants": [
+   {
+    "key": "MC023_0",
+    "label": "non",
+    "triangles": 1048,
+    "bounds": [
+     [
+      -0.45917680859565735,
+      -0.41197073459625244,
+      0.0
+     ],
+     [
+      0.4480021595954895,
+      0.3686095178127289,
+      1.3113199472427368
+     ]
+    ],
+    "parts": [
+     "body",
+     "canopy"
+    ],
+    "motion": [
+     "canopy"
+    ],
+    "file": "models/MC023_0.glb",
+    "mobile": "models/mobile/MC023_0.glb"
+   },
+   {
+    "key": "MC023_1",
+    "label": "trĩu quả",
+    "triangles": 1006,
+    "bounds": [
+     [
+      -0.45917680859565735,
+      -0.4252984821796417,
+      0.0
+     ],
+     [
+      0.4480021595954895,
+      0.3686095178127289,
+      1.3113199472427368
+     ]
+    ],
+    "parts": [
+     "body",
+     "canopy"
+    ],
+    "motion": [
+     "canopy"
+    ],
+    "file": "models/MC023_1.glb",
+    "mobile": "models/mobile/MC023_1.glb"
+   },
+   {
+    "key": "MC023_2",
+    "label": "hái xong",
+    "triangles": 676,
+    "bounds": [
+     [
+      -0.41432496905326843,
+      -0.3686095178127289,
+      0.0
+     ],
+     [
+      0.4099999964237213,
+      0.3686095178127289,
+      1.2642823457717896
+     ]
+    ],
+    "parts": [
+     "body",
+     "canopy"
+    ],
+    "motion": [
+     "canopy"
+    ],
+    "file": "models/MC023_2.glb",
+    "mobile": "models/mobile/MC023_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "code": "MC024",
+  "category": "Thực vật",
+  "zone": "V",
+  "label": "Chè tàu",
+  "stage": "P0",
+  "footprint": "0.86×0.86",
+  "features": "mái bằng, chân nâu",
+  "role": "Chặn một ô",
+  "module": "G",
+  "collision": "block",
+  "variants": [
+   {
+    "key": "MC024_0",
+    "label": "cắt vuông",
+    "triangles": 420,
+    "bounds": [
+     [
+      -0.42250001430511475,
+      -0.41350001096725464,
+      0.0
+     ],
+     [
+      0.42250001430511475,
+      0.41350001096725464,
+      0.48757216334342957
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC024_0.glb",
+    "mobile": "models/mobile/MC024_0.glb"
+   },
+   {
+    "key": "MC024_1",
+    "label": "bo góc",
+    "triangles": 492,
+    "bounds": [
+     [
+      -0.42250001430511475,
+      -0.41350001096725464,
+      0.0
+     ],
+     [
+      0.42250001430511475,
+      0.41350001096725464,
+      0.5379999876022339
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC024_1.glb",
+    "mobile": "models/mobile/MC024_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "code": "MC025",
+  "category": "Thực vật",
+  "zone": "V",
+  "label": "Chuối",
+  "stage": "P1",
+  "footprint": "0.8×1.4",
+  "features": "bẹ lớp, năm lá xé ngọn",
+  "role": "Ngoài biên",
+  "module": "B",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC025_0",
+    "label": "buồng xanh",
+    "triangles": 1044,
+    "bounds": [
+     [
+      -0.4913100600242615,
+      -0.5435237288475037,
+      -0.016200874000787735
+     ],
+     [
+      0.8357558846473694,
+      0.5435237288475037,
+      1.4795594215393066
+     ]
+    ],
+    "parts": [
+     "body",
+     "fronds"
+    ],
+    "motion": [
+     "fronds"
+    ],
+    "file": "models/MC025_0.glb",
+    "mobile": "models/mobile/MC025_0.glb"
+   },
+   {
+    "key": "MC025_1",
+    "label": "trổ hoa",
+    "triangles": 736,
+    "bounds": [
+     [
+      -0.4913100600242615,
+      -0.5435237288475037,
+      -0.016200874000787735
+     ],
+     [
+      0.8357558846473694,
+      0.5435237288475037,
+      1.4795594215393066
+     ]
+    ],
+    "parts": [
+     "body",
+     "fronds"
+    ],
+    "motion": [
+     "fronds"
+    ],
+    "file": "models/MC025_1.glb",
+    "mobile": "models/mobile/MC025_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "code": "MC026",
+  "category": "Thực vật",
+  "zone": "V",
+  "label": "Đá rêu",
+  "stage": "P0",
+  "footprint": "0.68×0.72",
+  "features": "mặt vát, rêu một phía",
+  "role": "Chặn một ô",
+  "module": "B",
+  "collision": "block",
+  "variants": [
+   {
+    "key": "MC026_0",
+    "label": "xám",
+    "triangles": 234,
+    "bounds": [
+     [
+      -0.3646073341369629,
+      -0.3686095178127289,
+      -0.035357266664505005
+     ],
+     [
+      0.3799999952316284,
+      0.3686095178127289,
+      0.39579668641090393
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC026_0.glb",
+    "mobile": "models/mobile/MC026_0.glb"
+   },
+   {
+    "key": "MC026_1",
+    "label": "nâu",
+    "triangles": 234,
+    "bounds": [
+     [
+      -0.3646073341369629,
+      -0.3686095178127289,
+      -0.035357266664505005
+     ],
+     [
+      0.3799999952316284,
+      0.3686095178127289,
+      0.39579668641090393
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC026_1.glb",
+    "mobile": "models/mobile/MC026_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "code": "MC027",
+  "category": "Thực vật",
+  "zone": "G",
+  "label": "Hoa giấy",
+  "stage": "P1",
+  "footprint": "0.5×1.5",
+  "features": "dây vòng ô cửa",
+  "role": "Ngoài biên",
+  "module": "F",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC027_0",
+    "label": "hồng",
+    "triangles": 3992,
+    "bounds": [
+     [
+      -0.8157788515090942,
+      -0.17663569748401642,
+      0.0
+     ],
+     [
+      0.8190195560455322,
+      0.07566185295581818,
+      1.327001929283142
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC027_0.glb",
+    "mobile": "models/mobile/MC027_0.glb"
+   },
+   {
+    "key": "MC027_1",
+    "label": "trắng",
+    "triangles": 3992,
+    "bounds": [
+     [
+      -0.8157788515090942,
+      -0.17663569748401642,
+      0.0
+     ],
+     [
+      0.8190195560455322,
+      0.07566185295581818,
+      1.327001929283142
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC027_1.glb",
+    "mobile": "models/mobile/MC027_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "code": "MC028",
+  "category": "Thực vật",
+  "zone": "G",
+  "label": "Cây khế",
+  "stage": "P1",
+  "footprint": "0.8×0.8",
+  "features": "chạc thấp, lá kép, quả múi",
+  "role": "Chặn một ô",
+  "module": "G",
+  "collision": "block",
+  "variants": [
+   {
+    "key": "MC028_0",
+    "label": "xanh",
+    "triangles": 1416,
+    "bounds": [
+     [
+      -0.45917680859565735,
+      -0.3869872987270355,
+      0.0
+     ],
+     [
+      0.4480021595954895,
+      0.3686095178127289,
+      1.1713199615478516
+     ]
+    ],
+    "parts": [
+     "body",
+     "canopy"
+    ],
+    "motion": [
+     "canopy"
+    ],
+    "file": "models/MC028_0.glb",
+    "mobile": "models/mobile/MC028_0.glb"
+   },
+   {
+    "key": "MC028_1",
+    "label": "quả vàng",
+    "triangles": 1416,
+    "bounds": [
+     [
+      -0.45917680859565735,
+      -0.3869872987270355,
+      0.0
+     ],
+     [
+      0.4480021595954895,
+      0.3686095178127289,
+      1.1713199615478516
+     ]
+    ],
+    "parts": [
+     "body",
+     "canopy"
+    ],
+    "motion": [
+     "canopy"
+    ],
+    "file": "models/MC028_1.glb",
+    "mobile": "models/mobile/MC028_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "code": "MC029",
+  "category": "Thực vật",
+  "zone": "G",
+  "label": "Cau",
+  "stage": "P1",
+  "footprint": "0.5×0.5",
+  "features": "thân đốt cao, lá tỏa",
+  "role": "Ngoài biên",
+  "module": "Q",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC029_0",
+    "label": "đơn",
+    "triangles": 2240,
+    "bounds": [
+     [
+      -0.46062880754470825,
+      -0.5561971068382263,
+      -0.009798843413591385
+     ],
+     [
+      0.9319220781326294,
+      0.5561971068382263,
+      2.3676676750183105
+     ]
+    ],
+    "parts": [
+     "body",
+     "fronds"
+    ],
+    "motion": [
+     "fronds"
+    ],
+    "file": "models/MC029_0.glb",
+    "mobile": "models/mobile/MC029_0.glb"
+   },
+   {
+    "key": "MC029_1",
+    "label": "đôi",
+    "triangles": 4480,
+    "bounds": [
+     [
+      -0.46062880754470825,
+      -0.5561971068382263,
+      -0.009798843413591385
+     ],
+     [
+      0.9319220781326294,
+      0.5561971068382263,
+      2.3676676750183105
+     ]
+    ],
+    "parts": [
+     "body",
+     "fronds"
+    ],
+    "motion": [
+     "fronds"
+    ],
+    "file": "models/MC029_1.glb",
+    "mobile": "models/mobile/MC029_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "code": "MC030",
+  "category": "Thực vật",
+  "zone": "S",
+  "label": "Bần",
+  "stage": "P1",
+  "footprint": "1×1.5",
+  "features": "rễ quạt và thân xiên",
+  "role": "Ngoài bờ đáp",
+  "module": "H",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC030_0",
+    "label": "nước thấp",
+    "triangles": 908,
+    "bounds": [
+     [
+      -0.6039551496505737,
+      -0.4450770914554596,
+      -0.3149999976158142
+     ],
+     [
+      0.7677628993988037,
+      0.41036710143089294,
+      1.607555627822876
+     ]
+    ],
+    "parts": [
+     "body",
+     "canopy"
+    ],
+    "motion": [
+     "canopy"
+    ],
+    "file": "models/MC030_0.glb",
+    "mobile": "models/mobile/MC030_0.glb"
+   },
+   {
+    "key": "MC030_1",
+    "label": "nước cao",
+    "triangles": 908,
+    "bounds": [
+     [
+      -0.6039551496505737,
+      -0.4450770914554596,
+      -0.1850000023841858
+     ],
+     [
+      0.7677628993988037,
+      0.41036710143089294,
+      1.607555627822876
+     ]
+    ],
+    "parts": [
+     "body",
+     "canopy"
+    ],
+    "motion": [
+     "canopy"
+    ],
+    "file": "models/MC030_1.glb",
+    "mobile": "models/mobile/MC030_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "code": "MC031",
+  "category": "Thực vật",
+  "zone": "S",
+  "label": "Sen",
+  "stage": "P0",
+  "footprint": "0.5×0.6",
+  "features": "lá khuyết, bông nhô, tránh mặt tròn lớn",
+  "role": "Ngoài luồng bè",
+  "module": "E",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC031_0",
+    "label": "nụ",
+    "triangles": 688,
+    "bounds": [
+     [
+      -0.289747953414917,
+      -0.2289426475763321,
+      -0.06518582254648209
+     ],
+     [
+      0.28422126173973083,
+      0.23127393424510956,
+      0.4680953621864319
+     ]
+    ],
+    "parts": [
+     "body",
+     "flower"
+    ],
+    "motion": [
+     "flower"
+    ],
+    "file": "models/MC031_0.glb",
+    "mobile": "models/mobile/MC031_0.glb"
+   },
+   {
+    "key": "MC031_1",
+    "label": "nở",
+    "triangles": 688,
+    "bounds": [
+     [
+      -0.289747953414917,
+      -0.2289426475763321,
+      -0.06518582254648209
+     ],
+     [
+      0.28422126173973083,
+      0.23127393424510956,
+      0.44120731949806213
+     ]
+    ],
+    "parts": [
+     "body",
+     "flower"
+    ],
+    "motion": [
+     "flower"
+    ],
+    "file": "models/MC031_1.glb",
+    "mobile": "models/mobile/MC031_1.glb"
+   },
+   {
+    "key": "MC031_2",
+    "label": "gương",
+    "triangles": 192,
+    "bounds": [
+     [
+      -0.289747953414917,
+      -0.2289426475763321,
+      -0.06518582254648209
+     ],
+     [
+      0.28422126173973083,
+      0.23127393424510956,
+      0.3858647048473358
+     ]
+    ],
+    "parts": [
+     "body",
+     "flower"
+    ],
+    "motion": [
+     "flower"
+    ],
+    "file": "models/MC031_2.glb",
+    "mobile": "models/mobile/MC031_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "code": "MC032",
+  "category": "Thực vật",
+  "zone": "S",
+  "label": "Lau",
+  "stage": "P1",
+  "footprint": "0.3×0.7",
+  "features": "đầu bông nghiêng",
+  "role": "Ngoài luồng bè",
+  "module": "M",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC032_0",
+    "label": "non",
+    "triangles": 532,
+    "bounds": [
+     [
+      -0.3051309287548065,
+      -0.14409245550632477,
+      -0.0017438277136534452
+     ],
+     [
+      0.3149460554122925,
+      0.0826084315776825,
+      0.9365021586418152
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC032_0.glb",
+    "mobile": "models/mobile/MC032_0.glb"
+   },
+   {
+    "key": "MC032_1",
+    "label": "trắng",
+    "triangles": 532,
+    "bounds": [
+     [
+      -0.28054243326187134,
+      -0.07097849994897842,
+      -0.0018140703905373812
+     ],
+     [
+      0.3457930088043213,
+      0.1467871367931366,
+      0.882057785987854
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC032_1.glb",
+    "mobile": "models/mobile/MC032_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "code": "MC033",
+  "category": "Thực vật",
+  "zone": "R",
+  "label": "Lúa",
+  "stage": "P1",
+  "footprint": "0.7×1",
+  "features": "khóm dày, đầu bông rủ",
+  "role": "Ngoài biên",
+  "module": "N",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC033_0",
+    "label": "mạ",
+    "triangles": 572,
+    "bounds": [
+     [
+      -0.5305612087249756,
+      -0.31015291810035706,
+      -0.002725842408835888
+     ],
+     [
+      0.5516201853752136,
+      0.19973693788051605,
+      0.5215133428573608
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC033_0.glb",
+    "mobile": "models/mobile/MC033_0.glb"
+   },
+   {
+    "key": "MC033_1",
+    "label": "trổ",
+    "triangles": 1672,
+    "bounds": [
+     [
+      -0.5192129015922546,
+      -0.323970228433609,
+      -0.002767175668850541
+     ],
+     [
+      0.5543376207351685,
+      0.2617852985858917,
+      0.5767612457275391
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC033_1.glb",
+    "mobile": "models/mobile/MC033_1.glb"
+   },
+   {
+    "key": "MC033_2",
+    "label": "chín",
+    "triangles": 1672,
+    "bounds": [
+     [
+      -0.3923809230327606,
+      -0.3228456676006317,
+      -0.0026428895071148872
+     ],
+     [
+      0.5656943321228027,
+      0.18503540754318237,
+      0.5711469650268555
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC033_2.glb",
+    "mobile": "models/mobile/MC033_2.glb"
+   },
+   {
+    "key": "MC033_3",
+    "label": "gốc rạ",
+    "triangles": 132,
+    "bounds": [
+     [
+      -0.2776917517185211,
+      -0.26942411065101624,
+      -0.00922530610114336
+     ],
+     [
+      0.36484065651893616,
+      0.17953495681285858,
+      0.10552162677049637
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC033_3.glb",
+    "mobile": "models/mobile/MC033_3.glb"
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "code": "MC034",
+  "category": "Thực vật",
+  "zone": "R",
+  "label": "Rơm bó",
+  "stage": "P1",
+  "footprint": "0.8×0.8",
+  "features": "chóp buộc rõ chân",
+  "role": "Chặn một ô",
+  "module": "Q",
+  "collision": "block",
+  "variants": [
+   {
+    "key": "MC034_0",
+    "label": "mới",
+    "triangles": 448,
+    "bounds": [
+     [
+      -0.3825732469558716,
+      -0.3825732469558716,
+      0.0
+     ],
+     [
+      0.3825732469558716,
+      0.3825732469558716,
+      0.6800000071525574
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC034_0.glb",
+    "mobile": "models/mobile/MC034_0.glb"
+   },
+   {
+    "key": "MC034_1",
+    "label": "khô",
+    "triangles": 448,
+    "bounds": [
+     [
+      -0.3825732469558716,
+      -0.3825732469558716,
+      0.0
+     ],
+     [
+      0.3825732469558716,
+      0.3825732469558716,
+      0.6800000071525574
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC034_1.glb",
+    "mobile": "models/mobile/MC034_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "code": "MC035",
+  "category": "Thực vật",
+  "zone": "R",
+  "label": "Tre làng",
+  "stage": "P1",
+  "footprint": "0.6×1",
+  "features": "thân nghiêng, mắt tre",
+  "role": "Ngoài biên",
+  "module": "N",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC035_0",
+    "label": "bụi ba",
+    "triangles": 1404,
+    "bounds": [
+     [
+      -0.7457547783851624,
+      -0.2545034885406494,
+      -0.010302707552909851
+     ],
+     [
+      0.31085628271102905,
+      0.25681033730506897,
+      2.380000114440918
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC035_0.glb",
+    "mobile": "models/mobile/MC035_0.glb"
+   },
+   {
+    "key": "MC035_1",
+    "label": "bụi năm",
+    "triangles": 2232,
+    "bounds": [
+     [
+      -0.7457547783851624,
+      -0.2545034885406494,
+      -0.011435143649578094
+     ],
+     [
+      0.8542262315750122,
+      0.25681033730506897,
+      2.380000114440918
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC035_1.glb",
+    "mobile": "models/mobile/MC035_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "code": "MC036",
+  "category": "Thực vật",
+  "zone": "D",
+  "label": "Luống chè",
+  "stage": "P1",
+  "footprint": "0.8×0.84",
+  "features": "đỉnh gợn ba lớp",
+  "role": "Chặn một ô",
+  "module": "G",
+  "collision": "block",
+  "variants": [
+   {
+    "key": "MC036_0",
+    "label": "búp",
+    "triangles": 1002,
+    "bounds": [
+     [
+      -0.4198870062828064,
+      -0.40946194529533386,
+      0.0
+     ],
+     [
+      0.4390000104904175,
+      0.40946194529533386,
+      0.6746503710746765
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC036_0.glb",
+    "mobile": "models/mobile/MC036_0.glb"
+   },
+   {
+    "key": "MC036_1",
+    "label": "hái",
+    "triangles": 642,
+    "bounds": [
+     [
+      -0.4198870062828064,
+      -0.40946194529533386,
+      0.0
+     ],
+     [
+      0.4390000104904175,
+      0.40946194529533386,
+      0.5239999890327454
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC036_1.glb",
+    "mobile": "models/mobile/MC036_1.glb"
+   },
+   {
+    "key": "MC036_2",
+    "label": "ra lá",
+    "triangles": 1002,
+    "bounds": [
+     [
+      -0.4198870062828064,
+      -0.40946194529533386,
+      0.0
+     ],
+     [
+      0.4390000104904175,
+      0.40946194529533386,
+      0.6746503710746765
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC036_2.glb",
+    "mobile": "models/mobile/MC036_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "code": "MC037",
+  "category": "Thực vật",
+  "zone": "D",
+  "label": "Thông dốc",
+  "stage": "P2",
+  "footprint": "1×1",
+  "features": "ba tầng nón lệch",
+  "role": "Ngoài biên",
+  "module": "G",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC037_0",
+    "label": "non",
+    "triangles": 132,
+    "bounds": [
+     [
+      -0.5168309211730957,
+      -0.541644275188446,
+      0.0
+     ],
+     [
+      0.550000011920929,
+      0.541644275188446,
+      1.875
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC037_0.glb",
+    "mobile": "models/mobile/MC037_0.glb"
+   },
+   {
+    "key": "MC037_1",
+    "label": "già",
+    "triangles": 132,
+    "bounds": [
+     [
+      -0.5168309211730957,
+      -0.541644275188446,
+      0.0
+     ],
+     [
+      0.550000011920929,
+      0.541644275188446,
+      1.934999942779541
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC037_1.glb",
+    "mobile": "models/mobile/MC037_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "code": "MC038",
+  "category": "Thực vật",
+  "zone": "D",
+  "label": "Dương xỉ",
+  "stage": "P1",
+  "footprint": "0.24×0.35",
+  "features": "lá xoè sát đất",
+  "role": "Đi xuyên",
+  "module": "G",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC038_0",
+    "label": "cuộn",
+    "triangles": 480,
+    "bounds": [
+     [
+      -0.13317221403121948,
+      -0.1435559242963791,
+      -0.002312510507181287
+     ],
+     [
+      0.15800000727176666,
+      0.1435559242963791,
+      0.16367527842521667
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC038_0.glb",
+    "mobile": "models/mobile/MC038_0.glb"
+   },
+   {
+    "key": "MC038_1",
+    "label": "bung lá",
+    "triangles": 1300,
+    "bounds": [
+     [
+      -0.1335962414741516,
+      -0.14279893040657043,
+      -0.002312510507181287
+     ],
+     [
+      0.14299999177455902,
+      0.14279893040657043,
+      0.16314418613910675
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC038_1.glb",
+    "mobile": "models/mobile/MC038_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "code": "MC039",
+  "category": "Thực vật",
+  "zone": "P",
+  "label": "Bàng phố",
+  "stage": "P1",
+  "footprint": "1×1",
+  "features": "tán ngang hai tầng",
+  "role": "Ngoài biên",
+  "module": "K",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC039_0",
+    "label": "xanh",
+    "triangles": 520,
+    "bounds": [
+     [
+      -0.7590143084526062,
+      -0.8335530161857605,
+      0.0
+     ],
+     [
+      0.8799999952316284,
+      0.8335530161857605,
+      1.9950000047683716
+     ]
+    ],
+    "parts": [
+     "body",
+     "canopy"
+    ],
+    "motion": [
+     "canopy"
+    ],
+    "file": "models/MC039_0.glb",
+    "mobile": "models/mobile/MC039_0.glb"
+   },
+   {
+    "key": "MC039_1",
+    "label": "đỏ",
+    "triangles": 520,
+    "bounds": [
+     [
+      -0.7590143084526062,
+      -0.8335530161857605,
+      0.0
+     ],
+     [
+      0.8799999952316284,
+      0.8335530161857605,
+      1.9950000047683716
+     ]
+    ],
+    "parts": [
+     "body",
+     "canopy"
+    ],
+    "motion": [
+     "canopy"
+    ],
+    "file": "models/MC039_1.glb",
+    "mobile": "models/mobile/MC039_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "code": "MC040",
+  "category": "Thực vật",
+  "zone": "P",
+  "label": "Chậu quất",
+  "stage": "P1",
+  "footprint": "0.76×0.76",
+  "features": "chậu chân vuông, tán đứng",
+  "role": "Chặn một ô",
+  "module": "B",
+  "collision": "block",
+  "variants": [
+   {
+    "key": "MC040_0",
+    "label": "xanh",
+    "triangles": 1172,
+    "bounds": [
+     [
+      -0.3646073341369629,
+      -0.3686095178127289,
+      0.0
+     ],
+     [
+      0.3799999952316284,
+      0.3686095178127289,
+      1.1449999809265137
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC040_0.glb",
+    "mobile": "models/mobile/MC040_0.glb"
+   },
+   {
+    "key": "MC040_1",
+    "label": "có quả",
+    "triangles": 1172,
+    "bounds": [
+     [
+      -0.3646073341369629,
+      -0.3686095178127289,
+      0.0
+     ],
+     [
+      0.3799999952316284,
+      0.3686095178127289,
+      1.1449999809265137
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC040_1.glb",
+    "mobile": "models/mobile/MC040_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "code": "MC041",
+  "category": "Thực vật",
+  "zone": "P",
+  "label": "Dây sử quân tử",
+  "stage": "P2",
+  "footprint": "0.25×1.5",
+  "features": "buông từ mái, không chắn bảng",
+  "role": "Ngoài biên",
+  "module": "K",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC041_0",
+    "label": "hồng",
+    "triangles": 4176,
+    "bounds": [
+     [
+      -0.8157788515090942,
+      -0.17663569748401642,
+      0.4464735984802246
+     ],
+     [
+      0.8190195560455322,
+      0.07566185295581818,
+      1.327001929283142
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC041_0.glb",
+    "mobile": "models/mobile/MC041_0.glb"
+   },
+   {
+    "key": "MC041_1",
+    "label": "đỏ",
+    "triangles": 4176,
+    "bounds": [
+     [
+      -0.8157788515090942,
+      -0.17663569748401642,
+      0.4464735984802246
+     ],
+     [
+      0.8190195560455322,
+      0.07566185295581818,
+      1.327001929283142
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC041_1.glb",
+    "mobile": "models/mobile/MC041_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "code": "MC042",
+  "category": "Giao thông",
+  "zone": "Chung",
+  "label": "Xe con",
+  "stage": "P0",
+  "footprint": "0.75×2.25",
+  "features": "mũi tròn, kính trước, bánh tối",
+  "role": "Làn đều",
+  "module": "C",
+  "collision": "vehicle",
+  "variants": [
+   {
+    "key": "MC042_0",
+    "label": "xanh",
+    "triangles": 1364,
+    "bounds": [
+     [
+      -1.1345000267028809,
+      -0.39149999618530273,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.1345000267028809,
+      0.39149999618530273,
+      0.8870000243186951
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.745_-0.3265",
+     "wheel_-0.7150000000000001_-0.3265",
+     "wheel_0.745_0.3265",
+     "wheel_-0.7150000000000001_0.3265"
+    ],
+    "motion": [
+     "wheel_0.745_-0.3265",
+     "wheel_-0.7150000000000001_-0.3265",
+     "wheel_0.745_0.3265",
+     "wheel_-0.7150000000000001_0.3265"
+    ],
+    "file": "models/MC042_0.glb",
+    "mobile": "models/mobile/MC042_0.glb"
+   },
+   {
+    "key": "MC042_1",
+    "label": "hồng đất",
+    "triangles": 1364,
+    "bounds": [
+     [
+      -1.1345000267028809,
+      -0.39149999618530273,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.1345000267028809,
+      0.39149999618530273,
+      0.8870000243186951
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.745_-0.3265",
+     "wheel_-0.7150000000000001_-0.3265",
+     "wheel_0.745_0.3265",
+     "wheel_-0.7150000000000001_0.3265"
+    ],
+    "motion": [
+     "wheel_0.745_-0.3265",
+     "wheel_-0.7150000000000001_-0.3265",
+     "wheel_0.745_0.3265",
+     "wheel_-0.7150000000000001_0.3265"
+    ],
+    "file": "models/MC042_1.glb",
+    "mobile": "models/mobile/MC042_1.glb"
+   },
+   {
+    "key": "MC042_2",
+    "label": "lam",
+    "triangles": 1364,
+    "bounds": [
+     [
+      -1.1345000267028809,
+      -0.39149999618530273,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.1345000267028809,
+      0.39149999618530273,
+      0.8870000243186951
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.745_-0.3265",
+     "wheel_-0.7150000000000001_-0.3265",
+     "wheel_0.745_0.3265",
+     "wheel_-0.7150000000000001_0.3265"
+    ],
+    "motion": [
+     "wheel_0.745_-0.3265",
+     "wheel_-0.7150000000000001_-0.3265",
+     "wheel_0.745_0.3265",
+     "wheel_-0.7150000000000001_0.3265"
+    ],
+    "file": "models/MC042_2.glb",
+    "mobile": "models/mobile/MC042_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "code": "MC043",
+  "category": "Giao thông",
+  "zone": "V",
+  "label": "Xe đạp sọt rau",
+  "stage": "P0",
+  "footprint": "0.55×1.35",
+  "features": "sọt trước, bánh nan, lá nhô thấp",
+  "role": "Làn chậm",
+  "module": "C",
+  "collision": "vehicle",
+  "variants": [
+   {
+    "key": "MC043_0",
+    "label": "rau",
+    "triangles": 1388,
+    "bounds": [
+     [
+      -0.6540000438690186,
+      -0.210999995470047,
+      0.0015315857017412782
+     ],
+     [
+      0.6540000438690186,
+      0.20842519402503967,
+      0.8759999871253967
+     ]
+    ],
+    "parts": [
+     "wheel_-0.43_0",
+     "wheel_0.43_0",
+     "body"
+    ],
+    "motion": [
+     "wheel_-0.43_0",
+     "wheel_0.43_0"
+    ],
+    "file": "models/MC043_0.glb",
+    "mobile": "models/mobile/MC043_0.glb"
+   },
+   {
+    "key": "MC043_1",
+    "label": "hoa",
+    "triangles": 2132,
+    "bounds": [
+     [
+      -0.6540000438690186,
+      -0.210999995470047,
+      0.0015315857017412782
+     ],
+     [
+      0.6540000438690186,
+      0.20842519402503967,
+      0.9379000067710876
+     ]
+    ],
+    "parts": [
+     "wheel_-0.43_0",
+     "wheel_0.43_0",
+     "body"
+    ],
+    "motion": [
+     "wheel_-0.43_0",
+     "wheel_0.43_0"
+    ],
+    "file": "models/MC043_1.glb",
+    "mobile": "models/mobile/MC043_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "code": "MC044",
+  "category": "Giao thông",
+  "zone": "G",
+  "label": "Ba gác gốm",
+  "stage": "P1",
+  "footprint": "0.74×2.35",
+  "features": "cabin hẹp, sàn chở chum buộc dây",
+  "role": "Làn đều",
+  "module": "I",
+  "collision": "vehicle",
+  "variants": [
+   {
+    "key": "MC044_0",
+    "label": "chum",
+    "triangles": 2412,
+    "bounds": [
+     [
+      -1.184499979019165,
+      -0.35899999737739563,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.184499979019165,
+      0.35899999737739563,
+      1.0484999418258667
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_-0.7650000000000001_-0.29400000000000004",
+     "wheel_-0.7650000000000001_0.29400000000000004",
+     "wheel_0.895_0"
+    ],
+    "motion": [
+     "wheel_-0.7650000000000001_-0.29400000000000004",
+     "wheel_-0.7650000000000001_0.29400000000000004",
+     "wheel_0.895_0"
+    ],
+    "file": "models/MC044_0.glb",
+    "mobile": "models/mobile/MC044_0.glb"
+   },
+   {
+    "key": "MC044_1",
+    "label": "đĩa",
+    "triangles": 2028,
+    "bounds": [
+     [
+      -1.184499979019165,
+      -0.35899999737739563,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.184499979019165,
+      0.35899999737739563,
+      1.0484999418258667
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_-0.7650000000000001_-0.29400000000000004",
+     "wheel_-0.7650000000000001_0.29400000000000004",
+     "wheel_0.895_0"
+    ],
+    "motion": [
+     "wheel_-0.7650000000000001_-0.29400000000000004",
+     "wheel_-0.7650000000000001_0.29400000000000004",
+     "wheel_0.895_0"
+    ],
+    "file": "models/MC044_1.glb",
+    "mobile": "models/mobile/MC044_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "code": "MC045",
+  "category": "Giao thông",
+  "zone": "S",
+  "label": "Xe đá lạnh",
+  "stage": "P1",
+  "footprint": "0.75×2.65",
+  "features": "thùng cao kín, vạch chéo đuôi",
+  "role": "Làn dài",
+  "module": "F",
+  "collision": "vehicle",
+  "variants": [
+   {
+    "key": "MC045_0",
+    "label": "thùng bạc",
+    "triangles": 1772,
+    "bounds": [
+     [
+      -1.3350000381469727,
+      -0.4017699956893921,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.3344999551773071,
+      0.4017699956893921,
+      1.284500002861023
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.945_-0.3235",
+     "wheel_-0.915_-0.3235",
+     "wheel_0.945_0.3235",
+     "wheel_-0.915_0.3235"
+    ],
+    "motion": [
+     "wheel_0.945_-0.3235",
+     "wheel_-0.915_-0.3235",
+     "wheel_0.945_0.3235",
+     "wheel_-0.915_0.3235"
+    ],
+    "file": "models/MC045_0.glb",
+    "mobile": "models/mobile/MC045_0.glb"
+   },
+   {
+    "key": "MC045_1",
+    "label": "thùng xanh",
+    "triangles": 1772,
+    "bounds": [
+     [
+      -1.3350000381469727,
+      -0.4017699956893921,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.3344999551773071,
+      0.4017699956893921,
+      1.284500002861023
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.945_-0.3235",
+     "wheel_-0.915_-0.3235",
+     "wheel_0.945_0.3235",
+     "wheel_-0.915_0.3235"
+    ],
+    "motion": [
+     "wheel_0.945_-0.3235",
+     "wheel_-0.915_-0.3235",
+     "wheel_0.945_0.3235",
+     "wheel_-0.915_0.3235"
+    ],
+    "file": "models/MC045_1.glb",
+    "mobile": "models/mobile/MC045_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "code": "MC046",
+  "category": "Giao thông",
+  "zone": "R",
+  "label": "Công nông",
+  "stage": "P1",
+  "footprint": "0.78×2.8",
+  "features": "hai bánh to sau, tải rơm ngang",
+  "role": "Làn chậm dài",
+  "module": "N",
+  "collision": "vehicle",
+  "variants": [
+   {
+    "key": "MC046_0",
+    "label": "lúa",
+    "triangles": 1940,
+    "bounds": [
+     [
+      -1.409500002861023,
+      -0.3970000147819519,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.409500002861023,
+      0.3970000147819519,
+      1.0839999914169312
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_1.02_-0.31899999999999995",
+     "wheel_-0.99_-0.31899999999999995",
+     "wheel_1.02_0.31899999999999995",
+     "wheel_-0.99_0.31899999999999995"
+    ],
+    "motion": [
+     "wheel_1.02_-0.31899999999999995",
+     "wheel_-0.99_-0.31899999999999995",
+     "wheel_1.02_0.31899999999999995",
+     "wheel_-0.99_0.31899999999999995"
+    ],
+    "file": "models/MC046_0.glb",
+    "mobile": "models/mobile/MC046_0.glb"
+   },
+   {
+    "key": "MC046_1",
+    "label": "rơm",
+    "triangles": 1940,
+    "bounds": [
+     [
+      -1.409500002861023,
+      -0.3970000147819519,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.409500002861023,
+      0.3970000147819519,
+      1.0839999914169312
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_1.02_-0.31899999999999995",
+     "wheel_-0.99_-0.31899999999999995",
+     "wheel_1.02_0.31899999999999995",
+     "wheel_-0.99_0.31899999999999995"
+    ],
+    "motion": [
+     "wheel_1.02_-0.31899999999999995",
+     "wheel_-0.99_-0.31899999999999995",
+     "wheel_1.02_0.31899999999999995",
+     "wheel_-0.99_0.31899999999999995"
+    ],
+    "file": "models/MC046_1.glb",
+    "mobile": "models/mobile/MC046_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "code": "MC047",
+  "category": "Giao thông",
+  "zone": "D",
+  "label": "Xe tải trà",
+  "stage": "P1",
+  "footprint": "0.75×2.5",
+  "features": "giỏ mây buộc bạt thấp",
+  "role": "Làn dài",
+  "module": "Q",
+  "collision": "vehicle",
+  "variants": [
+   {
+    "key": "MC047_0",
+    "label": "trà",
+    "triangles": 2084,
+    "bounds": [
+     [
+      -1.2595000267028809,
+      -0.40230000019073486,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.2595000267028809,
+      0.40230000019073486,
+      1.0575000047683716
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.87_-0.32399999999999995",
+     "wheel_-0.8400000000000001_-0.32399999999999995",
+     "wheel_0.87_0.32399999999999995",
+     "wheel_-0.8400000000000001_0.32399999999999995"
+    ],
+    "motion": [
+     "wheel_0.87_-0.32399999999999995",
+     "wheel_-0.8400000000000001_-0.32399999999999995",
+     "wheel_0.87_0.32399999999999995",
+     "wheel_-0.8400000000000001_0.32399999999999995"
+    ],
+    "file": "models/MC047_0.glb",
+    "mobile": "models/mobile/MC047_0.glb"
+   },
+   {
+    "key": "MC047_1",
+    "label": "giỏ rỗng",
+    "triangles": 1832,
+    "bounds": [
+     [
+      -1.2595000267028809,
+      -0.40230000019073486,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.2595000267028809,
+      0.40230000019073486,
+      1.0484999418258667
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.87_-0.32399999999999995",
+     "wheel_-0.8400000000000001_-0.32399999999999995",
+     "wheel_0.87_0.32399999999999995",
+     "wheel_-0.8400000000000001_0.32399999999999995"
+    ],
+    "motion": [
+     "wheel_0.87_-0.32399999999999995",
+     "wheel_-0.8400000000000001_-0.32399999999999995",
+     "wheel_0.87_0.32399999999999995",
+     "wheel_-0.8400000000000001_0.32399999999999995"
+    ],
+    "file": "models/MC047_1.glb",
+    "mobile": "models/mobile/MC047_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "code": "MC048",
+  "category": "Giao thông",
+  "zone": "P",
+  "label": "Xe bánh mì",
+  "stage": "P1",
+  "footprint": "0.68×1.8",
+  "features": "kính trước, hòm bánh vòm",
+  "role": "Đoàn xe",
+  "module": "I",
+  "collision": "vehicle",
+  "variants": [
+   {
+    "key": "MC048_0",
+    "label": "bánh",
+    "triangles": 2400,
+    "bounds": [
+     [
+      -0.909500002861023,
+      -0.3799999952316284,
+      -2.2074251315729043e-09
+     ],
+     [
+      0.909500002861023,
+      0.3799999952316284,
+      1.2961499691009521
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.52_-0.274",
+     "wheel_-0.49000000000000005_-0.274",
+     "wheel_0.52_0.274",
+     "wheel_-0.49000000000000005_0.274"
+    ],
+    "motion": [
+     "wheel_0.52_-0.274",
+     "wheel_-0.49000000000000005_-0.274",
+     "wheel_0.52_0.274",
+     "wheel_-0.49000000000000005_0.274"
+    ],
+    "file": "models/MC048_0.glb",
+    "mobile": "models/mobile/MC048_0.glb"
+   },
+   {
+    "key": "MC048_1",
+    "label": "sữa",
+    "triangles": 2176,
+    "bounds": [
+     [
+      -0.909500002861023,
+      -0.4011612832546234,
+      -2.2074251315729043e-09
+     ],
+     [
+      0.909500002861023,
+      0.4011612832546234,
+      1.2961499691009521
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.52_-0.274",
+     "wheel_-0.49000000000000005_-0.274",
+     "wheel_0.52_0.274",
+     "wheel_-0.49000000000000005_0.274"
+    ],
+    "motion": [
+     "wheel_0.52_-0.274",
+     "wheel_-0.49000000000000005_-0.274",
+     "wheel_0.52_0.274",
+     "wheel_-0.49000000000000005_0.274"
+    ],
+    "file": "models/MC048_1.glb",
+    "mobile": "models/mobile/MC048_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "code": "MC049",
+  "category": "Giao thông",
+  "zone": "P",
+  "label": "Xe hoa",
+  "stage": "P2",
+  "footprint": "0.7×2",
+  "features": "thùng hở có bó hoa thấp",
+  "role": "Đoàn xe",
+  "module": "I",
+  "collision": "vehicle",
+  "variants": [
+   {
+    "key": "MC049_0",
+    "label": "cúc",
+    "triangles": 2960,
+    "bounds": [
+     [
+      -1.0095000267028809,
+      -0.3546000123023987,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.0095000267028809,
+      0.3546000123023987,
+      1.0484999418258667
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.62_-0.279",
+     "wheel_-0.5900000000000001_-0.279",
+     "wheel_0.62_0.279",
+     "wheel_-0.5900000000000001_0.279"
+    ],
+    "motion": [
+     "wheel_0.62_-0.279",
+     "wheel_-0.5900000000000001_-0.279",
+     "wheel_0.62_0.279",
+     "wheel_-0.5900000000000001_0.279"
+    ],
+    "file": "models/MC049_0.glb",
+    "mobile": "models/mobile/MC049_0.glb"
+   },
+   {
+    "key": "MC049_1",
+    "label": "sen",
+    "triangles": 2960,
+    "bounds": [
+     [
+      -1.0095000267028809,
+      -0.3546000123023987,
+      -2.2074251315729043e-09
+     ],
+     [
+      1.0095000267028809,
+      0.3546000123023987,
+      1.0484999418258667
+     ]
+    ],
+    "parts": [
+     "body",
+     "wheel_0.62_-0.279",
+     "wheel_-0.5900000000000001_-0.279",
+     "wheel_0.62_0.279",
+     "wheel_-0.5900000000000001_0.279"
+    ],
+    "motion": [
+     "wheel_0.62_-0.279",
+     "wheel_-0.5900000000000001_-0.279",
+     "wheel_0.62_0.279",
+     "wheel_-0.5900000000000001_0.279"
+    ],
+    "file": "models/MC049_1.glb",
+    "mobile": "models/mobile/MC049_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "code": "MC050",
+  "category": "Giao thông",
+  "zone": "Chung",
+  "label": "Đuôi đoàn",
+  "stage": "P1",
+  "footprint": "0.12×0.2",
+  "features": "vải đuôi chẻ ở đuôi xe cuối",
+  "role": "Dấu kết thúc",
+  "module": "I",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC050_0",
+    "label": "đỏ nâu",
+    "triangles": 36,
+    "bounds": [
+     [
+      -0.008999999612569809,
+      -0.11166263371706009,
+      -0.06303665041923523
+     ],
+     [
+      0.008999999612569809,
+      0.11166263371706009,
+      0.1599999964237213
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC050_0.glb",
+    "mobile": "models/mobile/MC050_0.glb"
+   },
+   {
+    "key": "MC050_1",
+    "label": "kem",
+    "triangles": 36,
+    "bounds": [
+     [
+      -0.008999999612569809,
+      -0.11166263371706009,
+      -0.06303665041923523
+     ],
+     [
+      0.008999999612569809,
+      0.11166263371706009,
+      0.1599999964237213
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC050_1.glb",
+    "mobile": "models/mobile/MC050_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "code": "MC051",
+  "category": "Giao thông",
+  "zone": "Chung",
+  "label": "Cụm đèn xe",
+  "stage": "P0",
+  "footprint": "0.14×0.18",
+  "features": "trước tròn sáng, sau thanh ngắn",
+  "role": "Hướng và phanh",
+  "module": "C",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC051_0",
+    "label": "chạy",
+    "triangles": 84,
+    "bounds": [
+     [
+      -0.08500000089406967,
+      -0.11400000005960464,
+      0.00355447456240654
+     ],
+     [
+      0.08500000089406967,
+      0.09549999982118607,
+      0.12444552779197693
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC051_0.glb",
+    "mobile": "models/mobile/MC051_0.glb"
+   },
+   {
+    "key": "MC051_1",
+    "label": "phanh",
+    "triangles": 84,
+    "bounds": [
+     [
+      -0.08500000089406967,
+      -0.11400000005960464,
+      0.00355447456240654
+     ],
+     [
+      0.08500000089406967,
+      0.09549999982118607,
+      0.12444552779197693
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC051_1.glb",
+    "mobile": "models/mobile/MC051_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "code": "MC052",
+  "category": "Cảnh",
+  "zone": "V",
+  "label": "Giếng gạch",
+  "stage": "P0",
+  "footprint": "1.25×1.25",
+  "features": "thành tròn, gàu và dây",
+  "role": "Mốc xuất phát",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC052_0",
+    "label": "gàu lên",
+    "triangles": 3828,
+    "bounds": [
+     [
+      -0.832099974155426,
+      -0.603873074054718,
+      0.004999995231628418
+     ],
+     [
+      0.832099974155426,
+      0.603873074054718,
+      1.8620249032974243
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC052_0.glb",
+    "mobile": "models/mobile/MC052_0.glb"
+   },
+   {
+    "key": "MC052_1",
+    "label": "gàu dưới",
+    "triangles": 3828,
+    "bounds": [
+     [
+      -0.832099974155426,
+      -0.603873074054718,
+      0.004999995231628418
+     ],
+     [
+      0.832099974155426,
+      0.603873074054718,
+      1.8620249032974243
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC052_1.glb",
+    "mobile": "models/mobile/MC052_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "code": "MC053",
+  "category": "Cảnh",
+  "zone": "G",
+  "label": "Lò gốm",
+  "stage": "P1",
+  "footprint": "2×2",
+  "features": "vòm gạch, cửa tối",
+  "role": "Mốc giữa",
+  "module": "I",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC053_0",
+    "label": "nguội",
+    "triangles": 1216,
+    "bounds": [
+     [
+      -1.0,
+      -1.1694999933242798,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      2.05049991607666
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC053_0.glb",
+    "mobile": "models/mobile/MC053_0.glb"
+   },
+   {
+    "key": "MC053_1",
+    "label": "mở lò",
+    "triangles": 1228,
+    "bounds": [
+     [
+      -1.0,
+      -1.1850694417953491,
+      -0.10177619755268097
+     ],
+     [
+      1.0,
+      1.0,
+      2.05049991607666
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC053_1.glb",
+    "mobile": "models/mobile/MC053_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "code": "MC054",
+  "category": "Cảnh",
+  "zone": "S",
+  "label": "Thuyền hoa",
+  "stage": "P1",
+  "footprint": "1×3",
+  "features": "mái chèo và lá sen",
+  "role": "Ngoài luồng, không thể lên",
+  "module": "H",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC054_0",
+    "label": "nụ",
+    "triangles": 5380,
+    "bounds": [
+     [
+      -1.599835753440857,
+      -0.9479559063911438,
+      -0.19699999690055847
+     ],
+     [
+      1.5398986339569092,
+      0.5658910274505615,
+      0.8350763916969299
+     ]
+    ],
+    "parts": [
+     "body",
+     "flower"
+    ],
+    "motion": [
+     "flower"
+    ],
+    "file": "models/MC054_0.glb",
+    "mobile": "models/mobile/MC054_0.glb"
+   },
+   {
+    "key": "MC054_1",
+    "label": "bó hoa",
+    "triangles": 5380,
+    "bounds": [
+     [
+      -1.599835753440857,
+      -0.9479559063911438,
+      -0.19699999690055847
+     ],
+     [
+      1.5398986339569092,
+      0.5658910274505615,
+      0.8022729158401489
+     ]
+    ],
+    "parts": [
+     "body",
+     "flower"
+    ],
+    "motion": [
+     "flower"
+    ],
+    "file": "models/MC054_1.glb",
+    "mobile": "models/mobile/MC054_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "code": "MC055",
+  "category": "Cảnh",
+  "zone": "R",
+  "label": "Guồng nước",
+  "stage": "P1",
+  "footprint": "2×1",
+  "features": "nan thưa, gàu tre",
+  "role": "Mốc xa",
+  "module": "N",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC055_0",
+    "label": "đứng",
+    "triangles": 1496,
+    "bounds": [
+     [
+      -0.6359999775886536,
+      -1.0106210708618164,
+      -0.03263559937477112
+     ],
+     [
+      0.6359999775886536,
+      1.0106210708618164,
+      2.0506210327148438
+     ]
+    ],
+    "parts": [
+     "body",
+     "mill"
+    ],
+    "motion": [],
+    "file": "models/MC055_0.glb",
+    "mobile": "models/mobile/MC055_0.glb"
+   },
+   {
+    "key": "MC055_1",
+    "label": "quay",
+    "triangles": 1496,
+    "bounds": [
+     [
+      -0.6359999775886536,
+      -1.0099451541900635,
+      -0.03263559937477112
+     ],
+     [
+      0.6359999775886536,
+      1.009945034980774,
+      2.049945116043091
+     ]
+    ],
+    "parts": [
+     "body",
+     "mill"
+    ],
+    "motion": [
+     "mill"
+    ],
+    "file": "models/MC055_1.glb",
+    "mobile": "models/mobile/MC055_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "code": "MC056",
+  "category": "Cảnh",
+  "zone": "D",
+  "label": "Nhà sấy",
+  "stage": "P1",
+  "footprint": "2×3",
+  "features": "mái hai độ dốc",
+  "role": "Mốc xa",
+  "module": "G",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC056_0",
+    "label": "phên đóng",
+    "triangles": 2244,
+    "bounds": [
+     [
+      -1.6430000066757202,
+      -1.0190000534057617,
+      0.0
+     ],
+     [
+      1.6430000066757202,
+      1.0185799598693848,
+      2.1262059211730957
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC056_0.glb",
+    "mobile": "models/mobile/MC056_0.glb"
+   },
+   {
+    "key": "MC056_1",
+    "label": "mở",
+    "triangles": 2244,
+    "bounds": [
+     [
+      -1.6430000066757202,
+      -1.0430376529693604,
+      0.0
+     ],
+     [
+      1.6430000066757202,
+      1.0185799598693848,
+      2.1262059211730957
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC056_1.glb",
+    "mobile": "models/mobile/MC056_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "code": "MC057",
+  "category": "Cảnh",
+  "zone": "P",
+  "label": "Hàng hiên",
+  "stage": "P1",
+  "footprint": "1×3",
+  "features": "cột lùi, mái lượn",
+  "role": "Mốc gần đích",
+  "module": "K",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC057_0",
+    "label": "đèn tắt",
+    "triangles": 3480,
+    "bounds": [
+     [
+      -1.6324000358581543,
+      -0.7538590431213379,
+      0.0
+     ],
+     [
+      1.6324000358581543,
+      0.5561890006065369,
+      2.0100460052490234
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC057_0.glb",
+    "mobile": "models/mobile/MC057_0.glb"
+   },
+   {
+    "key": "MC057_1",
+    "label": "sáng",
+    "triangles": 3492,
+    "bounds": [
+     [
+      -1.6324000358581543,
+      -0.7538590431213379,
+      0.0
+     ],
+     [
+      1.6324000358581543,
+      0.5561890006065369,
+      2.0100460052490234
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC057_1.glb",
+    "mobile": "models/mobile/MC057_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "code": "MC058",
+  "category": "Cảnh",
+  "zone": "Chung",
+  "label": "Cổng chợ",
+  "stage": "P0",
+  "footprint": "1.6×6.2",
+  "features": "mái cam kem, hai trụ, biển chữ",
+  "role": "Đích theo hàng",
+  "module": "T",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC058_0",
+    "label": "sáng",
+    "triangles": 6096,
+    "bounds": [
+     [
+      -3.0602550506591797,
+      -1.0025012493133545,
+      0.0
+     ],
+     [
+      3.0602550506591797,
+      0.7488071918487549,
+      3.5260000228881836
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC058_0.glb",
+    "mobile": "models/mobile/MC058_0.glb"
+   },
+   {
+    "key": "MC058_1",
+    "label": "chiều",
+    "triangles": 6096,
+    "bounds": [
+     [
+      -3.0602550506591797,
+      -1.0025012493133545,
+      0.0
+     ],
+     [
+      3.0602550506591797,
+      0.7488071918487549,
+      3.5260000228881836
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC058_1.glb",
+    "mobile": "models/mobile/MC058_1.glb"
+   },
+   {
+    "key": "MC058_2",
+    "label": "tối",
+    "triangles": 6096,
+    "bounds": [
+     [
+      -3.0602550506591797,
+      -1.0025012493133545,
+      0.0
+     ],
+     [
+      3.0602550506591797,
+      0.7488071918487549,
+      3.5260000228881836
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC058_2.glb",
+    "mobile": "models/mobile/MC058_2.glb"
+   }
+  ]
+ },
+ {
+  "id": 59,
+  "code": "MC059",
+  "category": "Cảnh",
+  "zone": "Chung",
+  "label": "Sọt chợ",
+  "stage": "P0",
+  "footprint": "0.6×0.75",
+  "features": "nan đan và quai",
+  "role": "Ngoài lối về",
+  "module": "T",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC059_0",
+    "label": "rau",
+    "triangles": 900,
+    "bounds": [
+     [
+      -0.36250001192092896,
+      -0.2824999988079071,
+      0.0
+     ],
+     [
+      0.36250001192092896,
+      0.2824999988079071,
+      0.4650000035762787
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC059_0.glb",
+    "mobile": "models/mobile/MC059_0.glb"
+   },
+   {
+    "key": "MC059_1",
+    "label": "cá",
+    "triangles": 552,
+    "bounds": [
+     [
+      -0.36250001192092896,
+      -0.2824999988079071,
+      0.0
+     ],
+     [
+      0.36250001192092896,
+      0.2824999988079071,
+      0.4000000059604645
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC059_1.glb",
+    "mobile": "models/mobile/MC059_1.glb"
+   },
+   {
+    "key": "MC059_2",
+    "label": "củ",
+    "triangles": 552,
+    "bounds": [
+     [
+      -0.36250001192092896,
+      -0.2824999988079071,
+      0.0
+     ],
+     [
+      0.4116603136062622,
+      0.2824999988079071,
+      0.5020724534988403
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC059_2.glb",
+    "mobile": "models/mobile/MC059_2.glb"
+   },
+   {
+    "key": "MC059_3",
+    "label": "túi khô",
+    "triangles": 560,
+    "bounds": [
+     [
+      -0.36250001192092896,
+      -0.2824999988079071,
+      0.0
+     ],
+     [
+      0.36250001192092896,
+      0.2824999988079071,
+      0.6200000047683716
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC059_3.glb",
+    "mobile": "models/mobile/MC059_3.glb"
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "code": "MC060",
+  "category": "Cảnh",
+  "zone": "Chung",
+  "label": "Dây cờ",
+  "stage": "P1",
+  "footprint": "0.2×2",
+  "features": "tam giác thưa trên mái",
+  "role": "Dẫn mắt tới đích",
+  "module": "T",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC060_0",
+    "label": "Vải",
+    "triangles": 136,
+    "bounds": [
+     [
+      -1.0019680261611938,
+      -0.0430000014603138,
+      0.035999998450279236
+     ],
+     [
+      1.0019680261611938,
+      0.009000000543892384,
+      0.3633301854133606
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC060_0.glb",
+    "mobile": "models/mobile/MC060_0.glb"
+   },
+   {
+    "key": "MC060_1",
+    "label": "Giấy",
+    "triangles": 328,
+    "bounds": [
+     [
+      -1.0007404088974,
+      -0.08831635117530823,
+      0.035999998450279236
+     ],
+     [
+      1.000449299812317,
+      0.0613236241042614,
+      0.3633301854133606
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC060_1.glb",
+    "mobile": "models/mobile/MC060_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 61,
+  "code": "MC061",
+  "category": "Cảnh",
+  "zone": "Chung",
+  "label": "Đèn lồng",
+  "stage": "P0",
+  "footprint": "0.4×0.4",
+  "features": "gân dọc, tua ngắn",
+  "role": "Hai bên trụ",
+  "module": "T",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC061_0",
+    "label": "vàng",
+    "triangles": 592,
+    "bounds": [
+     [
+      -0.20677505433559418,
+      -0.20677505433559418,
+      0.0
+     ],
+     [
+      0.20677505433559418,
+      0.20677505433559418,
+      0.41999998688697815
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC061_0.glb",
+    "mobile": "models/mobile/MC061_0.glb"
+   },
+   {
+    "key": "MC061_1",
+    "label": "đỏ đất",
+    "triangles": 592,
+    "bounds": [
+     [
+      -0.20677505433559418,
+      -0.20677505433559418,
+      0.0
+     ],
+     [
+      0.20677505433559418,
+      0.20677505433559418,
+      0.41999998688697815
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC061_1.glb",
+    "mobile": "models/mobile/MC061_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "code": "MC062",
+  "category": "Cảnh",
+  "zone": "Chung",
+  "label": "Quảng trường",
+  "stage": "P0",
+  "footprint": "1×5",
+  "features": "gạch nan quạt và hai vạch biên",
+  "role": "Vùng kết thúc",
+  "module": "T",
+  "collision": "stand",
+  "variants": [
+   {
+    "key": "MC062_0",
+    "label": "sáng",
+    "triangles": 516,
+    "bounds": [
+     [
+      -2.507841110229492,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.507841110229492,
+      0.5,
+      0.030500000342726707
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC062_0.glb",
+    "mobile": "models/mobile/MC062_0.glb"
+   },
+   {
+    "key": "MC062_1",
+    "label": "tối",
+    "triangles": 516,
+    "bounds": [
+     [
+      -2.507841110229492,
+      -0.5,
+      -0.1899999976158142
+     ],
+     [
+      2.507841110229492,
+      0.5,
+      0.030500000342726707
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC062_1.glb",
+    "mobile": "models/mobile/MC062_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "code": "MC063",
+  "category": "Cảnh",
+  "zone": "Chung",
+  "label": "Nhà xuất phát",
+  "stage": "P1",
+  "footprint": "1.5×3",
+  "features": "cửa bếp vòm, bậc gỗ",
+  "role": "Sau vị trí xuất phát",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC063_0",
+    "label": "giỏ nhỏ",
+    "triangles": 1828,
+    "bounds": [
+     [
+      -1.6324000358581543,
+      -1.186574935913086,
+      -0.05350000038743019
+     ],
+     [
+      1.6324000358581543,
+      0.8355501890182495,
+      2.080225944519043
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC063_0.glb",
+    "mobile": "models/mobile/MC063_0.glb"
+   },
+   {
+    "key": "MC063_1",
+    "label": "giỏ đầy",
+    "triangles": 2440,
+    "bounds": [
+     [
+      -1.6324000358581543,
+      -1.254657506942749,
+      -0.05350000038743019
+     ],
+     [
+      1.6324000358581543,
+      0.8355501890182495,
+      2.080225944519043
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC063_1.glb",
+    "mobile": "models/mobile/MC063_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 64,
+  "code": "MC064",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Mèo đầu bếp",
+  "stage": "P0",
+  "footprint": "0.33×0.30",
+  "features": "mũ ba múi, áo xanh, đuôi khoanh",
+  "role": "Điều khiển",
+  "module": "A",
+  "collision": "player",
+  "variants": [
+   {
+    "key": "MC064_0",
+    "label": "đứng",
+    "triangles": 3966,
+    "bounds": [
+     [
+      -0.3025943636894226,
+      -0.20615532994270325,
+      0.0008790000574663281
+     ],
+     [
+      0.2510869801044464,
+      0.24446271359920502,
+      0.8590760231018066
+     ]
+    ],
+    "parts": [
+     "body",
+     "coat",
+     "head",
+     "arm-1",
+     "arm1",
+     "tail",
+     "spatula"
+    ],
+    "motion": [
+     "root",
+     "head",
+     "tail"
+    ],
+    "file": "models/MC064_0.glb",
+    "mobile": "models/mobile/MC064_0.glb"
+   },
+   {
+    "key": "MC064_1",
+    "label": "nhảy",
+    "triangles": 3966,
+    "bounds": [
+     [
+      -0.3025943636894226,
+      -0.20615532994270325,
+      0.0008790000574663281
+     ],
+     [
+      0.2510869801044464,
+      0.24446271359920502,
+      0.8590760231018066
+     ]
+    ],
+    "parts": [
+     "body",
+     "coat",
+     "head",
+     "arm-1",
+     "arm1",
+     "tail",
+     "spatula"
+    ],
+    "motion": [
+     "root",
+     "head",
+     "tail"
+    ],
+    "file": "models/MC064_1.glb",
+    "mobile": "models/mobile/MC064_1.glb"
+   },
+   {
+    "key": "MC064_2",
+    "label": "đáp",
+    "triangles": 3966,
+    "bounds": [
+     [
+      -0.3025943636894226,
+      -0.20615532994270325,
+      0.0008790000574663281
+     ],
+     [
+      0.2510869801044464,
+      0.24446271359920502,
+      0.8590760231018066
+     ]
+    ],
+    "parts": [
+     "body",
+     "coat",
+     "head",
+     "arm-1",
+     "arm1",
+     "tail",
+     "spatula"
+    ],
+    "motion": [
+     "root",
+     "head",
+     "tail"
+    ],
+    "file": "models/MC064_2.glb",
+    "mobile": "models/mobile/MC064_2.glb"
+   },
+   {
+    "key": "MC064_3",
+    "label": "trôi",
+    "triangles": 3966,
+    "bounds": [
+     [
+      -0.3025943636894226,
+      -0.20615532994270325,
+      0.0008790000574663281
+     ],
+     [
+      0.2510869801044464,
+      0.24446271359920502,
+      0.8590760231018066
+     ]
+    ],
+    "parts": [
+     "body",
+     "coat",
+     "head",
+     "arm-1",
+     "arm1",
+     "tail",
+     "spatula"
+    ],
+    "motion": [
+     "root",
+     "head",
+     "tail"
+    ],
+    "file": "models/MC064_3.glb",
+    "mobile": "models/mobile/MC064_3.glb"
+   },
+   {
+    "key": "MC064_4",
+    "label": "bật lui",
+    "triangles": 3966,
+    "bounds": [
+     [
+      -0.3025943636894226,
+      -0.20615532994270325,
+      0.0008790000574663281
+     ],
+     [
+      0.2510869801044464,
+      0.24446271359920502,
+      0.8590760231018066
+     ]
+    ],
+    "parts": [
+     "body",
+     "coat",
+     "head",
+     "arm-1",
+     "arm1",
+     "tail",
+     "spatula"
+    ],
+    "motion": [
+     "root",
+     "head",
+     "tail"
+    ],
+    "file": "models/MC064_4.glb",
+    "mobile": "models/mobile/MC064_4.glb"
+   },
+   {
+    "key": "MC064_5",
+    "label": "vui",
+    "triangles": 3718,
+    "bounds": [
+     [
+      -0.3025943636894226,
+      -0.20859697461128235,
+      0.0008790000574663281
+     ],
+     [
+      0.26911523938179016,
+      0.24446271359920502,
+      0.8571819067001343
+     ]
+    ],
+    "parts": [
+     "body",
+     "coat",
+     "head",
+     "arm-1",
+     "arm1",
+     "tail",
+     "spatula"
+    ],
+    "motion": [
+     "root",
+     "head",
+     "tail"
+    ],
+    "file": "models/MC064_5.glb",
+    "mobile": "models/mobile/MC064_5.glb"
+   },
+   {
+    "key": "MC064_6",
+    "label": "hụt",
+    "triangles": 3718,
+    "bounds": [
+     [
+      -0.3025943636894226,
+      -0.20615532994270325,
+      0.0008790000574663281
+     ],
+     [
+      0.2510869801044464,
+      0.24446271359920502,
+      0.8590760231018066
+     ]
+    ],
+    "parts": [
+     "body",
+     "coat",
+     "head",
+     "arm-1",
+     "arm1",
+     "tail",
+     "spatula"
+    ],
+    "motion": [
+     "root",
+     "head",
+     "tail"
+    ],
+    "file": "models/MC064_6.glb",
+    "mobile": "models/mobile/MC064_6.glb"
+   }
+  ]
+ },
+ {
+  "id": 65,
+  "code": "MC065",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Bóng đáp",
+  "stage": "P0",
+  "footprint": "0.44×0.44",
+  "features": "oval đậm sát mặt đi",
+  "role": "Xác định chân",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC065_0",
+    "label": "đất",
+    "triangles": 76,
+    "bounds": [
+     [
+      -0.21799999475479126,
+      -0.16568000614643097,
+      0.0
+     ],
+     [
+      0.21799999475479126,
+      0.16568000614643097,
+      0.006000000052154064
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC065_0.glb",
+    "mobile": "models/mobile/MC065_0.glb"
+   },
+   {
+    "key": "MC065_1",
+    "label": "bè",
+    "triangles": 76,
+    "bounds": [
+     [
+      -0.21799999475479126,
+      -0.16568000614643097,
+      0.0
+     ],
+     [
+      0.21799999475479126,
+      0.16568000614643097,
+      0.006000000052154064
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [],
+    "file": "models/MC065_1.glb",
+    "mobile": "models/mobile/MC065_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "code": "MC066",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Cá thưởng",
+  "stage": "P0",
+  "footprint": "0.42×0.58",
+  "features": "đuôi chẻ, viền ngà, bệ bóng",
+  "role": "Nhặt một lần",
+  "module": "A",
+  "collision": "pickup",
+  "variants": [
+   {
+    "key": "MC066_0",
+    "label": "thường",
+    "triangles": 820,
+    "bounds": [
+     [
+      -0.2964475750923157,
+      -0.13028182089328766,
+      0.05000000074505806
+     ],
+     [
+      0.25095289945602417,
+      0.11140219867229462,
+      0.3880000114440918
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [
+     "root"
+    ],
+    "file": "models/MC066_0.glb",
+    "mobile": "models/mobile/MC066_0.glb"
+   },
+   {
+    "key": "MC066_1",
+    "label": "đã nhặt",
+    "triangles": 1076,
+    "bounds": [
+     [
+      -0.2586780786514282,
+      -0.2586780786514282,
+      0.03700000047683716
+     ],
+     [
+      0.2586780786514282,
+      0.2586780786514282,
+      0.2871200144290924
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [
+     "root"
+    ],
+    "file": "models/MC066_1.glb",
+    "mobile": "models/mobile/MC066_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "code": "MC067",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Phiếu",
+  "stage": "P0",
+  "footprint": "0.48×0.62",
+  "features": "vé khuyết hai đầu, dấu phần trăm",
+  "role": "Nhặt một lần",
+  "module": "B",
+  "collision": "pickup",
+  "variants": [
+   {
+    "key": "MC067_0",
+    "label": "chờ",
+    "triangles": 636,
+    "bounds": [
+     [
+      -0.31150001287460327,
+      -0.09749025106430054,
+      0.020918650552630424
+     ],
+     [
+      0.31150001287460327,
+      0.0816015899181366,
+      0.39508137106895447
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [
+     "root"
+    ],
+    "file": "models/MC067_0.glb",
+    "mobile": "models/mobile/MC067_0.glb"
+   },
+   {
+    "key": "MC067_1",
+    "label": "thu vào túi",
+    "triangles": 636,
+    "bounds": [
+     [
+      -0.22949714958667755,
+      -0.09185343235731125,
+      0.07330142706632614
+     ],
+     [
+      0.22949714958667755,
+      0.09185343235731125,
+      0.3426985740661621
+     ]
+    ],
+    "parts": [
+     "body"
+    ],
+    "motion": [
+     "root"
+    ],
+    "file": "models/MC067_1.glb",
+    "mobile": "models/mobile/MC067_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 68,
+  "code": "MC068",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Bảng tiến trình",
+  "stage": "P0",
+  "footprint": "2D",
+  "features": "mốc hàng, Cá, phiếu",
+  "role": "Hiển thị",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "label": "Thường",
+    "file": "ui/MC068_0.svg"
+   },
+   {
+    "label": "Chữ lớn",
+    "file": "ui/MC068_1.svg"
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "code": "MC069",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Phím bốn hướng",
+  "stage": "P0",
+  "footprint": "2D",
+  "features": "mũi tên đặc và phản hồi nhấn",
+  "role": "Điều khiển",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "label": "Nghỉ",
+    "file": "ui/MC069_0.svg"
+   },
+   {
+    "label": "Nhấn",
+    "file": "ui/MC069_1.svg"
+   },
+   {
+    "label": "Khóa",
+    "file": "ui/MC069_2.svg"
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "code": "MC070",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Bảng kết quả",
+  "stage": "P0",
+  "footprint": "2D",
+  "features": "một hành động chính, một phụ",
+  "role": "Xác nhận",
+  "module": "T",
+  "collision": "none",
+  "variants": [
+   {
+    "label": "Đến",
+    "file": "ui/MC070_0.svg"
+   },
+   {
+    "label": "Hụt",
+    "file": "ui/MC070_1.svg"
+   },
+   {
+    "label": "Bỏ qua",
+    "file": "ui/MC070_2.svg"
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "code": "MC071",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Chủ chợ Gấu",
+  "stage": "P1",
+  "footprint": "1×0.8",
+  "features": "tạp dề chìm, mõm kem, tay vẫy",
+  "role": "Ngoài lối về",
+  "module": "T",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC071_0",
+    "label": "vẫy",
+    "triangles": 2704,
+    "bounds": [
+     [
+      -0.4227055609226227,
+      -0.4252963662147522,
+      0.0013650000328198075
+     ],
+     [
+      0.4227055609226227,
+      0.4252963662147522,
+      1.1977875232696533
+     ]
+    ],
+    "parts": [
+     "body",
+     "coat",
+     "head",
+     "arm-1",
+     "arm1"
+    ],
+    "motion": [
+     "head",
+     "arm1"
+    ],
+    "file": "models/MC071_0.glb",
+    "mobile": "models/mobile/MC071_0.glb"
+   },
+   {
+    "key": "MC071_1",
+    "label": "kiểm giỏ",
+    "triangles": 3604,
+    "bounds": [
+     [
+      -0.4227055609226227,
+      -0.48470014333724976,
+      0.0013650000328198075
+     ],
+     [
+      0.4227055609226227,
+      0.39348605275154114,
+      1.2213937044143677
+     ]
+    ],
+    "parts": [
+     "body",
+     "coat",
+     "head",
+     "arm-1",
+     "arm1"
+    ],
+    "motion": [
+     "head",
+     "arm1"
+    ],
+    "file": "models/MC071_1.glb",
+    "mobile": "models/mobile/MC071_1.glb"
+   }
+  ]
+ },
+ {
+  "id": 72,
+  "code": "MC072",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Hạt thu quà",
+  "stage": "P0",
+  "footprint": "FX",
+  "features": "ba chấm sáng bay lên HUD",
+  "role": "Phản hồi",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "label": "Cá",
+    "file": "ui/MC072_0.svg"
+   },
+   {
+    "label": "Phiếu",
+    "file": "ui/MC072_1.svg"
+   }
+  ]
+ },
+ {
+  "id": 73,
+  "code": "MC073",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Bọt đáp",
+  "stage": "P0",
+  "footprint": "FX",
+  "features": "vòng nước đứt đoạn",
+  "role": "Phản hồi",
+  "module": "E",
+  "collision": "none",
+  "variants": [
+   {
+    "label": "Lên bè",
+    "file": "ui/MC073_0.svg"
+   },
+   {
+    "label": "Hụt",
+    "file": "ui/MC073_1.svg"
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "code": "MC074",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Giấy mừng",
+  "stage": "P0",
+  "footprint": "FX",
+  "features": "dải cong ngắn sau cổng",
+  "role": "Phản hồi",
+  "module": "T",
+  "collision": "none",
+  "variants": [
+   {
+    "label": "Thường",
+    "file": "ui/MC074_0.svg"
+   },
+   {
+    "label": "Tắt",
+    "file": "ui/MC074_1.svg"
+   }
+  ]
+ },
+ {
+  "id": 75,
+  "code": "MC075",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Âm báo hành động",
+  "stage": "P0",
+  "footprint": "Âm",
+  "features": "bước, va, đáp bè, hụt, thu Cá, nhận vé, đến",
+  "role": "Phản hồi",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC075_step",
+    "id": "MC075",
+    "label": "Bước chân",
+    "seconds": 0.19,
+    "loop": false,
+    "file": "audio/MC075_step.wav"
+   },
+   {
+    "key": "MC075_bump",
+    "id": "MC075",
+    "label": "Chạm vật cản",
+    "seconds": 0.38,
+    "loop": false,
+    "file": "audio/MC075_bump.wav"
+   },
+   {
+    "key": "MC075_raft",
+    "id": "MC075",
+    "label": "Đáp bè",
+    "seconds": 0.52,
+    "loop": false,
+    "file": "audio/MC075_raft.wav"
+   },
+   {
+    "key": "MC075_splash",
+    "id": "MC075",
+    "label": "Hụt chân",
+    "seconds": 0.87,
+    "loop": false,
+    "file": "audio/MC075_splash.wav"
+   },
+   {
+    "key": "MC075_fish",
+    "id": "MC075",
+    "label": "Nhặt Cá",
+    "seconds": 0.966,
+    "loop": false,
+    "file": "audio/MC075_fish.wav"
+   },
+   {
+    "key": "MC075_ticket",
+    "id": "MC075",
+    "label": "Nhận phiếu",
+    "seconds": 1.089,
+    "loop": false,
+    "file": "audio/MC075_ticket.wav"
+   },
+   {
+    "key": "MC075_gate",
+    "id": "MC075",
+    "label": "Tới chợ",
+    "seconds": 1.458,
+    "loop": false,
+    "file": "audio/MC075_gate.wav"
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "code": "MC076",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Âm môi trường",
+  "stage": "P1",
+  "footprint": "Âm",
+  "features": "vườn, lò, bến, đồng, đồi, phố",
+  "role": "Theo khu",
+  "module": "A",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC076_V",
+    "id": "MC076",
+    "label": "Vườn • chim sâu",
+    "seconds": 8.0,
+    "loop": true,
+    "file": "audio/MC076_V.wav"
+   },
+   {
+    "key": "MC076_G",
+    "id": "MC076",
+    "label": "Ngõ • lò gốm",
+    "seconds": 8.0,
+    "loop": true,
+    "file": "audio/MC076_G.wav"
+   },
+   {
+    "key": "MC076_S",
+    "id": "MC076",
+    "label": "Bến • mái chèo",
+    "seconds": 8.0,
+    "loop": true,
+    "file": "audio/MC076_S.wav"
+   },
+   {
+    "key": "MC076_R",
+    "id": "MC076",
+    "label": "Đồng • gió qua lúa",
+    "seconds": 8.0,
+    "loop": true,
+    "file": "audio/MC076_R.wav"
+   },
+   {
+    "key": "MC076_D",
+    "id": "MC076",
+    "label": "Đồi • lá trà",
+    "seconds": 8.0,
+    "loop": true,
+    "file": "audio/MC076_D.wav"
+   },
+   {
+    "key": "MC076_P",
+    "id": "MC076",
+    "label": "Phố • đèn giấy",
+    "seconds": 8.0,
+    "loop": true,
+    "file": "audio/MC076_P.wav"
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "code": "MC077",
+  "category": "Nhân vật và tín hiệu",
+  "zone": "Chung",
+  "label": "Âm giao thông",
+  "stage": "P1",
+  "footprint": "Âm",
+  "features": "chuông, lốp, máy chậm, phanh",
+  "role": "Theo làn",
+  "module": "C",
+  "collision": "none",
+  "variants": [
+   {
+    "key": "MC077_bell",
+    "id": "MC077",
+    "label": "Chuông xe",
+    "seconds": 0.87,
+    "loop": false,
+    "file": "audio/MC077_bell.wav"
+   },
+   {
+    "key": "MC077_road",
+    "id": "MC077",
+    "label": "Lốp xe",
+    "seconds": 1.2,
+    "loop": false,
+    "file": "audio/MC077_road.wav"
+   },
+   {
+    "key": "MC077_engine",
+    "id": "MC077",
+    "label": "Máy chậm",
+    "seconds": 1.25,
+    "loop": true,
+    "file": "audio/MC077_engine.wav"
+   },
+   {
+    "key": "MC077_brake",
+    "id": "MC077",
+    "label": "Phanh xe",
+    "seconds": 0.67,
+    "loop": false,
+    "file": "audio/MC077_brake.wav"
+   }
+  ]
+ }
+]

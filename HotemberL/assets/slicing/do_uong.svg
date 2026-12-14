@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<path data-mass="" d="M116 20 H204 V128 H116 Z" fill="none"/>
+<g stroke="#664328" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Cute Juice Carton & Straw -->
+  <path d="M174 16 L166 44" fill="none" stroke="#e66b4c" stroke-width="5"/>
+  <polygon points="122,44 160,26 198,44 198,124 122,124" fill="#ffe4b5"/>
+  <polygon points="122,44 160,26 198,44 160,54" fill="#f7c46c"/>
+  <rect x="122" y="64" width="76" height="44" fill="#f5a249" stroke="none"/>
+  <circle cx="160" cy="86" r="14" fill="#ffcf54"/>
+  <ellipse cx="165" cy="72" rx="6" ry="3" transform="rotate(-25 165 72)" fill="#6ca852"/>
+</g></svg>

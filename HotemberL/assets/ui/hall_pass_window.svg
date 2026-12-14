@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 116" preserveAspectRatio="xMidYMid slice" class="passSceneSvg">
+  <defs>
+    <linearGradient id="pwWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9edd5"/>
+      <stop offset="100%" stop-color="#efd6ad"/>
+    </linearGradient>
+    <linearGradient id="pwSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c6ecff"/>
+      <stop offset="100%" stop-color="#f3fcff"/>
+    </linearGradient>
+    <linearGradient id="pwBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3be88"/>
+      <stop offset="100%" stop-color="#cfa066"/>
+    </linearGradient>
+    <clipPath id="pwWinL"><path d="M-2 116 V34 C-2 16 14 8 28 8 C38 8 44 16 44 30 V116 Z"/></clipPath>
+    <clipPath id="pwWinR"><path d="M362 116 V34 C362 16 346 8 332 8 C322 8 316 16 316 30 V116 Z"/></clipPath>
+  </defs>
+
+  <!-- Cozy Striped Cream Wall -->
+  <rect width="360" height="116" fill="url(#pwWall)"/>
+  <g stroke="#e3c596" stroke-width="1" opacity=".55">
+    <line x1="60" y1="0" x2="60" y2="116"/><line x1="84" y1="0" x2="84" y2="116"/>
+    <line x1="108" y1="0" x2="108" y2="116"/><line x1="252" y1="0" x2="252" y2="116"/>
+    <line x1="276" y1="0" x2="276" y2="116"/><line x1="300" y1="0" x2="300" y2="116"/>
+  </g>
+  <rect x="0" y="106" width="360" height="10" fill="#d9a66b" opacity=".55"/>
+
+  <!-- Left Sunny Arched Window (Dynamic Weather Sky) -->
+  <g stroke="#513221" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <g clip-path="url(#pwWinL)">
+      <rect x="-2" y="8" width="48" height="108" fill="url(#pwSky)" stroke="none"/>
+      <image x="-4" y="6" width="52" height="112" preserveAspectRatio="xMidYMax slice" href="__HALL_SKY__"/>
+    </g>
+    <line x1="21" y1="9" x2="21" y2="116" stroke="#a66838" stroke-width="3"/>
+    <line x1="-2" y1="54" x2="44" y2="54" stroke="#a66838" stroke-width="3"/>
+    <line x1="-2" y1="86" x2="44" y2="86" stroke="#a66838" stroke-width="3"/>
+    <path d="M-2 116 V34 C-2 16 14 8 28 8 C38 8 44 16 44 30 V116" fill="none" stroke="#8f542a" stroke-width="4.5"/>
+  </g>
+
+  <!-- Right Sunny Arched Window (Dynamic Weather Sky) -->
+  <g stroke="#513221" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <g clip-path="url(#pwWinR)">
+      <rect x="314" y="8" width="48" height="108" fill="url(#pwSky)" stroke="none"/>
+      <image x="312" y="6" width="52" height="112" preserveAspectRatio="xMidYMax slice" href="__HALL_SKY__"/>
+    </g>
+    <line x1="339" y1="9" x2="339" y2="116" stroke="#a66838" stroke-width="3"/>
+    <line x1="316" y1="54" x2="362" y2="54" stroke="#a66838" stroke-width="3"/>
+    <line x1="316" y1="86" x2="362" y2="86" stroke="#a66838" stroke-width="3"/>
+    <path d="M362 116 V34 C362 16 346 8 332 8 C322 8 316 16 316 30 V116" fill="none" stroke="#8f542a" stroke-width="4.5"/>
+  </g>
+
+  <!-- Hanging Fern Plant (Left) -->
+  <g stroke="#513221" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="78" y1="0" x2="72" y2="28" stroke="#9e6d43" stroke-width="1.6"/>
+    <line x1="78" y1="0" x2="84" y2="28" stroke="#9e6d43" stroke-width="1.6"/>
+    <path d="M69 27 H87 L84 41 H72 Z" fill="#d37d4a"/>
+    <path d="M72 28 Q62 24 63 36 Q68 35 71 30 Z" fill="#74ad58"/>
+    <path d="M84 28 Q94 24 93 38 Q88 37 85 30 Z" fill="#639a49"/>
+    <path d="M75 27 Q78 16 83 27 Z" fill="#89c26c"/>
+    <path d="M72 34 Q67 45 72 52" fill="none" stroke="#639a49" stroke-width="2"/>
+    <path d="M84 35 Q89 44 85 50" fill="none" stroke="#74ad58" stroke-width="2"/>
+  </g>
+
+  <!-- Floor Leafy Plants (Left & Right) -->
+  <g stroke="#513221" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 116 Q46 98 54 88 Q62 96 64 116 Z" fill="#6ca352"/>
+    <path d="M66 116 Q65 89 77 86 Q80 98 72 116 Z" fill="#80b862"/>
+    <path d="M74 116 Q84 99 90 104 Q84 114 78 116 Z" fill="#598d42"/>
+    <path d="M294 116 Q284 96 293 88 Q301 97 300 116 Z" fill="#6ca352"/>
+    <path d="M302 116 Q304 92 314 90 Q315 103 306 116 Z" fill="#80b862"/>
+  </g>
+
+  <!-- Hanging Wooden MENU Board (Right) -->
+  <g stroke="#513221" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 34 L274 24 L286 34" fill="none" stroke="#8f5b32" stroke-width="1.6"/>
+    <circle cx="274" cy="24" r="2.2" fill="#8f5b32"/>
+    <rect x="255" y="34" width="38" height="48" rx="4" fill="#c7874b"/>
+    <rect x="259" y="38" width="30" height="40" rx="2.5" fill="#fff8e6"/>
+    <text x="274" y="48" text-anchor="middle" font-size="7" font-weight="800" fill="#734220" stroke="none">MENU</text>
+    <line x1="264" y1="54" x2="284" y2="54" stroke="#b98b5b" stroke-width="1.5"/>
+    <line x1="264" y1="60" x2="280" y2="60" stroke="#b98b5b" stroke-width="1.5"/>
+    <line x1="264" y1="66" x2="283" y2="66" stroke="#b98b5b" stroke-width="1.5"/>
+    <circle cx="274" cy="73" r="3" fill="#e69454" stroke="none"/>
+  </g>
+
+  <!-- Center Kitchen Pass-Through Outer Frame & Interior Backdrop -->
+  <g stroke="#513221" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="112" y="10" width="136" height="90" rx="5" fill="#c7854b"/>
+    <rect x="118" y="16" width="124" height="81" rx="2" fill="url(#pwBack)"/>
+  </g>
+  <ellipse cx="180" cy="46" rx="58" ry="34" fill="#fff3d1" opacity=".4"/>
+  <!-- Left Wooden Cabinet & Stacked Bowls -->
+  <g stroke="#7b4926" stroke-width="1.4" opacity=".82">
+    <rect x="122" y="19" width="22" height="32" rx="2" fill="#d9a266"/>
+    <rect x="145" y="19" width="22" height="32" rx="2" fill="#d9a266"/>
+    <circle cx="141" cy="38" r="1.4" fill="#7b4926"/>
+    <circle cx="148" cy="38" r="1.4" fill="#7b4926"/>
+    <rect x="121" y="63" width="38" height="4" rx="1.5" fill="#b8783e"/>
+    <path d="M126 63 C126 55 140 55 140 63 Z" fill="#fff8e8"/>
+    <path d="M128 56 C128 50 138 50 138 56 Z" fill="#f7e6c4"/>
+  </g>
+  <!-- Right Range Hood & Hanging Utensil -->
+  <g stroke="#7b4926" stroke-width="1.4" opacity=".8">
+    <path d="M206 16 H234 L240 37 H198 Z" fill="#d4d7d4"/>
+    <rect x="198" y="37" width="42" height="5" rx="1.5" fill="#b8bebc"/>
+    <line x1="200" y1="53" x2="238" y2="53" stroke="#8d5830" stroke-width="1.8"/>
+    <path d="M214 53 V69 M214 69 C210 69 210 76 214 76 C218 76 218 69 214 69 Z" fill="#c7884e"/>
+  </g>
+</svg>

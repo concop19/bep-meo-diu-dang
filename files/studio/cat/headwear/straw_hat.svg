@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="65 0 190 165">
+  <g transform="rotate(-4, 160, 70)">
+    <!-- Wide woven straw brim -->
+    <ellipse cx="160" cy="74" rx="64" ry="16" fill="#edd18a" stroke="#513221" stroke-width="2.6"/>
+    <ellipse cx="160" cy="73" rx="54" ry="11" fill="none" stroke="#c99f54" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <!-- Rounded straw crown -->
+    <path d="M 122 72 C 122 40, 140 28, 160 28 C 180 28, 198 40, 198 72 C 180 78, 140 78, 122 72 Z" fill="#f5dc99" stroke="#513221" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M 128 52 Q 160 58 192 52 M 136 40 Q 160 45 184 40" fill="none" stroke="#d1a85e" stroke-width="1.8"/>
+    <!-- Terracotta ribbon band & tiny bow -->
+    <path d="M 123 63 Q 160 71 197 63 L 198 71 Q 160 79 122 71 Z" fill="#cf633c" stroke="#513221" stroke-width="2"/>
+    <path d="M 186 67 L 201 60 L 199 71 Z M 186 67 L 202 74 L 196 78 Z" fill="#e0744c" stroke="#513221" stroke-width="1.8" stroke-linejoin="round" class="turn-hat-detail"/>
+    <circle cx="187" cy="67" r="3.4" fill="#ae4e2b" stroke="#513221" stroke-width="1.6" class="turn-hat-detail"/>
+  </g>
+</svg>

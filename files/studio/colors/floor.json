@@ -1,0 +1,102 @@
+[
+  {
+    "id": "floor-1",
+    "name": "Cát mật",
+    "color": "#E8CFAF"
+  },
+  {
+    "id": "floor-2",
+    "name": "Sồi non",
+    "color": "#DFBF95"
+  },
+  {
+    "id": "floor-3",
+    "name": "Đào đất",
+    "color": "#DCAD91"
+  },
+  {
+    "id": "floor-4",
+    "name": "Gạch hồng",
+    "color": "#CA9988"
+  },
+  {
+    "id": "floor-5",
+    "name": "Đất nung",
+    "color": "#C58E72"
+  },
+  {
+    "id": "floor-6",
+    "name": "Gỗ quế",
+    "color": "#B98E70"
+  },
+  {
+    "id": "floor-7",
+    "name": "Caramen",
+    "color": "#C9A77F"
+  },
+  {
+    "id": "floor-8",
+    "name": "Gỗ tần bì",
+    "color": "#D5C3AC"
+  },
+  {
+    "id": "floor-9",
+    "name": "Nâu nấm",
+    "color": "#BAAA9A"
+  },
+  {
+    "id": "floor-10",
+    "name": "Xám cuội",
+    "color": "#B4B6AF"
+  },
+  {
+    "id": "floor-11",
+    "name": "Đá xanh",
+    "color": "#A8B9B5"
+  },
+  {
+    "id": "floor-12",
+    "name": "Xanh hồ",
+    "color": "#B2C8C8"
+  },
+  {
+    "id": "floor-13",
+    "name": "Lam bụi",
+    "color": "#A8B9C7"
+  },
+  {
+    "id": "floor-14",
+    "name": "Rêu khô",
+    "color": "#ABB395"
+  },
+  {
+    "id": "floor-15",
+    "name": "Lá xô thơm",
+    "color": "#BCC7AD"
+  },
+  {
+    "id": "floor-16",
+    "name": "Ô liu cát",
+    "color": "#C5C3A1"
+  },
+  {
+    "id": "floor-17",
+    "name": "Tím tro",
+    "color": "#BAAFBF"
+  },
+  {
+    "id": "floor-18",
+    "name": "Hồng đất",
+    "color": "#CBAAA5"
+  },
+  {
+    "id": "floor-19",
+    "name": "Ca cao nhạt",
+    "color": "#B49A85"
+  },
+  {
+    "id": "floor-20",
+    "name": "Đá vôi",
+    "color": "#DCD3BF"
+  }
+]

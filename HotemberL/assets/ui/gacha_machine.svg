@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210">
+<defs>
+  <radialGradient id="gmGlass" cx="35%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+    <stop offset="65%" stop-color="#eef7fb" stop-opacity=".6"/>
+    <stop offset="100%" stop-color="#c9e2ec" stop-opacity=".75"/>
+  </radialGradient>
+  <linearGradient id="gmBody" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#b8532c"/><stop offset="45%" stop-color="#de7547"/><stop offset="100%" stop-color="#a64321"/>
+  </linearGradient>
+</defs>
+<g stroke="#513221" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Soft floor shadow -->
+  <ellipse cx="90" cy="198" rx="60" ry="9" fill="#7a4c2a30" stroke="none"/>
+  <!-- Cute cat-ear golden crown finial -->
+  <path d="M62 34 L54 14 L76 24 H104 L126 14 L118 34 Z" fill="#f6c74a"/>
+  <rect x="52" y="28" width="76" height="14" rx="7" fill="#d97243"/>
+  <!-- Glass dome packed with 3★ / 4★ / 5★ capsules -->
+  <circle cx="90" cy="78" r="48" fill="#f4efe4"/>
+  <!-- Capsules inside dome -->
+  <g stroke-width="2.2">
+    <circle cx="68" cy="86" r="13" fill="#ffe7a8"/><path d="M55 86 H81" stroke="#c88c38"/>
+    <circle cx="94" cy="92" r="14" fill="#9cd9b8"/><path d="M80 92 H108" stroke="#4d8a6b"/>
+    <circle cx="114" cy="80" r="13" fill="#ffd45e"/><path d="M101 80 H127" stroke="#b87b1a"/>
+    <circle cx="76" cy="64" r="12" fill="#f9b5a6"/><path d="M64 64 H88" stroke="#b85b4c"/>
+    <circle cx="102" cy="64" r="13" fill="#fff0bd"/><path d="M89 64 H115" stroke="#c98e2c"/>
+    <!-- 5-star sparkle emblem on golden capsule -->
+    <path d="M114 73 l1.5 3 3.2 .5 -2.3 2.2 .5 3.2 -2.9-1.5 -2.9 1.5 .5-3.2 -2.3-2.2 3.2-.5 Z" fill="#fff9d6" stroke="none"/>
+  </g>
+  <!-- Translucent glass dome overlay & highlight -->
+  <circle cx="90" cy="78" r="48" fill="url(#gmGlass)"/>
+  <path d="M58 58 C64 44 76 38 88 38" fill="none" stroke="#ffffff" stroke-width="4.5" opacity=".85"/>
+
+  <!-- Decorative brass collar -->
+  <rect x="44" y="116" width="92" height="14" rx="6" fill="#f5c64f"/>
+
+  <!-- Wooden & terracotta dispenser base -->
+  <path d="M48 130 H132 L140 190 C140 194 136 196 130 196 H50 C44 196 40 194 40 190 Z" fill="url(#gmBody)"/>
+  <!-- Inner parchment front plate -->
+  <rect x="56" y="138" width="68" height="48" rx="10" fill="#fff5df"/>
+  <!-- Golden crank dial -->
+  <circle cx="90" cy="154" r="13" fill="#f6c74a"/>
+  <rect x="76" y="150" width="28" height="8" rx="4" fill="#ffe38a"/>
+  <!-- Dispense chute with glowing capsule peek -->
+  <rect x="70" y="170" width="40" height="16" rx="5" fill="#6b4128"/>
+  <circle cx="90" cy="179" r="7" fill="#ffd966" stroke-width="2"/>
+
+  <!-- Floating sparkles -->
+  <path d="M26 52 l2.5 5 5 2.5 -5 2.5 -2.5 5 -2.5-5 -5-2.5 5-2.5 Z" fill="#ffe175" stroke="none"/>
+  <path d="M154 44 l2 4 4 2 -4 2 -2 4 -2-4 -4-2 4-2 Z" fill="#ffe175" stroke="none"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+ <path data-mass="" d="M33 49Q35 41 48 39L89 20Q100 15 125 20Q185 30 256 20Q274 17 281 30L287 84Q288 94 277 98L236 121Q227 125 212 122C147 112 99 131 43 114Q32 110 32 99Z" fill="#c65c4d" stroke="#973f32" stroke-width="3"/>
+ <path d="M36 47L92 22C122 12 151 37 258 22Q275 18 279 30L232 56Q126 66 36 47" fill="#ffc2ac"/>
+ <path d="M57 40Q106 16 129 25Q190 34 266 25L224 45Q129 53 57 40" fill="#f5897a"/>
+ <path d="M35 48C100 63 150 43 231 54L279 29L281 41L233 68C160 55 97 79 35 61Z" fill="#fff0cf"/>
+ <path d="M35 62C95 79 168 56 232 69L234 117C168 105 95 127 35 108Z" fill="#e97568"/>
+ <path d="M35 82C83 99 133 67 168 80S215 81 233 83L283 57L284 70L234 94C196 101 186 85 154 91S73 108 35 92Z" fill="#ffe3c5"/>
+ <path d="M35 103C109 120 173 94 233 110L285 81L280 93L234 119C162 105 89 125 36 110Z" fill="#ffd5b0"/>
+ <path d="M56 71L72 85M103 72L116 81M130 96L143 104M188 68L199 78M79 103L87 108M217 70L226 78" fill="none" stroke="#ffa297" stroke-width="4" stroke-linecap="round"/>
+ <path d="M55 44L93 28M125 31L147 34" fill="none" stroke="#fff6e1" stroke-width="4" stroke-linecap="round"/>
+</svg>

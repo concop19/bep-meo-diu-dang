@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<path data-mass="" d="M45 87L179 65L275 99L143 127ZM45 79L179 57L275 91L143 119ZM45 71L179 49L275 83L143 111ZM45 63L179 41L275 75L143 103ZM45 55L179 33L275 67L143 95ZM45 47L179 25L275 59L143 87ZM45 39L179 17L275 51L143 79Z" fill="none"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M45 87L179 65L275 99L143 127Z" fill="#ffe5b4" stroke="#886e62" stroke-width="2"/>
+<path d="M45 79L179 57L275 91L143 119Z" fill="#ffe5b4" stroke="#886e62" stroke-width="2"/>
+<path d="M45 71L179 49L275 83L143 111Z" fill="#ffe5b4" stroke="#886e62" stroke-width="2"/>
+<path d="M45 63L179 41L275 75L143 103Z" fill="#ffe5b4" stroke="#886e62" stroke-width="2"/>
+<path d="M45 55L179 33L275 67L143 95Z" fill="#ffe5b4" stroke="#886e62" stroke-width="2"/>
+<path d="M45 47L179 25L275 59L143 87Z" fill="#ffe5b4" stroke="#886e62" stroke-width="2"/>
+<path d="M45 39L179 17L275 51L143 79Z" fill="#fff0c8" stroke="#886e62" stroke-width="2"/>
+</g></svg>

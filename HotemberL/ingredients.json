@@ -1,0 +1,2414 @@
+{
+  "ca_tuoi": {
+    "name": "Cá tươi",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85,
+    "art": 6
+  },
+  "ca_ro_phi": {
+    "name": "Cá rô phi",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85,
+    "art": 6
+  },
+  "ca_ngu": {
+    "name": "Cá ngừ",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85,
+    "art": 5
+  },
+  "ca_com": {
+    "name": "Cá cơm",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85,
+    "art": 7
+  },
+  "ca_hoi": {
+    "name": "Cá hồi",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_thu": {
+    "name": "Cá thu",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_basa": {
+    "name": "Cá basa",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_tre": {
+    "name": "Cá trê",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_chep": {
+    "name": "Cá chép",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_bong": {
+    "name": "Cá bống",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_chim": {
+    "name": "Cá chim",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_mu": {
+    "name": "Cá mú",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_loc": {
+    "name": "Cá lóc",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_tram": {
+    "name": "Cá trắm",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_saba": {
+    "name": "Cá saba",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_nuc": {
+    "name": "Cá nục",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_doi": {
+    "name": "Cá đối",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_keo": {
+    "name": "Cá kèo",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_khoai": {
+    "name": "Cá khoai",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "ca_duoi": {
+    "name": "Cá đuối",
+    "category": "Cá",
+    "icon": "🐟",
+    "price": 85
+  },
+  "tom": {
+    "name": "Tôm",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85,
+    "art": 3
+  },
+  "muc": {
+    "name": "Mực",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85,
+    "art": 0
+  },
+  "cua": {
+    "name": "Cua",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85,
+    "art": 4
+  },
+  "ghe": {
+    "name": "Ghẹ",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "so_diep": {
+    "name": "Sò điệp",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "hau": {
+    "name": "Hàu",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "so_huyet": {
+    "name": "Sò huyết",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "ngheu": {
+    "name": "Nghêu",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "vem": {
+    "name": "Vẹm",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "bach_tuoc": {
+    "name": "Bạch tuộc",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "sua": {
+    "name": "Sứa",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "tom_hum": {
+    "name": "Tôm hùm",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "tom_su": {
+    "name": "Tôm sú",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "tom_cang": {
+    "name": "Tôm càng",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "tep": {
+    "name": "Tép",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "oc_huong": {
+    "name": "Ốc hương",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "tu_hai": {
+    "name": "Tu hài",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "bao_ngu": {
+    "name": "Bào ngư",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "cau_gai": {
+    "name": "Cầu gai",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "rong_bien": {
+    "name": "Rong biển",
+    "category": "Hải sản",
+    "icon": "🦐",
+    "price": 85
+  },
+  "thit_heo": {
+    "name": "Thịt heo",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85,
+    "art": 1
+  },
+  "thit_bo": {
+    "name": "Thịt bò",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "thit_de": {
+    "name": "Thịt dê",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "thit_trau": {
+    "name": "Thịt trâu",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "thit_be": {
+    "name": "Thịt bê",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "thit_cuu": {
+    "name": "Thịt cừu",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "ba_chi": {
+    "name": "Ba chỉ",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "suon_non": {
+    "name": "Sườn non",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "bap_bo": {
+    "name": "Bắp bò",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "than_bo": {
+    "name": "Thăn bò",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "nam_bo": {
+    "name": "Nạm bò",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "duoi_bo": {
+    "name": "Đuôi bò",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "gan_bo": {
+    "name": "Gân bò",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "xuong_ong": {
+    "name": "Xương ống",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "gio_heo": {
+    "name": "Giò heo",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "vai_heo": {
+    "name": "Vai heo",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "than_heo": {
+    "name": "Thăn heo",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "mong_gio": {
+    "name": "Móng giò",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "thit_heo_xay": {
+    "name": "Thịt heo xay",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "thit_bo_xay": {
+    "name": "Thịt bò xay",
+    "category": "Thịt",
+    "icon": "🥩",
+    "price": 85
+  },
+  "thit_ga": {
+    "name": "Thịt gà",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "thit_vit": {
+    "name": "Thịt vịt",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "thit_ngan": {
+    "name": "Thịt ngan",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "thit_ngong": {
+    "name": "Thịt ngỗng",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "chim_cut": {
+    "name": "Chim cút",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "bo_cau": {
+    "name": "Bồ câu",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "ga_ac": {
+    "name": "Gà ác",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "ga_tay": {
+    "name": "Gà tây",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "uc_ga": {
+    "name": "Ức gà",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "dui_ga": {
+    "name": "Đùi gà",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "canh_ga": {
+    "name": "Cánh gà",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "chan_ga": {
+    "name": "Chân gà",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "luon_vit": {
+    "name": "Lườn vịt",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "dui_vit": {
+    "name": "Đùi vịt",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "xuong_ga": {
+    "name": "Xương gà",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "tim_ga": {
+    "name": "Tim gà",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "gan_ga": {
+    "name": "Gan gà",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "me_ga": {
+    "name": "Mề gà",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "uc_ga_tay": {
+    "name": "Ức gà tây",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "thit_ga_xay": {
+    "name": "Thịt gà xay",
+    "category": "Gia cầm",
+    "icon": "🍗",
+    "price": 85
+  },
+  "rau_cai": {
+    "name": "Rau cải",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 0
+  },
+  "cai_thia": {
+    "name": "Cải thìa",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "cai_xoan": {
+    "name": "Cải xoăn",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "cai_thao": {
+    "name": "Cải thảo",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "rau_muong": {
+    "name": "Rau muống",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "rau_den": {
+    "name": "Rau dền",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "rau_ngot": {
+    "name": "Rau ngót",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "mong_toi": {
+    "name": "Mồng tơi",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "rau_lang": {
+    "name": "Rau lang",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "xa_lach": {
+    "name": "Xà lách",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "cai_ngot": {
+    "name": "Cải ngọt",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "cai_be_xanh": {
+    "name": "Cải bẹ xanh",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "bap_cai": {
+    "name": "Bắp cải",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "bap_cai_tim": {
+    "name": "Bắp cải tím",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "rau_day": {
+    "name": "Rau đay",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "rau_ma": {
+    "name": "Rau má",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "rau_sam": {
+    "name": "Rau sam",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "cai_cuc": {
+    "name": "Cải cúc",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "cai_bo_xoi": {
+    "name": "Cải bó xôi",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "rau_can": {
+    "name": "Rau cần",
+    "category": "Rau lá",
+    "icon": "🥬",
+    "price": 50
+  },
+  "rau_cu": {
+    "name": "Rau củ",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "ca_rot": {
+    "name": "Cà rốt",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "cu_cai_trang": {
+    "name": "Củ cải trắng",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "cu_cai_do": {
+    "name": "Củ cải đỏ",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "cu_den": {
+    "name": "Củ dền",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "su_hao": {
+    "name": "Su hào",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "cu_sen": {
+    "name": "Củ sen",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "cu_mai": {
+    "name": "Củ mài",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "cu_nang": {
+    "name": "Củ năng",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "cu_san": {
+    "name": "Củ sắn",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "khoai_lang": {
+    "name": "Khoai lang",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50,
+    "art": 13
+  },
+  "khoai_tay": {
+    "name": "Khoai tây",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "khoai_so": {
+    "name": "Khoai sọ",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "khoai_tu": {
+    "name": "Khoai từ",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "khoai_mon": {
+    "name": "Khoai môn",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "khoai_mo": {
+    "name": "Khoai mỡ",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "san": {
+    "name": "Sắn",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "gung": {
+    "name": "Gừng",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "nghe": {
+    "name": "Nghệ",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "rieng": {
+    "name": "Riềng",
+    "category": "Củ",
+    "icon": "🥕",
+    "price": 50
+  },
+  "ca_chua": {
+    "name": "Cà chua",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "ca_tim": {
+    "name": "Cà tím",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "ca_phao": {
+    "name": "Cà pháo",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "dua_leo": {
+    "name": "Dưa leo",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "bi_do": {
+    "name": "Bí đỏ",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "bi_dao": {
+    "name": "Bí đao",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "bi_ngoi": {
+    "name": "Bí ngòi",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "kho_qua": {
+    "name": "Khổ qua",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "dau_bap": {
+    "name": "Đậu bắp",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "bau": {
+    "name": "Bầu",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "muop": {
+    "name": "Mướp",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "su_su": {
+    "name": "Su su",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "mang_tay": {
+    "name": "Măng tây",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "bap_non": {
+    "name": "Bắp non",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "bong_cai_xanh": {
+    "name": "Bông cải xanh",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50,
+    "art": 12
+  },
+  "sup_lo_trang": {
+    "name": "Súp lơ trắng",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "ot_chuong": {
+    "name": "Ớt chuông",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "dau_que": {
+    "name": "Đậu que",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "dau_rong": {
+    "name": "Đậu rồng",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "ot_xanh": {
+    "name": "Ớt xanh",
+    "category": "Rau quả",
+    "icon": "🍅",
+    "price": 50
+  },
+  "nam_huong": {
+    "name": "Nấm hương",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_rom": {
+    "name": "Nấm rơm",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_meo": {
+    "name": "Nấm mèo",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_kim_cham": {
+    "name": "Nấm kim châm",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_tuyet": {
+    "name": "Nấm tuyết",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_bao_ngu": {
+    "name": "Nấm bào ngư",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_dui_ga": {
+    "name": "Nấm đùi gà",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_thong": {
+    "name": "Nấm thông",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_mo": {
+    "name": "Nấm mỡ",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_tram": {
+    "name": "Nấm tràm",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_moi": {
+    "name": "Nấm mối",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_linh_chi": {
+    "name": "Nấm linh chi",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_so_nau": {
+    "name": "Nấm sò nâu",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_truc": {
+    "name": "Nấm trúc",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_bung_de": {
+    "name": "Nấm bụng dê",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_san_ho": {
+    "name": "Nấm san hô",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_hai_san": {
+    "name": "Nấm hải sản",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_hoang_de": {
+    "name": "Nấm hoàng đế",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_chan_dai": {
+    "name": "Nấm chân dài",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "nam_ngoc_cham": {
+    "name": "Nấm ngọc châm",
+    "category": "Nấm",
+    "icon": "🍄",
+    "price": 50
+  },
+  "tao": {
+    "name": "Táo",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "le": {
+    "name": "Lê",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "anh_dao": {
+    "name": "Anh đào",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "chuoi": {
+    "name": "Chuối",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "nho": {
+    "name": "Nho",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "cam": {
+    "name": "Cam",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "dua_hau": {
+    "name": "Dưa hấu",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "dua": {
+    "name": "Dứa",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "dau_tay": {
+    "name": "Dâu tây",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "kiwi": {
+    "name": "Kiwi",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "dao": {
+    "name": "Đào",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "xoai": {
+    "name": "Xoài",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "man": {
+    "name": "Mận",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "thanh_long": {
+    "name": "Thanh long",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "luu": {
+    "name": "Lựu",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "vai": {
+    "name": "Vải",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "khe": {
+    "name": "Khế",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "du_du": {
+    "name": "Đu đủ",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "dua_2": {
+    "name": "Dừa",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "hong": {
+    "name": "Hồng",
+    "category": "Trái cây",
+    "icon": "🍎",
+    "price": 50
+  },
+  "oi": {
+    "name": "Ổi",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "chanh": {
+    "name": "Chanh",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "chanh_day": {
+    "name": "Chanh dây",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "coc": {
+    "name": "Cóc",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "mo": {
+    "name": "Mơ",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "mit": {
+    "name": "Mít",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "sau_rieng": {
+    "name": "Sầu riêng",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "chom_chom": {
+    "name": "Chôm chôm",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "nhan": {
+    "name": "Nhãn",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "na": {
+    "name": "Na",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "buoi": {
+    "name": "Bưởi",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "quyt": {
+    "name": "Quýt",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "tac": {
+    "name": "Tắc",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "mang_cut": {
+    "name": "Măng cụt",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "dua_luoi": {
+    "name": "Dưa lưới",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "viet_quat": {
+    "name": "Việt quất",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "mam_xoi": {
+    "name": "Mâm xôi",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "bo_sap": {
+    "name": "Bơ sáp",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "hong_xiem": {
+    "name": "Hồng xiêm",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "nhot": {
+    "name": "Nhót",
+    "category": "Quả vườn",
+    "icon": "🍊",
+    "price": 50
+  },
+  "dau_phu": {
+    "name": "Đậu phụ",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50,
+    "art": 2
+  },
+  "dau_xanh": {
+    "name": "Đậu xanh",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_do": {
+    "name": "Đậu đỏ",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_den": {
+    "name": "Đậu đen",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_trang": {
+    "name": "Đậu trắng",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_ga": {
+    "name": "Đậu gà",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_lang": {
+    "name": "Đậu lăng",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_ngu": {
+    "name": "Đậu ngự",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_phong": {
+    "name": "Đậu phộng",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_nanh": {
+    "name": "Đậu nành",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_ha_lan": {
+    "name": "Đậu Hà Lan",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_tam": {
+    "name": "Đậu tằm",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_cove": {
+    "name": "Đậu cove",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_hu_non": {
+    "name": "Đậu hũ non",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "chao": {
+    "name": "Chao",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "tau_hu_ky": {
+    "name": "Tàu hũ ky",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "tuong_dau": {
+    "name": "Tương đậu",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "gia_do": {
+    "name": "Giá đỗ",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_phu_chien": {
+    "name": "Đậu phụ chiên",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "dau_nanh_non": {
+    "name": "Đậu nành non",
+    "category": "Đậu",
+    "icon": "🫘",
+    "price": 50
+  },
+  "gao_te": {
+    "name": "Gạo tẻ",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "gao_nep": {
+    "name": "Gạo nếp",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "gao_lut": {
+    "name": "Gạo lứt",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50,
+    "art": 15
+  },
+  "gao_tim": {
+    "name": "Gạo tím",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "gao_basmati": {
+    "name": "Gạo basmati",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "gao_thom": {
+    "name": "Gạo thơm",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "nep_than": {
+    "name": "Nếp than",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "nep_cam": {
+    "name": "Nếp cẩm",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "nep_cai": {
+    "name": "Nếp cái",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "yen_mach": {
+    "name": "Yến mạch",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "lua_mach": {
+    "name": "Lúa mạch",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "lua_mi": {
+    "name": "Lúa mì",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "ke": {
+    "name": "Kê",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "diem_mach": {
+    "name": "Diêm mạch",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "kieu_mach": {
+    "name": "Kiều mạch",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "cao_luong": {
+    "name": "Cao lương",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "bap_ngot": {
+    "name": "Bắp ngọt",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "bap_nep": {
+    "name": "Bắp nếp",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "bo_bo": {
+    "name": "Bo bo",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "tam": {
+    "name": "Tấm",
+    "category": "Ngũ cốc",
+    "icon": "🌾",
+    "price": 50
+  },
+  "bun_tuoi": {
+    "name": "Bún tươi",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "bun_kho": {
+    "name": "Bún khô",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "banh_pho": {
+    "name": "Bánh phở",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "banh_canh": {
+    "name": "Bánh canh",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "banh_hoi": {
+    "name": "Bánh hỏi",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "banh_da": {
+    "name": "Bánh đa",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "banh_trang": {
+    "name": "Bánh tráng",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "banh_uot": {
+    "name": "Bánh ướt",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "hu_tieu": {
+    "name": "Hủ tiếu",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "nui": {
+    "name": "Nui",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "mi_y": {
+    "name": "Mì Ý",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "mi_quang": {
+    "name": "Mì Quảng",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "mi_trung": {
+    "name": "Mì trứng",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "mi_gao": {
+    "name": "Mì gạo",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "mi_udon": {
+    "name": "Mì udon",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "mi_soba": {
+    "name": "Mì soba",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "mi_ramen": {
+    "name": "Mì ramen",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "mien_dong": {
+    "name": "Miến dong",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "mien_dau": {
+    "name": "Miến đậu",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "banh_da_cua": {
+    "name": "Bánh đa cua",
+    "category": "Bún mì",
+    "icon": "🍜",
+    "price": 50
+  },
+  "bot_mi": {
+    "name": "Bột mì",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_gao": {
+    "name": "Bột gạo",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_nep": {
+    "name": "Bột nếp",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_nang": {
+    "name": "Bột năng",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_bap": {
+    "name": "Bột bắp",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_san_day": {
+    "name": "Bột sắn dây",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_khoai_tay": {
+    "name": "Bột khoai tây",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_yen_mach": {
+    "name": "Bột yến mạch",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_dau_xanh": {
+    "name": "Bột đậu xanh",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_hanh_nhan": {
+    "name": "Bột hạnh nhân",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_chien_gion": {
+    "name": "Bột chiên giòn",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_chien_xu": {
+    "name": "Bột chiên xù",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_no": {
+    "name": "Bột nở",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_tra_xanh": {
+    "name": "Bột trà xanh",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_cacao": {
+    "name": "Bột cacao",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_que": {
+    "name": "Bột quế",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_nghe": {
+    "name": "Bột nghệ",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_toi": {
+    "name": "Bột tỏi",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_hanh": {
+    "name": "Bột hành",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "bot_ca_ri": {
+    "name": "Bột cà ri",
+    "category": "Bột",
+    "icon": "🥣",
+    "price": 50
+  },
+  "trung": {
+    "name": "Trứng",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 0
+  },
+  "trung_cut": {
+    "name": "Trứng cút",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "trung_vit": {
+    "name": "Trứng vịt",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "trung_muoi": {
+    "name": "Trứng muối",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "trung_ngong": {
+    "name": "Trứng ngỗng",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "long_do": {
+    "name": "Lòng đỏ",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "long_trang": {
+    "name": "Lòng trắng",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "sua_tuoi": {
+    "name": "Sữa tươi",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "sua_dac": {
+    "name": "Sữa đặc",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "sua_bot": {
+    "name": "Sữa bột",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "sua_chua": {
+    "name": "Sữa chua",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "sua_de": {
+    "name": "Sữa dê",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "sua_chua_hy_lap": {
+    "name": "Sữa chua Hy Lạp",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "kem_sua": {
+    "name": "Kem sữa",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "bo_lat": {
+    "name": "Bơ lạt",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "pho_mai": {
+    "name": "Phô mai",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "pho_mai_kem": {
+    "name": "Phô mai kem",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "mozzarella": {
+    "name": "Mozzarella",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "parmesan": {
+    "name": "Parmesan",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "cheddar": {
+    "name": "Cheddar",
+    "category": "Trứng sữa",
+    "icon": "🥚",
+    "price": 50
+  },
+  "hat_dieu": {
+    "name": "Hạt điều",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hanh_nhan": {
+    "name": "Hạnh nhân",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "oc_cho": {
+    "name": "Óc chó",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "mac_ca": {
+    "name": "Mắc ca",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_sen": {
+    "name": "Hạt sen",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_chia": {
+    "name": "Hạt chia",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_lanh": {
+    "name": "Hạt lanh",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_huong_duong": {
+    "name": "Hạt hướng dương",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "me_trang": {
+    "name": "Mè trắng",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "me_den": {
+    "name": "Mè đen",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_phi": {
+    "name": "Hạt phỉ",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_de": {
+    "name": "Hạt dẻ",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_de_cuoi": {
+    "name": "Hạt dẻ cười",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_dua": {
+    "name": "Hạt dưa",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_bi": {
+    "name": "Hạt bí",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_e": {
+    "name": "Hạt é",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_gai_dau": {
+    "name": "Hạt gai dầu",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_thong": {
+    "name": "Hạt thông",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_doi": {
+    "name": "Hạt dổi",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hat_bi_xanh": {
+    "name": "Hạt bí xanh",
+    "category": "Hạt",
+    "icon": "🥜",
+    "price": 50
+  },
+  "hanh_la": {
+    "name": "Hành lá",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "hanh_tim": {
+    "name": "Hành tím",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "hanh_tay": {
+    "name": "Hành tây",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "sa": {
+    "name": "Sả",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "toi": {
+    "name": "Tỏi",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "ngo_ri": {
+    "name": "Ngò rí",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "ngo_gai": {
+    "name": "Ngò gai",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "hung_que": {
+    "name": "Húng quế",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "hung_lui": {
+    "name": "Húng lủi",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "bac_ha": {
+    "name": "Bạc hà",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "kinh_gioi": {
+    "name": "Kinh giới",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "thi_la": {
+    "name": "Thì là",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "rau_ram": {
+    "name": "Rau răm",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "tia_to": {
+    "name": "Tía tô",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "la_lot": {
+    "name": "Lá lốt",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "la_chanh": {
+    "name": "Lá chanh",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "la_dua": {
+    "name": "Lá dứa",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "ngai_cuu": {
+    "name": "Ngải cứu",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "huong_thao": {
+    "name": "Hương thảo",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "xa_huong": {
+    "name": "Xạ hương",
+    "category": "Rau thơm",
+    "icon": "🌿",
+    "price": 50
+  },
+  "muoi": {
+    "name": "Muối",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "duong": {
+    "name": "Đường",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "tieu": {
+    "name": "Tiêu",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "ot": {
+    "name": "Ớt",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "me": {
+    "name": "Me",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "nuoc_mam": {
+    "name": "Nước mắm",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "nuoc_tuong": {
+    "name": "Nước tương",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "dau_hao": {
+    "name": "Dầu hào",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "mat_ong": {
+    "name": "Mật ong",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "duong_phen": {
+    "name": "Đường phèn",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "duong_thot_not": {
+    "name": "Đường thốt nốt",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "hoa_hoi": {
+    "name": "Hoa hồi",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "que": {
+    "name": "Quế",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "dinh_huong": {
+    "name": "Đinh hương",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "thao_qua": {
+    "name": "Thảo quả",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "giam": {
+    "name": "Giấm",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "tuong_ot": {
+    "name": "Tương ớt",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "tuong_ca": {
+    "name": "Tương cà",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "sa_te": {
+    "name": "Sa tế",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "mam_tom": {
+    "name": "Mắm tôm",
+    "category": "Gia vị",
+    "icon": "🧂",
+    "price": 50
+  },
+  "tom_kho": {
+    "name": "Tôm khô",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "muc_kho": {
+    "name": "Mực khô",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "ca_kho": {
+    "name": "Cá khô",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "cha_bong": {
+    "name": "Chà bông",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "lap_xuong": {
+    "name": "Lạp xưởng",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "cha_lua": {
+    "name": "Chả lụa",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "cha_ca": {
+    "name": "Chả cá",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "cha_bo": {
+    "name": "Chả bò",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "xuc_xich": {
+    "name": "Xúc xích",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "ca_hop": {
+    "name": "Cá hộp",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "thit_nguoi": {
+    "name": "Thịt nguội",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "dua_cai": {
+    "name": "Dưa cải",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "kim_chi": {
+    "name": "Kim chi",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "cu_kieu": {
+    "name": "Củ kiệu",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "mang_kho": {
+    "name": "Măng khô",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "mang_tuoi": {
+    "name": "Măng tươi",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "nho_kho": {
+    "name": "Nho khô",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "tao_do": {
+    "name": "Táo đỏ",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "ky_tu": {
+    "name": "Kỷ tử",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "long_nhan": {
+    "name": "Long nhãn",
+    "category": "Đồ khô",
+    "icon": "🥫",
+    "price": 50
+  },
+  "dau_an": {
+    "name": "Dầu ăn",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "dau_me": {
+    "name": "Dầu mè",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "dau_o_liu": {
+    "name": "Dầu ô liu",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "dau_dua": {
+    "name": "Dầu dừa",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "dau_huong_duong": {
+    "name": "Dầu hướng dương",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "dau_dau_phong": {
+    "name": "Dầu đậu phộng",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "dau_gac": {
+    "name": "Dầu gấc",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "mo_heo": {
+    "name": "Mỡ heo",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "nuoc_dua": {
+    "name": "Nước dừa",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "nuoc_cot_dua": {
+    "name": "Nước cốt dừa",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "sua_dau_nanh": {
+    "name": "Sữa đậu nành",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "sua_hat": {
+    "name": "Sữa hạt",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "sua_yen_mach": {
+    "name": "Sữa yến mạch",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "ca_phe": {
+    "name": "Cà phê",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "tra_xanh": {
+    "name": "Trà xanh",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "tra_den": {
+    "name": "Trà đen",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "tra_hoa_cuc": {
+    "name": "Trà hoa cúc",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "nuoc_ep_cam": {
+    "name": "Nước ép cam",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "nuoc_ep_tao": {
+    "name": "Nước ép táo",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  },
+  "nuoc_mia": {
+    "name": "Nước mía",
+    "category": "Dầu và đồ uống",
+    "icon": "🫗",
+    "price": 50
+  }
+}

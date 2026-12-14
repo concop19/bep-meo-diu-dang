@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<g stroke="#513221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path data-mass="" fill="#f7c847" d="M40 72 C40 42 98 28 168 28 C236 28 284 44 284 72 C284 100 236 116 168 116 C98 116 40 102 40 72 Z"/>
+  <!-- Kernel grid lines -->
+  <path fill="none" stroke="#c98d22" stroke-width="2" d="M62 56 H266 M54 72 H276 M62 88 H266 M92 34 V110 M124 30 V114 M156 29 V115 M188 30 V114 M220 33 V111 M250 40 V104"/>
+  <!-- Green husks at right end -->
+  <path fill="#7bb35c" d="M232 34 C256 24 288 34 298 54 C280 54 260 54 244 48 Z"/>
+  <path fill="#6aa34c" d="M232 110 C256 120 288 110 298 90 C280 90 260 90 244 96 Z"/>
+</g></svg>

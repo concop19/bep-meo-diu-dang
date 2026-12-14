@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<g stroke="#3d5c33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path data-mass="" fill="#7ab562" d="M104 42 C112 20 144 14 166 24 C192 14 226 24 232 46 C260 50 272 78 252 98 C242 108 224 112 208 106 L196 126 H124 L112 106 C92 112 70 104 64 84 C58 62 78 42 104 42 Z"/>
+  <!-- Stalk -->
+  <path fill="#a9d483" d="M126 88 L194 88 L188 126 H132 Z"/>
+  <!-- Florets shading -->
+  <path fill="#5a9447" d="M98 46 C108 26 142 20 162 30 C188 20 220 30 226 50 C252 54 262 78 244 94 C228 106 196 100 180 90 C166 96 144 96 130 90 C110 102 78 102 70 82 C64 62 82 48 98 46 Z"/>
+  <circle cx="118" cy="52" r="14" fill="#77b35e" stroke="none"/><circle cx="164" cy="44" r="16" fill="#77b35e" stroke="none"/>
+  <circle cx="206" cy="56" r="14" fill="#77b35e" stroke="none"/><circle cx="144" cy="68" r="12" fill="#89c46e" stroke="none"/>
+</g></svg>

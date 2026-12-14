@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<path data-mass="" d="M230 68Q268 42.2 294 42L302 72L294 102Q255 91.8 230 78ZM26 72C47 34 114 15 194 47Q226 61 247 62L247 82C196 84 126 144 44 91Z" fill="none"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M69 42L79 25.9L86 31L93 24.2L100 31L107 22.4L114 31L121 20.9L128 31L135 20.1L142 31L149 20.1L156 31L163 21L170 31L177 22.5L184 31L191 24.3L198 31L205 26.1L225 58Z" fill="#6e5b42" stroke="#4f3d37" stroke-width="2"/>
+<path d="M115 98L155 120L139 101L188 108L210 89Z" fill="#6e5b42" stroke="#4f3d37" stroke-width="2"/>
+<path d="M230 68Q268 42.2 294 42L302 72L294 102Q255 91.8 230 78Z" fill="#6e5b42" stroke="#4f3d37" stroke-width="3"/>
+<path d="M255 71L283 52.9M256 76L284 91.1" fill="none" stroke="#bab493" stroke-width="2"/>
+<path d="M26 72C47 34 114 15 194 47Q226 61 247 62L247 82C196 84 126 144 44 91Z" fill="#78704d" stroke="#4f3d37" stroke-width="3"/>
+<path d="M32 76Q133 62 243 74L244 80C196 82 126 141 45 89Z" fill="#e5e3d3"/>
+<path d="M69 49Q87 77 65 101M30 76L46 77" fill="none" stroke="#4f3d37" stroke-width="2.5"/>
+<path d="M82 46.7Q93 52.7 86 60.7L93 80" fill="none" stroke="#6e5b42" stroke-width="8"/>
+<path d="M106 42.3Q117 48.3 110 56.3L117 80" fill="none" stroke="#6e5b42" stroke-width="8"/>
+<path d="M130 42Q141 48 134 56L141 80" fill="none" stroke="#6e5b42" stroke-width="8"/>
+<path d="M154 46.3Q165 52.3 158 60.3L165 80" fill="none" stroke="#6e5b42" stroke-width="8"/>
+<path d="M178 50.6Q189 56.6 182 64.6L189 80" fill="none" stroke="#6e5b42" stroke-width="8"/>
+<path d="M202 54.9Q213 60.9 206 68.9L213 80" fill="none" stroke="#6e5b42" stroke-width="8"/>
+<path d="M82 78Q99 73 123 93Q88 96 82 78Z" fill="#6e5b42" stroke="#4f3d37" stroke-width="2"/>
+<ellipse cx="55" cy="63.2" rx="8" ry="8" fill="#fff1b9" stroke="#4f3d37" stroke-width="2"/>
+<ellipse cx="54" cy="63.2" rx="4" ry="5" fill="#392739"/>
+<ellipse cx="53" cy="60.2" rx="1.8" ry="1.8" fill="#ffffff"/>
+<path d="M71 49Q88 40 123 40" fill="none" stroke="#e5e3d3" stroke-width="3"/>
+</g></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 104">
+<g stroke="#513221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Wooden ladle handle -->
+  <path d="M44 54 L63 16 C65 12 71 14 69 19 L52 57 Z" fill="#d4985a"/>
+  <!-- Ladle bowl -->
+  <path d="M12 58 C12 83 24 94 40 94 C56 94 64 82 64 58 Z" fill="#c48244"/>
+  <!-- Rim & clear water inside -->
+  <ellipse cx="38" cy="58" rx="26" ry="10" fill="#e8b67b"/>
+  <ellipse cx="38" cy="59" rx="21" ry="7" fill="#89d2ec" stroke="none"/>
+  <path d="M27 58 Q38 55 48 58" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".8"/>
+  <!-- Water droplet above -->
+  <path d="M26 27 C26 27 19 36 19 40 C19 44 22 47 26 47 C30 47 33 44 33 40 C33 36 26 27 26 27 Z" fill="#89d2ec" stroke="#3c7d96" stroke-width="2.2"/>
+</g>
+</svg>

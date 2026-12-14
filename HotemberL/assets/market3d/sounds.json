@@ -1,0 +1,121 @@
+[
+ {
+  "key": "MC075_step",
+  "id": "MC075",
+  "label": "Bước chân",
+  "seconds": 0.19,
+  "loop": false
+ },
+ {
+  "key": "MC075_bump",
+  "id": "MC075",
+  "label": "Chạm vật cản",
+  "seconds": 0.38,
+  "loop": false
+ },
+ {
+  "key": "MC075_raft",
+  "id": "MC075",
+  "label": "Đáp bè",
+  "seconds": 0.52,
+  "loop": false
+ },
+ {
+  "key": "MC075_splash",
+  "id": "MC075",
+  "label": "Hụt chân",
+  "seconds": 0.87,
+  "loop": false
+ },
+ {
+  "key": "MC075_fish",
+  "id": "MC075",
+  "label": "Nhặt Cá",
+  "seconds": 0.966,
+  "loop": false
+ },
+ {
+  "key": "MC075_ticket",
+  "id": "MC075",
+  "label": "Nhận phiếu",
+  "seconds": 1.089,
+  "loop": false
+ },
+ {
+  "key": "MC075_gate",
+  "id": "MC075",
+  "label": "Tới chợ",
+  "seconds": 1.458,
+  "loop": false
+ },
+ {
+  "key": "MC076_V",
+  "id": "MC076",
+  "label": "Vườn • chim sâu",
+  "seconds": 8.0,
+  "loop": true
+ },
+ {
+  "key": "MC076_G",
+  "id": "MC076",
+  "label": "Ngõ • lò gốm",
+  "seconds": 8.0,
+  "loop": true
+ },
+ {
+  "key": "MC076_S",
+  "id": "MC076",
+  "label": "Bến • mái chèo",
+  "seconds": 8.0,
+  "loop": true
+ },
+ {
+  "key": "MC076_R",
+  "id": "MC076",
+  "label": "Đồng • gió qua lúa",
+  "seconds": 8.0,
+  "loop": true
+ },
+ {
+  "key": "MC076_D",
+  "id": "MC076",
+  "label": "Đồi • lá trà",
+  "seconds": 8.0,
+  "loop": true
+ },
+ {
+  "key": "MC076_P",
+  "id": "MC076",
+  "label": "Phố • đèn giấy",
+  "seconds": 8.0,
+  "loop": true
+ },
+ {
+  "key": "MC077_bell",
+  "id": "MC077",
+  "label": "Chuông xe",
+  "seconds": 0.87,
+  "loop": false
+ },
+ {
+  "key": "MC077_road",
+  "id": "MC077",
+  "label": "Lốp xe",
+  "seconds": 1.2,
+  "loop": false
+ },
+ {
+  "key": "MC077_engine",
+  "id": "MC077",
+  "label": "Máy chậm",
+  "seconds": 1.25,
+  "loop": true
+ },
+ {
+  "key": "MC077_brake",
+  "id": "MC077",
+  "label": "Phanh xe",
+  "seconds": 0.67,
+  "loop": false
+ }
+]

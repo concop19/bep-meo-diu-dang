@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<path data-mass="" d="M43 53L105 19L269 19Q278 20 278 28L278 89L219 125L48 125Q41 125 41 116Z" fill="none"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M43 53L105 19L269 19Q278 20 278 28L278 89L219 125L48 125Q41 125 41 116Z" fill="#b78369" stroke="#6a4543" stroke-width="3"/>
+<path d="M45 54L105 21L274 21L218 54Z" fill="#dabea1"/>
+<path d="M218 55L276 23L276 88L218 123Z" fill="#9c6957"/>
+<path d="M47 54L218 54L275 22M218 55L218 123" fill="none" stroke="#6a4543" stroke-width="2"/>
+<path d="M54 64L198 64" fill="none" stroke="#f1e7d8" stroke-width="5"/>
+<ellipse cx="66" cy="87" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="201" cy="78" rx="2.6" ry="2" fill="#9c6957"/>
+<ellipse cx="106" cy="103" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="152" cy="95" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="132" cy="76" rx="2.6" ry="2" fill="#f1e7d8"/>
+<ellipse cx="62" cy="97" rx="2.6" ry="2" fill="#9c6957"/>
+<ellipse cx="79" cy="74" rx="2.6" ry="2" fill="#9c6957"/>
+<ellipse cx="71" cy="114" rx="2.6" ry="2" fill="#f1e7d8"/>
+<ellipse cx="105" cy="86" rx="2.6" ry="2" fill="#9c6957"/>
+<ellipse cx="181" cy="111" rx="2.6" ry="2" fill="#9c6957"/>
+<ellipse cx="116" cy="94" rx="2.6" ry="2" fill="#9c6957"/>
+<ellipse cx="100" cy="108" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="90" cy="72" rx="2.6" ry="2" fill="#f1e7d8"/>
+<ellipse cx="137" cy="100" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="196" cy="86" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="70" cy="81" rx="2.6" ry="2" fill="#f1e7d8"/>
+<ellipse cx="205" cy="96" rx="2.6" ry="2" fill="#9c6957"/>
+<ellipse cx="144" cy="115" rx="2.6" ry="2" fill="#9c6957"/>
+<ellipse cx="126" cy="108" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="166" cy="115" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="182" cy="86" rx="2.6" ry="2" fill="#f1e7d8"/>
+<ellipse cx="110" cy="113" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="170" cy="114" rx="2.6" ry="2" fill="#dabea1"/>
+<ellipse cx="156" cy="84" rx="2.6" ry="2" fill="#f1e7d8"/>
+</g></svg>

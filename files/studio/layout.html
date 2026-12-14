@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DailyMate — Mèo Lineless 2D Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+{{styles}}
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+
+    <!-- ==================== MOBILE PHONE PREVIEW FRAME ==================== -->
+    <div id="phoneFrame">
+      <!-- Floating Burst Particles Layer -->
+      <div id="burstLayer"></div>
+
+      <!-- Icy Frost Vignette (Active in Cold state) -->
+      <div id="coldVignette"
+           style="background: radial-gradient(circle at 50% 55%, rgba(205, 236, 255, 0) 35%, rgba(155, 212, 248, 0.52) 100%);">
+      </div>
+
+      <!-- ==================== FULL LINELESS KITCHEN SCENE + CAT ==================== -->
+{{scene}}
+
+      <!-- TOP WEATHER BADGE & LIVE 48PX AVATAR -->
+      <div class="top-hud">
+        <div class="weather-pill">
+          <span id="weatherIcon">☀️</span>
+          <span><b id="weatherLabel">28°C • Trời quang</b></span>
+        </div>
+        <div class="avatar-ring">
+          <div id="miniAvatarContainer"></div>
+        </div>
+      </div>
+
+      <!-- SPEECH BUBBLE -->
+      <output id="speech" aria-live="polite"></output>
+
+      <!-- BOTTOM APP NAVIGATION BAR -->
+      <nav>
+        <div class="nav-item active"><span class="nav-icon">🏠</span><span>Trang chủ</span></div>
+        <div class="nav-item"><span class="nav-icon">🥣</span><span>Hôm nay</span></div>
+        <div class="nav-item"><span class="nav-icon">📅</span><span>Lịch sử</span></div>
+        <div class="nav-item"><span class="nav-icon">🐱</span><span>Hồ sơ</span></div>
+        <div class="nav-item"><span class="nav-icon">⚙️</span><span>Cài đặt</span></div>
+      </nav>
+    </div>
+
+    <!-- ==================== INTERACTIVE CONTROLS PANEL ==================== -->
+    <section class="controls-card">
+      <div class="card-header">
+        <div>
+          <h1>DailyMate — Mèo Lineless 2D Studio</h1>
+          <p class="subtitle">Phong cách phẳng không viền • Cel-Shading 2D • 6 Layer Z0–Z5</p>
+        </div>
+        <span class="badge-pill">13 cảnh</span>
+      </div>
+
+      <!-- Kitchen Collection -->
+      <details id="collectionPanel" open>
+        <summary>Bộ sưu tập bếp</summary>
+        <div class="collection-toolbar">
+          <label for="collectionCategory">Nhóm:</label>
+          <select id="collectionCategory"></select>
+        </div>
+        <div id="collectionChoices" aria-label="Chọn mẫu"></div>
+      </details>
+
+      <!-- 13 Kitchen Scenes -->
+      <div class="scene-panel">
+        <h2>Hoạt cảnh trong bếp</h2>
+        <div id="sceneGrid"></div>
+        <label class="weather-row">
+          <span>Ngoài cửa sổ</span>
+          <select id="weatherChoice">
+            <option value="warm">Nắng nóng</option>
+            <option value="cold">Gió lạnh</option>
+            <option value="rain">Mưa rào</option>
+            <option value="storm">Giông bão</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- 1. Basic Animations + Patrol -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span style="font-size:12.5px;font-weight:800;">Chuyển động cơ bản</span>
+          <label class="flex items-center gap-1" style="font-size:11.5px;font-weight:700;cursor:pointer;">
+            <span>Đi tuần trên bàn</span>
+            <input type="checkbox" checked onchange="togglePatrol(this.checked)"/>
+          </label>
+        </div>
+        <div class="grid grid-cols-3 gap-1" id="animGrid">
+          <button data-anim="idle" onclick="setAnimation('idle')" class="anim-btn btn-press">😌 Đứng thở</button>
+          <button data-anim="walk" onclick="setAnimation('walk')" class="anim-btn btn-press">🚶 Đi bộ</button>
+          <button data-anim="crawl" onclick="setAnimation('crawl')" class="anim-btn btn-press">🐾 Bò</button>
+          <button data-anim="cold" onclick="setAnimation('cold')" class="anim-btn btn-press">🥶 Lạnh</button>
+          <button data-anim="wave" onclick="setAnimation('wave')" class="anim-btn btn-press">👋 Vẫy chào</button>
+        </div>
+      </div>
+
+      <!-- 2. Modular Customization Tabs -->
+      <div>
+        <div class="tab-bar">
+          <button data-tab="outfit" onclick="switchTab('outfit')" class="tab-btn">Trang phục</button>
+          <button data-tab="headwear" onclick="switchTab('headwear')" class="tab-btn">Mũ &amp; Kính</button>
+          <button data-tab="prop" onclick="switchTab('prop')" class="tab-btn">Cầm tay</button>
+          <button data-tab="face" onclick="switchTab('face')" class="tab-btn">Biểu cảm</button>
+        </div>
+        <div id="tabContent"></div>
+      </div>
+
+      <!-- 3. Layer Inspector (Z0-Z5), Rig Toggle & Scale Slider -->
+      <div class="inspector-box">
+        <div class="flex items-center justify-between">
+          <span style="font-size:12.5px;font-weight:800;">3. Soi Layer (Z0 – Z5)</span>
+          <label class="flex items-center gap-1" style="font-size:11.5px;font-weight:700;cursor:pointer;">
+            <span>Khung xương (Rig)</span>
+            <input type="checkbox" onchange="toggleBones(this.checked)"/>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1">
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z0', this.checked)"/><span>Z0 Bóng đổ</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z1', this.checked)"/><span>Z1 Thân &amp; Đuôi</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z2', this.checked)"/><span>Z2 Biểu cảm</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z3', this.checked)"/><span>Z3 Trang phục</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z4', this.checked)"/><span>Z4 Mũ &amp; Kính</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z5', this.checked)"/><span>Z5 Cầm tay</span></label>
+        </div>
+
+        <div class="scale-row">
+          <span style="white-space:nowrap;">Tỷ lệ Mèo</span>
+          <input type="range" min="0.75" max="1.25" step="0.05" value="1.0" oninput="setCatScale(this.value)" class="w-full"/>
+          <span id="scaleLabel">1.00x</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+{{scripts}}
+  </script>
+</body>
+</html>

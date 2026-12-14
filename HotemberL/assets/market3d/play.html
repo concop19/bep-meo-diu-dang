@@ -1,0 +1,37 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Đi chợ · Bếp Mèo Dịu Dàng</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f2e5cc;color:#503326;font:600 15px/1.4 "Segoe UI",Arial,sans-serif}main{width:min(100vw,510px);height:100dvh;min-height:340px;margin:auto;position:relative;overflow:hidden;box-shadow:0 0 65px #67442238;background:#8bb963;isolation:isolate}canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+button,a,select{font:inherit;color:inherit;cursor:pointer;outline-offset:2px;touch-action:manipulation}button,a,.chip,select{background:#fff9eb;border:2px solid #814f33;border-radius:16px;box-shadow:0 3px #73462f;padding:9px 13px;text-decoration:none}button:active{transform:translateY(3px);box-shadow:none}button:disabled{filter:saturate(.2);opacity:.6}header,.line{display:flex;align-items:center;gap:6px;justify-content:space-between}header{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;pointer-events:none}header button{pointer-events:auto;font-size:19px;line-height:1;padding:12px}#wallet{flex:1;min-width:0;padding:9px 12px}.rail{height:6px;background:#ead9bc;border-radius:10px;overflow:hidden;margin-top:6px}#bar{background:#37765a;height:100%}#hint{position:absolute;top:82px;text-align:center;left:5%;right:5%;pointer-events:none}#hint span{font-size:.91em;display:inline-block;padding:6px 14px;max-width:100%;border-radius:14px;color:#fffdf1;background:#224638ed;box-shadow:0 2px #0b493b46}
+#pad{position:absolute;right:13px;bottom:max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,56px);gap:7px;user-select:none}#pad.left{left:13px;right:auto}#pad button{width:56px;height:54px;display:grid;place-items:center;font-size:23px;padding:0;color:#2c614d;background:#fff9ebed}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}#pad button.down,#pad button:active,.primary{background:#b14e2b;color:white}.screen{position:absolute;inset:0;display:grid;align-items:center;justify-items:center;background:#3427184f;overflow:auto;padding:10px}.panel{width:min(100%,360px);border:3px solid #663c29;border-radius:24px;box-shadow:0 6px #633924,0 20px 50px #22170742;padding:21px;background:#fff8e9;text-align:center}h1,h2{font:bold 30px/1.16 Georgia,serif;color:#49301e;margin:10px 0}p{font-weight:500}small{font:bold 12px/1.4 system-ui;letter-spacing:.08em;color:#94613d}select,.wide{width:100%;margin-top:10px;display:block}select{font-size:15px;min-width:0;text-overflow:ellipsis}label{display:flex;align-items:center;gap:7px;font-weight:600}input{accent-color:#336750;height:19px;width:19px}.options{display:flex;flex-wrap:wrap;margin:15px 0;gap:10px;justify-content:center}#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}#fx i{display:block;position:absolute;will-change:transform}body.big{font-size:17px}
+#stamp{position:absolute;bottom:16px;left:12px;max-width:calc(100% - 212px);padding:7px 10px;background:#fff8dfdb;border-radius:11px;font-size:13px;pointer-events:none}#stamp.right{left:auto;right:12px}
+[hidden]{display:none!important}
+@media(max-height:610px){.panel{padding:12px}#stamp{display:none}#pad{bottom:7px}#pad button{height:45px}#hint{top:68px}#hint span{font-size:12px}header{top:6px}}
+#wallet{padding:6px 11px 9px;background:#fff9ebf7}
+.readout{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;margin-bottom:4px}
+#clock{font:bold 1.4em/1.2 Consolas,monospace;font-variant-numeric:tabular-nums;color:#245d4a}
+#pause{justify-self:end;padding:6px 10px;font-size:15px;border:0;border-radius:9px;background:#e7d5b5;box-shadow:none;min-height:34px}
+.rail.stages{mask:repeating-linear-gradient(90deg,black 0 calc(20% - 3px),transparent calc(20% - 3px) 20%)}
+#hint{top:calc(110px + env(safe-area-inset-top))}
+#sky{position:absolute;inset:0;pointer-events:none}
+#stamp{background:#fff8eaf2;box-shadow:0 2px #72472b66;white-space:pre-line}
+.panel{min-width:0}.screen{grid-template-columns:minmax(0,1fr)}
+#length{background:#e3efda;color:#265742;border-color:#376249;box-shadow:0 3px #376249}
+#summary{color:#236148;font-variant-numeric:tabular-nums}
+@media(max-width:340px){.panel{padding:12px}#stamp{padding:6px;font-size:12px}#pause{font-size:14px}}
+h1,h2{font-family:"Segoe UI",Arial,sans-serif;font-size:26px}
+@media(max-height:680px){.panel{padding:11px}.options{gap:6px;margin:10px 0}#about{margin:9px 0}h1{font-size:22px}}
+</style>
+<main><canvas id="road" aria-label="Đường tới chợ"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="bounds" hidden style="position:absolute;inset:0;pointer-events:none"></canvas><header><div id="wallet" class="chip"><div class="readout"><span id="stage"></span><time id="clock">00:00</time><button id="pause" aria-label="Tạm dừng và chọn tuyến">Ⅱ Nghỉ</button></div><div class="line"><span id="distance">0 / 16</span><span id="fish">0 Cá</span><span id="discount">Vé 0%</span></div><div class="rail"><div id="bar"></div></div></div></header>
+<div id="hint"></div><div id="stamp"></div><div id="fx"></div>
+<div id="pad"><button data-dir="ArrowUp" aria-label="Tiến">▲</button><button data-dir="ArrowLeft" aria-label="Trái">◀</button><button data-dir="ArrowDown" aria-label="Lùi">▼</button><button data-dir="ArrowRight" aria-label="Phải">▶</button></div>
+<div id="menu" class="screen"><div class="panel">
+<small>CHỢ VEN SÔNG　 ·　 BẢN THỬ</small><h1 id="name">Đang mở lối…</h1>
+<select id="length" aria-label="Chế độ"><option value="long">Chuyến dài X5 · 5 chặng</option><option value="quick">Chuyến nhanh</option></select>
+<select id="routes" aria-label="Chọn tuyến"></select><p id="about"></p>
+<div class="options"><label><input type="checkbox" id="audioOn">Âm thanh</label><label><input type="checkbox" id="moving" checked>Chuyển động phụ</label><label><input type="checkbox" id="big">Chữ lớn</label><label><input type="checkbox" id="left">Tay trái</label><label><input type="checkbox" id="debug">Vùng va chạm</label></div>
+<button class="wide primary" id="start" disabled>Đi chợ</button><button class="wide" id="skip">Đi thẳng tới chợ</button><a class="wide" href="index.html">Xem bộ mẫu</a>
+</div></div>
+<div id="end" class="screen" hidden><div class="panel"><small id="resultZone"></small><h2 id="title"></h2><div id="summary"></div><p id="result"></p><button id="again" class="wide primary">Thử lại</button><button class="wide" id="alt">Chọn đường</button><button class="wide" id="back">Về bản đồ</button></div></div>
+</main>
+<script src="engine.js"></script><script src="catalog.js"></script><script src="mobile.js"></script><script src="viewer.js"></script><script src="lanes.js"></script><script src="weather.js"></script><script src="play.js"></script></html>

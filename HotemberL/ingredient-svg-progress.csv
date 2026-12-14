@@ -1,0 +1,406 @@
+﻿ingredient_id,game_id,name_vi,source_jpg,svg_path,interaction,status,notes
+9,ca_chua,cà chua,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9.jpg,assets/ingredients-by-id/ingredient_9.svg,slice,verified,"Quả đỏ dẹt, đài hình sao • #d44331"
+41,cua,cua,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_41.jpg,assets/ingredients-by-id/ingredient_41.svg,slice,verified,"Mai rộng, càng kẹp hai bên nâu olive • #827042 • 1 con cua lớn"
+71,dau_phu,đậu hũ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_71.jpg,assets/ingredients-by-id/ingredient_71.svg,slice,verified,Bìa đậu ngà xốp • #f2dfc0
+81,ca_rot,cà rốt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_81.jpg,assets/ingredients-by-id/ingredient_81.svg,slice,verified,"Củ cam thuôn dài, chùm lá xanh • #ed7525"
+142,thit_bo,thịt bò,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_142.jpg,assets/ingredients-by-id/ingredient_142.svg,slice,verified,"Bít tết đỏ thẫm, vân mỡ kem • #ac433a"
+149,thit_heo,thịt heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_149.jpg,assets/ingredients-by-id/ingredient_149.svg,slice,verified,"Khối vuông, mỡ xen nhiều tầng • #e97568"
+357,tom,tôm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_357.jpg,assets/ingredients-by-id/ingredient_357.svg,slice,verified,"Thân cong phân đốt, đuôi quạt vỏ trong • #969988 • Tôm tươi (nhiều con trên đĩa)"
+4485,muc,mực,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4485.jpg,assets/ingredients-by-id/ingredient_4485.svg,slice,verified,"Thân hồng tím lốm đốm, râu dài • #c88289"
+5146,rau_cai,cải,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5146.jpg,assets/ingredients-by-id/ingredient_5146.svg,slice,verified,"Lá xanh nhăn, bẹ trắng ngà • #659a42 • Rau cải bẹ trắng"
+395,dau_o_liu,dầu ô liu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_395.jpg,assets/ingredients-by-id/ingredient_395.svg,pour,verified,"Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #aa800b"
+1303,dau_me,dầu vừng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1303.jpg,assets/ingredients-by-id/ingredient_1303.svg,pour,verified,"Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #983509"
+4315,,dầu hạt nho,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4315.jpg,assets/ingredients-by-id/ingredient_4315.svg,pour,verified,"Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #e6e985"
+5715,,mỡ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5715.jpg,assets/ingredients-by-id/ingredient_5715.svg,slice,needs_review,Chưa xác nhận nguồn mỡ động vật trong ảnh để nối mo_heo. Khối trơn • #f8e6cb
+11827,dau_an,dầu ăn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11827.jpg,assets/ingredients-by-id/ingredient_11827.svg,pour,verified,"Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #ffc525"
+11830,,dầu bơ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11830.jpg,assets/ingredients-by-id/ingredient_11830.svg,pour,verified,"Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #958a12"
+16,hanh_la,hành lá,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_16.jpg,assets/ingredients-by-id/ingredient_16.svg,slice,verified,"Gốc hành tròn, lá ống • #45803e"
+21,rau_ram,rau răm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_21.jpg,assets/ingredients-by-id/ingredient_21.svg,slice,verified,"Mũi mác, 5 cặp lá • #518534"
+24,ot,ớt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_24.jpg,assets/ingredients-by-id/ingredient_24.svg,slice,verified,Ớt cong vuốt nhọn • #e72b1c
+29,toi,tỏi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_29.jpg,assets/ingredients-by-id/ingredient_29.svg,slice,verified,"Tép tỏi, cổ dài • #f9e6ce"
+31,sa,sả,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_31.jpg,assets/ingredients-by-id/ingredient_31.svg,slice,verified,Bẹ phình nhiều lớp • #b6bd63
+39,gung,gừng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_39.jpg,assets/ingredients-by-id/ingredient_39.svg,slice,verified,Củ gừng phân nhánh • #dfa35d
+102,ngo_ri,rau ngò rí,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_102.jpg,assets/ingredients-by-id/ingredient_102.svg,slice,verified,"Mép lượn sóng, 6 cặp lá • #6da337"
+120,bot_toi,bột tỏi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_120.jpg,assets/ingredients-by-id/ingredient_120.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #efdcba"
+139,bac_ha,bạc hà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_139.jpg,assets/ingredients-by-id/ingredient_139.svg,slice,verified,"Mép răng cưa, 5 cặp lá • #76af38"
+350,thi_la,thì là,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_350.jpg,assets/ingredients-by-id/ingredient_350.svg,slice,verified,"Mũi mác, 10 cặp lá • #599137"
+422,,ớt hiểm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_422.jpg,assets/ingredients-by-id/ingredient_422.svg,slice,verified,Chùm quả nhỏ • #ec391f
+587,bot_nghe,bột nghệ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_587.jpg,assets/ingredients-by-id/ingredient_587.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #f9ab12"
+691,,húng láng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_691.jpg,assets/ingredients-by-id/ingredient_691.svg,slice,needs_review,"Có thể là hung_lui nhưng tên Việt là húng láng. Mép răng cưa, 4 cặp lá • #559932"
+692,kinh_gioi,kinh giới,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_692.jpg,assets/ingredients-by-id/ingredient_692.svg,slice,verified,"Mép răng cưa, 4 cặp lá • #92bb41"
+820,,rau mè,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_820.jpg,assets/ingredients-by-id/ingredient_820.svg,slice,verified,"Mép răng cưa, 2 cặp lá • #477638 • Lá mè Hàn Quốc (rau mè xanh thuần)"
+887,tia_to,tía tô,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_887.jpg,assets/ingredients-by-id/ingredient_887.svg,slice,verified,"Mép răng cưa, 2 cặp lá, mặt tím • #588146 • Lá tía tô mặt trên xanh mặt dưới tím"
+1006,,mật mía,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1006.jpg,assets/ingredients-by-id/ingredient_1006.svg,pour,verified,Mật đặc sánh • #522112
+1091,rieng,riềng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1091.jpg,assets/ingredients-by-id/ingredient_1091.svg,slice,verified,Đốt riềng chồi hồng • #d9ac78 • Củ riềng nguyên củ (ID 1091: riềng)
+1517,,rau thơm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1517.jpg,assets/ingredients-by-id/ingredient_1517.svg,slice,needs_review,"Rau thơm hỗn hợp, giữ cả lá xanh và tím. Mũi mác, 5 cặp lá, mặt tím • #689a37"
+1548,,vani,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1548.jpg,assets/ingredients-by-id/ingredient_1548.svg,display,verified,Bó thân dài • #53302a
+1604,ngai_cuu,ngải cứu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1604.jpg,assets/ingredients-by-id/ingredient_1604.svg,slice,verified,"Thùy xẻ, 4 cặp lá • #748e47"
+1610,,bột cumin,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1610.jpg,assets/ingredients-by-id/ingredient_1610.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #b78343"
+1737,,lát,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1737.jpg,assets/ingredients-by-id/ingredient_1737.svg,slice,verified,Riềng thái lát. Lát riềng lõi ngà • #c78956 • Riềng thái lát (ID 1737: lát)
+1782,,mạch nha,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1782.jpg,assets/ingredients-by-id/ingredient_1782.svg,pour,verified,Hũ mật hổ phách • #c57614
+1843,,lá mơ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1843.jpg,assets/ingredients-by-id/ingredient_1843.svg,slice,verified,"Gốc tim, 3 cặp lá, mặt tím • #538344"
+1888,,rau om,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1888.jpg,assets/ingredients-by-id/ingredient_1888.svg,slice,verified,"Mũi mác, 7 cặp lá • #7aa737"
+2387,duong,đường,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2387.jpg,assets/ingredients-by-id/ingredient_2387.svg,sprinkle,verified,Đường tinh thể trắng • #fdf9ef
+2985,ngo_gai,ngò gai,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2985.jpg,assets/ingredients-by-id/ingredient_2985.svg,slice,verified,"Mép răng cưa, 3 cặp lá • #4c842e"
+3024,,bột ngò,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3024.jpg,assets/ingredients-by-id/ingredient_3024.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #b2964e"
+3093,,ớt sừng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3093.jpg,assets/ingredients-by-id/ingredient_3093.svg,slice,verified,Sừng nhọn cuống cong • #cd201d
+3111,ot_xanh,ớt xanh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3111.jpg,assets/ingredients-by-id/ingredient_3111.svg,slice,verified,Vỏ xanh bóng • #589521
+3265,,hẹ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3265.jpg,assets/ingredients-by-id/ingredient_3265.svg,slice,verified,Lá hẹp nhọn • #397440
+3779,,lá ngải tía,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3779.jpg,assets/ingredients-by-id/ingredient_3779.svg,slice,verified,"Mép răng cưa, 2 cặp lá, mặt tím • #705042 • Lá ngải tía / tía tô tím sẫm"
+3983,,bột gừng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3983.jpg,assets/ingredients-by-id/ingredient_3983.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #e9c985"
+4870,,mùi tây,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4870.jpg,assets/ingredients-by-id/ingredient_4870.svg,slice,verified,"Thùy xẻ, 5 cặp lá • #609630"
+5307,huong_thao,lá hương thảo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5307.jpg,assets/ingredients-by-id/ingredient_5307.svg,slice,verified,"Mũi mác, 9 cặp lá • #4f773d"
+5842,nghe,củ nghệ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5842.jpg,assets/ingredients-by-id/ingredient_5842.svg,slice,verified,Ruột nghệ cam • #d87a28
+7069,,nước cốt chanh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7069.jpg,assets/ingredients-by-id/ingredient_7069.svg,pour,verified,Ca có quai • mặt chất lỏng elip • #eedd82
+7566,,rau basil,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7566.jpg,assets/ingredients-by-id/ingredient_7566.svg,slice,needs_review,"Chưa xác định đúng giống hung_que. Bầu nhọn, 3 cặp lá • #479435"
+8055,,bột ớt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8055.jpg,assets/ingredients-by-id/ingredient_8055.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #bc3b1b"
+9054,,hoa cúc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9054.jpg,assets/ingredients-by-id/ingredient_9054.svg,display,verified,Cụm hoa nhỏ xếp cụm • #e4b846
+9089,,hành tía tô,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9089.jpg,assets/ingredients-by-id/ingredient_9089.svg,slice,verified,"Mép răng cưa, 3 cặp lá, mặt tím • #5e8834"
+10717,xa_huong,lá theme,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_10717.jpg,assets/ingredients-by-id/ingredient_10717.svg,slice,verified,"Thyme theo tên tiếng Anh. Bầu nhọn, 9 cặp lá • #668344"
+11828,nuoc_tuong,nước tương,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11828.jpg,assets/ingredients-by-id/ingredient_11828.svg,pour,verified,Chén nước trong • #39181a
+11829,que,quế,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11829.jpg,assets/ingredients-by-id/ingredient_11829.svg,display,verified,Ống vỏ cuộn • #ae582e
+11832,bot_hanh,bột hành,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11832.jpg,assets/ingredients-by-id/ingredient_11832.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #f2dfbb"
+11888,bot_ca_ri,bột cà ri,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11888.jpg,assets/ingredients-by-id/ingredient_11888.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #d98e15"
+11900,mat_ong,mật ong,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11900.jpg,assets/ingredients-by-id/ingredient_11900.svg,pour,verified,Hũ mật hổ phách • #e48913
+11910,tieu,hạt tiêu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11910.jpg,assets/ingredients-by-id/ingredient_11910.svg,sprinkle,verified,Tròn bóng xếp cụm • #47372d
+11919,,tương bần,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11919.jpg,assets/ingredients-by-id/ingredient_11919.svg,pour,verified,Sốt lợn cợn • #a5582b
+11941,,ớt khô,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11941.jpg,assets/ingredients-by-id/ingredient_11941.svg,sprinkle,verified,Vỏ khô nhăn • #a3291c
+12002,mam_tom,mắm tôm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_12002.jpg,assets/ingredients-by-id/ingredient_12002.svg,pour,verified,Sốt lợn cợn • #88535a
+224,,cá hú,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_224.jpg,assets/ingredients-by-id/ingredient_224.svg,slice,verified,Khoanh da xám • #e7ad97 • Cá hú cắt khoanh (thường dùng kho tộ)
+383,ngheu,nghêu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_383.jpg,assets/ingredients-by-id/ingredient_383.svg,display,verified,Vỏ ngà tam giác nhẵn • #e8d6b8 • Nghêu vỏ trắng nhẵn
+384,,cá bông lau,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_384.jpg,assets/ingredients-by-id/ingredient_384.svg,slice,verified,"Râu mép, bụng trắng, thân cao 82 • #687888 • Cá bông lau nguyên con bụng trắng"
+513,,trứng cá,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_513.jpg,assets/ingredients-by-id/ingredient_513.svg,sprinkle,verified,Tròn bóng xếp cụm • #fa921d
+554,tep,tép,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_554.jpg,assets/ingredients-by-id/ingredient_554.svg,slice,verified,"Thân cong phân đốt, đuôi quạt vỏ trong • #e6a880"
+573,ca_thu,cá thu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_573.jpg,assets/ingredients-by-id/ingredient_573.svg,slice,verified,"Sọc lượn trên lưng, thân cao 68 • #428198"
+611,ca_loc,cá lóc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_611.jpg,assets/ingredients-by-id/ingredient_611.svg,slice,verified,"Thân dài, vây liền, thân cao 66 • #584945"
+630,ca_tre,cá trê,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_630.jpg,assets/ingredients-by-id/ingredient_630.svg,slice,verified,"Đầu bẹt, râu dài, thân cao 64 • #484146 • Cá trê đen bóng, thân trơn, đầu bẹt"
+631,,cá hố,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_631.jpg,assets/ingredients-by-id/ingredient_631.svg,slice,verified,"Thân dài uốn vòng, bụng sáng, đuôi vuốt nhọn • #aac4d5 • Cá hố thân dẹp dài ánh bạc (1)"
+641,hau,hàu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_641.jpg,assets/ingredients-by-id/ingredient_641.svg,display,verified,"Vỏ gồ, ruột kem • #aa9780"
+791,ca_com,cá cơm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_791.jpg,assets/ingredients-by-id/ingredient_791.svg,slice,verified,"Bạc sọc dọc, thân cao 42 • #84aabb"
+859,ca_ro_phi,cá rô phi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_859.jpg,assets/ingredients-by-id/ingredient_859.svg,slice,verified,"Vây gai, vằn đứng, thân cao 92 • #797777 • Cá rô phi đen xám"
+878,bach_tuoc,bạch tuộc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_878.jpg,assets/ingredients-by-id/ingredient_878.svg,slice,verified,"Đầu bầu, tua có giác hút • #b97568"
+888,ca_nuc,cá nục,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_888.jpg,assets/ingredients-by-id/ingredient_888.svg,slice,verified,"Đường bên óng, thân cao 60 • #719aa6 • Cá nục (thân tròn thuôn nhỏ)"
+934,ca_doi,cá đối,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_934.jpg,assets/ingredients-by-id/ingredient_934.svg,slice,verified,"Bạc sọc dọc, thân cao 56 • #90958b"
+948,ca_basa,cá ba sa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_948.jpg,assets/ingredients-by-id/ingredient_948.svg,slice,verified,"Râu mép, bụng trắng, thân cao 90 • #87959f • Cá ba sa nguyên con thân béo tròn"
+996,,cá chạch,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_996.jpg,assets/ingredients-by-id/ingredient_996.svg,slice,verified,"Thân dài, vây liền, thân cao 40 • #897041"
+1020,,cá diêu hồng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1020.jpg,assets/ingredients-by-id/ingredient_1020.svg,slice,verified,"Vây gai, vằn đứng, thân cao 96 • #e77f59 • Cá diêu hồng vảy đỏ cam"
+1041,ca_ngu,cá ngừ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1041.jpg,assets/ingredients-by-id/ingredient_1041.svg,slice,verified,Mặt cắt thớ đỏ • #c33541
+1062,ca_bong,cá bống,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1062.jpg,assets/ingredients-by-id/ingredient_1062.svg,slice,verified,"Thân dài, vây liền, thân cao 48 • #b58656 • Cá bống nhỏ màu nâu vàng"
+1069,,cá hồng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1069.jpg,assets/ingredients-by-id/ingredient_1069.svg,slice,verified,"Vây gai, vằn đứng, thân cao 84 • #da806e"
+1089,,cá bạc má,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1089.jpg,assets/ingredients-by-id/ingredient_1089.svg,slice,verified,"Sọc lượn trên lưng, thân cao 60 • #5c8797 • Cá bạc má"
+1099,ca_keo,cá kèo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1099.jpg,assets/ingredients-by-id/ingredient_1099.svg,slice,verified,"Thân dài, vây liền, thân cao 36 • #786147 • Cá kèo thân thuôn dài"
+1107,,cá duội,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1107.jpg,assets/ingredients-by-id/ingredient_1107.svg,slice,verified,"Thân dài uốn vòng, bụng sáng, đuôi vuốt nhọn • #94aabc • Cá duội / cá hố (2)"
+1228,,cá rô,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1228.jpg,assets/ingredients-by-id/ingredient_1228.svg,slice,verified,"Vây gai, vằn đứng, thân cao 86 • #797149"
+1361,,sò,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1361.jpg,assets/ingredients-by-id/ingredient_1361.svg,display,needs_review,"Có thể là so_huyet hoặc sò lông, ảnh chưa đủ phân biệt. Vỏ khía quạt • #978372 • Sò huyết/sò lông vỏ khía rãnh sâu"
+1430,,cá mòi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1430.jpg,assets/ingredients-by-id/ingredient_1430.svg,slice,verified,"Đường bên óng, thân cao 66 • #80aabd"
+1464,ca_tram,cá trắm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1464.jpg,assets/ingredients-by-id/ingredient_1464.svg,slice,verified,"Vảy tròn, vây đỏ, thân cao 78 • #848348"
+1526,,cá lăng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1526.jpg,assets/ingredients-by-id/ingredient_1526.svg,slice,verified,"Râu mép, bụng trắng, thân cao 64 • #a88059 • Cá lăng thân dài, vây lưng cao"
+1679,,ốc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1679.jpg,assets/ingredients-by-id/ingredient_1679.svg,display,verified,Vỏ xoắn miệng vàng • #605132
+1791,ghe,ghẹ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1791.jpg,assets/ingredients-by-id/ingredient_1791.svg,slice,verified,"Mai rộng, càng kẹp hai bên xanh đốm trắng • #7c997f"
+2354,,cá tra,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2354.jpg,assets/ingredients-by-id/ingredient_2354.svg,slice,verified,Phi lê sọc hồng • #ffe3c9
+2754,,cá he,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2754.jpg,assets/ingredients-by-id/ingredient_2754.svg,slice,verified,"Vảy tròn, vây đỏ, thân cao 86 • #b6ab91"
+3096,,cá đù,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3096.jpg,assets/ingredients-by-id/ingredient_3096.svg,slice,verified,"Bạc sọc dọc, thân cao 64 • #bdad8a"
+3104,,cá hói,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3104.jpg,assets/ingredients-by-id/ingredient_3104.svg,slice,needs_review,"Tên Việt cá hói, tên Anh tilapia. Không gán ca_ro_phi vì đã có ID 859. Vây gai, vằn đứng, thân cao 90 • #827878 • Cá hói / rô phi trắng bạc"
+3672,,cá diếc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3672.jpg,assets/ingredients-by-id/ingredient_3672.svg,slice,verified,"Vảy tròn, vây đỏ, thân cao 88 • #b5a179"
+3694,,hến,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3694.jpg,assets/ingredients-by-id/ingredient_3694.svg,display,verified,Cong chữ C xếp cụm • #d9ae81 • Hến nhỏ đầy tô
+4117,,cá đao,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4117.jpg,assets/ingredients-by-id/ingredient_4117.svg,slice,verified,"Thân dài uốn vòng, bụng sáng, đuôi vuốt nhọn • #bacddb • Cá đao / cá hố (3)"
+4491,,cá chốt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4491.jpg,assets/ingredients-by-id/ingredient_4491.svg,slice,verified,"Râu mép, bụng trắng, thân cao 52 • #b08b56 • 3 con cá chốt nhỏ có sọc dọc thân"
+4516,tom_su,tôm sú,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4516.jpg,assets/ingredients-by-id/ingredient_4516.svg,slice,verified,"Thân cong phân đốt, đuôi quạt sọc đậm • #727f76 • Tôm sú (1 con to có vân vằn đậm)"
+4690,ca_chep,cá chép,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4690.jpg,assets/ingredients-by-id/ingredient_4690.svg,slice,verified,"Vảy tròn, vây đỏ, thân cao 92 • #bc9c72 • Cá chép thân dày, vảy lớn"
+4823,,cá dứa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4823.jpg,assets/ingredients-by-id/ingredient_4823.svg,slice,verified,Cá xẻ đôi • #e8c898 • Cá dứa một nắng xẻ phơi
+4936,,cá cam,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4936.jpg,assets/ingredients-by-id/ingredient_4936.svg,slice,verified,"Đường bên óng, thân cao 66 • #687c93"
+4945,,cá trôi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4945.jpg,assets/ingredients-by-id/ingredient_4945.svg,slice,verified,"Vảy tròn, vây đỏ, thân cao 72 • #aa9874 • Cá trôi thân thuôn dài hơn"
+5413,,rạm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5413.jpg,assets/ingredients-by-id/ingredient_5413.svg,slice,verified,"Mai rộng, càng kẹp hai bên nâu đất • #71533d • Đĩa nhiều con rạm đồng nhỏ"
+6084,,cá lạc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6084.jpg,assets/ingredients-by-id/ingredient_6084.svg,slice,verified,"Thân dài uốn vòng, bụng sáng, đuôi vuốt nhọn • #988583"
+6353,,cá chình,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6353.jpg,assets/ingredients-by-id/ingredient_6353.svg,slice,verified,"Thân dài uốn vòng, bụng sáng, đuôi vuốt nhọn • #615646 • Cá chình nguyên con thân to"
+7230,ca_saba,cá saba,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7230.jpg,assets/ingredients-by-id/ingredient_7230.svg,slice,verified,"Sọc lượn trên lưng, thân cao 70 • #416b86 • Cá saba (vân sọc vằn lưng đậm đặc trưng)"
+7288,,Cá bơn (Halibut),D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7288.jpg,assets/ingredients-by-id/ingredient_7288.svg,slice,verified,"Da đốm, đuôi tròn, thân cao 92 • #75614b"
+7953,sua,sứa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7953.jpg,assets/ingredients-by-id/ingredient_7953.svg,slice,verified,Dải dẹt uốn • #f3d4a3
+8790,ca_mu,cá mú,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8790.jpg,assets/ingredients-by-id/ingredient_8790.svg,slice,verified,"Da đốm, đuôi tròn, thân cao 88 • #766443"
+8961,,cá minh thái,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8961.jpg,assets/ingredients-by-id/ingredient_8961.svg,slice,verified,Phi lê sọc hồng • #fad4c3
+9465,,cá đồng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9465.jpg,assets/ingredients-by-id/ingredient_9465.svg,slice,verified,"Vây gai, vằn đứng, thân cao 80 • #78704d • Cá đồng nước ngọt (cá rô/cá đồng)"
+9795,,cá trích,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9795.jpg,assets/ingredients-by-id/ingredient_9795.svg,slice,verified,"Đường bên óng, thân cao 62 • #6487a5"
+9859,,lươn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9859.jpg,assets/ingredients-by-id/ingredient_9859.svg,slice,verified,Khoanh tròn • #714436 • Lươn đồng làm sạch cắt khúc
+9944,vem,vẹm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9944.jpg,assets/ingredients-by-id/ingredient_9944.svg,display,verified,Vỏ dài đen xanh • #374961
+9957,,cá vược,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9957.jpg,assets/ingredients-by-id/ingredient_9957.svg,slice,verified,"Bạc sọc dọc, thân cao 74 • #68747b"
+9974,,cá mối,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9974.jpg,assets/ingredients-by-id/ingredient_9974.svg,slice,verified,"Da đốm, đuôi tròn, thân cao 48 • #aa8e7f • Cá mối thân tròn dài màu bạc"
+11001,,cá sủ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11001.jpg,assets/ingredients-by-id/ingredient_11001.svg,slice,verified,"Bạc sọc dọc, thân cao 68 • #b2a084"
+11009,,cá sòng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11009.jpg,assets/ingredients-by-id/ingredient_11009.svg,slice,verified,"Đường bên óng, thân cao 62 • #587886"
+11064,,cá phèn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11064.jpg,assets/ingredients-by-id/ingredient_11064.svg,slice,verified,"Bạc sọc dọc, thân cao 62 • #e98a86"
+11253,,tôm thẻ loại to,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11253.jpg,assets/ingredients-by-id/ingredient_11253.svg,slice,verified,"Thân cong phân đốt, đuôi quạt vỏ trong • #dbbc92 • Tôm thẻ loại to vỏ sáng trong"
+11843,,Con ruốc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11843.jpg,assets/ingredients-by-id/ingredient_11843.svg,sprinkle,verified,Cong chữ C xếp cụm • #f6b38d
+11907,tom_kho,Tôm khô,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11907.jpg,assets/ingredients-by-id/ingredient_11907.svg,sprinkle,verified,Cong chữ C xếp cụm • #e87842
+11923,,Trùng trục,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11923.jpg,assets/ingredients-by-id/ingredient_11923.svg,display,verified,Vỏ nâu rêu sọc cong • #635741
+389,bun_tuoi,bún,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_389.jpg,assets/ingredients-by-id/ingredient_389.svg,display,verified,Sợi trắng tròn • #fff3d5
+612,,gạo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_612.jpg,assets/ingredients-by-id/ingredient_612.svg,sprinkle,needs_review,Chưa xác định giống gạo để nối gao_te hoặc gao_thom. Hạt dài xếp cụm • #fff1d2
+730,,cơm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_730.jpg,assets/ingredients-by-id/ingredient_730.svg,display,verified,Hạt dài xếp cụm • #fff7e8
+837,banh_trang,bánh tráng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_837.jpg,assets/ingredients-by-id/ingredient_837.svg,slice,verified,Xấp tròn • #ffefd8
+856,nui,nui,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_856.jpg,assets/ingredients-by-id/ingredient_856.svg,display,verified,Nui cong • #ffbc33
+1100,bot_mi,bột mì,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1100.jpg,assets/ingredients-by-id/ingredient_1100.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #ffefd3"
+1184,gao_nep,gạo nếp,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1184.jpg,assets/ingredients-by-id/ingredient_1184.svg,sprinkle,verified,Hạt bầu xếp cụm • #f9f0dc
+1585,bot_nep,bột nếp,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1585.jpg,assets/ingredients-by-id/ingredient_1585.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #faf3e6"
+1881,banh_pho,bánh phở,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1881.jpg,assets/ingredients-by-id/ingredient_1881.svg,display,verified,Dải dẹt uốn • #fff0cf
+2316,gao_lut,gạo lứt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2316.jpg,assets/ingredients-by-id/ingredient_2316.svg,sprinkle,verified,Hạt dài xếp cụm • #ae5841
+2472,yen_mach,yến mạch,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2472.jpg,assets/ingredients-by-id/ingredient_2472.svg,sprinkle,verified,Lát dẹt xếp cụm • #eac599
+7178,bot_yen_mach,bột yến mạch,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7178.jpg,assets/ingredients-by-id/ingredient_7178.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #ecd8be"
+7498,mi_trung,mỳ trứng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7498.jpg,assets/ingredients-by-id/ingredient_7498.svg,display,verified,Tổ mì cuộn • #f1be50
+8646,ke,hạt kê,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8646.jpg,assets/ingredients-by-id/ingredient_8646.svg,sprinkle,verified,Tròn bóng xếp cụm • #eeba4c
+9410,mi_y,mì spaghetti,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9410.jpg,assets/ingredients-by-id/ingredient_9410.svg,display,verified,Sợi vàng tròn • #e6b553
+9745,diem_mach,quinoa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9745.jpg,assets/ingredients-by-id/ingredient_9745.svg,sprinkle,verified,Tròn bóng xếp cụm • #e9c78d
+11883,bot_nang,Bột năng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11883.jpg,assets/ingredients-by-id/ingredient_11883.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #fffefa"
+11898,mi_soba,Mì Soba,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11898.jpg,assets/ingredients-by-id/ingredient_11898.svg,display,verified,Bó sợi thẳng • #90755d
+7,mang_tuoi,măng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7.jpg,assets/ingredients-by-id/ingredient_7.svg,slice,verified,"Chóp thuôn, đáy tròn • #d5ac68"
+25,bong_cai_xanh,bông cải,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_25.jpg,assets/ingredients-by-id/ingredient_25.svg,slice,verified,Tán hoa phân nhánh • #398344
+26,nam_meo,nấm mèo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_26.jpg,assets/ingredients-by-id/ingredient_26.svg,slice,verified,Tai bèo nhăn • #76422c
+65,rau_ma,rau má,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_65.jpg,assets/ingredients-by-id/ingredient_65.svg,slice,verified,"Lá tròn, 5 cặp lá • #86b63a"
+78,bap_ngot,bắp ngọt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_78.jpg,assets/ingredients-by-id/ingredient_78.svg,slice,verified,Hàng hạt vàng • #f9c335
+83,hanh_tim,hành tím,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_83.jpg,assets/ingredients-by-id/ingredient_83.svg,slice,verified,"Vỏ lụa, chóp hành • #b04769 • Hành tím củ tím đỏ"
+136,cai_thia,cải thìa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_136.jpg,assets/ingredients-by-id/ingredient_136.svg,slice,verified,"Bó lá bản rộng, gân sáng • #4c8b32"
+150,la_lot,lá lốt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_150.jpg,assets/ingredients-by-id/ingredient_150.svg,slice,verified,"Gốc tim, 2 cặp lá • #266d39"
+151,,nấm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_151.jpg,assets/ingredients-by-id/ingredient_151.svg,slice,needs_review,Ảnh gồm nhiều loại nấm. Dùng mũ nâu tiêu biểu. Mũ nâu nứt • #99603d
+164,cai_bo_xoi,cải bó xôi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_164.jpg,assets/ingredients-by-id/ingredient_164.svg,slice,verified,"Bó lá bầu, gân sáng • #458238"
+166,hanh_tay,hành tây,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_166.jpg,assets/ingredients-by-id/ingredient_166.svg,slice,verified,"Vỏ lụa, chóp hành • #de8f42"
+191,su_su,su su,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_191.jpg,assets/ingredients-by-id/ingredient_191.svg,slice,verified,Rãnh sâu • #adcc43
+195,bau,bầu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_195.jpg,assets/ingredients-by-id/ingredient_195.svg,slice,verified,Cổ hẹp • #a5c54c
+202,,hoa chuối,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_202.jpg,assets/ingredients-by-id/ingredient_202.svg,slice,verified,Bẹ tím nhọn • #932f4a
+215,khoai_tay,khoai tây,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_215.jpg,assets/ingredients-by-id/ingredient_215.svg,slice,verified,Mắt củ • #cea060
+233,cu_cai_trang,củ cải,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_233.jpg,assets/ingredients-by-id/ingredient_233.svg,slice,verified,"Chóp thuôn, đáy tròn • #f6edbc"
+245,dua_leo,dưa leo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_245.jpg,assets/ingredients-by-id/ingredient_245.svg,slice,verified,Gai chấm nhỏ • #4a902c
+286,,củ hũ dừa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_286.jpg,assets/ingredients-by-id/ingredient_286.svg,slice,verified,Lát cắt ngà • #f5dbaf
+289,rau_muong,rau muống,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_289.jpg,assets/ingredients-by-id/ingredient_289.svg,slice,verified,"Mũi mác, 3 cặp lá • #619629"
+309,bi_do,bí đỏ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_309.jpg,assets/ingredients-by-id/ingredient_309.svg,slice,verified,Bí gân múi • #667236
+324,su_hao,su hào,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_324.jpg,assets/ingredients-by-id/ingredient_324.svg,slice,verified,Củ tròn có nhánh • #c0d86c
+353,,cần tây,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_353.jpg,assets/ingredients-by-id/ingredient_353.svg,slice,verified,"Cọng khía, lá xòe • #9ab942"
+354,nam_rom,nấm rơm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_354.jpg,assets/ingredients-by-id/ingredient_354.svg,slice,verified,Mũ tròn chân ngắn • #88705a
+366,muop,mướp,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_366.jpg,assets/ingredients-by-id/ingredient_366.svg,slice,verified,Vỏ sọc dọc • #74a537
+371,gia_do,giá,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_371.jpg,assets/ingredients-by-id/ingredient_371.svg,display,verified,Mầm trắng đầu vàng • #ffefc1 • Giá đỗ trắng thuần (giá)
+387,cai_xoan,cải xoăn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_387.jpg,assets/ingredients-by-id/ingredient_387.svg,slice,verified,"Bó lá nhăn, gân sáng • #387335"
+457,ot_chuong,ớt chuông,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_457.jpg,assets/ingredients-by-id/ingredient_457.svg,slice,verified,"Ba thùy, cuống xanh • #ee3720"
+591,,bông bí,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_591.jpg,assets/ingredients-by-id/ingredient_591.svg,slice,verified,Hoa vàng loe • #ffbe25
+600,cu_cai_do,củ cải đỏ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_600.jpg,assets/ingredients-by-id/ingredient_600.svg,slice,verified,"Đuôi rễ, cuống chùm • #e93b50"
+601,cu_den,củ dền,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_601.jpg,assets/ingredients-by-id/ingredient_601.svg,slice,verified,"Đuôi rễ, cuống chùm • #962743"
+640,,lá me,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_640.jpg,assets/ingredients-by-id/ingredient_640.svg,slice,verified,"Lá tròn, 8 cặp lá • #6da92f"
+651,cai_cuc,cải cúc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_651.jpg,assets/ingredients-by-id/ingredient_651.svg,slice,verified,"Bó lá xẻ, gân sáng • #6b9a31"
+783,cu_sen,củ sen,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_783.jpg,assets/ingredients-by-id/ingredient_783.svg,slice,verified,Khoanh nhiều lỗ • #d9a76f
+799,dau_rong,đậu rồng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_799.jpg,assets/ingredients-by-id/ingredient_799.svg,slice,verified,Bốn cánh răng cưa • #a2bf38
+822,xa_lach,rau xà lách,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_822.jpg,assets/ingredients-by-id/ingredient_822.svg,slice,verified,"Bó lá nhăn, gân sáng • #86bd33 • Rau xà lách xoăn"
+843,mong_toi,mồng tơi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_843.jpg,assets/ingredients-by-id/ingredient_843.svg,slice,verified,"Gốc tim, 4 cặp lá • #428630"
+865,nam_kim_cham,nấm kim châm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_865.jpg,assets/ingredients-by-id/ingredient_865.svg,slice,verified,Chùm nấm thân sợi • #fff0c7 • Nấm kim châm (ảnh chính)
+910,bi_dao,bí xanh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_910.jpg,assets/ingredients-by-id/ingredient_910.svg,slice,verified,Vỏ sọc dọc • #35704b
+956,dau_bap,đậu bắp,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_956.jpg,assets/ingredients-by-id/ingredient_956.svg,slice,verified,"Cạnh dọc, chóp nhọn • #749731"
+985,nam_bao_ngu,nấm bào ngư,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_985.jpg,assets/ingredients-by-id/ingredient_985.svg,slice,verified,Mũ quạt xếp tầng • #ccaf86
+1037,san,sắn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1037.jpg,assets/ingredients-by-id/ingredient_1037.svg,slice,verified,Lát cắt ngà • #90502c
+1038,,cải đỏ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1038.jpg,assets/ingredients-by-id/ingredient_1038.svg,slice,verified,"Bó lá nhăn, gân sáng • #784258"
+1071,rong_bien,rong biển,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1071.jpg,assets/ingredients-by-id/ingredient_1071.svg,display,verified,Lá khô xoắn xếp cụm • #303e37
+1157,,bông điên điển,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1157.jpg,assets/ingredients-by-id/ingredient_1157.svg,display,verified,Cụm hoa nhỏ xếp cụm • #ffd341
+1263,rau_day,rau đay,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1263.jpg,assets/ingredients-by-id/ingredient_1263.svg,slice,verified,"Mép răng cưa, 3 cặp lá • #659530"
+1322,,Tỏi tây (Hành Boaro),D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1322.jpg,assets/ingredients-by-id/ingredient_1322.svg,slice,verified,"Gốc trắng, lá bản rộng • #488045"
+1330,nam_huong,nấm hương,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1330.jpg,assets/ingredients-by-id/ingredient_1330.svg,slice,verified,Mũ nâu nứt • #905131
+1382,,ngó sen,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1382.jpg,assets/ingredients-by-id/ingredient_1382.svg,slice,verified,Bó thân dài • #edd29b
+1419,cai_be_xanh,cải bẹ xanh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1419.jpg,assets/ingredients-by-id/ingredient_1419.svg,slice,verified,"Bó lá nhăn, gân sáng • #639432 • Cải bẹ xanh lá to dài"
+1467,,rau mầm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1467.jpg,assets/ingredients-by-id/ingredient_1467.svg,slice,verified,"Lá tròn, 6 cặp lá • #94ba47"
+1469,,lá nori,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1469.jpg,assets/ingredients-by-id/ingredient_1469.svg,slice,verified,Xấp vuông • #3a4032
+1501,mang_tay,măng tây,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1501.jpg,assets/ingredients-by-id/ingredient_1501.svg,slice,verified,Đọt vảy nhọn • #7d9c38
+1502,nam_tuyet,nấm tuyết,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1502.jpg,assets/ingredients-by-id/ingredient_1502.svg,slice,verified,Tai bèo nhăn • #fbe6b8
+1577,,hoa thiên lý,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1577.jpg,assets/ingredients-by-id/ingredient_1577.svg,display,verified,Cụm hoa nhỏ xếp cụm • #baca45
+1639,rau_den,rau dền,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1639.jpg,assets/ingredients-by-id/ingredient_1639.svg,slice,verified,"Bầu nhọn, 4 cặp lá, mặt tím • #778f37"
+1642,cai_thao,cải thảo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1642.jpg,assets/ingredients-by-id/ingredient_1642.svg,slice,verified,"Bó lá nhăn, gân sáng • #b2d353"
+1817,,cải rổ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1817.jpg,assets/ingredients-by-id/ingredient_1817.svg,slice,verified,"Bó lá bản rộng, gân sáng • #387451"
+1968,,hành tăm (củ nén),D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1968.jpg,assets/ingredients-by-id/ingredient_1968.svg,sprinkle,verified,Đầu nhọn xếp cụm • #f9e4c3 • Hành tăm (củ nén trắng nhỏ tròn)
+2089,ca_phao,cà pháo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2089.jpg,assets/ingredients-by-id/ingredient_2089.svg,slice,verified,Đài xanh • #f2edbe
+2286,,lá cách,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2286.jpg,assets/ingredients-by-id/ingredient_2286.svg,slice,verified,"Bầu nhọn, 3 cặp lá • #4c853a • Lá cách xanh có gân và răng cưa nhẹ"
+2438,,dọc mùng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2438.jpg,assets/ingredients-by-id/ingredient_2438.svg,slice,verified,Bó thân dài • #c3d56f
+2487,ca_tim,cà tím,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2487.jpg,assets/ingredients-by-id/ingredient_2487.svg,slice,verified,Đài răng nhọn • #542c4d
+2571,khoai_lang,khoai lang,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2571.jpg,assets/ingredients-by-id/ingredient_2571.svg,slice,verified,Lõi vàng • #ad5243
+2661,cai_ngot,cải ngọt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2661.jpg,assets/ingredients-by-id/ingredient_2661.svg,slice,verified,"Bó lá bản rộng, gân sáng • #4b9137 • Cải ngọt bẹ xanh lá to"
+2682,rau_lang,rau lang,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2682.jpg,assets/ingredients-by-id/ingredient_2682.svg,slice,verified,"Gốc tim, 3 cặp lá • #589832"
+2724,,ngưu bàng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2724.jpg,assets/ingredients-by-id/ingredient_2724.svg,slice,verified,Lát cắt ngà • #885635
+2768,,cải brussels,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2768.jpg,assets/ingredients-by-id/ingredient_2768.svg,slice,verified,Lá cuốn • #7cae36
+2831,,tảo xoắn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2831.jpg,assets/ingredients-by-id/ingredient_2831.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #304937"
+2862,kho_qua,mướp đắng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2862.jpg,assets/ingredients-by-id/ingredient_2862.svg,slice,verified,Vỏ sần • #639423
+3020,,cải diếp,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3020.jpg,assets/ingredients-by-id/ingredient_3020.svg,slice,verified,"Bó lá bản rộng, gân sáng • #8cb83b • Cải diếp (xà lách romaine búp dài)"
+3421,,cải xoong,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3421.jpg,assets/ingredients-by-id/ingredient_3421.svg,slice,verified,"Lá tròn, 5 cặp lá • #5b9a39"
+3578,,cải cầu vồng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3578.jpg,assets/ingredients-by-id/ingredient_3578.svg,slice,verified,"Bó lá nhăn, cuống nhiều màu • #48752d"
+3635,bi_ngoi,bí ngòi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3635.jpg,assets/ingredients-by-id/ingredient_3635.svg,slice,verified,Vỏ sọc dọc • #39632d
+3789,,cải dún,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3789.jpg,assets/ingredients-by-id/ingredient_3789.svg,slice,verified,"Bó lá nhăn, gân sáng • #89c440 • Cải dún (lá nhăn xoăn đặc trưng)"
+4039,,chùm ngây,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4039.jpg,assets/ingredients-by-id/ingredient_4039.svg,slice,verified,"Lá tròn, 7 cặp lá • #589333"
+4313,,đậu que vàng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4313.jpg,assets/ingredients-by-id/ingredient_4313.svg,slice,verified,Quả vàng • #efcc44
+4370,,lá bắp cải,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4370.jpg,assets/ingredients-by-id/ingredient_4370.svg,slice,verified,"Bó lá tròn, gân sáng • #b4d567"
+4548,,bồ công anh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4548.jpg,assets/ingredients-by-id/ingredient_4548.svg,slice,verified,"Thùy xẻ, 4 cặp lá • #6e9c34"
+4917,bap_cai,bắp cải,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4917.jpg,assets/ingredients-by-id/ingredient_4917.svg,slice,verified,Lá cuốn • #80b841
+5049,,rau dớn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5049.jpg,assets/ingredients-by-id/ingredient_5049.svg,slice,verified,Ngọn cuộn • #678332
+5525,,lá mì,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5525.jpg,assets/ingredients-by-id/ingredient_5525.svg,slice,verified,"Bó lá thon nhọn, gân sáng • #356a43"
+5625,,sen,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5625.jpg,assets/ingredients-by-id/ingredient_5625.svg,slice,needs_review,Ảnh là củ sen. Đã dùng ID 783 cho cu_sen. Khoanh nhiều lỗ • #e5b573
+5809,,cải non,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5809.jpg,assets/ingredients-by-id/ingredient_5809.svg,slice,verified,"Mép lượn sóng, 4 cặp lá • #93c743"
+6051,,rau bí,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6051.jpg,assets/ingredients-by-id/ingredient_6051.svg,slice,verified,"Mép răng cưa, 3 cặp lá • #749a33"
+6202,,mầm cải,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6202.jpg,assets/ingredients-by-id/ingredient_6202.svg,slice,verified,"Lá tròn, 7 cặp lá • #8ab942"
+6512,,ngó khoai,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6512.jpg,assets/ingredients-by-id/ingredient_6512.svg,slice,verified,Bó thân dài • #9f965b
+6954,,rau rocket,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6954.jpg,assets/ingredients-by-id/ingredient_6954.svg,slice,verified,"Thùy xẻ, 4 cặp lá • #649530"
+7186,sup_lo_trang,bông cải trắng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7186.jpg,assets/ingredients-by-id/ingredient_7186.svg,slice,verified,Tán hoa phân nhánh • #f9e3b3
+7283,khoai_tu,khoai từ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7283.jpg,assets/ingredients-by-id/ingredient_7283.svg,slice,verified,Lát cắt ngà • #935e37
+7682,,rau cải ngồng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7682.jpg,assets/ingredients-by-id/ingredient_7682.svg,slice,verified,"Bó lá bản rộng, gân sáng • #609e30 • Cải ngồng có ngồng hoa vàng rộ"
+7753,khoai_mon,khoai môn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7753.jpg,assets/ingredients-by-id/ingredient_7753.svg,slice,verified,"Vòng xơ, ruột đốm • #96623f"
+7988,,rau tàu bay,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7988.jpg,assets/ingredients-by-id/ingredient_7988.svg,slice,verified,"Mép răng cưa, 4 cặp lá • #648933"
+8485,khoai_mo,khoai mỡ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8485.jpg,assets/ingredients-by-id/ingredient_8485.svg,slice,verified,Ruột tím • #663e2e
+8581,,giá hẹ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8581.jpg,assets/ingredients-by-id/ingredient_8581.svg,display,verified,Mầm trắng đầu vàng • #f6f2ce • Giá trộn lá hẹ xanh (giá hẹ)
+8868,cu_san,củ đậu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8868.jpg,assets/ingredients-by-id/ingredient_8868.svg,slice,verified,"Củ bẹt, rễ nhỏ • #e0b577"
+9112,,diếp cừu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9112.jpg,assets/ingredients-by-id/ingredient_9112.svg,slice,verified,"Lá tròn, 4 cặp lá • #509136"
+10187,,rau cải đắng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_10187.jpg,assets/ingredients-by-id/ingredient_10187.svg,slice,verified,"Bó lá nhăn, gân sáng • #448031"
+10775,,hoa hẹ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_10775.jpg,assets/ingredients-by-id/ingredient_10775.svg,slice,verified,Búp trắng • #588337
+11012,,bí ngòi vàng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11012.jpg,assets/ingredients-by-id/ingredient_11012.svg,slice,verified,Vỏ sọc dọc • #f6bb1a
+11835,rau_ngot,rau ngót,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11835.jpg,assets/ingredients-by-id/ingredient_11835.svg,slice,verified,"Bầu nhọn, 4 cặp lá • #397634"
+11836,rau_sam,rau sam,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11836.jpg,assets/ingredients-by-id/ingredient_11836.svg,slice,verified,"Lá thìa, 5 cặp lá • #709537"
+11846,,Củ niễng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11846.jpg,assets/ingredients-by-id/ingredient_11846.svg,slice,verified,Bẹ phình nhiều lớp • #c4b976
+11850,,Rau rút,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11850.jpg,assets/ingredients-by-id/ingredient_11850.svg,slice,verified,"Lá tròn, 9 cặp lá • #55823a"
+11884,bap_non,Bắp non,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11884.jpg,assets/ingredients-by-id/ingredient_11884.svg,slice,verified,Hàng hạt vàng • #ffdb69
+11891,,Hành,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11891.jpg,assets/ingredients-by-id/ingredient_11891.svg,slice,needs_review,"Hành có gốc trắng. Đã dùng ID 16 cho hanh_la. Gốc hành tròn, lá ống • #568537"
+11914,,Bông cải xanh baby,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11914.jpg,assets/ingredients-by-id/ingredient_11914.svg,slice,verified,Bông nhỏ cuống dài • #3c793b
+11938,,Đậu hũ trắng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11938.jpg,assets/ingredients-by-id/ingredient_11938.svg,slice,needs_review,Cũng là đậu phụ. Đã dùng ID 71 cho dau_phu. Bìa đậu lỗ nhỏ • #f8e7c7
+11939,dau_hu_non,Đậu hũ non,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11939.jpg,assets/ingredients-by-id/ingredient_11939.svg,slice,verified,Khối trơn • #fff0d8
+11942,,đậu que dẹp,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11942.jpg,assets/ingredients-by-id/ingredient_11942.svg,slice,verified,Quả dẹp • #90bc48
+11946,dua_cai,dưa cải muối,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11946.jpg,assets/ingredients-by-id/ingredient_11946.svg,slice,verified,Lá muối cắt đoạn • #b49d31
+11967,nam_mo,nấm mỡ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11967.jpg,assets/ingredients-by-id/ingredient_11967.svg,slice,verified,Mũ tròn chân ngắn • #f0d9b6
+11969,,nấm mũ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11969.jpg,assets/ingredients-by-id/ingredient_11969.svg,slice,verified,Mũ tròn chân ngắn • #a56a3f
+766,,bơ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_766.jpg,assets/ingredients-by-id/ingredient_766.svg,slice,needs_review,Chưa xác định có muối để nối bo_lat. Khối trơn • #ffdb69
+840,trung_vit,trứng vịt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_840.jpg,assets/ingredients-by-id/ingredient_840.svg,display,verified,Trứng bầu • #f4efd6
+1535,sua_chua,sữa chua,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1535.jpg,assets/ingredients-by-id/ingredient_1535.svg,pour,verified,Kem xoáy • #fff7da
+2246,,sữa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2246.jpg,assets/ingredients-by-id/ingredient_2246.svg,pour,needs_review,"Chưa xác định sữa tươi hay loại sữa khác. Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #fff8de"
+5932,trung_cut,trứng cút,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5932.jpg,assets/ingredients-by-id/ingredient_5932.svg,display,verified,Trứng đốm • #e6d5ad
+7565,kem_sua,kem whipping,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7565.jpg,assets/ingredients-by-id/ingredient_7565.svg,display,verified,Chóp kem đặc • #fff5e1
+11241,mozzarella,Phô mai Mozzarella,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11241.jpg,assets/ingredients-by-id/ingredient_11241.svg,slice,verified,Viên phô mai mềm • #fff7de
+11862,trung,Trứng gà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11862.jpg,assets/ingredients-by-id/ingredient_11862.svg,display,verified,Trứng bầu • #eeaa66
+62,,sườn heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_62.jpg,assets/ingredients-by-id/ingredient_62.svg,slice,verified,Dẻ sườn lộ xương • #d78378
+80,,tai heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_80.jpg,assets/ingredients-by-id/ingredient_80.svg,slice,verified,Vành tai cuộn • #efb093
+133,nam_bo,nạm bò,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_133.jpg,assets/ingredients-by-id/ingredient_133.svg,slice,verified,Lớp mỡ xen nạc • #b74640
+232,,đuôi heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_232.jpg,assets/ingredients-by-id/ingredient_232.svg,slice,verified,"Gốc to, đuôi cong • #e7a993"
+273,gio_heo,giò heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_273.jpg,assets/ingredients-by-id/ingredient_273.svg,slice,verified,Khoanh tròn • #e7a381
+315,,sườn bò,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_315.jpg,assets/ingredients-by-id/ingredient_315.svg,slice,verified,Dẻ sườn lộ xương • #ae4842
+458,canh_ga,cánh gà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_458.jpg,assets/ingredients-by-id/ingredient_458.svg,slice,verified,Cánh gập • #f1bba0
+564,dui_ga,đùi gà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_564.jpg,assets/ingredients-by-id/ingredient_564.svg,slice,verified,Đùi tròn cán ngắn • #eeb598
+580,,nạc heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_580.jpg,assets/ingredients-by-id/ingredient_580.svg,slice,verified,Mặt cắt thớ đỏ • #e5837c
+583,,lưỡi heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_583.jpg,assets/ingredients-by-id/ingredient_583.svg,slice,verified,Lưỡi thuôn • #e9a28f
+596,,ếch,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_596.jpg,assets/ingredients-by-id/ingredient_596.svg,slice,verified,Hai đùi gập • #e3a493
+1162,,lòng heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1162.jpg,assets/ingredients-by-id/ingredient_1162.svg,slice,verified,Ống cuộn • #dcb48a
+1192,gan_bo,gân bò,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1192.jpg,assets/ingredients-by-id/ingredient_1192.svg,display,verified,"Gân bò cắt khúc nhỏ, ngà vàng"
+1408,,bì heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1408.jpg,assets/ingredients-by-id/ingredient_1408.svg,display,verified,Dải dẹt uốn • #f6dabc
+1482,,óc heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1482.jpg,assets/ingredients-by-id/ingredient_1482.svg,slice,verified,Hai thùy nhăn • #e79983
+1498,chan_ga,chân gà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1498.jpg,assets/ingredients-by-id/ingredient_1498.svg,slice,verified,Ngón chân xòe • #f6ce9f
+1499,,huyết heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1499.jpg,assets/ingredients-by-id/ingredient_1499.svg,slice,verified,Khối xốp • #874435
+1518,uc_ga,ức gà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1518.jpg,assets/ingredients-by-id/ingredient_1518.svg,slice,verified,Ức dày đầu thuôn • #f5b195
+1624,thit_ngan,thịt ngan,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1624.jpg,assets/ingredients-by-id/ingredient_1624.svg,slice,verified,Ức dày đầu thuôn • #b74c46 • Ức/phi lê thịt ngan dày đỏ
+2285,than_heo,thăn heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2285.jpg,assets/ingredients-by-id/ingredient_2285.svg,slice,verified,Thăn dài thuôn • #cd6457 • Thăn heo (thăn chuột nguyên cây)
+2586,,cật heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2586.jpg,assets/ingredients-by-id/ingredient_2586.svg,slice,verified,Cong lõm giữa • #983a36
+2638,than_bo,thăn bò,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2638.jpg,assets/ingredients-by-id/ingredient_2638.svg,slice,verified,Thăn dài thuôn • #ad403a
+2890,,nội tạng gà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2890.jpg,assets/ingredients-by-id/ingredient_2890.svg,display,verified,Hạt thận rốn sáng xếp cụm • #a14449
+3044,thit_ga,thịt gà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3044.jpg,assets/ingredients-by-id/ingredient_3044.svg,slice,verified,Ức dày đầu thuôn • #ef9c80
+3288,,tim heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3288.jpg,assets/ingredients-by-id/ingredient_3288.svg,slice,verified,Tim thon • #8f3638
+3878,thit_vit,thịt vịt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3878.jpg,assets/ingredients-by-id/ingredient_3878.svg,slice,verified,Miếng thịt phủ da • #c05a4b • Thịt vịt chặt miếng
+4417,thit_nguoi,thịt nguội,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4417.jpg,assets/ingredients-by-id/ingredient_4417.svg,slice,verified,Khoanh tròn • #ef9886
+4452,thit_trau,thịt trâu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4452.jpg,assets/ingredients-by-id/ingredient_4452.svg,slice,verified,Mặt cắt thớ đỏ • #862c36
+4876,,bít tết,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4876.jpg,assets/ingredients-by-id/ingredient_4876.svg,slice,verified,Vết áp chảo • #9a4430
+6001,,bao tử heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6001.jpg,assets/ingredients-by-id/ingredient_6001.svg,slice,verified,Cong lõm giữa • #ecbb9f
+6211,,gan lợn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6211.jpg,assets/ingredients-by-id/ingredient_6211.svg,slice,verified,Gan hai thùy • #843933
+6517,,má heo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6517.jpg,assets/ingredients-by-id/ingredient_6517.svg,slice,verified,Vân mỡ trắng • #d88276
+7581,thit_be,thịt bê,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7581.jpg,assets/ingredients-by-id/ingredient_7581.svg,slice,verified,Vân mỡ trắng • #df7e71
+7671,,thịt xay,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7671.jpg,assets/ingredients-by-id/ingredient_7671.svg,display,needs_review,Chưa rõ loại thịt xay. Dành thit_heo_xay cho ID 11934. Thịt vụn xếp cụm • #e28979
+7722,bap_bo,bắp bò,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7722.jpg,assets/ingredients-by-id/ingredient_7722.svg,slice,verified,Mặt cắt thớ đỏ • #9e3633
+8236,,nạc thăn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8236.jpg,assets/ingredients-by-id/ingredient_8236.svg,slice,verified,Thăn dài thuôn • #d06761 • Nạc thăn heo
+9784,,thịt đùi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9784.jpg,assets/ingredients-by-id/ingredient_9784.svg,slice,verified,Miếng thịt phủ da • #eab79a
+10209,,cốt lết,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_10209.jpg,assets/ingredients-by-id/ingredient_10209.svg,slice,verified,Vân mỡ trắng • #e88e84
+11063,,thịt nạc dăm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11063.jpg,assets/ingredients-by-id/ingredient_11063.svg,slice,verified,Vân mỡ trắng • #dc756d
+11289,ba_chi,Thịt ba chỉ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11289.jpg,assets/ingredients-by-id/ingredient_11289.svg,slice,verified,Lớp mỡ xen nạc • #e47970
+11609,xuc_xich,xúc xích,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11609.jpg,assets/ingredients-by-id/ingredient_11609.svg,slice,verified,Khúc cong thắt hai đầu • #c24c36
+11896,suon_non,Sườn non,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11896.jpg,assets/ingredients-by-id/ingredient_11896.svg,slice,verified,Dẻ sườn lộ xương • #e18779
+11934,thit_heo_xay,Thịt băm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11934.jpg,assets/ingredients-by-id/ingredient_11934.svg,display,verified,Thịt vụn xếp cụm • #e68c80
+28,dua,dứa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_28.jpg,assets/ingredients-by-id/ingredient_28.svg,slice,verified,"Mắt quả, chùm lá • #d89c36"
+67,chanh,chanh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_67.jpg,assets/ingredients-by-id/ingredient_67.svg,slice,verified,Múi tỏa tròn • #77aa26
+82,coc,cóc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_82.jpg,assets/ingredients-by-id/ingredient_82.svg,slice,verified,Hạt lớn giữa • #92a630
+109,tao,táo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_109.jpg,assets/ingredients-by-id/ingredient_109.svg,slice,verified,Hai vai lõm giữa • #d93827
+203,xoai,xoài,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_203.jpg,assets/ingredients-by-id/ingredient_203.svg,slice,verified,"Má cong, đuôi nhọn • #f4b52e"
+421,mo,mơ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_421.jpg,assets/ingredients-by-id/ingredient_421.svg,slice,verified,Đường ráp quả • #eab03b
+499,cam,cam,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_499.jpg,assets/ingredients-by-id/ingredient_499.svg,slice,verified,Múi tỏa tròn • #f99416
+531,dua_2,dừa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_531.jpg,assets/ingredients-by-id/ingredient_531.svg,slice,verified,Cùi trắng dày • #8d502b
+1050,me,me,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1050.jpg,assets/ingredients-by-id/ingredient_1050.svg,slice,verified,Vỏ nâu thắt múi • #ad6638
+1117,chuoi,chuối,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1117.jpg,assets/ingredients-by-id/ingredient_1117.svg,slice,verified,Nải cong cuống nâu • #ffdc35
+1150,,táo tàu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1150.jpg,assets/ingredients-by-id/ingredient_1150.svg,slice,verified,Quả khô nhăn • #963126
+1206,,sa kê,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1206.jpg,assets/ingredients-by-id/ingredient_1206.svg,slice,verified,Hạt lớn giữa • #b6a13b
+1334,dua_hau,dưa hấu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1334.jpg,assets/ingredients-by-id/ingredient_1334.svg,slice,verified,Sọc xanh ruột đỏ • #569032
+1411,tac,tắc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1411.jpg,assets/ingredients-by-id/ingredient_1411.svg,slice,verified,Múi tỏa tròn • #ffae15
+1425,le,lê,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1425.jpg,assets/ingredients-by-id/ingredient_1425.svg,slice,verified,Cổ thuôn • #d6b52a
+1563,khe,khế,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1563.jpg,assets/ingredients-by-id/ingredient_1563.svg,slice,verified,Mặt sao năm cánh • #d5bc25
+1735,,trám,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1735.jpg,assets/ingredients-by-id/ingredient_1735.svg,slice,verified,Quả thuôn sẫm • #393044
+1780,chanh_day,chanh dây,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1780.jpg,assets/ingredients-by-id/ingredient_1780.svg,slice,verified,Ruột vàng hạt đen • #763454
+2339,,ô liu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2339.jpg,assets/ingredients-by-id/ingredient_2339.svg,slice,verified,Ô liu hai màu • #767229
+2407,oi,ổi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2407.jpg,assets/ingredients-by-id/ingredient_2407.svg,slice,verified,Ổ hạt hồng • #abcd46
+3608,du_du,đu đủ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3608.jpg,assets/ingredients-by-id/ingredient_3608.svg,slice,verified,Ruột cam hạt đen • #dfb632
+3755,,chà là,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3755.jpg,assets/ingredients-by-id/ingredient_3755.svg,slice,verified,Quả khô nhăn • #a85a2c
+4619,dau_tay,dâu tây,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4619.jpg,assets/ingredients-by-id/ingredient_4619.svg,slice,verified,"Đài xòe, hạt vàng • #e93125"
+4999,,vả,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4999.jpg,assets/ingredients-by-id/ingredient_4999.svg,slice,verified,Cổ thuôn • #93a440
+5468,,cọ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5468.jpg,assets/ingredients-by-id/ingredient_5468.svg,slice,verified,Quả thuôn sẫm • #493843
+7858,anh_dao,trái cherry,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7858.jpg,assets/ingredients-by-id/ingredient_7858.svg,slice,verified,Cuống dài • #b31831
+8251,viet_quat,quả việt quất,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8251.jpg,assets/ingredients-by-id/ingredient_8251.svg,slice,verified,Đài sao nhỏ • #586987
+9067,buoi,bưởi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9067.jpg,assets/ingredients-by-id/ingredient_9067.svg,slice,verified,Múi tỏa tròn • #9db43e
+9170,quyt,quýt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9170.jpg,assets/ingredients-by-id/ingredient_9170.svg,slice,verified,Múi tỏa tròn • #ff9322
+9993,mit,mít,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_9993.jpg,assets/ingredients-by-id/ingredient_9993.svg,slice,verified,Múi vàng vỏ gai • #99912b
+11065,,bông so đũa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11065.jpg,assets/ingredients-by-id/ingredient_11065.svg,display,verified,Cánh hoa cong • #fff7ce
+11095,luu,trái lựu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11095.jpg,assets/ingredients-by-id/ingredient_11095.svg,slice,verified,Đài vương miện • #c83635
+11837,,Quả sấu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11837.jpg,assets/ingredients-by-id/ingredient_11837.svg,slice,verified,Quả xanh tròn • #8ca432
+216,,hộp đậu trắng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_216.jpg,assets/ingredients-by-id/ingredient_216.svg,display,verified,Hộp thiếc mở nắp • #efd7a7
+225,giam,dấm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_225.jpg,assets/ingredients-by-id/ingredient_225.svg,pour,verified,"Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #fbebab"
+312,kim_chi,kim chi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_312.jpg,assets/ingredients-by-id/ingredient_312.svg,slice,verified,Lá muối cắt đoạn • #ef6430
+397,,bacon,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_397.jpg,assets/ingredients-by-id/ingredient_397.svg,slice,verified,Dải thịt hun giòn • #b84b28
+465,nuoc_mam,nước mắm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_465.jpg,assets/ingredients-by-id/ingredient_465.svg,pour,verified,"Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #b24615"
+731,,hộp cá ngừ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_731.jpg,assets/ingredients-by-id/ingredient_731.svg,display,needs_review,Cá ngừ hộp chưa đại diện được mọi loại ca_hop. Hộp thiếc mở nắp • #c3876a
+851,,miso,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_851.jpg,assets/ingredients-by-id/ingredient_851.svg,display,verified,Chóp kem đặc • #9e532e
+1098,,bánh mì,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1098.jpg,assets/ingredients-by-id/ingredient_1098.svg,slice,verified,Ổ dài rạch chéo • #de8b31
+1145,bot_chien_xu,bột xù,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1145.jpg,assets/ingredients-by-id/ingredient_1145.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #f8ca81"
+1153,,nước hầm gà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1153.jpg,assets/ingredients-by-id/ingredient_1153.svg,pour,verified,Chén nước trong • #eebc61
+1186,,tempeh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1186.jpg,assets/ingredients-by-id/ingredient_1186.svg,slice,verified,Hạt đậu nén • #edc277
+1207,bot_bap,bột ngô,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1207.jpg,assets/ingredients-by-id/ingredient_1207.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #ffedbc"
+1211,,miến,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1211.jpg,assets/ingredients-by-id/ingredient_1211.svg,display,needs_review,Chưa rõ miến đậu hay miến dong. Bó sợi nhuyễn • #e6dec9
+1406,bot_gao,bột gạo,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1406.jpg,assets/ingredients-by-id/ingredient_1406.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #fff8ec"
+1795,,mì,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1795.jpg,assets/ingredients-by-id/ingredient_1795.svg,display,verified,Tổ mì cuộn • #ebc24c
+1889,,bánh phồng tôm,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1889.jpg,assets/ingredients-by-id/ingredient_1889.svg,display,verified,Miếng phồng • #fbe5b9
+2057,,vỏ hoành thánh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2057.jpg,assets/ingredients-by-id/ingredient_2057.svg,slice,verified,Xấp vuông • #ffe5b4
+2213,,men,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2213.jpg,assets/ingredients-by-id/ingredient_2213.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #cfaf81"
+2255,hu_tieu,hủ tiếu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2255.jpg,assets/ingredients-by-id/ingredient_2255.svg,display,verified,Bó sợi nhuyễn • #f4e2c3
+2611,,mì somen,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2611.jpg,assets/ingredients-by-id/ingredient_2611.svg,display,verified,Bó sợi thẳng • #fff0c9
+3735,,bánh mì sandwich,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3735.jpg,assets/ingredients-by-id/ingredient_3735.svg,slice,needs_review,"Tên sandwich, ảnh ổ dài rạch chéo như ID 1098. Ổ dài rạch chéo • #d78736"
+3738,tuong_ca,ketchup,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3738.jpg,assets/ingredients-by-id/ingredient_3738.svg,pour,verified,Kem xoáy • #d92815
+3925,,mayonnaise,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3925.jpg,assets/ingredients-by-id/ingredient_3925.svg,pour,verified,Kem xoáy • #ffefc1
+4978,,baking soda,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_4978.jpg,assets/ingredients-by-id/ingredient_4978.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #e6eced"
+6801,tuong_ot,tương ớt,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6801.jpg,assets/ingredients-by-id/ingredient_6801.svg,pour,verified,Sốt lợn cợn • #e84516
+7531,,patê,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7531.jpg,assets/ingredients-by-id/ingredient_7531.svg,slice,verified,Khối xốp • #b78369
+8147,chao,chao,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8147.jpg,assets/ingredients-by-id/ingredient_8147.svg,display,verified,Khối xốp • #ecc378
+8161,dau_hao,dầu hào,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8161.jpg,assets/ingredients-by-id/ingredient_8161.svg,pour,verified,Kem xoáy • #361d19
+8686,,maggi,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8686.jpg,assets/ingredients-by-id/ingredient_8686.svg,pour,verified,"Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #442324"
+10299,,xốt cà chua,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_10299.jpg,assets/ingredients-by-id/ingredient_10299.svg,pour,verified,Sốt lợn cợn • #d72f16
+10815,nuoc_cot_dua,sữa dừa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_10815.jpg,assets/ingredients-by-id/ingredient_10815.svg,pour,verified,Chén nước trong • #fffdf0
+11781,bot_no,bột nở,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11781.jpg,assets/ingredients-by-id/ingredient_11781.svg,sprinkle,verified,"Ụ bột, hạt vụn rời • #fffdf0"
+11880,,Cá cơm muối ngâm dầu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11880.jpg,assets/ingredients-by-id/ingredient_11880.svg,display,needs_review,Cá cơm đã ngâm dầu khác trạng thái ID 791. Cá nhỏ ngâm dầu • #bc791c
+11920,,cá mặn,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11920.jpg,assets/ingredients-by-id/ingredient_11920.svg,slice,needs_review,Tên tiếng Anh là cá tuyết muối. Chưa chắc tương ứng ca_kho. Da bạc phủ muối • #d4b689
+52,dau_que,đậu que,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_52.jpg,assets/ingredients-by-id/ingredient_52.svg,slice,verified,Đậu dài nổi hạt • #77ad3d
+63,dau_den,đậu đen,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_63.jpg,assets/ingredients-by-id/ingredient_63.svg,sprinkle,verified,Hạt thận rốn sáng xếp cụm • #393147
+110,oc_cho,hạt óc chó,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_110.jpg,assets/ingredients-by-id/ingredient_110.svg,sprinkle,verified,Nhân nhăn hai múi xếp cụm • #c78646
+206,dau_phong,đậu phộng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_206.jpg,assets/ingredients-by-id/ingredient_206.svg,sprinkle,verified,Hạt thắt eo xếp cụm • #bf6848
+351,dau_ha_lan,đậu hà lan,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_351.jpg,assets/ingredients-by-id/ingredient_351.svg,slice,verified,"Vỏ mở, dãy hạt • #7dbd3c"
+355,hat_dieu,hạt điều,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_355.jpg,assets/ingredients-by-id/ingredient_355.svg,sprinkle,verified,Cong chữ C xếp cụm • #edbc79
+360,dau_xanh,đậu xanh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_360.jpg,assets/ingredients-by-id/ingredient_360.svg,sprinkle,verified,Hạt thận rốn sáng xếp cụm • #92942c
+1470,dau_do,đậu đỏ,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1470.jpg,assets/ingredients-by-id/ingredient_1470.svg,sprinkle,verified,Hạt thận rốn sáng xếp cụm • #943c36
+1556,dau_trang,đậu trắng,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1556.jpg,assets/ingredients-by-id/ingredient_1556.svg,sprinkle,verified,Hạt thận rốn sáng xếp cụm • #f8e5be
+1747,me_trang,Mè (Vừng),D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1747.jpg,assets/ingredients-by-id/ingredient_1747.svg,sprinkle,verified,Hạt dài xếp cụm • #eec58c
+2304,,đậu đũa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_2304.jpg,assets/ingredients-by-id/ingredient_2304.svg,slice,verified,Đũa dài cong • #4f8a31
+3552,dau_ga,đậu gà,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3552.jpg,assets/ingredients-by-id/ingredient_3552.svg,sprinkle,verified,Đầu nhọn xếp cụm • #e7b477
+5492,dau_ngu,đậu ngự,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5492.jpg,assets/ingredients-by-id/ingredient_5492.svg,sprinkle,verified,Hạt thận rốn sáng xếp cụm • #ffe4bc
+8180,dau_nanh,đậu nành,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8180.jpg,assets/ingredients-by-id/ingredient_8180.svg,sprinkle,verified,Tròn bóng xếp cụm • #eec485
+11028,,đậu mắc ngọc,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11028.jpg,assets/ingredients-by-id/ingredient_11028.svg,sprinkle,verified,Hạt thận rốn sáng xếp cụm • #fff1d9
+11029,,đậu tây,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11029.jpg,assets/ingredients-by-id/ingredient_11029.svg,sprinkle,needs_review,Đậu tây hạt đỏ sẫm. Đã dùng ID 1470 cho dau_do. Hạt thận rốn sáng xếp cụm • #8f302f
+11032,hat_bi,hạt bí,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11032.jpg,assets/ingredients-by-id/ingredient_11032.svg,sprinkle,verified,Hạt thon nhọn xếp cụm • #f7deb1
+11127,hat_lanh,hạt lanh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_11127.jpg,assets/ingredients-by-id/ingredient_11127.svg,sprinkle,verified,Hạt thon nhọn xếp cụm • #974d28
+285,nuoc_dua,nước dừa,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_285.jpg,assets/ingredients-by-id/ingredient_285.svg,pour,verified,Ly thủy tinh • nước dừa trong • #dce9e5
+1656,sua_dau_nanh,sữa đậu nành,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_1656.jpg,assets/ingredients-by-id/ingredient_1656.svg,pour,verified,Ly thủy tinh • mặt chất lỏng elip • #fae7b7
+3662,,nước chanh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_3662.jpg,assets/ingredients-by-id/ingredient_3662.svg,pour,verified,Ca có quai • mặt chất lỏng elip • #ffdb68
+5191,tra_xanh,trà xanh,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_5191.jpg,assets/ingredients-by-id/ingredient_5191.svg,sprinkle,verified,Lá khô xoắn xếp cụm • #596837
+6101,,nước,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_6101.jpg,assets/ingredients-by-id/ingredient_6101.svg,pour,verified,Ly thủy tinh • mặt chất lỏng elip • #c2e3eb
+7720,,rượu,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_7720.jpg,assets/ingredients-by-id/ingredient_7720.svg,pour,verified,"Chai cổ nhỏ, nút bấc • mặt chất lỏng elip • #eab66b"
+8408,,lon bia,D:\dream_project\hanle_new_image\daily-mate-assets\ingredients\ingredient_8408.jpg,assets/ingredients-by-id/ingredient_8408.svg,pour,verified,"Lon bạc, nắp bật"

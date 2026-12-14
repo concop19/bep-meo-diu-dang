@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="65 0 190 165">
+  <g transform="rotate(-7, 160, 68)">
+  <path d="M 128 70 C 110 62, 110 38, 130 34 C 134 18, 162 14, 174 26 C 194 22, 210 38, 200 58 C 196 66, 192 70, 190 70 Z" fill="#FFFDF8"/>
+  <path d="M 128 60 C 148 66, 176 66, 196 58 L 190 70 L 130 70 Z" fill="#EFE6D8"/>
+  <path d="M 130 62 L 190 62 L 188 78 C 170 82, 150 82, 132 78 Z" fill="#F7EFE3"/>
+  <circle cx="172" cy="70" r="5" fill="#E8655A" class="turn-hat-detail"/>
+  <path d="M 169 66 L 172 63 L 175 66 Z" fill="#84A97C" class="turn-hat-detail"/>
+  </g>
+</svg>

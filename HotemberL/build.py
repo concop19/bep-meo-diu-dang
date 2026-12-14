@@ -1,0 +1,246 @@
+"""Build an offline HTML preview without changing the original Kitchen Studio."""
+from pathlib import Path
+import base64, json, re, unicodedata
+
+root = Path(__file__).resolve().parent
+
+def read(p):
+    return (root / p).read_text(encoding='utf-8-sig')
+
+def js(x):
+    return json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', r'<\/')
+
+def slugify(s):
+    s = (s or '').lower().replace('đ', 'd')
+    s = unicodedata.normalize('NFD', s)
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+    return re.sub(r'[^a-z0-9]+', '_', s).strip('_')
+
+def compile_real_data():
+    data_dir = root / 'data'
+    raw_ings = json.loads((data_dir / 'ingredients.json').read_text(encoding='utf-8-sig'))['data']
+    raw_dishes = json.loads((data_dir / 'dishes.json').read_text(encoding='utf-8-sig'))['data']
+    raw_di = json.loads((data_dir / 'dish_ingredients.json').read_text(encoding='utf-8-sig'))['data']
+    old_ings = json.loads(read('ingredients.json'))
+
+    # Canonical slug overrides preserving core gameplay & save compatibility
+    canonical_slugs = {
+        611: ('ca_tuoi', 'Cá tươi (Cá lóc)', 85, 6),
+        25:  ('rau_cu', 'Rau củ (Bông cải)', 35, 12),
+        2661: ('rau_cai', 'Rau cải ngọt', 30, None),
+        71:  ('dau_phu', 'Đậu phụ (Đậu hũ)', 35, 11),
+    }
+    cat_icons = {
+        'Thịt': '🥩', 'Hải sản': '🐟', 'Sữa & Trứng': '🥚', 'Đã chế biến': '🥫',
+        'Ngũ cốc & Tinh bột': '🌾', 'Dầu & Mỡ': '🫒', 'Rau củ': '🥬',
+        'Trái cây': '🍎', 'Đậu & Hạt': '🥜', 'Gia vị': '🧂', 'Đồ uống': '🧃'
+    }
+    price_overrides = {'tao': 50, 'xoai': 50, 'ca_tuoi': 85}
+    free_slugs = {'nuoc_loc', 'nuoc_so_i', 'nuoc', 'da_vien'}
+
+    items_out = {}
+    id_to_slug = {}
+    used_slugs = set()
+
+    for x in raw_ings:
+        nid = x['id']
+        cat = x.get('category') or 'Rau củ'
+        if nid in canonical_slugs:
+            slug, name, fixed_price, fixed_art = canonical_slugs[nid]
+        else:
+            base = slugify(x['name']) or f'nl_{nid}'
+            slug = base
+            suffix = 2
+            while slug in used_slugs:
+                slug = f'{base}_{suffix}'
+                suffix += 1
+            raw_name = (x['name'] or '').strip()
+            name = raw_name[:1].upper() + raw_name[1:] if raw_name else slug
+            fixed_price = price_overrides.get(slug)
+            fixed_art = old_ings.get(slug, {}).get('art')
+
+        used_slugs.add(slug)
+        id_to_slug[nid] = slug
+
+        if fixed_price is not None:
+            price = fixed_price
+        elif slug in free_slugs:
+            price = 0
+        else:
+            pkg = x.get('price_per_kg') or 60000
+            price = max(15, min(160, int(round((pkg / 2000.0) / 5.0)) * 5))
+
+        old_match = old_ings.get(slug, {})
+        icon = old_match.get('icon') or cat_icons.get(cat, '🥗')
+        entry = {
+            'id': nid,
+            'name': name,
+            'category': cat,
+            'icon': icon,
+            'price': price,
+            'gi': round(x.get('glycemic_index') or 0),
+            'kcal': round(x.get('energy_density') or 0)
+        }
+        if fixed_art is not None:
+            entry['art'] = fixed_art
+        items_out[slug] = entry
+
+    # Group dish ingredients by dish ID
+    by_dish = {}
+    for row in raw_di:
+        by_dish.setdefault(str(row['recipe_id']), []).append(row)
+
+    # Compact 2,347 dishes tuple:
+    # [id, title, stars, baseFish, [salty,sweet,sour,spicy], [[slug,qtyG],...], glSafe, naSafe, coolScore, kcal, famCode, regionCode, cookMin]
+    dishes_out = []
+    for x in raw_dishes:
+        did = str(x['id'])
+        title = (x.get('title') or '').strip()
+        cost_lv = int(x.get('cost_level') or 1)
+        fam = x.get('familiarity_level') or 'daily_comfort'
+        if fam == 'regional_delicacy' or (fam == 'popular_specialty' and cost_lv >= 3):
+            stars = 5
+        elif fam == 'popular_specialty':
+            stars = 4
+        elif cost_lv >= 3:
+            stars = 3
+        elif cost_lv == 2:
+            stars = 2
+        else:
+            stars = 1
+
+        base_fish = {1: 58, 2: 78, 3: 105, 4: 132, 5: 175}[stars] + (cost_lv * 6)
+        tp_raw = x.get('taste_profile')
+        try:
+            tp = json.loads(tp_raw) if isinstance(tp_raw, str) else (tp_raw or {})
+        except Exception:
+            tp = {}
+        taste4 = [
+            min(5, round((tp.get('salty', 0) or 0) * 5, 1)),
+            min(5, round((tp.get('sweet', 0) or 0) * 5, 1)),
+            min(5, round((tp.get('sour', 0) or 0) * 5, 1)),
+            min(5, round((tp.get('spicy', 0) or 0) * 5, 1)),
+        ]
+        if sum(taste4) < 0.5:
+            taste4 = [2, 1, 0.5, 0]
+
+        rows = [r for r in by_dish.get(did, []) if r['ingredient_id'] in id_to_slug]
+        mains = [r for r in rows if r.get('is_main')] or rows
+        # Deduplicate ingredient slugs per dish, keep up to 2 main ingredients for smooth slicing
+        seen_m = set()
+        req_pairs = []
+        for r in sorted(mains, key=lambda z: -(z.get('quantity_g') or 0)):
+            sl = id_to_slug[r['ingredient_id']]
+            if sl in seen_m:
+                continue
+            seen_m.add(sl)
+            qty = int(round((r.get('quantity_g') or 150) / 10.0)) * 10
+            qty = max(60, min(300, qty))
+            req_pairs.append([sl, qty])
+            if len(req_pairs) >= 2:
+                break
+        if not req_pairs:
+            req_pairs = [['rau_cu', 150]]
+
+        reg_map = {'northern': 'B', 'central': 'T', 'southern': 'N', 'northwestern': 'TB', 'highland': 'TN'}
+        reg_code = reg_map.get(x.get('cuisine_region') or '', 'Q')
+        fam_code = 'R' if fam == 'regional_delicacy' else ('P' if fam == 'popular_specialty' else 'D')
+
+        dishes_out.append([
+            did,
+            title,
+            stars,
+            base_fish,
+            taste4,
+            req_pairs,
+            round(float(x.get('gl_safety_score') or 0), 2),
+            round(float(x.get('sodium_safety_score') or 0), 2),
+            round(float(x.get('dish_cooling_score') or 0), 2),
+            round(float(x.get('energy_per_serving') or 0)),
+            fam_code,
+            reg_code,
+            int(x.get('cook_time_minutes') or 20),
+        ])
+
+    return items_out, dishes_out, id_to_slug
+
+cats = {p.stem: json.loads(p.read_text(encoding='utf-8-sig')) for p in sorted((root.parent / 'customer').glob('*.json'))}
+cats_back = {p.stem: json.loads(p.read_text(encoding='utf-8-sig')) for p in sorted((root.parent / 'customer/back').glob('*.json'))}
+weathers = {p.stem.removeprefix('sky_'): 'data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((root / 'assets/weathers').glob('sky_*.webp'))}
+
+kitchen = read('../files/dailymate_m_o_lineless_2d_studio.html')
+kitchen = re.sub('<link .*?>', '', kitchen).replace('dailymate.kitchen.v2', 'hotember.kitchen.v1')
+kitchen = kitchen.replace('<!-- 5. BACK COUNTER & SINK -->', '<g id="waitingGuests"></g>')
+kitchen = re.sub(
+    r'<g clip-path="url\(#windowClip\)">.*?</g>\s*(?=<g id="windowSash")',
+    '<g clip-path="url(#windowClip)"><rect x="85" y="110" width="220" height="340" fill="url(#skyGrad)"/><image id="windowSkyImg" x="86" y="112" width="218" height="332" preserveAspectRatio="xMidYMax slice" href="' + weathers['sunny'] + '"/><g id="weatherArt" pointer-events="none"></g></g>\n',
+    kitchen, flags=re.S
+)
+kitchen = kitchen.replace('</head>', '''<style>
+body,body>div.studio-shell,#phoneFrame{display:block!important;width:100%!important;height:100%!important;max-height:none!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important}
+.controls-card,nav,.top-hud{display:none!important} #phoneFrame{position:relative!important;top:0!important}
+</style></head>''').replace('</body>', '<script>const weatherSkies=' + js(weathers) + ';</script><script>' + read('assets/lottie.min.js') + '</script><script>' + read('kitchen.js') + '</script></body>')
+
+items, dish_catalog, id_to_slug = compile_real_data()
+
+css = read('app.css').replace('assets/food.png', 'data:image/png;base64,' + base64.b64encode((root / 'assets/food.png').read_bytes()).decode())
+css = css.replace('assets/fridge.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/fridge/shell.jpg').read_bytes()).decode())
+css = css.replace('assets/gacha_bg.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/ui/gacha_bg.jpg').read_bytes()).decode())
+css = css.replace('assets/cook_bench_bg.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/seasoning/cook_bench_bg.jpg').read_bytes()).decode())
+drawer_path = next((root.parent / 'ui').glob('1796962056746*.jpg'))
+css = css.replace('assets/drawer.jpg', 'data:image/jpeg;base64,' + base64.b64encode(drawer_path.read_bytes()).decode())
+css = css.replace('assets/hall.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root.parent / 'ui/new/ui_dining_hall.jpg').read_bytes()).decode())
+html = read('shell.html').replace('/*CSS*/', css)
+
+scripts = [
+    read('assets/lottie.min.js'),
+    'const diningRoom=' + js(read('counter.svg')) + ', cats=' + js(cats) + ', catsBack=' + js(cats_back) +
+    ', kitchen=' + js(kitchen) + ', items=' + js(items) + ', dishCatalog=' + js(dish_catalog)
+]
+studio = '../files/studio/'
+art = read(studio + 'cat/cat.svg')
+defs = read(studio + 'kitchen/scene.svg').split('<defs>')[1].split('</defs>')[0]
+art = art.replace('<defs>', '<defs>' + defs).replace('98 398 144 192', '98 410 144 177')
+scripts.append('const mascot = (()=>{\n' + read(studio + 'primitives.js') + '\n' + read(studio + 'state.js') +
+               '\n' + read(studio + 'cat/face.js') + '\nconst base=' + js(art) + ';\n' + read('mascot.js') + '\n})();')
+
+slices = {p.stem: p.read_text(encoding='utf-8-sig') for p in sorted((root / 'assets/slicing').glob('*.svg'))}
+ing_icon_only = {}
+ing_svg_dir = root / 'assets/ingredients-by-id'
+if ing_svg_dir.exists():
+    for p in sorted(ing_svg_dir.glob('ingredient_*.svg')):
+        try:
+            nid = int(p.stem.split('_')[1])
+        except ValueError:
+            continue
+        slug = id_to_slug.get(nid)
+        if not slug:
+            continue
+        svg_txt = p.read_text(encoding='utf-8-sig')
+        if 'data-mass' in svg_txt:
+            if slug not in slices:
+                slices[slug] = svg_txt
+        else:
+            ing_icon_only[slug] = svg_txt
+scripts.append('const sliceArt=' + js(slices))
+scripts.append('const ingArt=' + js(ing_icon_only))
+seasoning = {p.stem: p.read_text(encoding='utf-8-sig') for p in sorted((root / 'assets/seasoning').glob('*.svg'))}
+for p in sorted((root / 'assets/seasoning').glob('*.png')):
+    seasoning[p.stem] = 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
+scripts.append('const seasonArt=' + js(seasoning))
+icons = {p.stem: p.read_text(encoding='utf-8-sig') for p in sorted((root / 'assets/icons').glob('*.svg'))}
+for p in sorted((root / 'assets/icons').glob('*.png')):
+    icons[p.stem] = 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
+scripts.append('const iconArt=' + js(icons))
+ui_svg = {p.stem: p.read_text(encoding='utf-8-sig') for p in sorted((root / 'assets/ui').glob('*.svg'))}
+scripts.append('const uiArt=' + js(ui_svg))
+doc_png = {p.stem: 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((root / 'assets/doctor').glob('*.png'))}
+scripts.append('const docArt=' + js(doc_png))
+fridge_bins = {p.stem: 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((root / 'assets/fridge').glob('bin_*.png'))}
+scripts.append('const fridgeBins=' + js(fridge_bins))
+scripts.append('const weatherSkies=' + js(weathers))
+
+scripts += [read(p + '.js') for p in ('model', 'app', 'visuals', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'cook', 'fridge', 'progress', 'doctor', 'shop', 'start')]
+html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
+(root / 'index.html').write_text(html, encoding='utf-8')
+print('HotemberL/index.html', len(cats), 'characters', len(items), 'ingredients', len(dish_catalog), 'dishes')

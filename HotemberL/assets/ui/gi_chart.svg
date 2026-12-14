@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 132">
+<g stroke="#513221" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="4" y="4" width="150" height="124" rx="14" fill="#fff6ef" stroke="#e4b8a6"/>
+  <rect x="166" y="4" width="150" height="124" rx="14" fill="#f4faef" stroke="#b9d6a9"/>
+  <text x="79" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#c4452b" stroke="none">GI Cao (≥ 70)</text>
+  <text x="241" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#467a42" stroke="none">GI Thấp (≤ 55)</text>
+  <!-- Left axes & danger spike -->
+  <path d="M18 34 V102 H140" fill="none" stroke="#9e7b63" stroke-width="1.8"/>
+  <line x1="18" y1="62" x2="140" y2="62" stroke="#d97b66" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M20 94 Q40 88 52 72 Q68 32 82 40 Q96 48 112 88 Q124 98 138 92" fill="none" stroke="#d94e36" stroke-width="3.4"/>
+  <circle cx="76" cy="40" r="4" fill="#ffe175" stroke="#c4452b"/>
+  <text x="79" y="118" text-anchor="middle" font-size="10" fill="#825640" stroke="none">Đường huyết tăng vọt!</text>
+  <!-- Right axes & calm wave -->
+  <path d="M180 34 V102 H302" fill="none" stroke="#9e7b63" stroke-width="1.8"/>
+  <rect x="181" y="64" width="120" height="28" fill="#8ad181" fill-opacity=".22" stroke="none"/>
+  <path d="M182 92 Q212 72 242 76 Q272 80 300 78" fill="none" stroke="#4f9449" stroke-width="3.4"/>
+  <circle cx="242" cy="76" r="4" fill="#c7f2a4" stroke="#467a42"/>
+  <text x="241" y="118" text-anchor="middle" font-size="10" fill="#4d7047" stroke="none">Êm dịu, hấp thu từ từ ✓</text>
+</g></svg>

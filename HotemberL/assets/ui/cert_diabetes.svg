@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 156">
+<g stroke="#513221" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="6" width="208" height="144" rx="14" fill="#b47544"/>
+  <rect x="16" y="16" width="188" height="124" rx="8" fill="#fff7e4"/>
+  <rect x="23" y="23" width="174" height="110" rx="5" fill="none" stroke="#d9b27a" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <!-- Header ribbon -->
+  <rect x="46" y="28" width="128" height="22" rx="11" fill="#e8f5e1" stroke="#5b8e4c" stroke-width="2"/>
+  <text x="110" y="43" text-anchor="middle" font-family="Cambria,Georgia,serif" font-weight="700" font-size="11.5" fill="#3c6e2c" stroke="none">CHỨNG CHỈ ĐƯỜNG PHÈN</text>
+  <!-- GI low icon & lines -->
+  <circle cx="56" cy="84" r="18" fill="#eef9e8" stroke="#5b8e4c" stroke-width="2"/>
+  <path d="M44 90 Q54 74 68 82" fill="none" stroke="#4d8f44" stroke-width="3"/>
+  <circle cx="56" cy="81" r="3" fill="#f7c847" stroke="#513221" stroke-width="1.4"/>
+  <path d="M84 74 H150 M84 86 H144 M84 98 H130" stroke="#a6815c" stroke-width="2.4"/>
+  <!-- Red wax seal + golden ribbons -->
+  <path d="M162 114 L156 142 L168 135 L176 144 L178 114" fill="#f2be49"/>
+  <circle cx="170" cy="108" r="15" fill="#d94e43"/>
+  <path d="M170 99 l2.2 4.5 5 .7 -3.6 3.5 .8 5 -4.4-2.3 -4.4 2.3 .8-5 -3.6-3.5 5-.7 Z" fill="#ffe58c" stroke="none"/>
+</g></svg>

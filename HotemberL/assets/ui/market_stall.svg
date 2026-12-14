@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190">
+<defs>
+  <linearGradient id="msSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff4d6"/><stop offset="100%" stop-color="#f7dca9"/>
+  </linearGradient>
+  <radialGradient id="msGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fff6be" stop-opacity=".95"/><stop offset="100%" stop-color="#f5b44c" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g stroke="#513221" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Warm wooden frame & sky backdrop -->
+  <rect x="4" y="4" width="352" height="182" rx="16" fill="url(#msSky)" stroke="#7a4c2a" stroke-width="4"/>
+  <!-- Soft market background shelves & lantern glow -->
+  <rect x="242" y="54" width="104" height="72" rx="6" fill="#e6be8c" stroke="#8a5a34" stroke-width="2"/>
+  <path d="M246 82 H342 M246 108 H342" stroke="#8a5a34" stroke-width="2.2"/>
+  <rect x="256" y="64" width="16" height="16" rx="4" fill="#d9874c" stroke-width="1.8"/>
+  <rect x="280" y="66" width="14" height="14" rx="4" fill="#82ad64" stroke-width="1.8"/>
+  <rect x="304" y="62" width="16" height="18" rx="4" fill="#f3c564" stroke-width="1.8"/>
+  <!-- Warm awning stripes -->
+  <path d="M16 8 H344 L350 42 H10 Z" fill="#fff3db"/>
+  <g fill="#de7647" stroke="#513221" stroke-width="2.2">
+    <path d="M16 8 H54 L50 42 H10 Z"/><path d="M92 8 H130 L128 42 H90 Z"/>
+    <path d="M168 8 H206 L206 42 H168 Z"/><path d="M244 8 H282 L284 42 H246 Z"/>
+    <path d="M318 8 H344 L350 42 H320 Z"/>
+  </g>
+  <path d="M10 42 Q28 53 48 42 Q68 53 88 42 Q108 53 128 42 Q148 53 168 42 Q188 53 208 42 Q228 53 248 42 Q268 53 288 42 Q308 53 328 42 Q342 51 350 42" fill="#e89a67"/>
+
+  <!-- Two glowing paper lanterns -->
+  <circle cx="52" cy="70" r="24" fill="url(#msGlow)" stroke="none"/>
+  <circle cx="316" cy="70" r="24" fill="url(#msGlow)" stroke="none"/>
+  <path d="M52 46 V54 M316 46 V54" stroke-width="2"/>
+  <ellipse cx="52" cy="70" rx="12" ry="15" fill="#ffe184"/>
+  <path d="M44 62 Q52 65 60 62 M43 72 Q52 75 61 72" fill="none" stroke="#d18b2c" stroke-width="1.6"/>
+  <ellipse cx="316" cy="70" rx="12" ry="15" fill="#ffe184"/>
+  <path d="M308 62 Q316 65 324 62 M307 72 Q316 75 325 72" fill="none" stroke="#d18b2c" stroke-width="1.6"/>
+
+  <!-- Hanging twine with wooden cutting board & garlic -->
+  <path d="M84 48 Q126 62 168 48" fill="none" stroke="#8a5a34" stroke-width="2"/>
+  <rect x="108" y="55" width="18" height="24" rx="4" fill="#d9a166" stroke-width="2"/>
+  <circle cx="144" cy="64" r="7" fill="#fff4e0" stroke-width="1.8"/>
+
+  <!-- NPC: Friendly Bear Market Vendor (Ông Chủ Chợ Gấu) -->
+  <g id="bearVendor">
+    <!-- Bear ears -->
+    <circle cx="204" cy="62" r="11" fill="#a86d42"/>
+    <circle cx="204" cy="62" r="5.5" fill="#e6b68a" stroke="none"/>
+    <circle cx="258" cy="62" r="11" fill="#a86d42"/>
+    <circle cx="258" cy="62" r="5.5" fill="#e6b68a" stroke="none"/>
+    <!-- Bear torso & cream shirt -->
+    <path d="M188 134 C188 104 206 96 231 96 C256 96 274 104 274 134 Z" fill="#f7e6c4"/>
+    <!-- Brown market apron + straps -->
+    <path d="M204 100 H212 V134 H204 Z M250 100 H258 V134 H250 Z" fill="#8b5530"/>
+    <path d="M200 112 H262 V136 H200 Z" fill="#8b5530"/>
+    <!-- Bear head -->
+    <ellipse cx="231" cy="82" rx="32" ry="26" fill="#b4784a"/>
+    <!-- Warm muzzle -->
+    <ellipse cx="231" cy="88" rx="15" ry="11" fill="#f3d6b0" stroke="none"/>
+    <ellipse cx="231" cy="83" rx="5.5" ry="3.8" fill="#513221" stroke="none"/>
+    <path d="M225 91 Q231 96 237 91" fill="none" stroke-width="2.2"/>
+    <!-- Round glasses & happy eyes -->
+    <circle cx="218" cy="79" r="8.5" fill="#fffaf0" fill-opacity=".35" stroke="#513221" stroke-width="2"/>
+    <circle cx="244" cy="79" r="8.5" fill="#fffaf0" fill-opacity=".35" stroke="#513221" stroke-width="2"/>
+    <path d="M226.5 79 H235.5" stroke-width="2"/>
+    <path d="M214 79 Q218 75 222 79 M240 79 Q244 75 248 79" fill="none" stroke-width="2.2"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="208" cy="87" rx="4.5" ry="2.6" fill="#ea9384" stroke="none" opacity=".7"/>
+    <ellipse cx="254" cy="87" rx="4.5" ry="2.6" fill="#ea9384" stroke="none" opacity=".7"/>
+  </g>
+
+  <!-- Wooden Market Counter -->
+  <rect x="10" y="132" width="340" height="50" rx="6" fill="#c78d56"/>
+  <rect x="10" y="132" width="340" height="12" rx="4" fill="#dfaa72"/>
+  <path d="M70 144 V182 M145 144 V182 M220 144 V182 M295 144 V182" stroke="#9e6738" stroke-width="2"/>
+
+  <!-- Produce trays on counter: Fish on ice, Pork cuts, Carrots, Greens -->
+  <!-- Fish ice tray -->
+  <path d="M24 128 L34 114 H108 L116 128 L108 148 H32 Z" fill="#cfe5f0"/>
+  <path d="M40 129 C48 119 72 119 84 129 C72 138 48 138 40 129 Z" fill="#82adc4"/>
+  <path d="M84 129 L94 122 V136 Z" fill="#82adc4"/>
+  <circle cx="48" cy="128" r="1.8" fill="#513221" stroke="none"/>
+  <!-- Pork tray -->
+  <path d="M126 130 L134 118 H198 L206 130 L198 148 H132 Z" fill="#f3c6be"/>
+  <ellipse cx="166" cy="131" rx="24" ry="10" fill="#df7a70"/>
+  <path d="M150 130 Q166 124 182 130" fill="none" stroke="#fff3e4" stroke-width="3"/>
+  <!-- Carrots & leafy greens basket -->
+  <path d="M216 132 L224 120 H282 L288 132 L280 148 H222 Z" fill="#deb075"/>
+  <path d="M230 132 L252 122 L256 136 Z M246 136 L270 124 L274 138 Z" fill="#f07f38"/>
+  <path d="M294 134 C294 116 312 108 326 114 C338 112 346 124 342 138 H294 Z" fill="#6eab55"/>
+  <circle cx="314" cy="126" r="9" fill="#87c268" stroke="none"/>
+</g>
+</svg>

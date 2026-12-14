@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 175 120 100">
+  <!-- Neck & shoulder straps -->
+  <rect x="131" y="182" width="10" height="22" rx="4.5" fill="#2b457d" stroke="#513221" stroke-width="2.2"/>
+  <rect x="179" y="182" width="10" height="22" rx="4.5" fill="#2b457d" stroke="#513221" stroke-width="2.2"/>
+  <!-- Side waist ribbons -->
+  <path d="M 122 224 C 110 227, 105 236, 108 245 C 113 243, 118 238, 123 234 Z" fill="#f3c552" stroke="#513221" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 198 224 C 210 227, 215 236, 212 245 C 207 243, 202 238, 197 234 Z" fill="#f3c552" stroke="#513221" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Royal navy apron body with golden scalloped hem -->
+  <path d="M 130 196 L 190 196 L 196 220 C 205 232, 207 248, 199 259 C 191 265, 179 263, 172 266 C 164 269, 156 269, 148 266 C 141 263, 129 265, 121 259 C 113 248, 115 232, 124 220 Z" fill="#2e4a87" stroke="#513221" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Gold trim along hem & waist -->
+  <path d="M 122 252 C 136 261, 184 261, 198 252" fill="none" stroke="#f6cb5a" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 126 222 Q 160 228 194 222" fill="none" stroke="#f6cb5a" stroke-width="2.6" stroke-linecap="round"/>
+  <g id="turnFrontDetails">
+    <!-- Decorative gold filigree -->
+    <path d="M 134 246 Q 144 238 154 246 Q 160 250 166 246 Q 176 238 186 246" fill="none" stroke="#ffe188" stroke-width="2" stroke-linecap="round"/>
+    <!-- Royal golden crown emblem -->
+    <path d="M 145 218 L 143 205 L 152 211 L 160 201 L 168 211 L 177 205 L 175 218 Z" fill="#ffd863" stroke="#513221" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="160" cy="213" r="2.2" fill="#e0564c"/>
+    <circle cx="151" cy="214" r="1.6" fill="#fff5cc"/>
+    <circle cx="169" cy="214" r="1.6" fill="#fff5cc"/>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "strawberry_apron",
+    "name": "Tạp dề dâu, túi cong",
+    "edge": "#F7A5A8"
+  },
+  {
+    "id": "fish_apron",
+    "name": "Tạp dề cá, túi vuông",
+    "edge": "#8EB2C7"
+  },
+  {
+    "id": "doctor",
+    "name": "Áo bác sĩ, ống nghe"
+  },
+  {
+    "id": "gardener",
+    "name": "Yếm làm vườn, khóa đồng"
+  },
+  {
+    "id": "chef",
+    "name": "Áo bếp hai hàng cúc"
+  },
+  {
+    "id": "barista",
+    "name": "Tạp dề barista, túi bút",
+    "edge": "#AD866C"
+  },
+  {
+    "id": "raincoat",
+    "name": "Áo mưa, nẹp kín"
+  },
+  {
+    "id": "turtleneck",
+    "name": "Áo len cổ lọ, gấu gân"
+  },
+  {
+    "id": "vest",
+    "name": "Áo gile, cổ chữ V"
+  },
+  {
+    "id": "sailor",
+    "name": "Áo thủy thủ, cổ vuông"
+  },
+  {
+    "id": "baker",
+    "name": "Tạp dề thợ bánh, túi bột",
+    "edge": "#E3C6A5"
+  },
+  {
+    "id": "denim",
+    "name": "Áo khoác denim, túi nắp"
+  },
+  {
+    "id": "cardigan",
+    "name": "Áo cardigan, cúc gỗ"
+  },
+  {
+    "id": "carpenter",
+    "name": "Yếm thợ mộc, vòng treo"
+  },
+  {
+    "id": "cape",
+    "name": "Áo choàng ngắn, dây cổ"
+  },
+  {
+    "id": "daisy",
+    "name": "Tạp dề hoa cúc, gấu bèo",
+    "edge": "#DBAA78"
+  },
+  {
+    "id": "quilt",
+    "name": "Áo khoác chần ô"
+  },
+  {
+    "id": "mandarin",
+    "name": "Áo cổ tàu, khuy vải"
+  },
+  {
+    "id": "cable",
+    "name": "Áo len vặn thừng cổ tròn"
+  },
+  {
+    "id": "kimono",
+    "name": "Áo kimono ngắn, đai bản rộng"
+  }
+]

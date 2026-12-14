@@ -1,0 +1,105 @@
+{
+  "outfit": [
+    {
+      "id": "none",
+      "icon": "🐱",
+      "name": "Không mặc"
+    },
+    {
+      "id": "strawberry_apron",
+      "icon": "🍓",
+      "name": "Tạp dề Dâu Tây"
+    },
+    {
+      "id": "doctor",
+      "icon": "🩺",
+      "name": "Áo Bác sĩ"
+    },
+    {
+      "id": "fish_apron",
+      "icon": "🐟",
+      "name": "Tạp dề Cá Xanh"
+    },
+    {
+      "id": "gardener",
+      "icon": "🌱",
+      "name": "Yếm Làm Vườn"
+    }
+  ],
+  "headwear": [
+    {
+      "id": "none",
+      "icon": "🚫",
+      "name": "Không có"
+    },
+    {
+      "id": "chef_hat",
+      "icon": "👩‍🍳",
+      "name": "Mũ Đầu Bếp"
+    },
+    {
+      "id": "bunny_hat",
+      "icon": "🐰",
+      "name": "Mũ Tai Thỏ"
+    },
+    {
+      "id": "glasses",
+      "icon": "👓",
+      "name": "Kính Tròn"
+    }
+  ],
+  "prop": [
+    {
+      "id": "none",
+      "icon": "✋",
+      "name": "Không có"
+    },
+    {
+      "id": "spatula",
+      "icon": "🍳",
+      "name": "Xẻng Nấu Ăn"
+    },
+    {
+      "id": "spoon",
+      "icon": "🥄",
+      "name": "Thìa Gỗ"
+    },
+    {
+      "id": "pointer",
+      "icon": "📏",
+      "name": "Que Chỉ Bảng"
+    },
+    {
+      "id": "watering_can",
+      "icon": "🪴",
+      "name": "Bình Tưới Cây"
+    }
+  ],
+  "face": [
+    {
+      "id": "happy",
+      "icon": "😊",
+      "name": "Vui vẻ"
+    },
+    {
+      "id": "joy",
+      "icon": "😄",
+      "name": "Cười híp mắt"
+    },
+    {
+      "id": "surprised",
+      "icon": "😲",
+      "name": "Ngạc nhiên"
+    },
+    {
+      "id": "wink",
+      "icon": "😉",
+      "name": "Nháy mắt"
+    },
+    {
+      "id": "cold",
+      "icon": "🥶",
+      "name": "Run lạnh"
+    }
+  ]
+}

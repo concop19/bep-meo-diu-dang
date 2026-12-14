@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 214">
+<defs>
+  <radialGradient id="brothGrad" cx="50%" cy="45%" r="55%">
+    <stop offset="0%" stop-color="#ffe9ac"/>
+    <stop offset="70%" stop-color="#f2bf68"/>
+    <stop offset="100%" stop-color="#d48a37"/>
+  </radialGradient>
+  <linearGradient id="potBodyGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#c4502b"/>
+    <stop offset="28%" stop-color="#eb7d4a"/>
+    <stop offset="68%" stop-color="#dc6738"/>
+    <stop offset="100%" stop-color="#a83d1f"/>
+  </linearGradient>
+  <clipPath id="potBrothClip">
+    <ellipse cx="160" cy="96" rx="92" ry="29"/>
+  </clipPath>
+</defs>
+
+<!-- Soft pot contact shadow & glowing blue gas flames underneath -->
+<ellipse cx="160" cy="196" rx="86" ry="12" fill="#2b1a1044"/>
+<g class="potFlames">
+  <ellipse cx="160" cy="192" rx="68" ry="9" fill="#46a8f544"/>
+  <path class="flame f1" d="M104 196 Q98 180 112 174 Q118 184 124 176 Q130 186 122 197 Z" fill="#3da2f7"/>
+  <path class="flame f2" d="M138 202 Q132 180 160 172 Q178 183 184 177 Q190 190 176 202 Z" fill="#5ec4ff"/>
+  <path class="flame f3" d="M196 196 Q190 180 202 174 Q210 184 216 177 Q220 187 210 197 Z" fill="#3da2f7"/>
+  <path class="flameInner" d="M148 200 Q145 186 160 180 Q175 187 172 200 Z" fill="#daf5ff"/>
+</g>
+
+<!-- Cute rounded terracotta pot handles -->
+<path d="M58 98 C34 95 33 122 59 124" fill="none" stroke="#513221" stroke-width="12" stroke-linecap="round"/>
+<path d="M58 98 C34 95 33 122 59 124" fill="none" stroke="#e27140" stroke-width="6" stroke-linecap="round"/>
+<path d="M262 98 C286 95 287 122 261 124" fill="none" stroke="#513221" stroke-width="12" stroke-linecap="round"/>
+<path d="M262 98 C286 95 287 122 261 124" fill="none" stroke="#c3502b" stroke-width="6" stroke-linecap="round"/>
+
+<!-- Warm terracotta clay pot body -->
+<path d="M57 96 L62 152 C66 179 109 187 160 187 C211 187 254 179 258 152 L263 96 Z" fill="url(#potBodyGrad)" stroke="#513221" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M82 126 C84 150 96 167 114 173" fill="none" stroke="#ffbd8c" stroke-width="5.5" stroke-linecap="round" opacity=".55"/>
+
+<!-- Cream glazed clay pot rim -->
+<ellipse cx="160" cy="96" rx="103" ry="35" fill="#fff4df" stroke="#513221" stroke-width="3.5"/>
+<ellipse cx="160" cy="96" rx="94" ry="30" fill="#8b4222"/>
+
+<!-- Simmering golden broth -->
+<ellipse id="brothFill" cx="160" cy="97" rx="92" ry="28" fill="url(#brothGrad)"/>
+<ellipse id="brothTint" cx="160" cy="97" rx="92" ry="28" fill="#d9532f" opacity="0"/>
+<ellipse cx="160" cy="97" rx="85" ry="23" fill="none" stroke="#fff7d9" stroke-width="2" opacity=".48"/>
+
+<!-- Sliced ingredients floating & bobbing inside broth -->
+<g id="potItems" clip-path="url(#potBrothClip)"></g>
+
+<!-- Splash rings when ingredients drop in -->
+<g class="splashRings" fill="none" stroke="#fff8e1" stroke-width="2.5">
+  <ellipse class="splash s1" cx="160" cy="98" rx="22" ry="7"/>
+  <ellipse class="splash s2" cx="160" cy="98" rx="36" ry="11"/>
+</g>
+
+<!-- Boiling bubbles -->
+<g class="bubbles">
+  <circle class="bub b1" cx="114" cy="96" r="7" fill="#fff7dd" stroke="#c88334" stroke-width="2"/>
+  <circle class="bub b2" cx="148" cy="90" r="9" fill="#fff7dd" stroke="#c88334" stroke-width="2"/>
+  <circle class="bub b3" cx="184" cy="102" r="8" fill="#fff7dd" stroke="#c88334" stroke-width="2"/>
+  <circle class="bub b4" cx="208" cy="94" r="6.5" fill="#fff7dd" stroke="#c88334" stroke-width="2"/>
+  <circle class="bub b5" cx="132" cy="107" r="6" fill="#fff7dd" stroke="#c88334" stroke-width="2"/>
+  <circle class="bub b6" cx="166" cy="108" r="7.5" fill="#fff7dd" stroke="#c88334" stroke-width="2"/>
+  <circle class="bub b7" cx="194" cy="88" r="5.5" fill="#fff7dd" stroke="#c88334" stroke-width="2"/>
+</g>
+
+<!-- Front rim outline over broth -->
+<path d="M58 98 A102 35 0 0 0 262 98" fill="none" stroke="#513221" stroke-width="3.5"/>
+
+<!-- Rising aromatic steam -->
+<g class="steam" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linecap="round">
+  <path class="st st1" d="M116 68 Q106 50 118 36 Q128 22 116 8"/>
+  <path class="st st2" d="M160 62 Q172 44 158 28 Q146 14 160 2"/>
+  <path class="st st3" d="M204 70 Q194 52 206 38 Q216 24 204 12"/>
+</g>
+
+<!-- Falling spice crystals / droplets -->
+<g id="particles"></g>
+</svg>

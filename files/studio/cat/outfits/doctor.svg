@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 175 120 100">
+  <path d="M 142 182 L 160 210 L 178 182 Z" fill="#8CC0B7"/>
+  <path d="M 118 182 L 142 182 L 160 210 L 178 182 L 202 182 C 211 212, 212 244, 206 262 L 162 262 L 160 250 L 158 262 L 114 262 C 108 244, 109 212, 118 182 Z" fill="#FFFDF8"/>
+  <path d="M 113 252 L 207 252 L 206 262 L 114 262 Z" fill="#EBE3D5"/>
+  <g id="turnFrontDetails">
+  <rect x="120" y="232" width="21" height="18" fill="#EFE7DA" rx="5"/>
+  <rect x="179" y="232" width="21" height="18" fill="#EFE7DA" rx="5"/>
+  <circle cx="165" cy="224" r="2.8" fill="#D5C8B8"/>
+  <circle cx="165" cy="239" r="2.8" fill="#D5C8B8"/>
+  <path d="M 135 182 C 129 200, 131 220, 141 225" fill="none" stroke="#6B7D8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 185 182 C 191 198, 191 212, 185 220" fill="none" stroke="#6B7D8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="185" cy="223" r="7" fill="#B8C4CC"/>
+  <circle cx="185" cy="223" r="3.5" fill="#6B7D8C"/>
+  </g>
+</svg>

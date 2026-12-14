@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="pwaBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff9e8"/><stop offset="100%" stop-color="#f5d9aa"/>
+  </linearGradient>
+</defs>
+<rect x="16" y="16" width="480" height="480" rx="112" fill="url(#pwaBg)" stroke="#7a4c2a" stroke-width="18"/>
+<g stroke="#513221" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Chef hat -->
+  <path d="M168 168 C132 148 134 90 182 82 C196 42 266 34 294 64 C344 54 380 96 356 144 C346 160 338 168 332 168 Z" fill="#fffdf8"/>
+  <rect x="174" y="152" width="160" height="36" rx="14" fill="#f7ede0"/>
+  <!-- Cat ears -->
+  <path d="M142 216 L124 148 L196 176 Z" fill="#ee9d49"/>
+  <path d="M148 202 L139 166 L178 182 Z" fill="#f5b1a2" stroke="none"/>
+  <path d="M370 216 L388 148 L316 176 Z" fill="#ee9d49"/>
+  <path d="M364 202 L373 166 L334 182 Z" fill="#f5b1a2" stroke="none"/>
+  <!-- Cat head -->
+  <ellipse cx="256" cy="288" rx="146" ry="122" fill="#f4aa56"/>
+  <!-- Cream cheeks & chin -->
+  <path d="M126 312 C142 380 202 408 256 408 C310 408 370 380 386 312 C348 318 308 294 256 294 C204 294 164 318 126 312 Z" fill="#fff6e6" stroke="none"/>
+  <ellipse cx="256" cy="288" rx="146" ry="122" fill="none"/>
+  <!-- Forehead stripes -->
+  <path d="M256 176 V218 M224 182 L232 216 M288 182 L280 216" stroke="#c76e24" stroke-width="14"/>
+  <!-- Happy closed eyes -->
+  <path d="M174 282 Q198 254 222 282 M290 282 Q314 254 338 282" fill="none" stroke-width="13"/>
+  <!-- Blush & cute nose/smile -->
+  <ellipse cx="164" cy="312" rx="24" ry="14" fill="#f59a8e" stroke="none" opacity=".75"/>
+  <ellipse cx="348" cy="312" rx="24" ry="14" fill="#f59a8e" stroke="none" opacity=".75"/>
+  <path d="M242 308 H270 L256 324 Z" fill="#e67e75" stroke-width="8"/>
+  <path d="M222 332 Q240 356 256 332 Q272 356 290 332" fill="none" stroke-width="10"/>
+  <!-- Whiskers -->
+  <path d="M90 284 L138 292 M86 316 L136 314 M422 284 L374 292 M426 316 L376 314" stroke-width="9"/>
+  <!-- Terracotta neckerchief -->
+  <path d="M172 400 Q256 440 340 400 L318 456 Q256 474 194 456 Z" fill="#d9673c"/>
+</g>
+</svg>

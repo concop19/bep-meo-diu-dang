@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<path data-mass="" d="M45 44Q44.6 34.2 55.5 33.8L255.9 27.3Q267.2 34.7 256.6 43L56.3 53.3Q45.4 53.8 45 44ZM40 58Q39.8 48.2 50 48L237.7 46Q248 53.6 238 61.7L50.4 67.6Q40.2 67.8 40 58ZM32 72Q32 62.2 42.1 62.2L227.9 64.2Q238 72 227.9 79.8L42.1 81.8Q32 81.8 32 72ZM50 86Q50.2 76.2 61.9 76.4L276.1 82.9Q287.6 91 275.8 98.6L61.4 96Q49.8 95.8 50 86ZM48 100Q48.4 90.2 59 90.7L253.8 100.8Q264.1 109.1 253.1 116.4L58.2 110.2Q47.6 109.8 48 100Z" fill="none"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M45 44Q44.6 34.2 55.5 33.8L255.9 27.3Q267.2 34.7 256.6 43L56.3 53.3Q45.4 53.8 45 44Z" fill="#b2aa74" stroke="#604d3d" stroke-width="2"/>
+<path d="M57.9 39.5L236.5 32.1" fill="none" stroke="#dbd5ab" stroke-width="2"/>
+<path d="M40 58Q39.8 48.2 50 48L237.7 46Q248 53.6 238 61.7L50.4 67.6Q40.2 67.8 40 58Z" fill="#9f965b" stroke="#604d3d" stroke-width="2"/>
+<path d="M52.2 53.8L219.4 50.3" fill="none" stroke="#d2cc9f" stroke-width="2"/>
+<path d="M32 72Q32 62.2 42.1 62.2L227.9 64.2Q238 72 227.9 79.8L42.1 81.8Q32 81.8 32 72Z" fill="#b2aa74" stroke="#604d3d" stroke-width="2"/>
+<path d="M44.1 68.1L209.8 68.1" fill="none" stroke="#dbd5ab" stroke-width="2"/>
+<path d="M50 86Q50.2 76.2 61.9 76.4L276.1 82.9Q287.6 91 275.8 98.6L61.4 96Q49.8 95.8 50 86Z" fill="#9f965b" stroke="#604d3d" stroke-width="2"/>
+<path d="M64.1 82.4L255.1 86.4" fill="none" stroke="#d2cc9f" stroke-width="2"/>
+<path d="M48 100Q48.4 90.2 59 90.7L253.8 100.8Q264.1 109.1 253.1 116.4L58.2 110.2Q47.6 109.8 48 100Z" fill="#b2aa74" stroke="#604d3d" stroke-width="2"/>
+<path d="M60.9 96.6L234.6 103.9" fill="none" stroke="#dbd5ab" stroke-width="2"/>
+</g></svg>

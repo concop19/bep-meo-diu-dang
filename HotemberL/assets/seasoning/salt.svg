@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 104">
+<g stroke="#513221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Perforated silver cap -->
+  <path d="M24 24 C24 11 56 11 56 24 Z" fill="#cfdce3"/>
+  <rect x="22" y="23" width="36" height="9" rx="4" fill="#b4c6d1"/>
+  <g fill="#513221" stroke="none">
+    <circle cx="34" cy="17" r="1.6"/><circle cx="40" cy="15.5" r="1.6"/><circle cx="46" cy="17" r="1.6"/>
+  </g>
+  <!-- Glass body -->
+  <path d="M24 32 L17 48 C14 55 14 82 19 91 C23 97 57 97 61 91 C66 82 66 55 63 48 L56 32 Z" fill="#e7f3f9"/>
+  <!-- Salt fill inside -->
+  <path d="M18 58 Q40 53 62 58 C64 72 64 85 59 90 C54 95 26 95 21 90 C16 85 16 72 18 58 Z" fill="#fffdf8" stroke="none"/>
+  <!-- Glass shine -->
+  <path d="M23 47 C20 58 20 74 23 84" fill="none" stroke="#ffffff" stroke-width="3.5" opacity=".8"/>
+  <!-- Label -->
+  <rect x="24" y="55" width="32" height="24" rx="7" fill="#d3ebf7" stroke="#513221" stroke-width="2.2"/>
+  <path d="M40 60 L45 67 L40 74 L35 67 Z" fill="#fffdf8" stroke="#4d7e96" stroke-width="1.8"/>
+</g>
+</svg>

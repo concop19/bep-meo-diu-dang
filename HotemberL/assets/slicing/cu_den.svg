@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<path data-mass="" d="M100 77.5C96 18.3 221 16.5 220 77.5C220 139.3 99 137.5 100 77.5Z" fill="none"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M160 52Q155.3 55.7 154.1 54.2L132.9 25.1Q135.5 20.7 140.5 19.2L163.5 46.8Q164.7 48.3 160 52Z" fill="#823347" stroke="#5c1e33" stroke-width="2"/>
+<path d="M156.7 51.6L137 26.4" fill="none" stroke="#c49d95" stroke-width="2"/>
+<path d="M160 52Q154 52 154 50L155.2 14.2Q160 12.2 164.8 14.2L166 50Q166 52 160 52Z" fill="#823347" stroke="#5c1e33" stroke-width="2"/>
+<path d="M157.6 49.7L157.6 17.7" fill="none" stroke="#c49d95" stroke-width="2"/>
+<path d="M160 52Q154.9 48.8 155.9 47.2L176 17.4Q181.1 18.3 184.1 22.5L166.1 53.5Q165.1 55.2 160 52Z" fill="#823347" stroke="#5c1e33" stroke-width="2"/>
+<path d="M159.2 48.7L176.2 21.6" fill="none" stroke="#c49d95" stroke-width="2"/>
+<path d="M100 77.5C96 18.3 221 16.5 220 77.5C220 139.3 99 137.5 100 77.5Z" fill="#962743" stroke="#5c1e33" stroke-width="3"/>
+<path d="M180 107.5Q195 99.3 198 86.6" fill="none" stroke="#84263b" stroke-width="5"/>
+<path d="M160 123Q164 131 177 130" fill="none" stroke="#5c1e33" stroke-width="2"/>
+<path d="M123 72Q125 60.2 136 56.5" fill="none" stroke="#ebd5d1" stroke-width="5"/>
+</g></svg>

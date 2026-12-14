@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 116" preserveAspectRatio="xMidYMid slice" class="passFgSvg">
+  <defs>
+    <linearGradient id="pwWoodFg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8b476"/>
+      <stop offset="100%" stop-color="#bc7a41"/>
+    </linearGradient>
+  </defs>
+  <!-- Top wooden frame rim overlap so cat hat never clips outside the frame -->
+  <path d="M112 10 H248 V16 H112 Z" fill="#c7854b" stroke="#513221" stroke-width="1.6"/>
+  <!-- Wooden Pass-Through Counter Sill (foreground ledge in front of real Cat Rig!) -->
+  <g stroke="#513221" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="104" y="95" width="152" height="10" rx="3" fill="url(#pwWoodFg)"/>
+    <rect x="107" y="105" width="146" height="6" rx="2" fill="#9c5d30"/>
+    <line x1="108" y1="97.5" x2="252" y2="97.5" stroke="#ffe1a8" stroke-width="1.6" opacity=".8"/>
+  </g>
+  <!-- Left Ceramic Bowl on Counter -->
+  <g stroke="#513221" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="138" y1="80" x2="132" y2="91" stroke="#a66434" stroke-width="2.4"/>
+    <path d="M122 88 H142 C141 97 123 97 122 88 Z" fill="#f7ebd2"/>
+    <ellipse cx="132" cy="88" rx="10" ry="2.6" fill="#d99a54"/>
+  </g>
+  <!-- Right Glass Tip Jar with Golden Fish Coins -->
+  <g stroke="#513221" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="220" y="75" width="21" height="23" rx="6" fill="#e6f6fc" fill-opacity=".85"/>
+    <circle cx="226" cy="92" r="3.2" fill="#f5c249" stroke="#9e6418" stroke-width="1.1"/>
+    <circle cx="234" cy="92" r="3.2" fill="#ffd966" stroke="#9e6418" stroke-width="1.1"/>
+    <circle cx="230" cy="87" r="3.2" fill="#f5c249" stroke="#9e6418" stroke-width="1.1"/>
+    <rect x="222" y="72" width="17" height="4.5" rx="2" fill="#b7d4e0"/>
+    <line x1="224" y1="79" x2="224" y2="87" stroke="#fff" stroke-width="1.8" opacity=".85"/>
+  </g>
+</svg>

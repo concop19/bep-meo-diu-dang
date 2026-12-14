@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 175 120 100">
+  <path d="M138 180Q160 192 184 180Q197 203 216 232Q194 253 161 239Q128 254 105 230Q123 204 138 180Z" fill="#AE9CB7"/>
+  <g id="turnFrontDetails">
+  <path d="M138 185q20 15 44 0" fill="none" stroke="#FFF4DF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 193q-19 -9 -13 4l11 1 -5 12 8 -8 7 6 -3 -12q18 0 10 -6Z" fill="#FFF4DF"/>
+  </g>
+</svg>

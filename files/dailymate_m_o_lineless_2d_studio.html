@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DailyMate — Mèo Lineless 2D Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Nunito', "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #FFF9F0 0%, #F2E3CC 100%);
+  color: #4A2E1B;
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 14px;
+}
+
+/* Warm custom range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #EBDAC3;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  accent-color: #E07A5F;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #E07A5F;
+  border: 2.5px solid #FFFDF8;
+  box-shadow: 0 2px 6px rgba(74, 46, 27, 0.22);
+  cursor: pointer;
+}
+
+/* Steam animation on simmering pot */
+@keyframes steamRise {
+  0% { transform: translateY(4px) scale(0.85); opacity: 0; }
+  35% { opacity: 0.78; }
+  100% { transform: translateY(-28px) scale(1.25); opacity: 0; }
+}
+.steam-1, .steam-2, .steam-3 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.steam-1 { animation: steamRise 2.4s ease-out infinite; }
+.steam-2 { animation: steamRise 2.8s ease-out infinite 0.8s; }
+.steam-3 { animation: steamRise 2.2s ease-out infinite 1.5s; }
+.steam-boost .steam-1,
+.steam-boost .steam-2,
+.steam-boost .steam-3 {
+  animation-duration: 1.0s;
+}
+
+/* Pop burst particles */
+@keyframes popBurst {
+  0% { transform: translate(0, 0) scale(0.45); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.15); opacity: 0; }
+}
+.burst-particle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 16px;
+  animation: popBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Cold frost vignette */
+#coldVignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+/* Rig / Bone debug overlay */
+.bone-overlay {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+.show-bones .bone-overlay {
+  opacity: 1;
+}
+
+.layer-off {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.hotspot {
+  cursor: pointer;
+}
+
+.btn-press {
+  transition: transform 0.12s ease, background-color 0.18s ease;
+}
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* Main responsive container */
+body > div.studio-shell {
+  margin: auto;
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Phone frame */
+#phoneFrame {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 390 / 844;
+  border: 6px solid #E5D0B2;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #F9ECD6;
+  box-shadow: 0 18px 48px rgba(105, 80, 57, 0.18);
+  user-select: none;
+}
+#kitchenSceneSVG,
+#miniAvatarContainer,
+#miniAvatarContainer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#burstLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+/* Top HUD & bottom nav */
+.top-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 14px 10px;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.weather-pill {
+  background: rgba(255, 250, 237, 0.94);
+  backdrop-filter: blur(4px);
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: 0 3px 10px rgba(74, 46, 27, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #4A2E1B;
+}
+.avatar-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #F5E6D3;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(74, 46, 27, 0.14);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+#phoneFrame nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  background: rgba(255, 250, 240, 0.95);
+  backdrop-filter: blur(6px);
+  padding: 10px 6px 12px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  text-align: center;
+  font-size: 10.5px;
+  box-shadow: 0 -6px 20px rgba(74, 46, 27, 0.06);
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.72;
+  font-weight: 700;
+  color: #7D5B42;
+}
+.nav-item.active {
+  opacity: 1;
+  color: #C86349;
+  font-weight: 800;
+}
+.nav-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.nav-item.active .nav-icon {
+  background: #FFF0D9;
+}
+
+/* Speech bubble */
+#speech {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 83%;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #FFF9EA;
+  box-shadow: 0 6px 18px rgba(97, 74, 51, 0.18);
+  font: 700 13.5px/1.4 'Nunito', "Segoe UI", sans-serif;
+  color: #4A2E1B;
+  text-align: center;
+  pointer-events: none;
+  z-index: 4;
+}
+#speech:empty {
+  display: none;
+}
+#speech::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 46%;
+  border: 8px solid transparent;
+  border-top-color: #FFF9EA;
+  border-bottom: 0;
+}
+
+/* Controls panel */
+section.controls-card {
+  background: #FFFDF7;
+  border: 1px solid #E8D9C3;
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: 0 12px 36px rgba(119, 89, 56, 0.08);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+h1, h2, p { margin: 0; }
+h1 { font: 800 19px/1.25 Georgia, serif; color: #4A2E1B; }
+h2 { font: 700 16px/1.25 Georgia, serif; color: #4A2E1B; margin: 0 0 10px; }
+.subtitle { font-size: 11.5px; color: #84674E; margin-top: 3px; font-weight: 600; }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ECDFCE;
+}
+.badge-pill {
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 800;
+  color: #566B4A;
+  background: #EDF2E5;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* Layout utilities */
+.flex { display: flex; }
+.grid { display: grid; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: 5px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.mb-2 { margin-bottom: 8px; }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.w-full { width: 100%; }
+
+button, select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  border: 0;
+  padding: 8px;
+  border-radius: 11px;
+  background: #F6ECDB;
+  font-weight: 700;
+}
+button:hover {
+  background: #EFDDC2;
+}
+button:focus-visible, select:focus-visible {
+  outline: 3px solid #A85F41;
+  outline-offset: 2px;
+}
+
+/* Collection Panel */
+#collectionPanel {
+  border-bottom: 1px solid #EADCC8;
+  padding-bottom: 14px;
+}
+#collectionPanel summary {
+  font: 700 17px Georgia, serif;
+  cursor: pointer;
+  margin-bottom: 10px;
+  color: #4A2E1B;
+}
+.collection-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+#collectionCategory {
+  border: 1px solid #DDC8AE;
+  border-radius: 9px;
+  padding: 5px 10px;
+  background: #FFFBF3;
+  font-weight: 700;
+}
+#collectionChoices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-color: #D4B799 transparent;
+}
+#collectionChoices button {
+  display: grid;
+  grid-template-rows: 46px auto;
+  place-items: center;
+  font-size: 10.5px;
+  line-height: 1.2;
+  padding: 6px 4px;
+  min-height: 80px;
+  text-align: center;
+  background: #FAF2E4;
+  border-radius: 12px;
+}
+#collectionChoices button:hover {
+  background: #F3E4CB;
+}
+#collectionChoices button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #C86349;
+  background: #FFF3DB;
+}
+#collectionChoices svg {
+  width: 100%;
+  height: 44px;
+  display: block;
+}
+.paint-chip {
+  width: 82%;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(128, 100, 72, 0.25), 0 2px 4px rgba(74, 46, 27, 0.08);
+}
+
+/* Scene panel */
+#sceneGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+#sceneGrid button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 6px;
+  min-height: 38px;
+  font-size: 11.5px;
+  padding: 6px 8px;
+}
+#sceneGrid small {
+  color: #92684D;
+  font: 700 10px monospace;
+}
+#sceneGrid [aria-pressed="true"],
+.anim-btn.active-btn,
+.tab-btn.active-tab {
+  color: #FFFDF8;
+  background: #B85C43;
+}
+#sceneGrid [aria-pressed="true"] small {
+  color: #FFE3BD;
+}
+
+.weather-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.weather-row select {
+  border: 1px solid #DECCB1;
+  border-radius: 9px;
+  padding: 5px 10px;
+  background: #FFFBF5;
+  font-weight: 700;
+}
+
+/* Tabs */
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: #F6ECDB;
+  padding: 4px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+.tab-btn {
+  padding: 6px 4px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  background: transparent;
+  color: #7D5B42;
+}
+.tab-btn.active-tab {
+  background: #4A2E1B;
+  color: #FFF9F0;
+}
+#tabContent {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+.opt-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: #FAF2E4;
+  color: #6B4C35;
+  gap: 3px;
+  text-align: center;
+}
+.opt-card.selected {
+  background: #FFF0DB;
+  color: #4A2E1B;
+  box-shadow: inset 0 0 0 2px #C86349;
+}
+.opt-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+.opt-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Layer Inspector Box */
+.inspector-box {
+  background: #FAF2E4;
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.layer-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #FFFDF7;
+  padding: 7px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.scale-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #EADCC8;
+  font-size: 12px;
+  font-weight: 700;
+}
+#scaleLabel {
+  font-weight: 800;
+  color: #C86349;
+  min-width: 38px;
+  text-align: right;
+}
+
+/* Cabinet & Window Animations */
+.hinge {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.52s cubic-bezier(0.22, 0.72, 0.23, 1);
+}
+#windowSash.opened {
+  transform: scaleX(0.26);
+}
+.cab-panel {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.48s cubic-bezier(0.22, 0.72, 0.23, 1);
+}
+.cab-panel.right {
+  transform-origin: right center;
+}
+.opened > .cab-panel.left {
+  transform: scaleX(0.14);
+}
+.opened > .cab-panel.right {
+  transform: scaleX(0.14);
+}
+.opened > .cab-panel.slide {
+  transform: translateX(-76%);
+}
+.opened > .cab-panel.pull {
+  transform: translateY(14%) scaleY(0.45);
+  transform-origin: center bottom;
+}
+.opened > .cab-panel.flap {
+  transform: scaleY(0.16);
+  transform-origin: center bottom;
+}
+.opened > .cab-panel.roll {
+  transform: scaleY(0.14);
+  transform-origin: center top;
+}
+
+/* Cheek stretch */
+#cheekSkin { opacity: 0; }
+#catPlacement:has(#cheekSkin[transform]) #cheekSkin { opacity: 0.85; }
+
+/* Weather animations */
+.leaf { animation: drift 3s ease-in-out infinite; }
+.rain { animation: fall 0.78s linear infinite; }
+.flash { animation: lightning 3.7s infinite; }
+@keyframes drift {
+  0% { transform: translate(-43px, -12px) rotate(-26deg); opacity: 0; }
+  25%, 75% { opacity: 1; }
+  100% { transform: translate(60px, 26px) rotate(45deg); opacity: 0; }
+}
+@keyframes fall {
+  0% { transform: translate(14px, -44px); opacity: 0; }
+  24%, 78% { opacity: 0.9; }
+  100% { transform: translate(-14px, 44px); opacity: 0; }
+}
+@keyframes lightning {
+  0%, 59%, 72%, 100% { opacity: 0; }
+  62%, 68% { opacity: 0.9; }
+}
+
+@media (min-width: 820px) {
+  body > div.studio-shell {
+    width: min(100%, 980px);
+    display: grid;
+    grid-template-columns: minmax(290px, 375px) minmax(400px, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+  #phoneFrame {
+    position: sticky;
+    top: 18px;
+    width: min(100%, calc((100vh - 36px) * 0.462));
+    justify-self: center;
+  }
+}
+@media (max-width: 819px) {
+  body { padding: 10px; }
+  #phoneFrame {
+    max-height: 74svh;
+    width: auto;
+    max-width: 100%;
+    align-self: center;
+    height: 74svh;
+  }
+  section.controls-card { padding: 14px; }
+}
+:root {
+  --cat-fur: #F5B26B;
+  --cat-stripe: #DF8942;
+  --cat-cream: #FFF9F0;
+  --cat-highlight: #FFC580;
+  --cat-orange: #FBA34D;
+  --cat-shadow: #EA8636;
+  --cat-ear: #FAB5A6;
+  --cat-pink: #E5857B;
+}
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+
+    <!-- ==================== MOBILE PHONE PREVIEW FRAME ==================== -->
+    <div id="phoneFrame">
+      <!-- Floating Burst Particles Layer -->
+      <div id="burstLayer"></div>
+
+      <!-- Icy Frost Vignette (Active in Cold state) -->
+      <div id="coldVignette"
+           style="background: radial-gradient(circle at 50% 55%, rgba(205, 236, 255, 0) 35%, rgba(155, 212, 248, 0.52) 100%);">
+      </div>
+
+      <!-- ==================== FULL LINELESS KITCHEN SCENE + CAT ==================== -->
+<svg xmlns="http://www.w3.org/2000/svg" id="kitchenSceneSVG" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FAF1E0"/>
+            <stop offset="65%" stop-color="#FFF7E8"/>
+            <stop offset="100%" stop-color="#F4E4CB"/>
+          </linearGradient>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B5E0F5"/>
+            <stop offset="60%" stop-color="#D7F0FA"/>
+            <stop offset="100%" stop-color="#FFF7DC"/>
+          </linearGradient>
+          <linearGradient id="sunbeamGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFDF2" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#FFFDF2" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="softTiles" width="28" height="28" patternUnits="userSpaceOnUse">
+            <rect width="28" height="28" fill="#FFFDF8"/>
+            <rect x="0" y="0" width="26.5" height="26.5" rx="3" fill="#FAF1E0"/>
+          </pattern>
+          <clipPath id="windowClip">
+            <path d="M 92 224 A 103 103 0 0 1 298 224 L 298 438 L 92 438 Z"/>
+          </clipPath>
+
+          <!-- Cartoon Material & Lighting System -->
+          <linearGradient id="fridgeInnerGlow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F6FFFA"/>
+            <stop offset="55%" stop-color="#DCF2E7"/>
+            <stop offset="100%" stop-color="#B8D9C9"/>
+          </linearGradient>
+          <linearGradient id="medInnerGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFDF7"/>
+            <stop offset="100%" stop-color="#E7DAC5"/>
+          </linearGradient>
+          <linearGradient id="cartoonGloss" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+            <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+            <stop offset="40%" stop-color="#DDF4F8" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#9AC5CC" stop-opacity="0.1"/>
+          </linearGradient>
+          <filter id="softCartoonShadow" x="-18%" y="-12%" width="142%" height="134%">
+            <feDropShadow dx="2" dy="4" stdDeviation="2.4" flood-color="#6B4C35" flood-opacity="0.16"/>
+          </filter>
+          <!-- Soft-volume lighting: lineless inflated shading, rim light + gloss -->
+          <filter id="softVolume" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.18" lighting-color="#FFF6EA" result="d"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting>
+<feSpecularLighting in="b" surfaceScale="5" specularConstant="0.7" specularExponent="40" lighting-color="#FFFFFF" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="m"/>
+<feComposite in="s" in2="m" operator="arithmetic" k1="0" k2="0.5" k3="1" k4="0" result="ms"/>
+<feComposite in="ms" in2="SourceAlpha" operator="in" result="v"/></filter>
+          <filter id="softVolumeShadow" x="-18%" y="-12%" width="142%" height="134%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.18" lighting-color="#FFF6EA" result="d"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting>
+<feSpecularLighting in="b" surfaceScale="5" specularConstant="0.7" specularExponent="40" lighting-color="#FFFFFF" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+<feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="m"/>
+<feComposite in="s" in2="m" operator="arithmetic" k1="0" k2="0.5" k3="1" k4="0" result="ms"/>
+<feComposite in="ms" in2="SourceAlpha" operator="in" result="v"/>
+<feDropShadow in="v" dx="2" dy="4" stdDeviation="2.4" flood-color="#6B4C35" flood-opacity="0.18"/></filter>
+          <linearGradient id="metalV" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#A9B4BB"/><stop offset="35%" stop-color="#FFFFFF"/><stop offset="62%" stop-color="#E2E8EC"/><stop offset="100%" stop-color="#A3AEB5"/></linearGradient>
+          <linearGradient id="metalH" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#DDE4E8"/><stop offset="100%" stop-color="#A9B4BB"/></linearGradient>
+          <linearGradient id="panelSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/><stop offset="30%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="68%" stop-color="#3A2A1E" stop-opacity="0"/><stop offset="100%" stop-color="#3A2A1E" stop-opacity="0.15"/></linearGradient>
+          <linearGradient id="shelfShadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3A2A1E" stop-opacity="0.2"/><stop offset="100%" stop-color="#3A2A1E" stop-opacity="0"/></linearGradient>
+          <pattern id="woodGrain" width="46" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-3)">
+            <path d="M0 3 Q12 1 24 3 T46 3" fill="none" stroke="#8A5A32" stroke-opacity="0.2" stroke-width="0.9"/>
+            <path d="M0 8 Q10 10 22 8 T46 8" fill="none" stroke="#8A5A32" stroke-opacity="0.14" stroke-width="0.7"/>
+            <path d="M0 12 Q14 11 28 12 T46 12" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.8"/>
+            <ellipse cx="33" cy="6" rx="3" ry="1.3" fill="none" stroke="#8A5A32" stroke-opacity="0.16" stroke-width="0.7"/>
+          </pattern>
+          <linearGradient id="furBody" x1="0.1" y1="0" x2="0.9" y2="1">
+            <stop offset="0%" stop-color="#FFCB8C"/><stop offset="50%" stop-color="#F5B26B"/><stop offset="100%" stop-color="#E69850"/>
+          </linearGradient>
+          <radialGradient id="furCream" cx="0.4" cy="0.3" r="0.85">
+            <stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#FFF4E4"/><stop offset="100%" stop-color="#F4DCC0"/>
+          </radialGradient>
+          <radialGradient id="blush"><stop offset="0%" stop-color="#F8A598" stop-opacity="0.95"/><stop offset="100%" stop-color="#F8A598" stop-opacity="0"/></radialGradient>
+          <radialGradient id="blushCold"><stop offset="0%" stop-color="#9AD3F5" stop-opacity="0.95"/><stop offset="100%" stop-color="#9AD3F5" stop-opacity="0"/></radialGradient>
+          <radialGradient id="eyeGlow" cx="0.5" cy="0.75" r="0.6"><stop offset="0%" stop-color="#8A5A38"/><stop offset="100%" stop-color="#4A2E1B"/></radialGradient>
+        </defs>
+
+        <!-- 1. CREAM WALL & LINELESS TILE BACKSPLASH -->
+        <rect x="0" y="0" width="390" height="620" fill="url(#wallGrad)"/>
+        <rect x="0" y="388" width="390" height="108" fill="url(#softTiles)"/>
+
+        <!-- 2. WOODEN FLOOR & PAW RUG -->
+        <rect id="floorBase" x="0" y="610" width="390" height="234" fill="#F2DEC2"/>
+        <rect class="floor-joint" x="0" y="652" width="390" height="3" fill="#E8CFAF"/>
+        <rect class="floor-joint" x="0" y="698" width="390" height="3" fill="#E8CFAF"/>
+        <g transform="translate(20, 628) skewX(-16)">
+          <rect x="0" y="0" width="94" height="54" rx="12" fill="#FFFDF8"/>
+          <rect x="8" y="8" width="78" height="38" rx="8" fill="#FBEAD3"/>
+          <ellipse cx="47" cy="31" rx="9" ry="6.5" fill="#E6C39A"/>
+          <circle cx="38" cy="21" r="3.2" fill="#E6C39A"/>
+          <circle cx="47" cy="18.5" r="3.5" fill="#E6C39A"/>
+          <circle cx="56" cy="21" r="3.2" fill="#E6C39A"/>
+        </g>
+
+        <!-- 3. ARCHED WOODEN WINDOW -->
+        <path d="M 80 224 A 115 115 0 0 1 310 224 L 310 444 L 80 444 Z" class="frame" fill="#D5AE82"/>
+        <path d="M 87 224 A 108 108 0 0 1 303 224 L 303 440 L 87 440 Z" class="frame-shadow" fill="#C2986B"/>
+
+        <g clip-path="url(#windowClip)">
+          <rect x="85" y="110" width="220" height="340" fill="url(#skyGrad)"/>
+          <circle cx="145" cy="196" r="32" fill="#FFF6C4" opacity="0.6"/>
+          <circle cx="145" cy="196" r="20" fill="#FFE68C"/>
+          <g fill="#FFFFFF" opacity="0.9">
+            <ellipse cx="132" cy="274" rx="34" ry="15"/>
+            <ellipse cx="156" cy="267" rx="26" ry="17"/>
+            <ellipse cx="256" cy="292" rx="38" ry="17"/>
+            <ellipse cx="226" cy="299" rx="25" ry="13"/>
+          </g>
+          <g fill="#9CC08E">
+            <circle cx="242" cy="182" r="18"/>
+            <circle cx="268" cy="168" r="22"/>
+            <circle cx="290" cy="186" r="20"/>
+            <circle cx="226" cy="198" r="14"/>
+          </g>
+          <g fill="#A8C99A">
+            <circle cx="110" cy="428" r="32"/>
+            <circle cx="152" cy="434" r="26"/>
+            <circle cx="240" cy="430" r="34"/>
+            <circle cx="285" cy="426" r="28"/>
+          </g>
+          <g fill="#84A97C" opacity="0.85">
+            <circle cx="132" cy="442" r="22"/>
+            <circle cx="264" cy="442" r="24"/>
+          </g>
+          <g id="weatherArt" pointer-events="none"></g>
+        </g>
+
+        <g id="windowSash" class="hinge">
+          <rect x="192" y="120" width="6" height="320" class="frame" fill="#D5AE82"/>
+          <rect x="90" y="294" width="210" height="6" class="frame" fill="#D5AE82"/>
+          <path d="M89 438V222a106 106 0 0 1 212 0v216Z" fill="#fff" fill-opacity=".045" stroke="#ecd5ae" stroke-width="3"/>
+        </g>
+        <path class="hotspot" d="M89 438V222a106 106 0 0 1 212 0v216Z" fill="transparent" onclick="toggleWindow()"/>
+        <rect x="72" y="438" width="246" height="12" rx="6" class="frame-light" fill="#E3C196"/>
+        <rect x="76" y="446" width="238" height="6" rx="3" class="frame-shadow" fill="#C9A276"/>
+
+        <polygon id="sunbeam" points="100,180 280,180 385,540 160,540" fill="url(#sunbeamGrad)" pointer-events="none"/>
+
+        <!-- 4. MEDICAL CABINET (RIGHT WALL — ALIGNED AT x=316, ZERO CLIPPING) -->
+        <g id="medicineSlot" transform="translate(316, 276)" class="hotspot" onclick="playScene('medicine')"></g>
+
+        <!-- 5. BACK COUNTER & SINK -->
+        <g>
+          <rect x="48" y="486" width="342" height="135" fill="#DFBE95"/>
+          <rect x="48" y="490" width="342" height="10" fill="#CCA67A"/>
+          <rect x="44" y="476" width="346" height="16" rx="6" fill="#EDD1AA"/>
+          <rect x="48" y="477.5" width="338" height="3" rx="1.5" fill="#FFF7E8" opacity="0.55"/>
+          <rect x="136" y="482" width="120" height="36" rx="10" fill="#FFFDF8"/>
+          <rect x="144" y="488" width="104" height="22" rx="6" fill="#EFE6D8"/>
+          <rect x="148" y="490" width="54" height="4" rx="2" fill="#FFFFFF" opacity="0.72"/>
+          <path d="M 196 482 L 196 458 C 196 449, 211 449, 211 458 L 211 464" fill="none" stroke="#B6C2C9" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 194.5 478 L 194.5 458 C 194.5 452, 203 451, 207 453" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+          <rect x="60" y="508" width="64" height="84" rx="8" fill="#D4B084"/>
+          <circle cx="114" cy="548" r="4" fill="#FFF8EC"/>
+          <rect x="274" y="508" width="104" height="34" rx="8" fill="#D4B084"/>
+          <rect x="312" y="522" width="28" height="5" rx="2.5" fill="#FFF8EC"/>
+        </g>
+
+        <!-- 6. FRIDGE SLOT (1:1 SCALE, INTERACTIVE) -->
+        <g id="fridgeHotspot" class="hotspot" onclick="playScene('fridge')"></g>
+
+        <!-- 7. FOREGROUND KITCHEN TABLE / COUNTER SLOT -->
+        <g id="kitchenTable"></g>
+
+        <!-- Small Wooden Spoon on Left of Table -->
+        <g transform="translate(102, 566) rotate(-14)" pointer-events="none">
+          <ellipse cx="10" cy="8" rx="10" ry="5.5" fill="#D5B28B" opacity="0.6"/>
+          <ellipse cx="8" cy="6" rx="9" ry="5" fill="#D49A62"/>
+          <ellipse cx="8" cy="6" rx="5.5" ry="2.8" fill="#C2864E"/>
+          <path d="M 4 4.5 Q 8 2.5 12 4" fill="none" stroke="#FFF4E4" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+          <rect x="15" y="4" width="28" height="4.5" rx="2.2" fill="#D49A62"/>
+          <rect x="18" y="4.8" width="20" height="1.4" rx="0.7" fill="#FFF4E4" opacity="0.55"/>
+        </g>
+
+        <!-- 8. STEAMING ORANGE POT (INTERACTIVE) -->
+        <g id="potHotspot" class="hotspot" onclick="onPotClick()" filter="url(#softVolumeShadow)">
+          <ellipse cx="271" cy="580" rx="40" ry="7" fill="#D4B188" opacity="0.75"/>
+          <rect x="234" y="564" width="74" height="16" rx="6" fill="#7D8891"/>
+          <rect x="234" y="574" width="74" height="6" rx="3" fill="#67727A"/>
+          <ellipse cx="271" cy="566" rx="28" ry="5.5" fill="#5A646B"/>
+          <ellipse cx="271" cy="566" rx="16" ry="3.5" fill="#F2994A"/>
+          <ellipse cx="271" cy="566" rx="9" ry="2" fill="#FFE68C"/>
+          <path d="M 244 532 L 298 532 L 295 561 C 295 566, 247 566, 247 561 Z" fill="#E88D6D"/>
+          <path d="M 278 532 L 298 532 L 295 561 C 295 564, 286 565, 276 565 C 282 558, 282 544, 278 532 Z" fill="#D47757"/>
+          <path d="M 251 539 L 252 556" stroke="#FFF4E6" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="258" cy="542" r="2.1" fill="#FFF4E6" opacity="0.8"/>
+          <rect x="236" y="538" width="10" height="6" rx="3" fill="#D47757"/>
+          <rect x="296" y="538" width="10" height="6" rx="3" fill="#C46848"/>
+          <ellipse cx="271" cy="532" rx="27" ry="7" fill="#F5B26B"/>
+          <circle cx="263" cy="532" r="3.2" fill="#FFF5C8"/>
+          <circle cx="277" cy="531" r="2.8" fill="#84A97C"/>
+          <circle cx="271" cy="534" r="2.4" fill="#E57368"/>
+          <g fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round">
+            <path class="steam-1" d="M 260 520 Q 254 508 262 496"/>
+            <path class="steam-2" d="M 272 518 Q 279 504 270 490"/>
+            <path class="steam-3" d="M 284 522 Q 289 510 282 498"/>
+          </g>
+        </g>
+
+        <!-- 8B. FRUIT SLOT -->
+        <g id="fruitSlot" transform="translate(314, 534)"></g>
+
+        <!-- 9. CHAIR / STOOL SLOT -->
+        <g id="chairSlot" transform="translate(294, 626)"></g>
+
+        
+  <defs>
+  <clipPath id="turnHeadClip">
+    <path d="M 90 130 C 90 80, 122 66, 160 66 C 198 66, 230 80, 230 130 C 230 170, 198 186, 160 186 C 122 186, 90 170, 90 130 Z"/>
+  </clipPath>
+  <radialGradient id="headBase" cx="0.36" cy="0.26" r="0.9"><stop offset="0%" stop-color="var(--cat-highlight, #FFC580)"/><stop offset="48%" stop-color="var(--cat-orange, #FBA34D)"/><stop offset="100%" stop-color="var(--cat-shadow, #EA8636)"/></radialGradient>
+  <radialGradient id="creamHead" cx="0.5" cy="0.3" r="0.85"><stop offset="0%" stop-color="#FFFCF6"/><stop offset="62%" stop-color="#FFF3E3"/><stop offset="100%" stop-color="#F7DCC2"/></radialGradient>
+  <linearGradient id="earPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--cat-ear, #FAB5A6)"/><stop offset="100%" stop-color="var(--cat-pink, #E5857B)"/></linearGradient>
+  <linearGradient id="earShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B8531A" stop-opacity="0"/><stop offset="100%" stop-color="#A5430F" stop-opacity="0.42"/></linearGradient>
+  <radialGradient id="headCore" gradientUnits="userSpaceOnUse" cx="140" cy="95" r="106"><stop offset="0.6" stop-color="#B8501C" stop-opacity="0"/><stop offset="0.84" stop-color="#B8501C" stop-opacity="0.24"/><stop offset="1" stop-color="#963B10" stop-opacity="0.52"/></radialGradient>
+  <radialGradient id="headBounce" gradientUnits="userSpaceOnUse" cx="106" cy="170" r="42"><stop offset="0" stop-color="#FFE0B4" stop-opacity="0.5"/><stop offset="1" stop-color="#FFE0B4" stop-opacity="0"/></radialGradient>
+  <radialGradient id="headSheen"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="muzzleShade"><stop offset="0" stop-color="#EDBF9A" stop-opacity="0.55"/><stop offset="1" stop-color="#EDBF9A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="eyeIris" cx="0.5" cy="0.7" r="0.62"><stop offset="0" stop-color="#6E4629"/><stop offset="1" stop-color="#3A2012"/></radialGradient>
+  <filter id="softEdge" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.8"/></filter>
+  <clipPath id="bodyClip"><path d="M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z"/></clipPath>
+  <clipPath id="sleeveClip"><polygon points="78,170 140,170 140,216 126,217.5 92,225 78,225"/></clipPath>
+  </defs>
+  <!-- ==================== 6-LAYER MODULAR LINELESS CAT ON COUNTER ==================== -->
+  <g id="catPlacement" transform="translate(170, 576)" class="hotspot">
+
+    <!-- Z0: SOFT FLAT OVAL GROUND SHADOW -->
+    <g id="layer-z0">
+      <ellipse id="shadowEllipse" cx="0" cy="0" rx="38" ry="8" fill="#D8BE9B" opacity="0.65"/>
+      <ellipse id="shadowInner" cx="0" cy="0" rx="26" ry="5" fill="#C8AC87" opacity="0.45"/>
+    </g>
+
+    <!-- Cat Rig Container (Anchored at feet 160, 276) -->
+    <g id="catScaleGroup" transform="scale(0.58) translate(-160, -276)">
+
+      <!-- Walk Dust Puffs -->
+      <g id="vfx-walk-dust" opacity="0">
+        <circle id="dust1" cx="122" cy="272" r="6" fill="#FFFDF8"/>
+        <circle id="dust2" cx="195" cy="272" r="5" fill="#FFFDF8"/>
+      </g>
+
+      <!-- HIERARCHICAL RIG ROOT -->
+      <g id="rig-root">
+
+        <!-- Z1: TAIL -->
+        <g id="rig-tail" class="layer-z1-group">
+          <path d="M 194 236 C 232 242, 248 214, 244 190 C 241 174, 256 164, 264 172 C 272 180, 261 196, 259 210 C 255 238, 232 258, 192 252 Z" fill="var(--cat-fur, #F5B26B)"/>
+          <path d="M 193 247 C 228 253, 251 236, 257 210 C 259 200, 265 190, 266 182 C 270 189, 262 203, 260 214 C 256 242, 232 260, 192 252 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.45"/>
+          <path d="M 213 249 C 216 243, 217 238, 215 235" stroke="var(--cat-stripe, #DF8942)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 233 241 C 235 234, 234 229, 230 226" stroke="var(--cat-stripe, #DF8942)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 247 224 C 244 220, 241 217, 238 216" stroke="var(--cat-stripe, #DF8942)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 246 184 C 248 172, 258 166, 264 172 C 270 178, 264 189, 259 194 C 252 193, 248 189, 246 184 Z" fill="var(--cat-cream, #FFF9F0)"/>
+        </g>
+
+        <!-- Z1: LEFT LEG -->
+        <g id="rig-leg-l" class="layer-z1-group">
+          <path d="M 124 242 L 152 242 L 150 268 C 150 277, 122 277, 122 268 Z" fill="var(--cat-fur, #F5B26B)"/>
+          <path d="M 142 242 L 152 242 L 150 268 C 150 272, 146 274, 142 275 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.4"/>
+          <path d="M 122 264 C 122 275, 150 275, 150 265 C 150 260, 122 260, 122 264 Z" fill="var(--cat-cream, #FFF9F0)"/>
+        </g>
+
+        <!-- Z1: RIGHT LEG -->
+        <g id="rig-leg-r" class="layer-z1-group">
+          <path d="M 168 242 L 196 242 L 198 268 C 198 277, 170 277, 170 268 Z" fill="var(--cat-fur, #F5B26B)"/>
+          <path d="M 168 242 L 178 242 L 178 275 C 174 274, 170 272, 170 268 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.4"/>
+          <path d="M 170 264 C 170 275, 198 275, 198 265 C 198 260, 170 260, 170 264 Z" fill="var(--cat-cream, #FFF9F0)"/>
+        </g>
+
+        <!-- Z1: LEFT ARM (Viewer's Right) -->
+        <g id="rig-arm-r">
+          <g class="layer-z1-group">
+            <path d="M 198 188 C 218 198, 228 220, 222 232 C 216 241, 202 236, 196 222 Z" fill="var(--cat-fur, #F5B26B)"/>
+            <path d="M 196 218 C 202 234, 214 240, 220 234 C 212 233, 203 226, 200 212 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.45"/>
+            <path d="M 222 226 C 220 236, 209 239, 203 231 C 208 225, 216 223, 222 226 Z" fill="var(--cat-cream, #FFF9F0)"/>
+            <path d="M 218 206 L 208 209" stroke="var(--cat-stripe, #DF8942)" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <g id="layer-sleeve-r"></g>
+          <g class="bone-overlay">
+            <line x1="200" y1="194" x2="215" y2="228" stroke="#E07A5F" stroke-width="3"/>
+            <circle cx="200" cy="194" r="4.5" fill="#FFD166"/>
+          </g>
+        </g>
+
+        <!-- Z1: TORSO + Z3: OUTFIT -->
+        <g id="rig-body">
+          <g class="layer-z1-group">
+            <path d="M 118 180 C 109 208, 109 242, 122 258 C 138 266, 182 266, 198 258 C 211 242, 211 208, 202 180 Z" fill="var(--cat-fur, #F5B26B)"/>
+            <path d="M 117 224 C 115 244, 122 256, 134 261 C 150 266, 170 266, 186 261 C 198 256, 205 244, 203 224 C 200 245, 188 255, 160 256 C 132 255, 120 245, 117 224 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.45"/>
+            <ellipse id="bellyPatch" cx="160" cy="222" rx="34" ry="34" fill="var(--cat-cream, #FFF9F0)"/>
+            <ellipse cx="160" cy="189" rx="28" ry="6" fill="var(--cat-stripe, #DF8942)" opacity="0.22"/>
+          </g>
+
+          <!-- Z3: OUTFIT LAYER -->
+          <g id="layer-z3"></g>
+          <path id="turnApronEdge" d="M202 183 C208 205 211 241 198 258" fill="none" stroke-width="4" stroke-linecap="round" display="none"/>
+          <g id="turnOutfitBack" display="none">
+            <path d="M123 217Q158 230 197 217" fill="none" stroke="#ffead1" stroke-width="5"/>
+            <path id="turnApronBow" d="M160 224q-17 -12 -18 -4t17 7l-6 12 8 -10 8 11 -4 -13q18 1 15 -7t-20 4Z" fill="#fff1d8"/>
+          </g>
+
+          <g class="bone-overlay">
+            <line x1="160" y1="248" x2="160" y2="178" stroke="#E07A5F" stroke-width="3.2"/>
+            <circle cx="160" cy="248" r="5.5" fill="#E07A5F"/>
+          </g>
+        </g>
+
+        <!-- Z1: RIGHT ARM + Z5: HAND PROP (Viewer's Left) -->
+        <g id="rig-arm-l">
+          <g id="layer-z5"></g>
+          <g class="layer-z1-group">
+            <path d="M 122 188 C 102 198, 92 220, 98 232 C 104 241, 118 236, 124 222 Z" fill="var(--cat-fur, #F5B26B)"/>
+            <path d="M 124 218 C 118 234, 106 240, 100 234 C 108 233, 117 226, 120 212 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.45"/>
+            <path d="M 98 226 C 100 236, 111 239, 117 231 C 112 225, 104 223, 98 226 Z" fill="var(--cat-cream, #FFF9F0)"/>
+            <path d="M 102 206 L 112 209" stroke="var(--cat-stripe, #DF8942)" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <g id="layer-sleeve-l"></g>
+          <g class="bone-overlay">
+            <line x1="120" y1="194" x2="105" y2="228" stroke="#E07A5F" stroke-width="3"/>
+            <circle cx="120" cy="194" r="4.5" fill="#FFD166"/>
+          </g>
+        </g>
+
+        <!-- Z1: HEAD + Z2: FACE + Z4: HEADWEAR -->
+        <g id="rig-head">
+          <g class="layer-z1-group">
+            <g id="rig-ear-l">
+              <path d="M 102 104 L 96 55 C 95 46, 105 42, 113 48 L 143 75 Z" fill="url(#headBase)"/>
+              <path d="M 107 93 L 103 61 C 103 56, 108 54, 112 58 L 131 77 Z" fill="url(#earPink)"/>
+              <path d="M 102 104 L 96 55 C 95 46, 105 42, 113 48 L 143 75 Z" fill="url(#earShade)"/>
+            </g>
+            <g id="rig-ear-r">
+              <path d="M 218 104 L 224 55 C 225 46, 215 42, 207 48 L 177 75 Z" fill="url(#headBase)"/>
+              <path d="M 213 93 L 217 61 C 217 56, 212 54, 208 58 L 189 77 Z" fill="url(#earPink)"/>
+              <path d="M 218 104 L 224 55 C 225 46, 215 42, 207 48 L 177 75 Z" fill="url(#earShade)"/>
+            </g>
+            <path d="M 90 130 C 90 80, 122 66, 160 66 C 198 66, 230 80, 230 130 C 230 170, 198 186, 160 186 C 122 186, 90 170, 90 130 Z" fill="url(#headBase)"/>
+            <path d="M 126 75 C 148 69, 172 69, 194 75" stroke="#FFDFB0" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+            <g clip-path="url(#turnHeadClip)">
+              <g data-turn="mask">
+                <path d="M 160 100 C 146 126, 118 139, 94 145 C 102 173, 128 186, 160 186 C 192 186, 218 173, 226 145 C 202 139, 174 126, 160 100 Z" fill="url(#creamHead)"/>
+                <g filter="url(#softEdge)"><rect x="156.5" y="68" width="7" height="23" rx="3.5" fill="#C8651F" fill-opacity="0.62"/>
+                <rect x="142" y="71" width="6" height="19" rx="3" transform="rotate(-10, 145, 80)" fill="#C8651F" fill-opacity="0.62"/>
+                <rect x="172" y="71" width="6" height="19" rx="3" transform="rotate(10, 175, 80)" fill="#C8651F" fill-opacity="0.62"/>
+                <rect x="92" y="118" width="17" height="5" rx="2.5" transform="rotate(10, 100, 120)" fill="#C8651F" fill-opacity="0.62"/>
+                <rect x="92" y="129" width="14" height="4.5" rx="2.2" transform="rotate(6, 99, 131)" fill="#C8651F" fill-opacity="0.62"/>
+                <rect x="211" y="118" width="17" height="5" rx="2.5" transform="rotate(-10, 220, 120)" fill="#C8651F" fill-opacity="0.62"/>
+                <rect x="214" y="129" width="14" height="4.5" rx="2.2" transform="rotate(-6, 221, 131)" fill="#C8651F" fill-opacity="0.62"/>
+              </g></g>
+              <g pointer-events="none">
+                <rect x="80" y="60" width="160" height="135" fill="url(#headCore)"/>
+                <ellipse cx="106" cy="170" rx="46" ry="26" fill="url(#headBounce)"/>
+                <ellipse cx="128" cy="86" rx="36" ry="20" transform="rotate(-18 128 86)" fill="url(#headSheen)"/>
+              </g>
+            </g>
+            <g data-turn="nape" fill="var(--cat-stripe, #DF8942)" opacity="0">
+              <path d="M140 70q5 28 11 21l-3 -22Zm16 -3q2 32 9 27l3 -27Zm19 2q-4 25 2 20l7 -18Z"/>
+            </g>
+          </g>
+
+          <!-- Z2: FACE -->
+          <g clip-path="url(#turnHeadClip)"><g id="layer-z2"></g></g>
+          <g id="turnProfile" display="none" pointer-events="none">
+            <path d="M193 144Q201 141 211 137Q218 134 224 138Q230 145 220 153Q210 166 195 162Q186 158 193 144Z" fill="var(--cat-cream, #FFF9F0)"/>
+            <ellipse cx="209" cy="147" rx="6" ry="3.5" fill="#F8A598"/>
+            <ellipse cx="214" cy="131" rx="5.3" ry="7" fill="#4A2E1B"/>
+            <circle cx="215" cy="129" r="1.8" fill="white"/>
+            <path d="M220 139Q228 136 228 140L224 144Z" fill="#E88A82"/>
+          </g>
+          <g id="groomTongue" style="display:none"><path d="M-4 0 Q1 2 6 -1 L7 10 Q5 19 -1 12Z" fill="#e88d91"/></g>
+          <g id="cheekSkin" pointer-events="none"><ellipse cx="206" cy="148" rx="11" ry="6" fill="#f8a598"/></g>
+          <ellipse id="cheekHit" cx="204" cy="147" rx="22" ry="19" fill="transparent" style="touch-action:none;cursor:grab"/>
+
+          <!-- Z4: HEADWEAR & GLASSES -->
+          <g id="layer-z4"></g>
+
+          <g class="bone-overlay">
+            <line x1="160" y1="178" x2="160" y2="108" stroke="#E07A5F" stroke-width="3"/>
+            <circle cx="160" cy="178" r="5" fill="#FFD166"/>
+          </g>
+        </g>
+      </g> <!-- /rig-root -->
+
+      <!-- Contextual Cat VFX: Cold Shiver & Breath -->
+      <g id="vfx-cold-cat" opacity="0">
+        <g stroke="#7AC2EC" stroke-width="3.2" stroke-linecap="round" fill="none">
+          <path d="M 72 174 Q 66 186 72 198"/>
+          <path d="M 248 174 Q 254 186 248 198"/>
+        </g>
+        <g id="coldBreathPuff" opacity="0">
+          <path d="M 178 154 C 188 146, 200 148, 204 156 C 212 156, 214 166, 204 169 C 196 172, 184 168, 178 160 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+        </g>
+      </g>
+
+      <!-- Contextual Cat VFX: Wave Sparkles & Heart -->
+      <g id="vfx-wave" opacity="0">
+        <g id="waveSparkle1">
+          <path d="M 248 84 L 252 94 L 262 98 L 252 102 L 248 112 L 244 102 L 234 98 L 244 94 Z" fill="#FFD166"/>
+        </g>
+        <g id="waveSparkle2">
+          <path d="M 232 138 C 232 132, 240 132, 242 137 C 244 132, 252 132, 252 138 C 252 145, 242 151, 242 151 C 242 151, 232 145, 232 138 Z" fill="#F7A5A8"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+        <!-- FALLING SNOWFLAKES -->
+        <g id="screenSnowflakes" opacity="0" fill="#FFFFFF" pointer-events="none">
+          <circle class="snow" cx="55" cy="90" r="4.5" opacity="0.9"/>
+          <circle class="snow" cx="145" cy="40" r="3.5" opacity="0.85"/>
+          <circle class="snow" cx="255" cy="70" r="5" opacity="0.9"/>
+          <circle class="snow" cx="330" cy="140" r="4" opacity="0.85"/>
+          <circle class="snow" cx="90" cy="240" r="3.2" opacity="0.8"/>
+          <circle class="snow" cx="290" cy="290" r="4" opacity="0.9"/>
+          <circle class="snow" cx="195" cy="180" r="3.5" opacity="0.85"/>
+        </g>
+      </svg>
+
+      <!-- TOP WEATHER BADGE & LIVE 48PX AVATAR -->
+      <div class="top-hud">
+        <div class="weather-pill">
+          <span id="weatherIcon">☀️</span>
+          <span><b id="weatherLabel">28°C • Trời quang</b></span>
+        </div>
+        <div class="avatar-ring">
+          <div id="miniAvatarContainer"></div>
+        </div>
+      </div>
+
+      <!-- SPEECH BUBBLE -->
+      <output id="speech" aria-live="polite"></output>
+
+      <!-- BOTTOM APP NAVIGATION BAR -->
+      <nav>
+        <div class="nav-item active"><span class="nav-icon">🏠</span><span>Trang chủ</span></div>
+        <div class="nav-item"><span class="nav-icon">🥣</span><span>Hôm nay</span></div>
+        <div class="nav-item"><span class="nav-icon">📅</span><span>Lịch sử</span></div>
+        <div class="nav-item"><span class="nav-icon">🐱</span><span>Hồ sơ</span></div>
+        <div class="nav-item"><span class="nav-icon">⚙️</span><span>Cài đặt</span></div>
+      </nav>
+    </div>
+
+    <!-- ==================== INTERACTIVE CONTROLS PANEL ==================== -->
+    <section class="controls-card">
+      <div class="card-header">
+        <div>
+          <h1>DailyMate — Mèo Lineless 2D Studio</h1>
+          <p class="subtitle">Phong cách phẳng không viền • Cel-Shading 2D • 6 Layer Z0–Z5</p>
+        </div>
+        <span class="badge-pill">13 cảnh</span>
+      </div>
+
+      <!-- Kitchen Collection -->
+      <details id="collectionPanel" open>
+        <summary>Bộ sưu tập bếp</summary>
+        <div class="collection-toolbar">
+          <label for="collectionCategory">Nhóm:</label>
+          <select id="collectionCategory"></select>
+        </div>
+        <div id="collectionChoices" aria-label="Chọn mẫu"></div>
+      </details>
+
+      <!-- 13 Kitchen Scenes -->
+      <div class="scene-panel">
+        <h2>Hoạt cảnh trong bếp</h2>
+        <div id="sceneGrid"></div>
+        <label class="weather-row">
+          <span>Ngoài cửa sổ</span>
+          <select id="weatherChoice">
+            <option value="warm">Nắng nóng</option>
+            <option value="cold">Gió lạnh</option>
+            <option value="rain">Mưa rào</option>
+            <option value="storm">Giông bão</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- 1. Basic Animations + Patrol -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span style="font-size:12.5px;font-weight:800;">Chuyển động cơ bản</span>
+          <label class="flex items-center gap-1" style="font-size:11.5px;font-weight:700;cursor:pointer;">
+            <span>Đi tuần trên bàn</span>
+            <input type="checkbox" checked onchange="togglePatrol(this.checked)"/>
+          </label>
+        </div>
+        <div class="grid grid-cols-3 gap-1" id="animGrid">
+          <button data-anim="idle" onclick="setAnimation('idle')" class="anim-btn btn-press">😌 Đứng thở</button>
+          <button data-anim="walk" onclick="setAnimation('walk')" class="anim-btn btn-press">🚶 Đi bộ</button>
+          <button data-anim="crawl" onclick="setAnimation('crawl')" class="anim-btn btn-press">🐾 Bò</button>
+          <button data-anim="cold" onclick="setAnimation('cold')" class="anim-btn btn-press">🥶 Lạnh</button>
+          <button data-anim="wave" onclick="setAnimation('wave')" class="anim-btn btn-press">👋 Vẫy chào</button>
+        </div>
+      </div>
+
+      <!-- 2. Modular Customization Tabs -->
+      <div>
+        <div class="tab-bar">
+          <button data-tab="outfit" onclick="switchTab('outfit')" class="tab-btn">Trang phục</button>
+          <button data-tab="headwear" onclick="switchTab('headwear')" class="tab-btn">Mũ &amp; Kính</button>
+          <button data-tab="prop" onclick="switchTab('prop')" class="tab-btn">Cầm tay</button>
+          <button data-tab="face" onclick="switchTab('face')" class="tab-btn">Biểu cảm</button>
+        </div>
+        <div id="tabContent"></div>
+      </div>
+
+      <!-- 3. Layer Inspector (Z0-Z5), Rig Toggle & Scale Slider -->
+      <div class="inspector-box">
+        <div class="flex items-center justify-between">
+          <span style="font-size:12.5px;font-weight:800;">3. Soi Layer (Z0 – Z5)</span>
+          <label class="flex items-center gap-1" style="font-size:11.5px;font-weight:700;cursor:pointer;">
+            <span>Khung xương (Rig)</span>
+            <input type="checkbox" onchange="toggleBones(this.checked)"/>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1">
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z0', this.checked)"/><span>Z0 Bóng đổ</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z1', this.checked)"/><span>Z1 Thân &amp; Đuôi</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z2', this.checked)"/><span>Z2 Biểu cảm</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z3', this.checked)"/><span>Z3 Trang phục</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z4', this.checked)"/><span>Z4 Mũ &amp; Kính</span></label>
+          <label class="layer-check"><input type="checkbox" checked onchange="toggleLayer('z5', this.checked)"/><span>Z5 Cầm tay</span></label>
+        </div>
+
+        <div class="scale-row">
+          <span style="white-space:nowrap;">Tỷ lệ Mèo</span>
+          <input type="range" min="0.75" max="1.25" step="0.05" value="1.0" oninput="setCatScale(this.value)" class="w-full"/>
+          <span id="scaleLabel">1.00x</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+const CATALOG = {"outfit": [{"id": "none", "icon": "🐱", "name": "Không mặc"}, {"id": "strawberry_apron", "icon": "🍓", "name": "Tạp dề Dâu Tây"}, {"id": "doctor", "icon": "🩺", "name": "Áo Bác sĩ"}, {"id": "fish_apron", "icon": "🐟", "name": "Tạp dề Cá Xanh"}, {"id": "gardener", "icon": "🌱", "name": "Yếm Làm Vườn"}], "headwear": [{"id": "none", "icon": "🚫", "name": "Không có"}, {"id": "chef_hat", "icon": "👩‍🍳", "name": "Mũ Đầu Bếp"}, {"id": "bunny_hat", "icon": "🐰", "name": "Mũ Tai Thỏ"}, {"id": "glasses", "icon": "👓", "name": "Kính Tròn"}], "prop": [{"id": "none", "icon": "✋", "name": "Không có"}, {"id": "spatula", "icon": "🍳", "name": "Xẻng Nấu Ăn"}, {"id": "spoon", "icon": "🥄", "name": "Thìa Gỗ"}, {"id": "pointer", "icon": "📏", "name": "Que Chỉ Bảng"}, {"id": "watering_can", "icon": "🪴", "name": "Bình Tưới Cây"}], "face": [{"id": "happy", "icon": "😊", "name": "Vui vẻ"}, {"id": "joy", "icon": "😄", "name": "Cười híp mắt"}, {"id": "surprised", "icon": "😲", "name": "Ngạc nhiên"}, {"id": "wink", "icon": "😉", "name": "Nháy mắt"}, {"id": "cold", "icon": "🥶", "name": "Run lạnh"}]};
+
+const collection = {"fridge": [{"id": "fridge-1", "name": "Retro bạc hà, hai ngăn"}, {"id": "fridge-2", "name": "Mini một cửa, chân thấp"}, {"id": "fridge-3", "name": "Bo vòm, tay nắm dài"}, {"id": "fridge-4", "name": "Ngăn đông trên, khóa gài"}, {"id": "fridge-5", "name": "Ngăn đông kéo dưới"}, {"id": "fridge-6", "name": "Hai cửa đứng, tay âm"}, {"id": "fridge-7", "name": "Cửa Pháp, hộc kéo giữa"}, {"id": "fridge-8", "name": "Cửa kính trưng chai"}, {"id": "fridge-9", "name": "Tủ âm gỗ, cửa nan"}, {"id": "fridge-10", "name": "Mặt men, tay khóa ngang"}, {"id": "fridge-11", "name": "Tủ ngắn đặt dưới quầy"}, {"id": "fridge-12", "name": "Cửa trên vát góc"}, {"id": "fridge-13", "name": "Mặt gân ngang, tay dọc"}, {"id": "fridge-14", "name": "Tủ cong, kính mắt bò"}, {"id": "fridge-15", "name": "Cửa đôi lệch tỷ lệ"}, {"id": "fridge-16", "name": "Tủ có vòi rót âm cửa"}, {"id": "fridge-17", "name": "Tủ ba ngăn xếp dọc"}, {"id": "fridge-18", "name": "Tủ men chân bệ, bản lề nổi"}, {"id": "fridge-19", "name": "Tủ cửa trượt hai ô kính"}, {"id": "fridge-20", "name": "Tủ gỗ kiểu thùng đá"}], "medicine": [{"id": "medicine-1", "name": "Hộp kem, núm tròn"}, {"id": "medicine-2", "name": "Cửa kính mờ, kệ đôi"}, {"id": "medicine-3", "name": "Tủ vòm gỗ, núm sứ"}, {"id": "medicine-4", "name": "Tủ hai cánh đối xứng"}, {"id": "medicine-5", "name": "Tủ cánh lật xuống"}, {"id": "medicine-6", "name": "Tủ trượt ngang, ray nổi"}, {"id": "medicine-7", "name": "Tủ gương tròn trên cửa"}, {"id": "medicine-8", "name": "Tủ cửa lưới mắt cáo"}, {"id": "medicine-9", "name": "Tủ nan tre có then"}, {"id": "medicine-10", "name": "Tủ men có ô nhãn"}, {"id": "medicine-11", "name": "Tủ ngang ba khoang"}, {"id": "medicine-12", "name": "Tủ mái dốc kiểu nhà"}, {"id": "medicine-13", "name": "Tủ có hộc kéo đáy"}, {"id": "medicine-14", "name": "Tủ có ô tròn quan sát"}, {"id": "medicine-15", "name": "Tủ cánh nhỏ kèm hốc mở"}, {"id": "medicine-16", "name": "Tủ có kệ chai ngoài cửa"}, {"id": "medicine-17", "name": "Tủ cao hai tầng cửa"}, {"id": "medicine-18", "name": "Tủ góc vát hai cạnh"}, {"id": "medicine-19", "name": "Tủ cửa cuốn nan hẹp"}, {"id": "medicine-20", "name": "Tủ vali có quai và chốt"}], "chair": [{"id": "chair-1", "name": "Đôn tròn gỗ bốn chân"}, {"id": "chair-2", "name": "Đôn vuông chân côn"}, {"id": "chair-3", "name": "Đôn ba chân tam giác bo"}, {"id": "chair-4", "name": "Ghế tựa nan dọc"}, {"id": "chair-5", "name": "Ghế tựa nan ngang"}, {"id": "chair-6", "name": "Ghế lưng chữ X"}, {"id": "chair-7", "name": "Ghế mặt mây đan"}, {"id": "chair-8", "name": "Ghế đệm bánh mì"}, {"id": "chair-9", "name": "Ghế bọc vải, nẹp viền"}, {"id": "chair-10", "name": "Ghế chân thép uốn liền"}, {"id": "chair-11", "name": "Ghế đế trụ tròn"}, {"id": "chair-12", "name": "Ghế gỗ chân chữ A"}, {"id": "chair-13", "name": "Ghế xếp chân chữ X"}, {"id": "chair-14", "name": "Đôn nấm mũ rộng"}, {"id": "chair-15", "name": "Ghế có tay vịn cong"}, {"id": "chair-16", "name": "Đôn hộp có tay khoét"}, {"id": "chair-17", "name": "Ghế lưng cánh quạt"}, {"id": "chair-18", "name": "Ghế tựa hình lá"}, {"id": "chair-19", "name": "Đôn gốm dáng trống"}, {"id": "chair-20", "name": "Ghế băng thấp hai chỗ"}], "table": [{"id": "table-1", "name": "Quầy gỗ ốp dọc"}, {"id": "table-2", "name": "Bàn chân chữ A"}, {"id": "table-3", "name": "Bàn hai ngăn kéo"}, {"id": "table-4", "name": "Bàn chân tiện tròn"}, {"id": "table-5", "name": "Bàn gỗ có kệ dưới"}, {"id": "table-6", "name": "Bàn chân sắt chữ U"}, {"id": "table-7", "name": "Bàn mặt đá vân kem"}, {"id": "table-8", "name": "Bàn mặt gạch ô nhỏ"}, {"id": "table-9", "name": "Bàn tre bó thanh"}, {"id": "table-10", "name": "Bàn đảo có móc khăn"}, {"id": "table-11", "name": "Bàn bánh xe khóa"}, {"id": "table-12", "name": "Bàn xếp chân chéo"}, {"id": "table-13", "name": "Bàn mặt oval, đế trụ"}, {"id": "table-14", "name": "Bàn gốc cây mặt cắt"}, {"id": "table-15", "name": "Bàn bán nguyệt áp tường"}, {"id": "table-16", "name": "Bàn thùng có cửa chớp"}, {"id": "table-17", "name": "Bàn chân giàn chữ H"}, {"id": "table-18", "name": "Bàn mép lượn tự nhiên"}, {"id": "table-19", "name": "Bàn có cánh gập bên"}, {"id": "table-20", "name": "Bàn chân đúc hai bệ"}], "fruit": [{"id": "fruit-1", "name": "Táo đỏ kèm lá"}, {"id": "fruit-2", "name": "Lê xanh cổ thon"}, {"id": "fruit-3", "name": "Cặp anh đào chung cuống"}, {"id": "fruit-4", "name": "Nải chuối cau"}, {"id": "fruit-5", "name": "Chùm nho tím"}, {"id": "fruit-6", "name": "Cam nguyên và lát cắt"}, {"id": "fruit-7", "name": "Miếng dưa hấu tam giác"}, {"id": "fruit-8", "name": "Dứa mini có chóp lá"}, {"id": "fruit-9", "name": "Ba quả dâu trên đĩa"}, {"id": "fruit-10", "name": "Kiwi bổ đôi"}, {"id": "fruit-11", "name": "Đào hồng có rãnh"}, {"id": "fruit-12", "name": "Xoài vàng và miếng khía"}, {"id": "fruit-13", "name": "Cặp mận tím"}, {"id": "fruit-14", "name": "Thanh long bổ dọc"}, {"id": "fruit-15", "name": "Lựu tách múi"}, {"id": "fruit-16", "name": "Chùm vải và quả bóc"}, {"id": "fruit-17", "name": "Khế và lát hình sao"}, {"id": "fruit-18", "name": "Đu đủ nửa quả có hạt"}, {"id": "fruit-19", "name": "Dừa non có nắp cắt"}, {"id": "fruit-20", "name": "Hồng chín có đài lá"}], "outfit": [{"id": "strawberry_apron", "name": "Tạp dề dâu, túi cong", "edge": "#F7A5A8"}, {"id": "fish_apron", "name": "Tạp dề cá, túi vuông", "edge": "#8EB2C7"}, {"id": "doctor", "name": "Áo bác sĩ, ống nghe"}, {"id": "gardener", "name": "Yếm làm vườn, khóa đồng"}, {"id": "chef", "name": "Áo bếp hai hàng cúc"}, {"id": "barista", "name": "Tạp dề barista, túi bút", "edge": "#AD866C"}, {"id": "raincoat", "name": "Áo mưa, nẹp kín"}, {"id": "turtleneck", "name": "Áo len cổ lọ, gấu gân"}, {"id": "vest", "name": "Áo gile, cổ chữ V"}, {"id": "sailor", "name": "Áo thủy thủ, cổ vuông"}, {"id": "baker", "name": "Tạp dề thợ bánh, túi bột", "edge": "#E3C6A5"}, {"id": "denim", "name": "Áo khoác denim, túi nắp"}, {"id": "cardigan", "name": "Áo cardigan, cúc gỗ"}, {"id": "carpenter", "name": "Yếm thợ mộc, vòng treo"}, {"id": "cape", "name": "Áo choàng ngắn, dây cổ"}, {"id": "daisy", "name": "Tạp dề hoa cúc, gấu bèo", "edge": "#DBAA78"}, {"id": "quilt", "name": "Áo khoác chần ô"}, {"id": "mandarin", "name": "Áo cổ tàu, khuy vải"}, {"id": "cable", "name": "Áo len vặn thừng cổ tròn"}, {"id": "kimono", "name": "Áo kimono ngắn, đai bản rộng"}], "floor": [{"id": "floor-1", "name": "Cát mật", "color": "#E8CFAF"}, {"id": "floor-2", "name": "Sồi non", "color": "#DFBF95"}, {"id": "floor-3", "name": "Đào đất", "color": "#DCAD91"}, {"id": "floor-4", "name": "Gạch hồng", "color": "#CA9988"}, {"id": "floor-5", "name": "Đất nung", "color": "#C58E72"}, {"id": "floor-6", "name": "Gỗ quế", "color": "#B98E70"}, {"id": "floor-7", "name": "Caramen", "color": "#C9A77F"}, {"id": "floor-8", "name": "Gỗ tần bì", "color": "#D5C3AC"}, {"id": "floor-9", "name": "Nâu nấm", "color": "#BAAA9A"}, {"id": "floor-10", "name": "Xám cuội", "color": "#B4B6AF"}, {"id": "floor-11", "name": "Đá xanh", "color": "#A8B9B5"}, {"id": "floor-12", "name": "Xanh hồ", "color": "#B2C8C8"}, {"id": "floor-13", "name": "Lam bụi", "color": "#A8B9C7"}, {"id": "floor-14", "name": "Rêu khô", "color": "#ABB395"}, {"id": "floor-15", "name": "Lá xô thơm", "color": "#BCC7AD"}, {"id": "floor-16", "name": "Ô liu cát", "color": "#C5C3A1"}, {"id": "floor-17", "name": "Tím tro", "color": "#BAAFBF"}, {"id": "floor-18", "name": "Hồng đất", "color": "#CBAAA5"}, {"id": "floor-19", "name": "Ca cao nhạt", "color": "#B49A85"}, {"id": "floor-20", "name": "Đá vôi", "color": "#DCD3BF"}], "wall": [{"id": "wall-1", "name": "Kem sữa", "color": "#FAF1E0"}, {"id": "wall-2", "name": "Vani", "color": "#F8EDCB"}, {"id": "wall-3", "name": "Đào phấn", "color": "#F8DFCF"}, {"id": "wall-4", "name": "Hồng vỏ sò", "color": "#F2DADC"}, {"id": "wall-5", "name": "Mơ nhạt", "color": "#F7E0BF"}, {"id": "wall-6", "name": "Vàng rơm", "color": "#F3E7BC"}, {"id": "wall-7", "name": "Trắng ngà", "color": "#F8F4E8"}, {"id": "wall-8", "name": "Yến mạch", "color": "#EEE6D7"}, {"id": "wall-9", "name": "Xám ngọc", "color": "#E5E9DE"}, {"id": "wall-10", "name": "Mây bạc", "color": "#E6E8E6"}, {"id": "wall-11", "name": "Sương biển", "color": "#DCECE9"}, {"id": "wall-12", "name": "Lam sứ", "color": "#DDEBF2"}, {"id": "wall-13", "name": "Da trời", "color": "#E3EDF8"}, {"id": "wall-14", "name": "Trà xanh", "color": "#E5ECD8"}, {"id": "wall-15", "name": "Hạt dẻ cười", "color": "#EAF0D4"}, {"id": "wall-16", "name": "Lá non", "color": "#E0EBD9"}, {"id": "wall-17", "name": "Oải hương", "color": "#EBE4F1"}, {"id": "wall-18", "name": "Phấn hồng", "color": "#F4E5E9"}, {"id": "wall-19", "name": "Cà phê sữa", "color": "#EBDDCD"}, {"id": "wall-20", "name": "Trắng phấn", "color": "#F6F3EC"}], "frame": [{"id": "frame-1", "name": "Sồi mật", "color": "#D5AE82"}, {"id": "frame-2", "name": "Gỗ tếch", "color": "#AF805D"}, {"id": "frame-3", "name": "Óc chó", "color": "#89664F"}, {"id": "frame-4", "name": "Hạt dẻ", "color": "#A87559"}, {"id": "frame-5", "name": "Đất son", "color": "#B97861"}, {"id": "frame-6", "name": "Đồng cũ", "color": "#B18B64"}, {"id": "frame-7", "name": "Kem cổ", "color": "#E3D2AD"}, {"id": "frame-8", "name": "Be đá", "color": "#B39F89"}, {"id": "frame-9", "name": "Xám chì", "color": "#707676"}, {"id": "frame-10", "name": "Thiếc xanh", "color": "#87999A"}, {"id": "frame-11", "name": "Xanh bão", "color": "#728C99"}, {"id": "frame-12", "name": "Lam gốm", "color": "#7896AB"}, {"id": "frame-13", "name": "Chàm nhạt", "color": "#7786A1"}, {"id": "frame-14", "name": "Ô liu", "color": "#909976"}, {"id": "frame-15", "name": "Lá khô", "color": "#7D947A"}, {"id": "frame-16", "name": "Bạc hà", "color": "#99B5A5"}, {"id": "frame-17", "name": "Thạch nam", "color": "#9987A4"}, {"id": "frame-18", "name": "Hồng gỗ", "color": "#B78584"}, {"id": "frame-19", "name": "Cà phê rang", "color": "#80675A"}, {"id": "frame-20", "name": "Trắng cổ", "color": "#E8E0CD"}]};
+
+const wardrobe = {"outfits": {"strawberry_apron": "<rect x=\"131\" y=\"183\" width=\"9\" height=\"22\" fill=\"#F7A5A8\" rx=\"4.5\"/><rect x=\"180\" y=\"183\" width=\"9\" height=\"22\" fill=\"#F7A5A8\" rx=\"4.5\"/><path d=\"M 130 196 L 190 196 L 196 220 C 206 230, 208 246, 200 258 C 192 264, 180 262, 173 265 C 165 268, 155 268, 147 265 C 140 262, 128 264, 120 258 C 112 246, 114 230, 124 220 Z\" fill=\"#F7A5A8\"/><path d=\"M 118 246 C 122 258, 138 264, 160 266 C 182 264, 198 258, 202 246 C 196 254, 180 258, 160 258 C 140 258, 124 254, 118 246 Z\" fill=\"#E4888C\"/><g id=\"turnFrontDetails\"><circle cx=\"132\" cy=\"232\" r=\"2.8\" fill=\"#FFF9F0\" opacity=\"0.85\"/><circle cx=\"188\" cy=\"232\" r=\"2.8\" fill=\"#FFF9F0\" opacity=\"0.85\"/><circle cx=\"127\" cy=\"248\" r=\"2.8\" fill=\"#FFF9F0\" opacity=\"0.85\"/><circle cx=\"193\" cy=\"248\" r=\"2.8\" fill=\"#FFF9F0\" opacity=\"0.85\"/><path d=\"M 140 230 L 180 230 C 180 249, 170 255, 160 255 C 150 255, 140 249, 140 230 Z\" fill=\"#FBC2C4\"/><path d=\"M 160 208 C 152 208, 150 216, 155 223 C 158 226, 162 226, 165 223 C 170 216, 168 208, 160 208 Z\" fill=\"#E8655A\"/><path d=\"M 154 209 L 160 204 L 166 209 L 160 212 Z\" fill=\"#84A97C\"/><\/g>", "fish_apron": "<rect x=\"131\" y=\"183\" width=\"9\" height=\"22\" fill=\"#8EB2C7\" rx=\"4.5\"/><rect x=\"180\" y=\"183\" width=\"9\" height=\"22\" fill=\"#8EB2C7\" rx=\"4.5\"/><path d=\"M 130 196 L 190 196 L 196 220 C 205 230, 206 248, 200 260 C 178 266, 142 266, 120 260 C 114 248, 115 230, 124 220 Z\" fill=\"#8EB2C7\"/><path d=\"M 118 248 C 138 258, 182 258, 202 248 L 200 260 C 178 266, 142 266, 120 260 Z\" fill=\"#759AB0\"/><g id=\"turnFrontDetails\"><rect x=\"139\" y=\"226\" width=\"42\" height=\"23\" fill=\"#A9C7D9\" rx=\"8\"/><path d=\"M 150 237 C 155 230, 166 230, 170 237 C 166 244, 155 244, 150 237 Z\" fill=\"#FFF9F0\"/><path d=\"M 170 237 L 176 232 L 176 242 Z\" fill=\"#FFF9F0\"/><circle cx=\"155\" cy=\"236.5\" r=\"1.6\" fill=\"#4A2E1B\"/><\/g>", "doctor": "<path d=\"M 142 182 L 160 210 L 178 182 Z\" fill=\"#8CC0B7\"/><path d=\"M 118 182 L 142 182 L 160 210 L 178 182 L 202 182 C 211 212, 212 244, 206 262 L 162 262 L 160 250 L 158 262 L 114 262 C 108 244, 109 212, 118 182 Z\" fill=\"#FFFDF8\"/><path d=\"M 113 252 L 207 252 L 206 262 L 114 262 Z\" fill=\"#EBE3D5\"/><g id=\"turnFrontDetails\"><rect x=\"120\" y=\"232\" width=\"21\" height=\"18\" fill=\"#EFE7DA\" rx=\"5\"/><rect x=\"179\" y=\"232\" width=\"21\" height=\"18\" fill=\"#EFE7DA\" rx=\"5\"/><circle cx=\"165\" cy=\"224\" r=\"2.8\" fill=\"#D5C8B8\"/><circle cx=\"165\" cy=\"239\" r=\"2.8\" fill=\"#D5C8B8\"/><path d=\"M 135 182 C 129 200, 131 220, 141 225\" fill=\"none\" stroke=\"#6B7D8C\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M 185 182 C 191 198, 191 212, 185 220\" fill=\"none\" stroke=\"#6B7D8C\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"185\" cy=\"223\" r=\"7\" fill=\"#B8C4CC\"/><circle cx=\"185\" cy=\"223\" r=\"3.5\" fill=\"#6B7D8C\"/><\/g>", "gardener": "<rect x=\"131\" y=\"182\" width=\"11\" height=\"26\" fill=\"#84A97C\" rx=\"4\"/><rect x=\"178\" y=\"182\" width=\"11\" height=\"26\" fill=\"#84A97C\" rx=\"4\"/><path d=\"M 128 202 L 192 202 L 196 220 C 206 228, 207 248, 203 262 L 172 262 L 166 251 L 154 251 L 148 262 L 117 262 C 113 248, 114 228, 124 220 Z\" fill=\"#84A97C\"/><path d=\"M 116 250 L 204 250 L 203 262 L 172 262 L 166 251 L 154 251 L 148 262 L 117 262 Z\" fill=\"#6F9467\"/><g id=\"turnFrontDetails\"><circle cx=\"136.5\" cy=\"207\" r=\"3.5\" fill=\"#F2C97D\"/><circle cx=\"183.5\" cy=\"207\" r=\"3.5\" fill=\"#F2C97D\"/><path d=\"M 142 218 L 178 218 L 176 238 C 176 242, 144 242, 144 238 Z\" fill=\"#9BBF93\"/><\/g>", "chef": "<g data-fit=\"1\" data-sleeve=\"#F5EADA\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#F5EADA\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#bfb7aa\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#f9f1e7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M141 186l9 17h28v53\" fill=\"none\" stroke=\"#C2B9AC\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"146\" cy=\"211\" r=\"2.7\" fill=\"#84634F\"/><circle cx=\"170\" cy=\"211\" r=\"2.7\" fill=\"#84634F\"/><circle cx=\"146\" cy=\"225\" r=\"2.7\" fill=\"#84634F\"/><circle cx=\"170\" cy=\"225\" r=\"2.7\" fill=\"#84634F\"/><circle cx=\"146\" cy=\"239\" r=\"2.7\" fill=\"#84634F\"/><circle cx=\"170\" cy=\"239\" r=\"2.7\" fill=\"#84634F\"/><\/g>", "barista": "<rect x=\"130\" y=\"182\" width=\"9\" height=\"24\" fill=\"#AD866C\" rx=\"3\"/><rect x=\"181\" y=\"182\" width=\"9\" height=\"24\" fill=\"#AD866C\" rx=\"3\"/><path d=\"M128 197H192L196 222Q209 238 200 260Q158 273 120 259Q113 243 124 222Z\" fill=\"#AD866C\"/><g id=\"turnFrontDetails\"><rect x=\"148\" y=\"210\" width=\"26\" height=\"31\" fill=\"#896A55\" rx=\"4\"/><path d=\"M165 216l2 -14\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g>", "raincoat": "<g data-fit=\"1\" data-sleeve=\"#EFC561\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#EFC561\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#ba9a4c\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#f5d998\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M124 184Q154 208 198 185L184 205 159 201 137 205Z\" fill=\"#BD9C4D\"/><path d=\"M160 201v58\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"123\" y=\"232\" width=\"21\" height=\"12\" fill=\"#BD9C4D\" rx=\"3\"/><\/g>", "turtleneck": "<g data-fit=\"1\" data-sleeve=\"#91AAA0\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#91AAA0\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#71857d\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#b8c8c1\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M129 181Q160 192 191 181L194 199Q160 211 126 199Z\" fill=\"#73867E\"/><path d=\"M131 190Q160 200 189 190M130 196Q160 207 190 196\" fill=\"none\" stroke=\"#657870\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M125 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M132 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M139 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M146 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M153 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M160 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M167 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M174 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M181 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M188 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M195 251v9\" fill=\"none\" stroke=\"#73867E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g>", "vest": "<g data-fit=\"1\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#B79B8A\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#8f796c\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#d0beb3\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M137 183 160 211 184 183 178 182 160 199 143 182Z\" fill=\"#FFF1D9\"/><path d=\"M160 211v49\" fill=\"none\" stroke=\"#917A6D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"165\" cy=\"230\" r=\"3\" fill=\"#FFF4DF\"/><\/g>", "sailor": "<g data-fit=\"1\" data-sleeve=\"#B7CDDB\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#B7CDDB\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#8fa0ab\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#d0dfe8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M122 185 142 184 160 200 181 184 199 186 182 206 160 212 139 206Z\" fill=\"#718DA4\"/><path d=\"M160 207l8 16 -8 9 -6 -9Z\" fill=\"#FFF4DF\"/><\/g>", "baker": "<rect x=\"130\" y=\"182\" width=\"9\" height=\"24\" fill=\"#E3C6A5\" rx=\"3\"/><rect x=\"181\" y=\"182\" width=\"9\" height=\"24\" fill=\"#E3C6A5\" rx=\"3\"/><path d=\"M128 197H192L196 222Q209 238 200 260Q158 273 120 259Q113 243 124 222Z\" fill=\"#E3C6A5\"/><g id=\"turnFrontDetails\"><rect x=\"130\" y=\"224\" width=\"60\" height=\"27\" fill=\"#FFF4DF\" rx=\"7\"/><path d=\"M144 231q14 -16 28 0l-3 11h-22Z\" fill=\"#D1A36F\"/><path d=\"M151 233l4 -6m3 6 4 -6\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g>", "denim": "<g data-fit=\"1\" data-sleeve=\"#84A5B9\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#84A5B9\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#678190\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#afc5d2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M160 185v76\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"125\" y=\"212\" width=\"22\" height=\"20\" fill=\"#688292\" rx=\"3\"/><rect x=\"174\" y=\"212\" width=\"22\" height=\"20\" fill=\"#688292\" rx=\"3\"/><path d=\"M123 211h26l-12 9Zm49 0h26l-12 9Z\" fill=\"#FFF4DF\"/><\/g>", "cardigan": "<g data-fit=\"1\" data-sleeve=\"#D9A294\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#D9A294\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#a97e73\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#e6c3b9\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M135 186l25 26 25 -26M160 211v48\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"165\" cy=\"219\" r=\"3\" fill=\"#84634F\"/><circle cx=\"165\" cy=\"233\" r=\"3\" fill=\"#84634F\"/><circle cx=\"165\" cy=\"246\" r=\"3\" fill=\"#84634F\"/><\/g>", "carpenter": "<rect x=\"130\" y=\"182\" width=\"9\" height=\"24\" fill=\"#B3B88D\" rx=\"3\"/><rect x=\"181\" y=\"182\" width=\"9\" height=\"24\" fill=\"#B3B88D\" rx=\"3\"/><path d=\"M128 197H192L196 222Q209 238 200 260Q158 273 120 259Q113 243 124 222Z\" fill=\"#B3B88D\"/><g id=\"turnFrontDetails\"><rect x=\"140\" y=\"215\" width=\"39\" height=\"22\" fill=\"#8D916F\" rx=\"4\"/><path d=\"M185 224q17 19 9 23q-8 2 -11 -8\" fill=\"none\" stroke=\"#84634F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"134\" cy=\"204\" r=\"3\" fill=\"#FFF4DF\"/><\/g>", "cape": "<path d=\"M138 180Q160 192 184 180Q197 203 216 232Q194 253 161 239Q128 254 105 230Q123 204 138 180Z\" fill=\"#AE9CB7\"/><g id=\"turnFrontDetails\"><path d=\"M138 185q20 15 44 0\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M160 193q-19 -9 -13 4l11 1 -5 12 8 -8 7 6 -3 -12q18 0 10 -6Z\" fill=\"#FFF4DF\"/><\/g>", "daisy": "<rect x=\"130\" y=\"182\" width=\"9\" height=\"24\" fill=\"#DBAA78\" rx=\"3\"/><rect x=\"181\" y=\"182\" width=\"9\" height=\"24\" fill=\"#DBAA78\" rx=\"3\"/><path d=\"M128 197H192L196 222Q209 238 200 260Q158 273 120 259Q113 243 124 222Z\" fill=\"#DBAA78\"/><g id=\"turnFrontDetails\"><path d=\"M121 253q5 11 12 3q7 12 14 4q8 12 15 1q7 10 16 -2q10 8 20 -5\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"153.0\" cy=\"218.0\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"149.5\" cy=\"222.8\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"144.0\" cy=\"220.9\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"143.9\" cy=\"215.1\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"149.5\" cy=\"213.2\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"148\" cy=\"218\" r=\"3\" fill=\"#C79753\"/><circle cx=\"181.0\" cy=\"234.0\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"177.5\" cy=\"238.8\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"172.0\" cy=\"236.9\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"171.9\" cy=\"231.1\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"177.5\" cy=\"229.2\" r=\"3.2\" fill=\"#FFF4DF\"/><circle cx=\"176\" cy=\"234\" r=\"3\" fill=\"#C79753\"/><\/g>", "quilt": "<g data-fit=\"1\" data-sleeve=\"#9CAEB6\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#9CAEB6\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#7a888e\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#bfcad0\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M126 209l20 20 -20 20m0 -40 -10 10m30 10 8 -9\" fill=\"none\" stroke=\"#7B8990\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M148 209l20 20 -20 20m0 -40 -10 10m30 10 8 -9\" fill=\"none\" stroke=\"#7B8990\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M170 209l20 20 -20 20m0 -40 -10 10m30 10 8 -9\" fill=\"none\" stroke=\"#7B8990\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g>", "mandarin": "<g data-fit=\"1\" data-sleeve=\"#B0C2AD\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#B0C2AD\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#899787\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#ccd7ca\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><rect x=\"139\" y=\"181\" width=\"42\" height=\"14\" fill=\"#8B9989\" rx=\"5\"/><path d=\"M157 194q19 9 21 19v44\" fill=\"none\" stroke=\"#8B9989\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 204h17\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 218h17\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163 232h17\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g>", "cable": "<g data-fit=\"1\" data-sleeve=\"#E8CEAB\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#E8CEAB\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#b5a185\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#f0dfc8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M133 193q18 9 0 18t0 18t0 18t3 12\" fill=\"none\" stroke=\"#B7A387\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M139 193q-13 9 0 18t0 18t0 18\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M153 193q18 9 0 18t0 18t0 18t3 12\" fill=\"none\" stroke=\"#B7A387\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M159 193q-13 9 0 18t0 18t0 18\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M173 193q18 9 0 18t0 18t0 18t3 12\" fill=\"none\" stroke=\"#B7A387\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M179 193q-13 9 0 18t0 18t0 18\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g>", "kimono": "<g data-fit=\"1\" data-sleeve=\"#C493A1\"><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"#C493A1\"/><path d=\"M107 247C112 255 117 259 119 261C137 269 183 269 201 261C203 259 208 255 213 247C196 256 178 259.6 160 259.6C142 259.6 124 256 107 247Z\" fill=\"#99737e\" opacity=\"0.5\"/><path d=\"M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z\" fill=\"url(#panelSheen)\"/><path d=\"M119 192Q112 212 114 234\" fill=\"none\" stroke=\"#d9b9c2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.5\"/><\/g><g id=\"turnFrontDetails\"><path d=\"M135 184l46 48m1 -47 -41 46\" fill=\"none\" stroke=\"#FFF4DF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"116\" y=\"225\" width=\"87\" height=\"16\" fill=\"#947D88\" rx=\"3\"/><path d=\"M153 225l12 8 -12 8 -9 -8Z\" fill=\"#E7CB9A\"/><\/g>", "royal": "<!-- Neck & shoulder straps --><rect x=\"131\" y=\"182\" width=\"10\" height=\"22\" rx=\"4.5\" fill=\"#2b457d\" stroke=\"#513221\" stroke-width=\"2.2\"/><rect x=\"179\" y=\"182\" width=\"10\" height=\"22\" rx=\"4.5\" fill=\"#2b457d\" stroke=\"#513221\" stroke-width=\"2.2\"/><!-- Side waist ribbons --><path d=\"M 122 224 C 110 227, 105 236, 108 245 C 113 243, 118 238, 123 234 Z\" fill=\"#f3c552\" stroke=\"#513221\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M 198 224 C 210 227, 215 236, 212 245 C 207 243, 202 238, 197 234 Z\" fill=\"#f3c552\" stroke=\"#513221\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><!-- Royal navy apron body with golden scalloped hem --><path d=\"M 130 196 L 190 196 L 196 220 C 205 232, 207 248, 199 259 C 191 265, 179 263, 172 266 C 164 269, 156 269, 148 266 C 141 263, 129 265, 121 259 C 113 248, 115 232, 124 220 Z\" fill=\"#2e4a87\" stroke=\"#513221\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><!-- Gold trim along hem & waist --><path d=\"M 122 252 C 136 261, 184 261, 198 252\" fill=\"none\" stroke=\"#f6cb5a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M 126 222 Q 160 228 194 222\" fill=\"none\" stroke=\"#f6cb5a\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><g id=\"turnFrontDetails\"><!-- Decorative gold filigree --><path d=\"M 134 246 Q 144 238 154 246 Q 160 250 166 246 Q 176 238 186 246\" fill=\"none\" stroke=\"#ffe188\" stroke-width=\"2\" stroke-linecap=\"round\"/><!-- Royal golden crown emblem --><path d=\"M 145 218 L 143 205 L 152 211 L 160 201 L 168 211 L 177 205 L 175 218 Z\" fill=\"#ffd863\" stroke=\"#513221\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"160\" cy=\"213\" r=\"2.2\" fill=\"#e0564c\"/><circle cx=\"151\" cy=\"214\" r=\"1.6\" fill=\"#fff5cc\"/><circle cx=\"169\" cy=\"214\" r=\"1.6\" fill=\"#fff5cc\"/><\/g>"}, "headwear": {"chef_hat": "<g transform=\"rotate(-7, 160, 68)\"><path d=\"M 128 70 C 110 62, 110 38, 130 34 C 134 18, 162 14, 174 26 C 194 22, 210 38, 200 58 C 196 66, 192 70, 190 70 Z\" fill=\"#FFFDF8\"/><path d=\"M 128 60 C 148 66, 176 66, 196 58 L 190 70 L 130 70 Z\" fill=\"#EFE6D8\"/><path d=\"M 130 62 L 190 62 L 188 78 C 170 82, 150 82, 132 78 Z\" fill=\"#F7EFE3\"/><circle cx=\"172\" cy=\"70\" r=\"5\" fill=\"#E8655A\" class=\"turn-hat-detail\"/><path d=\"M 169 66 L 172 63 L 175 66 Z\" fill=\"#84A97C\" class=\"turn-hat-detail\"/><\/g>", "bunny_hat": "<path d=\"M 142 50 C 128 14, 138 2, 150 10 C 158 16, 156 38, 154 50 Z\" fill=\"#FFFDF8\"/><path d=\"M 144 44 C 137 21, 142 14, 147 18 C 151 21, 151 34, 150 44 Z\" fill=\"#F7A5A8\"/><path d=\"M 178 50 C 192 14, 182 2, 170 10 C 162 16, 164 38, 166 50 Z\" fill=\"#FFFDF8\"/><path d=\"M 176 44 C 183 21, 178 14, 173 18 C 169 21, 169 34, 170 44 Z\" fill=\"#F7A5A8\"/><path d=\"M 126 72 C 122 50, 142 42, 160 42 C 178 42, 198 50, 194 72 Z\" fill=\"#FFFDF8\"/><rect x=\"128\" y=\"66\" width=\"64\" height=\"12\" fill=\"#EFE6D8\" rx=\"6\"/>", "glasses": "<circle cx=\"132\" cy=\"133\" r=\"18\" fill=\"#FFFFFF\" fill-opacity=\"0.22\" stroke=\"#8C6E58\" stroke-width=\"3.2\"/><circle cx=\"188\" cy=\"133\" r=\"18\" fill=\"#FFFFFF\" fill-opacity=\"0.22\" stroke=\"#8C6E58\" stroke-width=\"3.2\"/><path d=\"M 150 133 C 156 129, 164 129, 170 133\" fill=\"none\" stroke=\"#8C6E58\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "straw_hat": "<g transform=\"rotate(-4, 160, 70)\"><!-- Wide woven straw brim --><ellipse cx=\"160\" cy=\"74\" rx=\"64\" ry=\"16\" fill=\"#edd18a\" stroke=\"#513221\" stroke-width=\"2.6\"/><ellipse cx=\"160\" cy=\"73\" rx=\"54\" ry=\"11\" fill=\"none\" stroke=\"#c99f54\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><!-- Rounded straw crown --><path d=\"M 122 72 C 122 40, 140 28, 160 28 C 180 28, 198 40, 198 72 C 180 78, 140 78, 122 72 Z\" fill=\"#f5dc99\" stroke=\"#513221\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M 128 52 Q 160 58 192 52 M 136 40 Q 160 45 184 40\" fill=\"none\" stroke=\"#d1a85e\" stroke-width=\"1.8\"/><!-- Terracotta ribbon band & tiny bow --><path d=\"M 123 63 Q 160 71 197 63 L 198 71 Q 160 79 122 71 Z\" fill=\"#cf633c\" stroke=\"#513221\" stroke-width=\"2\"/><path d=\"M 186 67 L 201 60 L 199 71 Z M 186 67 L 202 74 L 196 78 Z\" fill=\"#e0744c\" stroke=\"#513221\" stroke-width=\"1.8\" stroke-linejoin=\"round\" class=\"turn-hat-detail\"/><circle cx=\"187\" cy=\"67\" r=\"3.4\" fill=\"#ae4e2b\" stroke=\"#513221\" stroke-width=\"1.6\" class=\"turn-hat-detail\"/><\/g>", "strawberry_hat": "<g transform=\"rotate(-6, 160, 68)\"><!-- Fluffy chef hat cloud --><path d=\"M 126 70 C 108 62, 108 36, 130 32 C 135 16, 164 12, 176 24 C 196 20, 212 38, 202 58 C 198 66, 194 70, 190 70 Z\" fill=\"#FFFDF8\" stroke=\"#513221\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M 128 60 C 148 66, 176 66, 196 58 L 190 70 L 130 70 Z\" fill=\"#EFE6D8\"/><!-- Hat band --><path d=\"M 130 62 L 190 62 L 188 78 C 170 82, 150 82, 132 78 Z\" fill=\"#F9EFE3\" stroke=\"#513221\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><!-- Strawberry badge with green calyx & seeds --><g class=\"turn-hat-detail\"><path d=\"M 164 62 C 157 62, 155 70, 160 76 C 162 78, 166 78, 168 76 C 173 70, 171 62, 164 62 Z\" fill=\"#e85c54\" stroke=\"#513221\" stroke-width=\"1.8\"/><path d=\"M 158 63 L 164 58 L 170 63 L 164 66 Z\" fill=\"#6ea657\" stroke=\"#513221\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"162\" cy=\"69\" r=\"1\" fill=\"#fff3c4\"/><circle cx=\"166\" cy=\"70\" r=\"1\" fill=\"#fff3c4\"/><circle cx=\"164\" cy=\"73\" r=\"1\" fill=\"#fff3c4\"/><\/g><\/g>"}, "props": {"spatula": "<g transform=\"rotate(-24, 102, 224)\"><rect x=\"98\" y=\"182\" width=\"9\" height=\"54\" fill=\"#D49A62\" rx=\"4.5\"/><rect x=\"103\" y=\"182\" width=\"4\" height=\"54\" fill=\"#BE834C\" rx=\"2\"/><rect x=\"100.5\" y=\"166\" width=\"4\" height=\"20\" fill=\"#B6C2C9\"/><path d=\"M 88 144 C 88 139, 117 139, 117 144 L 114 168 C 114 171, 91 171, 91 168 Z\" fill=\"#9AA8B2\"/><path d=\"M 103 141 L 117 144 L 114 168 L 103 170 Z\" fill=\"#84939E\"/><rect x=\"94\" y=\"147\" width=\"3\" height=\"15\" fill=\"#FAF1E0\" rx=\"1.5\"/><rect x=\"101\" y=\"147\" width=\"3\" height=\"15\" fill=\"#FAF1E0\" rx=\"1.5\"/><rect x=\"108\" y=\"147\" width=\"3\" height=\"15\" fill=\"#FAF1E0\" rx=\"1.5\"/><\/g>", "spoon": "<g transform=\"rotate(-24, 102, 224)\"><rect x=\"98\" y=\"176\" width=\"8.5\" height=\"60\" fill=\"#D49A62\" rx=\"4.2\"/><ellipse cx=\"102.2\" cy=\"166\" rx=\"13\" ry=\"18\" fill=\"#E0A972\"/><ellipse cx=\"102.2\" cy=\"166\" rx=\"7.5\" ry=\"11\" fill=\"#C48850\"/><\/g>", "pointer": "<g transform=\"rotate(-24, 102, 224)\"><rect x=\"99\" y=\"138\" width=\"6.5\" height=\"98\" fill=\"#C98D57\" rx=\"3.2\"/><circle cx=\"102.2\" cy=\"138\" r=\"4\" fill=\"#FFFDF8\"/><\/g>", "watering_can": "<g transform=\"translate(56, 204)\"><path d=\"M 22 34 L 4 18 L 9 13 L 26 26 Z\" fill=\"#D8C4A8\"/><ellipse cx=\"5\" cy=\"15\" rx=\"4\" ry=\"6.5\" fill=\"#C4AE90\" transform=\"rotate(-40, 5, 15)\"/><path d=\"M 44 20 C 56 18, 58 36, 46 40\" fill=\"none\" stroke=\"#C4AE90\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M 20 18 L 46 18 L 48 44 C 48 48, 18 48, 18 44 Z\" fill=\"#EFE0C9\"/><path d=\"M 35 18 L 46 18 L 48 44 C 48 47, 40 48, 35 48 Z\" fill=\"#DFCBB0\"/><ellipse cx=\"33\" cy=\"18\" rx=\"13\" ry=\"3.5\" fill=\"#C4AE90\"/><\/g>", "basket": "<g transform=\"translate(91 219)\"><path d=\"M -12 4 Q -10 -23 4 -14 Q 13 -11 13 5\" fill=\"none\" stroke=\"#A66F42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M -17 1 H 19 L 14 23 H -12 Z\" fill=\"#D6A165\"/><path d=\"M -12 9 H 15 M -9 15 H 13\" fill=\"none\" stroke=\"#B88048\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g>", "bowl_chopsticks": "<g stroke=\"#513221\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><!-- Wooden chopsticks --><path d=\"M 52 178 L 116 146\" stroke=\"#b97b45\" stroke-width=\"4.2\"/><path d=\"M 52 178 L 116 146\" stroke=\"#513221\" stroke-width=\"1.6\"/><path d=\"M 54 184 L 120 158\" stroke=\"#c88d56\" stroke-width=\"4.2\"/><path d=\"M 54 184 L 120 158\" stroke=\"#513221\" stroke-width=\"1.6\"/><!-- Steaming mound of rice --><path d=\"M 54 196 C 58 176, 108 176, 112 196 Z\" fill=\"#fffdf6\"/><!-- Ceramic rice bowl --><path d=\"M 50 196 H 116 C 114 218, 100 228, 83 228 C 66 228, 52 218, 50 196 Z\" fill=\"#f7e6c9\"/><path d=\"M 60 206 Q 83 213 106 206\" fill=\"none\" stroke=\"#d97b4c\" stroke-width=\"2.4\"/><rect x=\"69\" y=\"227\" width=\"28\" height=\"6\" rx=\"2.5\" fill=\"#e5c89e\"/><\/g>"}};
+
+// primitives.js
+const $ = id => document.getElementById(id);
+
+// =========================================================================
+// CLEAN SVG PRIMITIVE HELPERS (Guarantees 100% valid, rich cartoon SVG)
+// =========================================================================
+const rect = (x, y, w, h, fill, rx = 0, extra = '') =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${rx ? ` rx="${rx}"` : ''}${extra ? ' ' + extra : ''}/>`;
+const ellipse = (cx, cy, rx, ry, fill, extra = '') =>
+  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"${extra ? ' ' + extra : ''}/>`;
+const circle = (cx, cy, r, fill, extra = '') =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${extra ? ' ' + extra : ''}/>`;
+const path = (d, fill, extra = '') =>
+  `<path d="${d}" fill="${fill}"${extra ? ' ' + extra : ''}/>`;
+const strokePath = (d, stroke, sw = 3, extra = '') =>
+  `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"${extra ? ' ' + extra : ''}/>`;
+const grp = (content, extra = '') => `<g${extra ? ' ' + extra : ''}>${content}</g>`;
+
+// state.js
+const state = {
+  animation: 'idle',
+  patrolEnabled: true,
+  activeTab: 'outfit',
+  outfit: 'strawberry_apron',
+  headwear: 'chef_hat',
+  prop: 'spatula',
+  faceMode: 'happy',
+  layers: { z0: true, z1: true, z2: true, z3: true, z4: true, z5: true },
+  catScale: 1.0,
+  posX: 170,
+  baseY: 576,
+  dir: 1,
+  clickBounce: 0
+};
+
+// cat/face.js
+function getFaceSVG(expr, isBlinking) {
+  const isCold = expr === 'cold';
+  const cheekColor = isCold ? 'url(#blushCold)' : 'url(#blush)';
+  const eye = (cx, cy, r = 9.6) => circle(cx, cy, r, 'url(#eyeIris)') + circle(cx - 3.3, cy - 3.5, r * 0.37, '#FFFFFF') + circle(cx + 3.4, cy + 3.7, r * 0.17, '#FFFFFF', 'opacity="0.85"');
+  const noseColor = isCold ? '#8CC4E8' : '#E88A82';
+  const cheeks = ellipse(160, 158, 30, 17, 'url(#muzzleShade)') +
+                 ellipse(115, 148, 18, 10.5, cheekColor) + ellipse(205, 148, 18, 10.5, cheekColor);
+  const nose = path('M 155 141 C 155 138, 165 138, 165 141 C 165 144, 160 147, 160 147 C 160 147, 155 144, 155 141 Z', noseColor) + ellipse(158.3, 140.2, 2.6, 1.1, '#FFFFFF', 'opacity="0.7"');
+
+  if (expr === 'cold') {
+    return cheeks +
+      strokePath('M 122 127 L 138 133 L 122 139', '#4A2E1B', 3.8) +
+      strokePath('M 198 127 L 182 133 L 198 139', '#4A2E1B', 3.8) +
+      strokePath('M 145 157 Q 150 152 155 157 Q 160 162 165 157 Q 170 152 175 157', '#4A2E1B', 3.2) +
+      nose;
+  }
+  if (expr === 'joy' || (expr === 'happy' && state.animation === 'wave')) {
+    return cheeks +
+      strokePath('M 122 135 C 126 125, 138 125, 142 135', '#4A2E1B', 4.2) +
+      strokePath('M 178 135 C 182 125, 194 125, 198 135', '#4A2E1B', 4.2) +
+      path('M 150 153 C 153 163, 167 163, 170 153 Z', '#E88479') +
+      strokePath('M 146 151 C 151 156, 158 154, 160 148 C 162 154, 169 156, 174 151', '#4A2E1B', 3) +
+      nose;
+  }
+  if (expr === 'surprised') {
+    return cheeks +
+      eye(132, 133, 10.6) + eye(188, 133, 10.6) +
+      ellipse(160, 157, 6.5, 7.5, '#E88479') +
+      nose;
+  }
+  if (expr === 'wink') {
+    return cheeks +
+      eye(132, 133) +
+      strokePath('M 178 134 C 183 127, 193 127, 198 134', '#4A2E1B', 4) +
+      path('M 150 153 C 153 163, 167 163, 170 153 Z', '#E88479') +
+      strokePath('M 146 151 C 151 156, 158 154, 160 148 C 162 154, 169 156, 174 151', '#4A2E1B', 3) +
+      nose;
+  }
+  const eyes = isBlinking
+    ? strokePath('M 123 134 C 127 137, 137 137, 141 134 M 179 134 C 183 137, 193 137, 197 134', '#4A2E1B', 3.8)
+    : eye(132, 133) + eye(188, 133);
+  return cheeks + eyes +
+    path('M 150 153 C 153 163, 167 163, 170 153 Z', '#E88479') +
+    strokePath('M 146 151 C 151 156, 158 154, 160 148 C 162 154, 169 156, 174 151', '#4A2E1B', 3) +
+    nose;
+}
+
+// cat/wardrobe.js
+const shade = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  const f = v => Math.max(0, Math.min(255, Math.round(a < 0 ? v * (1 + a) : v + (255 - v) * a)));
+  return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(f).map(v => v.toString(16).padStart(2, '0')).join('');
+};
+const SLEEVE_D = 'M114 184C99 195 89 214 94.5 233L126 222C125 210 124 198 126 188Z';
+function sleeveSVG(c) {
+  const dk = shade(c, -0.22), lt = shade(c, 0.3);
+  return grp(
+    path(SLEEVE_D, c, `stroke="${c}" stroke-width="1.2" stroke-linejoin="round"`) +
+    path('M96 205C95 212 95 220 96 228L110 224C104 218 101 212 100 205Z', dk, 'opacity="0.18"') +
+    strokePath('M125.5 190Q127 205 125 220', dk, 1.8, 'opacity="0.3"') +
+    strokePath('M112 187C102 194 96 203 94 212', lt, 2, 'opacity="0.4"') +
+    path('M95 226L125 218.6L124.6 214L94 221.4Z', shade(c, -0.14), `stroke="${shade(c, -0.14)}" stroke-width="1.2" stroke-linejoin="round"`),
+    'clip-path="url(#sleeveClip)"'
+  );
+}
+
+function getOutfitSVG(id) { return wardrobe.outfits[id] ?? ''; }
+function getHeadwearSVG(id) { return wardrobe.headwear[id] ?? ''; }
+function getPropSVG(id) { return wardrobe.props[id] ?? ''; }
+
+// cat/animation.js
+// =========================================================================
+// 60FPS HIERARCHICAL SKELETAL ENGINE
+// =========================================================================
+const pose = {
+  rootX: 0, rootY: 0, rootRot: 0,
+  bodySx: 1, bodySy: 1,
+  headRot: 0, headY: 0,
+  earDroop: 0,
+  armLRot: 0, armRRot: 0,
+  legLRot: 0, legRRot: 0,
+  tailRot: 0,
+  shadowRx: 38,
+  flipX: 1
+};
+
+let animTime = 0;
+let lastTs = 0;
+let blinkTimer = 0;
+let lastFaceKey = '';
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function computeTargetPose(anim, t) {
+  const target = {
+    rootX: 0, rootY: 0, rootRot: 0,
+    bodySx: 1, bodySy: 1,
+    headRot: 0, headY: 0,
+    earDroop: 0,
+    armLRot: 0, armRRot: 0,
+    legLRot: 0, legRRot: 0,
+    tailRot: 0,
+    shadowRx: 38
+  };
+
+  if (anim === 'idle') {
+    const b = Math.sin(t * 2.2);
+    target.bodySy = 1 + b * 0.022;
+    target.bodySx = 1 - b * 0.014;
+    target.headY = -b * 2.2;
+    target.headRot = Math.sin(t * 1.1) * 2.5;
+    target.armLRot = Math.sin(t * 2.2) * 5;
+    target.armRRot = -Math.sin(t * 2.2) * 4;
+    target.tailRot = Math.sin(t * 2.6) * 9;
+    target.shadowRx = 38 - b * 1.2;
+  } else if (anim === 'walk') {
+    const w = t * 6.8;
+    const swing = Math.sin(w);
+    const bob = Math.abs(Math.sin(w));
+    target.rootY = -bob * 10;
+    target.rootRot = Math.cos(w) * 3.5;
+    target.headRot = -Math.cos(w) * 4;
+    target.legLRot = swing * 26;
+    target.legRRot = -swing * 26;
+    target.armLRot = -swing * 28;
+    target.armRRot = swing * 28;
+    target.tailRot = Math.sin(w + 0.5) * 14 - 4;
+    target.shadowRx = 36 - bob * 5;
+  } else if (anim === 'crawl') {
+    const c = t * 4.4;
+    const step = Math.sin(c);
+    target.rootY = 26 + Math.sin(c * 2) * 2.5;
+    target.rootRot = 36 + Math.cos(c) * 2.5;
+    target.headRot = -30 + Math.sin(c) * 4;
+    target.headY = -4;
+    target.armLRot = -30 + step * 26;
+    target.armRRot = -30 - step * 26;
+    target.legLRot = -18 - step * 24;
+    target.legRRot = -18 + step * 24;
+    target.tailRot = -22 + Math.sin(c * 1.5) * 8;
+    target.shadowRx = 46;
+  } else if (anim === 'cold') {
+    const s1 = Math.sin(t * 48);
+    const s2 = Math.cos(t * 56);
+    target.rootX = s1 * 2.4;
+    target.rootY = 4 + Math.abs(s2) * 1.2;
+    target.bodySx = 0.96;
+    target.bodySy = 0.97;
+    target.headY = 5 + s2 * 1.4;
+    target.headRot = s1 * 3.2;
+    target.earDroop = 14;
+    target.armLRot = -34 + s1 * 3;
+    target.armRRot = 34 - s1 * 3;
+    target.tailRot = 18 + s1 * 4;
+    target.shadowRx = 34;
+  } else if (anim === 'wave') {
+    const hop = Math.abs(Math.sin(t * 5.2));
+    target.rootY = -hop * 14;
+    target.rootRot = Math.sin(t * 5.2) * 3;
+    target.headRot = -6 + Math.sin(t * 5.2) * 4;
+    target.armRRot = -126 + Math.sin(t * 14) * 24;
+    target.armLRot = 16 + hop * 10;
+    target.legLRot = hop * 10;
+    target.legRRot = -hop * 10;
+    target.tailRot = Math.sin(t * 10) * 16;
+    target.shadowRx = 36 - hop * 8;
+  }
+
+  applyScenePose(anim, t, target);
+  if (state.clickBounce > 0.01) {
+    target.rootY -= Math.sin(state.clickBounce * Math.PI) * 18;
+  }
+  return target;
+}
+
+function updateVFX(anim, t) {
+  const dust = $('vfx-walk-dust');
+  const coldCat = $('vfx-cold-cat');
+  const snowScreen = $('screenSnowflakes');
+  const coldVignette = $('coldVignette');
+  const wave = $('vfx-wave');
+
+  if (dust) dust.setAttribute('opacity', '0');
+  if (coldCat) coldCat.setAttribute('opacity', '0');
+  if (snowScreen) snowScreen.setAttribute('opacity', '0');
+  if (coldVignette) coldVignette.style.opacity = '0';
+  if (wave) wave.setAttribute('opacity', '0');
+
+  if (anim === 'walk' && dust) {
+    dust.setAttribute('opacity', '0.85');
+    const d = (t * 6.8) % (Math.PI * 2);
+    $('dust1').setAttribute('r', (Math.max(0, Math.sin(d)) * 6.5).toFixed(1));
+    $('dust2').setAttribute('r', (Math.max(0, Math.sin(d + Math.PI)) * 6.5).toFixed(1));
+  } else if (anim === 'cold') {
+    if (coldCat) coldCat.setAttribute('opacity', '1');
+    if (snowScreen) snowScreen.setAttribute('opacity', '0.92');
+    if (coldVignette) coldVignette.style.opacity = '1';
+    const puff = $('coldBreathPuff');
+    if (puff) {
+      const breath = (t * 0.75) % 1;
+      if (breath < 0.55) {
+        const p = breath / 0.55;
+        puff.setAttribute('opacity', (Math.sin(p * Math.PI) * 0.9).toFixed(2));
+        puff.setAttribute('transform', `translate(${(p * 26).toFixed(1)}, ${(-p * 12).toFixed(1)}) scale(${(0.75 + p * 0.4).toFixed(2)})`);
+      } else {
+        puff.setAttribute('opacity', '0');
+      }
+    }
+    const flakes = document.querySelectorAll('.snow');
+    const startX = [55, 145, 255, 330, 90, 290, 195];
+    const startY = [90, 40, 70, 140, 240, 290, 180];
+    flakes.forEach((f, i) => {
+      f.setAttribute('cy', ((startY[i] + t * (45 + i * 7)) % 780).toFixed(1));
+      f.setAttribute('cx', (startX[i] + Math.sin(t * 2 + i) * 14).toFixed(1));
+    });
+  } else if (anim === 'wave' && wave) {
+    wave.setAttribute('opacity', '1');
+    $('waveSparkle1').setAttribute('transform', `translate(0, ${(Math.sin(t * 4) * 6).toFixed(1)})`);
+    $('waveSparkle2').setAttribute('transform', `translate(0, ${(Math.cos(t * 3.5) * 6).toFixed(1)})`);
+  }
+}
+
+function animationLoop(ts) {
+  if (!lastTs) lastTs = ts;
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+
+  animTime += dt;
+  blinkTimer += dt;
+  if (state.clickBounce > 0) {
+    state.clickBounce = Math.max(0, state.clickBounce - dt * 2.8);
+  }
+
+  if (state.patrolEnabled && (state.animation === 'walk' || state.animation === 'crawl')) {
+    const moveSpeed = state.animation === 'walk' ? 32 : 18;
+    state.posX += state.dir * moveSpeed * dt;
+    if (state.posX >= 200) { state.posX = 200; state.dir = -1; }
+    else if (state.posX <= 140) { state.posX = 140; state.dir = 1; }
+  } else {
+    state.posX = lerp(state.posX, 170, Math.min(1, dt * 4));
+    state.dir = 1;
+  }
+
+  updateScene(animTime);
+  const isBlinking = state.animation === 'idle' && (blinkTimer % 3.8) > 3.66;
+  const activeExpr = sceneFace();
+  const faceKey = `${activeExpr}_${state.animation === 'wave'}_${isBlinking}`;
+  if (faceKey !== lastFaceKey) {
+    lastFaceKey = faceKey;
+    const z2 = $('layer-z2');
+    if (z2) z2.innerHTML = getFaceSVG(activeExpr, isBlinking);
+  }
+
+  const target = computeTargetPose(state.animation, animTime);
+  const smooth = Math.min(1, dt * 12);
+  for (const k in target) pose[k] = lerp(pose[k], target[k], smooth);
+  pose.flipX = lerp(pose.flipX, state.dir, Math.min(1, dt * 10));
+
+  const s = 0.58 * state.catScale;
+  $('catPlacement').setAttribute('transform', `translate(${(state.posX + travelX).toFixed(1)}, ${state.baseY})`);
+  $('catScaleGroup').setAttribute('transform', `scale(${(s * pose.flipX * turnScale).toFixed(3)}, ${s.toFixed(3)}) translate(-160, -276)`);
+
+  const setT = (id, val) => { const el = $(id); if (el) el.setAttribute('transform', val); };
+  setT('rig-root', `translate(${pose.rootX.toFixed(2)}, ${pose.rootY.toFixed(2)}) rotate(${pose.rootRot.toFixed(2)}, 160, 224)`);
+  setT('rig-body', `translate(160, 224) scale(${pose.bodySx.toFixed(3)}, ${pose.bodySy.toFixed(3)}) translate(-160, -224)`);
+  setT('rig-head', `translate(0, ${pose.headY.toFixed(2)}) rotate(${pose.headRot.toFixed(2)}, 160, 178)`);
+  setT('rig-ear-l', `rotate(${(-pose.earDroop).toFixed(2)}, 118, 80)`);
+  setT('rig-ear-r', `rotate(${(pose.earDroop).toFixed(2)}, 202, 80)`);
+  setT('rig-arm-l', `rotate(${pose.armLRot.toFixed(2)}, 120, 194)`);
+  setT('rig-arm-r', `rotate(${pose.armRRot.toFixed(2)}, 200, 194)`);
+  setT('rig-leg-l', `rotate(${pose.legLRot.toFixed(2)}, 138, 248)`);
+  setT('rig-leg-r', `rotate(${pose.legRRot.toFixed(2)}, 182, 248)`);
+  setT('rig-tail', `rotate(${pose.tailRot.toFixed(2)}, 194, 236)`);
+
+  if (state.animation === 'spin') drawTurn(animTime);
+
+  $('shadowEllipse').setAttribute('rx', (pose.shadowRx * state.catScale).toFixed(1));
+  $('shadowInner').setAttribute('rx', (pose.shadowRx * 0.68 * state.catScale).toFixed(1));
+
+  updateVFX(state.animation === 'window' && weather === 'cold' ? 'cold' : state.animation, animTime);
+  requestAnimationFrame(animationLoop);
+}
+
+// ui/controls.js
+// =========================================================================
+// UI RENDERING & INTERACTIONS
+// =========================================================================
+function renderModularLayers() {
+  const z2 = $('layer-z2'), z3 = $('layer-z3'), z4 = $('layer-z4'), z5 = $('layer-z5');
+  if (z3) z3.innerHTML = getOutfitSVG(state.outfit);
+  const fitted = z3 && z3.querySelector('[data-fit]');
+  if (z3) { if (fitted) z3.setAttribute('clip-path', 'url(#bodyClip)'); else z3.removeAttribute('clip-path'); }
+  const sc = z3 && z3.querySelector('[data-sleeve]');
+  const sleeves = sc ? sleeveSVG(sc.getAttribute('data-sleeve')) : '';
+  const slL = $('layer-sleeve-l'), slR = $('layer-sleeve-r');
+  if (slL) { slL.innerHTML = sleeves; slL.classList.toggle('layer-off', !state.layers.z3); }
+  if (slR) { slR.innerHTML = sleeves ? `<g transform="translate(320 0) scale(-1 1)">${sleeves}</g>` : ''; slR.classList.toggle('layer-off', !state.layers.z3); }
+  if (z4) z4.innerHTML = getHeadwearSVG(state.headwear);
+  if (z5) z5.innerHTML = getPropSVG(state.prop);
+
+  lastFaceKey = '';
+  const activeExpr = sceneFace();
+  if (z2) z2.innerHTML = getFaceSVG(activeExpr, false);
+
+  $('layer-z0').classList.toggle('layer-off', !state.layers.z0);
+  document.querySelectorAll('.layer-z1-group').forEach(el => el.classList.toggle('layer-off', !state.layers.z1));
+  z2.classList.toggle('layer-off', !state.layers.z2);
+  z3.classList.toggle('layer-off', !state.layers.z3);
+  z4.classList.toggle('layer-off', !state.layers.z4);
+  z5.classList.toggle('layer-off', !state.layers.z5);
+
+  const mini = $('miniAvatarContainer');
+  const headBaseEl = document.querySelector('#rig-head .layer-z1-group');
+  if (mini && headBaseEl) {
+    mini.innerHTML = `<svg viewBox="76 30 168 164">${headBaseEl.innerHTML.replace(/ id="[^"]+"/g, '')}${getFaceSVG(activeExpr, false)}${getHeadwearSVG(state.headwear)}</svg>`;
+  }
+}
+
+function renderAnimButtons() {
+  document.querySelectorAll('.anim-btn').forEach(btn => {
+    btn.classList.toggle('active-btn', btn.dataset.anim === state.animation);
+  });
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active-tab', btn.dataset.tab === tab);
+  });
+  renderTabContent();
+}
+
+function renderTabContent() {
+  const container = $('tabContent');
+  const items = CATALOG[state.activeTab] || [];
+  const currentVal = state.activeTab === 'face' ? state.faceMode : state[state.activeTab];
+  container.innerHTML = items.map(item => `
+    <button type="button" onclick="selectOption('${state.activeTab}', '${item.id}')" class="opt-card btn-press ${item.id === currentVal ? 'selected' : ''}">
+      <span class="opt-icon">${item.icon}</span>
+      <span class="opt-name">${item.name}</span>
+    </button>
+  `).join('');
+}
+
+function setAnimation(anim) {
+  if (state.animation === 'spin') finishTurn();
+  animTime = 0;
+  travelX = 0;
+  turnScale = 1;
+  pull = 0;
+  $('speech').textContent = '';
+  $('cheekSkin').removeAttribute('transform');
+  if (state.animation === 'market' && marketChanged) restoreMarket();
+  state.animation = anim;
+  document.querySelectorAll('#sceneGrid button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scene === anim)));
+  renderAnimButtons();
+  renderModularLayers();
+}
+
+function selectOption(tab, id) {
+  if (state.animation === 'market') setAnimation('idle');
+  const isNew = tab !== 'face' && id !== 'none' && !equipped.has(tab + id);
+  equipped.add(tab + id);
+  if (tab === 'face') state.faceMode = id;
+  else state[tab] = id;
+  if (tab === 'outfit') {
+    settings.outfit = id;
+    saveKitchen();
+    if (category.value === 'outfit') renderChoices();
+  }
+  if (isNew) playScene('gift');
+  state.clickBounce = 0.7;
+  renderModularLayers();
+  renderTabContent();
+}
+
+function togglePatrol(checked) { state.patrolEnabled = checked; }
+function toggleBones(checked) { $('kitchenSceneSVG').classList.toggle('show-bones', checked); }
+function toggleLayer(key, checked) { state.layers[key] = checked; renderModularLayers(); }
+function setCatScale(val) {
+  state.catScale = parseFloat(val);
+  $('scaleLabel').textContent = `${state.catScale.toFixed(2)}x`;
+}
+
+function onPotClick() {
+  const pot = $('potHotspot');
+  pot.classList.add('steam-boost');
+  setTimeout(() => pot.classList.remove('steam-boost'), 1600);
+  spawnBurst(70, 62, ['✨', '🍲', '♨️', '🌿']);
+}
+
+function spawnBurst(leftPct, topPct, symbols) {
+  const layer = $('burstLayer');
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement('span');
+    el.className = 'burst-particle';
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = `${leftPct}%`;
+    el.style.top = `${topPct}%`;
+    const angle = (Math.PI * 2 * i) / 8;
+    const dist = 34 + Math.random() * 26;
+    el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+    el.style.setProperty('--ty', `${Math.sin(angle) * dist - 16}px`);
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 760);
+  }
+}
+
+// scenes.js
+// =========================================================================
+// 13 KITCHEN SCENES & 360-DEGREE TURN PROJECTION
+// =========================================================================
+const scenes = {
+  jump: 'Nhảy cười', paw: 'Khều chân', groom: 'Liếm lông', spin: 'Xoay vòng',
+  cheek: 'Kéo má', talk: 'Mèo nói', window: 'Mở cửa sổ', gift: 'Đón đồ mới',
+  sky: 'Lá bay & mưa', medicine: 'Tủ y tế', fridge: 'Tủ lạnh', run: 'Chạy ngang', market: 'Đi chợ'
+};
+const equipped = new Set(['outfit' + state.outfit, 'headwear' + state.headwear, 'prop' + state.prop]);
+const conditions = {
+  warm: ['34°C • Nắng nóng', 'Nóng quá, mình nấu món gì mát nhé!'],
+  cold: ['12°C • Gió lạnh', 'Brr… Một bát súp nóng nhé!'],
+  rain: ['22°C • Mưa rào', 'Ôi, tiếng mưa to quá!'],
+  storm: ['19°C • Giông bão', 'Á! Sấm kìa!']
+};
+let travelX = 0, turnScale = 1, pull = 0, dragging = false;
+let marketChanged = false, savedClothes;
+let windowOpen = false, weather = 'warm';
+
+function restoreMarket() {
+  Object.assign(state, savedClothes);
+  marketChanged = false;
+  renderTabContent();
+}
+
+const turnHead = $('rig-head');
+const turnMask = turnHead.querySelector('[data-turn="mask"]');
+const turnNape = turnHead.querySelector('[data-turn="nape"]');
+const rootRig = $('rig-root');
+const frontOrder = Array.from(rootRig.children);
+let turnOrder = '';
+const spinSeconds = 1.05;
+
+function finishTurn() {
+  frontOrder.forEach(part => rootRig.append(part));
+  turnOrder = '';
+  for (const el of [turnMask, turnNape, $('layer-z2'), $('layer-z3'), $('layer-z4')]) {
+    el.removeAttribute('transform');
+    el.removeAttribute('opacity');
+  }
+  turnNape.setAttribute('opacity', '0');
+  $('turnProfile').setAttribute('display', 'none');
+  for (const detail of $('layer-z4').querySelectorAll('.turn-hat-detail')) detail.removeAttribute('opacity');
+  $('turnOutfitBack').setAttribute('display', 'none');
+  $('turnApronEdge').setAttribute('display', 'none');
+  $('layer-z3').removeAttribute('display');
+  $('bellyPatch').removeAttribute('opacity');
+  $('cheekHit').style.pointerEvents = '';
+}
+
+function drawTurn(t) {
+  const phase = Math.min(1, t / spinSeconds);
+  const angle = Math.PI * 2 * (phase - 0.42 * Math.sin(2 * Math.PI * phase) / (2 * Math.PI));
+  const side = Math.sin(angle), front = Math.cos(angle);
+  const profile = Math.abs(side);
+  const project = (offset, width, pivot = 160) =>
+    `translate(${pivot + offset} 0) scale(${width} 1) translate(${-pivot} 0)`;
+  function place(id, offset, width, pivot) {
+    const el = $(id);
+    el.setAttribute('transform', project(offset, width, pivot) + ' ' + el.getAttribute('transform'));
+  }
+  place('rig-head', 0, 1 - 0.16 * profile, 160);
+  place('rig-body', 0, 1 - 0.19 * profile, 160);
+  for (const [suffix, sign] of [['l', -1], ['r', 1]]) {
+    place('rig-ear-' + suffix, sign * 43 * (front - 1) - side * 13, front + 0.24 * side * sign, 160 + sign * 43);
+    place('rig-arm-' + suffix, sign * 40 * (front - 1) + side * 13, 1 - 0.14 * profile, 160 + sign * 40);
+    place('rig-leg-' + suffix, sign * 23 * (front - 1) + side * 4, 1 - 0.12 * profile, 160 + sign * 23);
+  }
+  place('rig-tail', 34 * (front - 1) - side * 26, front - side * 0.65, 194);
+  const faceWidth = Math.max(0.26, front);
+  const visibility = Math.max(0, Math.min(1, (front + 0.27) / 0.48));
+  for (const el of [turnMask, $('layer-z2')]) {
+    el.setAttribute('transform', project(side * 58, faceWidth));
+    el.setAttribute('opacity', visibility);
+  }
+  const sideView = Math.max(0, 1 - Math.abs(front) / 0.57);
+  const profileFace = $('turnProfile');
+  profileFace.setAttribute('display', state.layers.z2 && sideView > 0 ? 'inline' : 'none');
+  profileFace.setAttribute('transform', project(0, side >= 0 ? 1 : -1));
+  profileFace.setAttribute('opacity', sideView);
+  $('layer-z2').setAttribute('opacity', visibility * (1 - sideView));
+  turnNape.setAttribute('opacity', Math.max(0, -front));
+  for (const detail of $('layer-z4').querySelectorAll('.turn-hat-detail')) detail.setAttribute('opacity', visibility);
+  turnNape.setAttribute('transform', project(-side * 48, 0.55 + 0.45 * Math.abs(front)));
+  $('layer-z4').setAttribute('transform', project(side * 9, 1 - 0.22 * profile));
+  $('layer-z4').setAttribute('opacity', state.headwear === 'glasses' ? visibility : 1);
+  if (state.headwear === 'glasses') $('layer-z4').setAttribute('transform', project(side * 58, faceWidth));
+
+  const apron = collection.outfit.find(item => item.id === state.outfit)?.edge;
+  const outfit = $('layer-z3'), edge = $('turnApronEdge'), ties = $('turnOutfitBack');
+  if (apron) {
+    const width = Math.max(0, front);
+    const offset = Math.sign(side) * 45 * (1 - width);
+    outfit.setAttribute('transform', project(offset, width));
+    outfit.setAttribute('display', front > 0.035 ? 'inline' : 'none');
+    const edgeOpacity = Math.max(0, 1 - Math.abs(front) / 0.38);
+    edge.setAttribute('display', state.layers.z3 && edgeOpacity > 0 ? 'inline' : 'none');
+    edge.setAttribute('opacity', Math.min(1, edgeOpacity * 1.6));
+    edge.setAttribute('transform', project(0, side >= 0 ? 1 : -1));
+    edge.setAttribute('stroke', apron);
+  } else {
+    outfit.removeAttribute('transform');
+    outfit.removeAttribute('display');
+    edge.setAttribute('display', 'none');
+    const pocket = $('turnFrontDetails');
+    if (pocket) {
+      pocket.setAttribute('transform', project(side * 29, Math.max(0, front)));
+      pocket.setAttribute('display', front > 0.015 ? 'inline' : 'none');
+    }
+  }
+  $('bellyPatch').setAttribute('opacity', Math.min(1, Math.max(0, front + 0.18)));
+  ties.setAttribute('display', apron && state.layers.z3 && front < -0.015 ? 'inline' : 'none');
+  ties.setAttribute('transform', project(-side * 29, Math.max(0, -front)));
+  $('cheekHit').style.pointerEvents = 'none';
+
+  const near = side >= 0 ? 'l' : 'r';
+  const tailInFront = front < -0.12;
+  const order = near + tailInFront;
+  if (turnOrder !== order) {
+    const tail = $('rig-tail'), body = $('rig-body'), far = near === 'l' ? 'r' : 'l';
+    const limbs = [$('rig-leg-' + far), $('rig-leg-' + near), $('rig-arm-' + far), body, $('rig-arm-' + near)];
+    if (tailInFront) limbs.push(tail); else limbs.unshift(tail);
+    rootRig.append(...limbs, turnHead);
+    turnOrder = order;
+  }
+}
+
+function sceneFace() {
+  const a = state.animation;
+  if ((a === 'window' && weather === 'cold') || a === 'cold') return 'cold';
+  if (a === 'window' && ['storm', 'rain'].includes(weather)) return 'surprised';
+  if (['gift', 'jump', 'groom'].includes(a)) return 'joy';
+  if (a === 'cheek' || a === 'paw') return 'wink';
+  return state.faceMode;
+}
+
+function applyScenePose(a, t, p) {
+  const beat = Math.sin(t * 9), hop = Math.max(0, Math.sin(t * 5));
+  switch (a) {
+    case 'jump': case 'gift':
+      p.rootY = -hop * (a === 'jump' ? 58 : 28);
+      p.bodySy = 1 + 0.09 * Math.sin(t * 5); p.bodySx = 2 - p.bodySy;
+      p.armRRot = -25 - hop * 83; p.armLRot = 15 + hop * 62;
+      p.headRot = a === 'gift' ? beat * 9 : hop * -6; p.shadowRx -= hop * 13; break;
+    case 'paw':
+      p.armRRot = -58 - 34 * beat; p.headRot = 7; p.rootRot = 4 + beat * 3; break;
+    case 'groom':
+      p.armRRot = -146 + beat * 8; p.headRot = 15 + beat * 9; p.headY = 9 + beat * 5;
+      p.tailRot = Math.sin(t * 3) * 13; break;
+    case 'spin':
+      p.rootY = -hop * 6; p.armRRot = -15; p.armLRot = 12; p.tailRot = beat * 8; break;
+    case 'cheek':
+      p.headRot = pull * 0.36; p.armRRot = -20 - Math.abs(pull); break;
+    case 'talk':
+      p.headY = beat * 2; p.headRot = Math.sin(t * 2) * 5; p.armRRot = -45 + beat * 8; break;
+    case 'window':
+      if (weather === 'cold') Object.assign(p, computeTargetPose('cold', t));
+      else if (weather === 'warm') { p.armRRot = -106 + beat * 22; p.earDroop = 9; p.headY = 4; }
+      else if (weather === 'rain') { p.rootY = 9; p.earDroop = 17; p.headRot = beat * 4; p.armRRot = -36; }
+      else { p.rootY = -hop * 30; p.rootX = beat * 4; p.armRRot = -92; p.armLRot = 74; p.earDroop = 15; }
+      break;
+    case 'run': case 'market':
+      const stride = Math.sin(t * 16);
+      p.rootY = -Math.abs(stride) * 14; p.rootRot = 8; p.headRot = -6;
+      p.armRRot = stride * 54; p.armLRot = -p.armRRot;
+      p.legRRot = -stride * 48; p.legLRot = -p.legRRot;
+      p.tailRot = -20 + stride * 11; p.shadowRx -= Math.abs(stride) * 6; break;
+  }
+}
+
+function updateScene(t) {
+  const a = state.animation;
+  if (a === 'cheek') {
+    if (!dragging) pull = Math.sin(Math.min(1, t / 1.4) * Math.PI) * 21;
+    $('cheekSkin').setAttribute('transform', `translate(195 148) scale(${1 + pull / 36} 1) translate(-195 -148)`);
+  }
+  if (a === 'run') travelX = -235 + t * 165;
+  if (a === 'market') {
+    if (t < 1.3) travelX = t * 200;
+    else {
+      if (!marketChanged) {
+        savedClothes = { outfit: state.outfit, headwear: state.headwear, prop: state.prop };
+        Object.assign(state, { outfit: 'gardener', headwear: 'none', prop: 'basket' });
+        marketChanged = true; renderModularLayers(); renderTabContent();
+      }
+      travelX = 260 - (t - 1.3) * 150;
+      turnScale = -1;
+    }
+  }
+  const tongue = $('groomTongue');
+  tongue.style.display = a === 'groom' && state.layers.z2 ? '' : 'none';
+  if (a === 'groom') tongue.setAttribute('transform', `translate(164 154) rotate(-20) scale(1 ${(0.58 + 0.42 * Math.sin(t * 9)).toFixed(2)})`);
+  if (a === 'talk') $('speech').textContent = 'Hôm nay mình nấu canh bí nhé!'.slice(0, Math.floor(t * 19));
+  const duration = { jump: 2.6, paw: 2.1, groom: 3, spin: spinSeconds, cheek: 1.6, talk: 4.2, gift: 2.6, run: 3.16, market: 4.8 };
+  if (duration[a] && t > duration[a] && !dragging) setAnimation('idle');
+}
+
+function drawWeather() {
+  const wet = ['rain', 'storm'].includes(weather);
+  $('sunbeam').style.opacity = wet ? '0' : '1';
+  let art = rect(80, 108, 230, 338, wet ? '#445778' : '#FFD581', 0, `opacity="${wet ? 0.43 : 0.10}"`);
+  for (let i = 0; i < (wet ? 50 : 11); i++) {
+    const x = 86 + (i * 47) % 223, y = 108 + (i * 71) % 338;
+    const inner = wet
+      ? strokePath('m0 0 -5 14', '#E4F4FF', 1.8)
+      : path('M-6 0 Q0 -7 8 0 Q0 6 -6 0', i % 2 ? '#8DA663' : '#CCA452');
+    art += grp(grp(inner, `class="${wet ? 'rain' : 'leaf'}" style="animation-delay:-${(i * 0.31).toFixed(2)}s"`), `transform="translate(${x} ${y})"`);
+  }
+  if (weather === 'storm') art += path('m245 150 -24 49 17 -5 -10 35 32 -61 -18 6Z', '#FFF2BA', 'class="flash"');
+  $('weatherArt').innerHTML = art;
+  $('weatherLabel').textContent = conditions[weather][0];
+  $('weatherIcon').textContent = { warm: '☀️', cold: '🍃', rain: '🌧️', storm: '⛈️' }[weather];
+}
+
+function toggleWindow() {
+  if (windowOpen) {
+    windowOpen = false;
+    $('windowSash').classList.remove('opened');
+    setAnimation('idle');
+  } else {
+    playScene('window');
+  }
+}
+
+function playScene(a) {
+  setAnimation(a);
+  if (a === 'medicine' || a === 'fridge') {
+    const door = $(a === 'medicine' ? 'medDoor' : 'fridgeDoor');
+    if (door) door.classList.toggle('opened');
+  }
+  if (a === 'window') {
+    windowOpen = true;
+    $('windowSash').classList.add('opened');
+    drawWeather();
+    $('speech').textContent = conditions[weather][1];
+  }
+  if (a === 'sky') {
+    weather = weather === 'warm' ? 'rain' : weather === 'rain' ? 'storm' : 'warm';
+    $('weatherChoice').value = weather;
+    drawWeather();
+  }
+  if (a === 'gift') {
+    $('speech').textContent = 'Đồ mới về bếp rồi!';
+    spawnBurst(48, 60, ['✨', '💛', '🍓', '🌟']);
+  }
+  if (a === 'market') {
+    $('speech').textContent = 'Đợi mình thay đồ đi chợ nhé!';
+  }
+}
+
+// kitchen/effects.js
+// Shared finishing layers (shading, metal, wood, contact shadows)
+const FX = {
+  floor: (cx, cy, rx) => ellipse(cx, cy + 1, rx * 1.05, rx * 0.2, '#B89870', 'opacity="0.28"') +
+    ellipse(cx, cy, rx * 0.82, rx * 0.12, '#8F6F4A', 'opacity="0.3"'),
+  panel: (x, y, w, h, rx) => {
+    const i = Math.max(2, rx * 0.6), iw = Math.max(6, w - i * 2);
+    return rect(x, y, w, h, 'url(#panelSheen)', rx) +
+      rect(x + i, y + 2.2, iw, 2.6, '#FFFFFF', 1.3, 'opacity="0.55"') +
+      rect(x + i, y + h - 5, iw, 3, '#5A4030', 1.5, 'opacity="0.1"') +
+      rect(x + 1.6, y + i, 1.8, Math.max(6, h - i * 2), '#FFFFFF', 0.9, 'opacity="0.35"');
+  },
+  screw: (x, y) => circle(x, y, 1.7, '#8E9AA2') + circle(x - 0.4, y - 0.4, 0.7, '#FFFFFF'),
+  knob: (x, y, base) => circle(x + 0.9, y + 1.2, 3.8, '#5A4030', 'opacity="0.18"') + circle(x, y, 3.6, base) +
+    circle(x, y, 2.5, 'url(#metalV)') + circle(x - 0.9, y - 1, 0.9, '#FFFFFF')
+};
+
+// kitchen/fridge/draw.js
+const FRIDGE_SPECS = {
+  'fridge-1':  { body: '#DDECE2', shade: '#BED7C8', h: 342, r: 18, layout: 'double',    decor: 'magnet' },
+  'fridge-2':  { body: '#F8D89E', shade: '#DAB370', h: 218, r: 15, layout: 'single',    decor: 'magnet', feet: 'tall' },
+  'fridge-3':  { body: '#F2B8AF', shade: '#D39288', h: 342, r: 28, layout: 'single',    decor: 'magnet', handle: 'long' },
+  'fridge-4':  { body: '#C0D8DE', shade: '#97B4BC', h: 334, r: 14, layout: 'double',    decor: 'hinges', handle: 'horiz' },
+  'fridge-5':  { body: '#C4E0CB', shade: '#9DBFA6', h: 330, r: 14, layout: 'bottomDrw', decor: 'none' },
+  'fridge-6':  { body: '#C5D3E0', shade: '#9BAFC2', h: 332, r: 12, layout: 'sideBySide',decor: 'none' },
+  'fridge-7':  { body: '#C8E1DD', shade: '#9DBFB9', h: 336, r: 16, layout: 'french',    decor: 'none' },
+  'fridge-8':  { body: '#C8D9C9', shade: '#9EB5A0', h: 326, r: 12, layout: 'glass',     decor: 'none' },
+  'fridge-9':  { body: '#DABB93', shade: '#B8976D', h: 334, r: 10, layout: 'single',    decor: 'slats' },
+  'fridge-10': { body: '#F8DCC2', shade: '#DAB797', h: 330, r: 18, layout: 'single',    decor: 'hinges', handle: 'horiz' },
+  'fridge-11': { body: '#DBC6B5', shade: '#B9A08C', h: 208, r: 10, layout: 'single',    decor: 'vent' },
+  'fridge-12': { body: '#CDD4AE', shade: '#A7AF85', h: 326, r: 10, layout: 'chamfer',   decor: 'none' },
+  'fridge-13': { body: '#B4CAD6', shade: '#8EA8B7', h: 334, r: 14, layout: 'single',    decor: 'ribs' },
+  'fridge-14': { body: '#F2C7A4', shade: '#D1A07B', h: 334, r: 22, layout: 'porthole',  decor: 'none' },
+  'fridge-15': { body: '#BBD1C6', shade: '#94B0A2', h: 330, r: 14, layout: 'asym',      decor: 'none' },
+  'fridge-16': { body: '#E1C9CA', shade: '#BEA2A4', h: 338, r: 14, layout: 'single',    decor: 'dispenser' },
+  'fridge-17': { body: '#C6D3DE', shade: '#9DB0C2', h: 342, r: 14, layout: 'triple',    decor: 'none' },
+  'fridge-18': { body: '#E7D5C6', shade: '#C5B09F', h: 334, r: 18, layout: 'single',    decor: 'hinges', feet: 'plinth' },
+  'fridge-19': { body: '#B1CBC3', shade: '#8BA9A0', h: 296, r: 12, layout: 'slideGlass',decor: 'none' },
+  'fridge-20': { body: '#CBA47F', shade: '#A57E5A', h: 312, r: 12, layout: 'single',    decor: 'icebox' }
+};
+
+function buildCartoonFridge(id) {
+  const c = FRIDGE_SPECS[id] || FRIDGE_SPECS['fridge-1'];
+  const topY = 636 - c.h;
+  const innerH = c.h - 22;
+  const s1 = topY + Math.round(innerH * 0.30);
+  const s2 = topY + Math.round(innerH * 0.60);
+  const s3 = topY + Math.round(innerH * 0.86);
+
+  // Luminous cool interior with glossy glass shelves, eggs, milk & fruit
+  let interior = rect(-12, topY + 4, 74, c.h - 5, c.shade, Math.min(c.r, 14)) +
+    rect(-2, topY + 11, 55, innerH, 'url(#fridgeInnerGlow)', 9) +
+    rect(-2, s1, 55, 5, '#FFFFFF', 2.5, 'opacity="0.92"') +
+    rect(-2, s2, 55, 5, '#FFFFFF', 2.5, 'opacity="0.92"') +
+    (c.h > 250 ? rect(-2, s3, 55, 5, '#FFFFFF', 2.5, 'opacity="0.92"') : '') +
+    ellipse(14, s1 - 7, 5.5, 7.5, '#FFF7E4') +
+    ellipse(27, s1 - 7, 5.5, 7.5, '#FFF7E4') +
+    circle(12.5, s1 - 10, 1.6, '#FFFFFF') +
+    rect(8, s2 - 30, 16, 29, '#FDE0A6', 4) +
+    rect(8, s2 - 30, 16, 7, '#7EA699', 3) +
+    rect(11, s2 - 21, 3, 15, '#FFFFFF', 1.5, 'opacity="0.72"') +
+    circle(38, s2 - 11, 10, '#F2994A') +
+    circle(35, s2 - 14, 2.6, '#FFF4D2');
+  if (c.h > 250) {
+    interior += circle(16, s3 - 10, 9.5, '#E87461') +
+      circle(13, s3 - 13, 2.5, '#FFD8D0') +
+      circle(36, s3 - 9, 8.5, '#9BC07E') +
+      circle(33.5, s3 - 12, 2.2, '#E6F5D8');
+  }
+
+  // interior: back-wall light, shelf shadows, butter & jar
+  interior += ellipse(25, topY + 18, 20, 6, '#FFFBE0', 'opacity="0.75"') +
+    rect(-2, topY + 11, 6, innerH, '#FFFFFF', 3, 'opacity="0.4"') +
+    rect(-2, s1 + 5, 55, 7, 'url(#shelfShadow)') + rect(-2, s2 + 5, 55, 7, 'url(#shelfShadow)') +
+    (c.h > 250 ? rect(-2, s3 + 5, 55, 7, 'url(#shelfShadow)') : '') +
+    rect(35, s1 - 9, 15, 9, '#FFE9A6', 2.5) + rect(35, s1 - 9, 15, 3, '#FFFFFF', 1.5, 'opacity="0.65"') +
+    rect(44, s2 - 15, 9, 14, '#D9806A', 3) + rect(44, s2 - 17, 9, 3.5, '#FFFDF8', 1.7);
+  const handleV = (x, y, h) =>
+    rect(x + 2.2, y + 3, 8, h, '#5A4030', 4, 'opacity="0.16"') +
+    rect(x, y, 8, h, 'url(#metalV)', 4) +
+    rect(x + 1.4, y + 4, 1.8, Math.max(4, h - 8), '#FFFFFF', 0.9, 'opacity="0.9"') +
+    FX.screw(x + 4, y + 4.5) + FX.screw(x + 4, y + h - 4.5);
+  const handleH = (x, y, w) =>
+    rect(x + 1.5, y + 3.5, w, 7, '#5A4030', 3.5, 'opacity="0.16"') +
+    rect(x, y, w, 6.5, 'url(#metalH)', 3.2) +
+    rect(x + 4, y + 1, w - 8, 1.6, '#FFFFFF', 0.8, 'opacity="0.85"') +
+    FX.screw(x + 4, y + 3.3) + FX.screw(x + w - 4, y + 3.3);
+  const gloss = (x, y, w, h) =>
+    path(`M ${x + 4} ${y + 22} L ${x + w - 10} ${y + 4} L ${x + w - 2} ${y + 20} L ${x + 4} ${y + 44} Z`, 'url(#cartoonGloss)') +
+    rect(x + 4, y + 10, 3.5, Math.max(12, h - 20), '#FFFFFF', 1.8, 'opacity="0.48"');
+
+  const decorArt = () => {
+    if (c.decor === 'magnet') {
+      return grp(
+        rect(26, topY + 48, 22, 28, '#FFFDF8', 4) +
+        rect(31, topY + 58, 12, 2.5, '#E5D3BC', 1.2) +
+        rect(31, topY + 64, 9, 2.5, '#E5D3BC', 1.2),
+        `transform="rotate(-6, 36, ${topY + 62})"`
+      ) +
+      path(`M 42 ${topY + 40} C 42 ${topY + 35}, 48 ${topY + 35}, 49 ${topY + 39} C 50 ${topY + 35}, 56 ${topY + 35}, 56 ${topY + 40} C 56 ${topY + 45}, 49 ${topY + 49}, 49 ${topY + 49} C 49 ${topY + 49}, 42 ${topY + 45}, 42 ${topY + 40} Z`, '#F7949A') +
+      (c.h > 250 ? circle(46, topY + 158, 7.5, '#F5B26B') + circle(43.5, topY + 157.5, 1.2, '#4A2E1B') + circle(48.5, topY + 157.5, 1.2, '#4A2E1B') : '');
+    }
+    if (c.decor === 'hinges') {
+      return rect(-12, topY + 46, 14, 9, c.shade, 3) + rect(-12, topY + c.h - 62, 14, 9, c.shade, 3);
+    }
+    if (c.decor === 'slats') {
+      return Array.from({ length: 6 }, (_, i) => rect(-4 + i * 11, topY + 14, 2.4, c.h - 28, c.shade, 1.2, 'opacity="0.65"')).join('');
+    }
+    if (c.decor === 'ribs') {
+      return Array.from({ length: 7 }, (_, i) => rect(-6, topY + 28 + i * 42, 62, 3, c.shade, 1.5, 'opacity="0.65"')).join('');
+    }
+    if (c.decor === 'dispenser') {
+      return rect(14, topY + 96, 32, 52, c.shade, 8) +
+        rect(18, topY + 102, 24, 38, '#4F5E68', 6, 'opacity="0.28"') +
+        rect(25, topY + 105, 10, 8, '#FFFDF8', 2.5) +
+        rect(20, topY + 132, 20, 5, '#FFFDF8', 2, 'opacity="0.72"');
+    }
+    if (c.decor === 'vent') {
+      return rect(4, topY + c.h - 24, 44, 7, c.shade, 3.5);
+    }
+    if (c.decor === 'icebox') {
+      return Array.from({ length: 5 }, (_, i) => rect(-2 + i * 12, topY + 14, 2.5, c.h - 28, c.shade, 1.2, 'opacity="0.7"')).join('') +
+        rect(-12, topY + 56, 15, 10, '#7D5C3E', 3) +
+        rect(-12, topY + c.h - 68, 15, 10, '#7D5C3E', 3);
+    }
+    return '';
+  };
+
+  const doorPanel = (x, y, w, h, rx, cls, extra = '') =>
+    grp(
+      rect(x, y, w, h, c.body, rx) +
+      path(`M ${x + w - 10} ${y + 2} C ${x + w - 3} ${y + 4}, ${x + w} ${y + 10}, ${x + w} ${y + rx} L ${x + w} ${y + h - rx} C ${x + w} ${y + h - 4}, ${x + w - 4} ${y + h}, ${x + w - 10} ${y + h} L ${x + w - 6} ${y + h - 6} L ${x + w - 6} ${y + 6} Z`, c.shade, 'opacity="0.85"') +
+      gloss(x, y, w, h) + FX.panel(x, y, w, h, rx) + extra,
+      `class="cab-panel ${cls}"`
+    );
+
+  let doors = '';
+  if (c.layout === 'double') {
+    const topH = Math.round(c.h * 0.35), botH = c.h - topH - 4;
+    const h1 = c.handle === 'horiz' ? handleH(10, topY + topH - 18, 32) : handleV(12, topY + 34, 44);
+    const h2 = c.handle === 'horiz' ? handleH(10, topY + topH + 22, 32) : handleV(12, topY + topH + 34, 56);
+    doors = doorPanel(-14, topY, 78, topH, c.r, 'left', h1 + (c.decor === 'hinges' ? decorArt() : '')) +
+            doorPanel(-14, topY + topH + 4, 78, botH, c.r, 'left', h2 + (c.decor === 'magnet' ? decorArt() : ''));
+  } else if (c.layout === 'bottomDrw') {
+    const topH = Math.round(c.h * 0.66), botH = c.h - topH - 4;
+    doors = doorPanel(-14, topY, 78, topH, c.r, 'left', handleV(46, topY + 90, 48)) +
+            doorPanel(-14, topY + topH + 4, 78, botH, c.r, 'pull', handleH(12, topY + topH + 20, 32));
+  } else if (c.layout === 'sideBySide') {
+    doors = doorPanel(-14, topY, 37, c.h, c.r, 'left', handleV(12, topY + 115, 58)) +
+            doorPanel(26, topY, 38, c.h, c.r, 'right', handleV(30, topY + 115, 58));
+  } else if (c.layout === 'asym') {
+    doors = doorPanel(-14, topY, 46, c.h, c.r, 'left', handleV(20, topY + 110, 56)) +
+            doorPanel(35, topY, 29, c.h, c.r, 'right', handleV(39, topY + 110, 56));
+  } else if (c.layout === 'french') {
+    const topH = Math.round(c.h * 0.68), botH = c.h - topH - 4;
+    doors = doorPanel(-14, topY, 37, topH, c.r, 'left', handleV(12, topY + 86, 46)) +
+            doorPanel(26, topY, 38, topH, c.r, 'right', handleV(30, topY + 86, 46)) +
+            doorPanel(-14, topY + topH + 4, 78, botH, c.r, 'pull', handleH(12, topY + topH + 22, 32));
+  } else if (c.layout === 'triple') {
+    const h1 = Math.round(c.h * 0.28), h2 = Math.round(c.h * 0.28), h3 = c.h - h1 - h2 - 8;
+    doors = doorPanel(-14, topY, 78, h1, c.r, 'left', handleV(46, topY + 26, 36)) +
+            doorPanel(-14, topY + h1 + 4, 78, h2, c.r, 'left', handleV(46, topY + h1 + 30, 36)) +
+            doorPanel(-14, topY + h1 + h2 + 8, 78, h3, c.r, 'left', handleV(46, topY + h1 + h2 + 44, 48));
+  } else if (c.layout === 'glass' || c.layout === 'slideGlass') {
+    const cls = c.layout === 'slideGlass' ? 'slide' : 'left';
+    const winH = Math.round(c.h * 0.66);
+    const win = rect(0, topY + 20, 50, winH, '#7EA6A1', 10) +
+      rect(5, topY + 25, 40, winH - 10, '#CBE4DB', 7) +
+      rect(11, topY + 62, 11, 36, '#E3B978', 3) +
+      rect(28, topY + 54, 11, 44, '#8EAD9F', 3) +
+      rect(11, topY + 126, 12, 34, '#E5927B', 3) +
+      rect(28, topY + 132, 11, 28, '#B5C484', 3) +
+      path(`M 8 ${topY + 38} L 42 ${topY + 26} L 42 ${topY + 46} L 8 ${topY + 62} Z`, 'url(#glassShine)');
+    doors = doorPanel(-14, topY, 78, c.h, c.r, cls, win + handleV(52, topY + Math.round(c.h * 0.42), 50));
+  } else if (c.layout === 'porthole') {
+    const port = circle(25, topY + 104, 24, '#FFFDF8') +
+      circle(25, topY + 104, 18.5, '#9ED0DB') +
+      strokePath(`M 13 ${topY + 96} A 14 14 0 0 1 35 ${topY + 92}`, '#FFFFFF', 3.8, 'opacity="0.85"') +
+      circle(33, topY + 114, 2.6, '#FFFFFF', 'opacity="0.68"');
+    doors = doorPanel(-14, topY, 78, c.h, c.r, 'left', port + handleV(46, topY + 150, 54));
+  } else if (c.layout === 'chamfer') {
+    doors = grp(
+      path(`M -4 ${topY} L 54 ${topY} L 64 ${topY + 14} L 64 ${636 - 10} L 54 636 L -14 636 L -14 ${topY + 12} Z`, c.body) +
+      gloss(-14, topY, 78, c.h) + handleV(46, topY + 126, 56),
+      'class="cab-panel left"'
+    );
+  } else {
+    const hArt = c.handle === 'horiz'
+      ? handleH(10, topY + Math.round(c.h * 0.45), 34)
+      : handleV(46, topY + Math.round(c.h * 0.36), c.handle === 'long' ? 92 : 54);
+    doors = doorPanel(-14, topY, 78, c.h, c.r, 'left', decorArt() + hArt);
+  }
+
+  const feet = c.feet === 'plinth'
+    ? rect(-6, 632, 64, 8, c.shade, 3)
+    : rect(0, 632, 12, c.feet === 'tall' ? 10 : 7, c.shade, 3.5) +
+      rect(40, 632, 12, c.feet === 'tall' ? 10 : 7, c.shade, 3.5);
+
+  return grp(
+    FX.floor(26, 639, 44) +
+    feet + interior +
+    grp(doors, 'id="fridgeDoor" data-cabinet-door=""'),
+    'filter="url(#softCartoonShadow)"'
+  );
+}
+
+// kitchen/medicine/draw.js
+// --- 2. 20 MEDICINE CABINETS (True 1:1 scale: 0..66 x 0..94, placed at x=316) ---
+const MED_SPECS = {
+  'medicine-1':  { body: '#F5EDE0', shade: '#D9CBB6', h: 94, r: 12, layout: 'right',  style: 'classic' },
+  'medicine-2':  { body: '#C2D0DC', shade: '#99ACB9', h: 90, r: 8,  layout: 'right',  style: 'glass' },
+  'medicine-3':  { body: '#C6DFDB', shade: '#9BBDB8', h: 96, r: 22, layout: 'right',  style: 'arch' },
+  'medicine-4':  { body: '#C6D7C7', shade: '#9DB39F', h: 86, r: 10, layout: 'double', style: 'classic' },
+  'medicine-5':  { body: '#D4B68C', shade: '#B29268', h: 76, r: 10, layout: 'flap',   style: 'classic' },
+  'medicine-6':  { body: '#F5D8BC', shade: '#D4B394', h: 74, r: 10, layout: 'slide',  style: 'classic' },
+  'medicine-7':  { body: '#D9C4B3', shade: '#B69E8B', h: 88, r: 12, layout: 'right',  style: 'mirror' },
+  'medicine-8':  { body: '#C8CFA9', shade: '#A3AA82', h: 88, r: 8,  layout: 'right',  style: 'mesh' },
+  'medicine-9':  { body: '#AFC5D1', shade: '#89A1B0', h: 92, r: 8,  layout: 'right',  style: 'slats' },
+  'medicine-10': { body: '#ECC3A2', shade: '#CA9E7C', h: 86, r: 14, layout: 'right',  style: 'label' },
+  'medicine-11': { body: '#B8CEC3', shade: '#92AC9F', h: 66, r: 8,  layout: 'triple', style: 'classic' },
+  'medicine-12': { body: '#DEC5C6', shade: '#BA9EA0', h: 90, r: 8,  layout: 'right',  style: 'roof' },
+  'medicine-13': { body: '#C2CFD9', shade: '#9AAAB8', h: 94, r: 10, layout: 'drawer', style: 'classic' },
+  'medicine-14': { body: '#E3D1C2', shade: '#C0AB9A', h: 90, r: 14, layout: 'right',  style: 'mirror' },
+  'medicine-15': { body: '#ACC7BF', shade: '#87A69D', h: 84, r: 10, layout: 'half',   style: 'classic' },
+  'medicine-16': { body: '#C89F79', shade: '#A37B56', h: 94, r: 10, layout: 'right',  style: 'rack' },
+  'medicine-17': { body: '#C2D9C3', shade: '#9BB79D', h: 96, r: 10, layout: 'stack',  style: 'classic' },
+  'medicine-18': { body: '#F5D399', shade: '#D4AF72', h: 92, r: 10, layout: 'right',  style: 'chamfer' },
+  'medicine-19': { body: '#E6B4AB', shade: '#C59087', h: 86, r: 8,  layout: 'roll',   style: 'ribs' },
+  'medicine-20': { body: '#BCD3D9', shade: '#94B0B8', h: 72, r: 10, layout: 'right',  style: 'suitcase' }
+};
+
+function buildCartoonMedicine(id) {
+  const c = MED_SPECS[id] || MED_SPECS['medicine-1'];
+  const topY = 94 - c.h;
+  const shelfY = topY + Math.round(c.h * 0.56);
+  const cross = (cx, cy, s = 1) =>
+    rect(cx - 4 * s, cy - 12 * s, 8 * s, 24 * s, '#E57368', 3 * s) +
+    rect(cx - 12 * s, cy - 4 * s, 24 * s, 8 * s, '#E57368', 3 * s) +
+    circle(cx - 2 * s, cy - 7 * s, 1.4 * s, '#FFFDF8', 'opacity="0.7"');
+
+  const interior = rect(0, topY, 66, c.h, '#FFFDF8', c.r) +
+    rect(5, topY + 6, 56, c.h - 12, 'url(#medInnerGlow)', 7) +
+    rect(7, shelfY, 52, 4, '#FFFDF8', 2) +
+    rect(12, shelfY - 22, 14, 21, '#E7A085', 4) +
+    rect(14, shelfY - 25, 10, 4, '#FFFDF8', 2) +
+    rect(14.5, shelfY - 18, 2.5, 11, '#FFFDF8', 1.2, 'opacity="0.6"') +
+    rect(36, shelfY - 28, 13, 27, '#96B5A1', 4) +
+    rect(37, shelfY - 31, 11, 4, '#FAF6E9', 2) +
+    rect(38.5, shelfY - 24, 2.5, 15, '#FFFDF8', 1.2, 'opacity="0.6"') +
+    rect(14, topY + c.h - 24, 24, 14, '#F6DFB7', 3) +
+    rect(14, topY + c.h - 24, 24, 4, '#FFFFFF', 2, 'opacity="0.5"') +
+    circle(46, topY + c.h - 18, 3.2, '#E57368') + circle(53, topY + c.h - 16, 3.2, '#FFD166') +
+    circle(45, topY + c.h - 19.2, 1, '#FFFFFF', 'opacity="0.8"') +
+    rect(7, shelfY + 4, 52, 6, 'url(#shelfShadow)') + rect(7, topY + 6, 4, c.h - 12, '#3A2A1E', 2, 'opacity="0.07"') +
+    rect(16, shelfY - 14, 6, 7, '#FFFDF8', 1.5) + rect(39, shelfY - 17, 7, 6, '#FFFDF8', 1.5, 'opacity="0.85"');
+
+  let extraTop = '';
+  if (c.style === 'suitcase') extraTop = strokePath(`M 22 ${topY + 2} V ${topY - 7} Q 33 ${topY - 14} 44 ${topY - 7} V ${topY + 2}`, '#8C6A52', 3.5);
+  else if (c.style === 'roof') extraTop = path(`M -3 ${topY + 8} L 33 ${topY - 10} L 69 ${topY + 8} Z`, c.shade);
+
+  const panelFace = (x, y, w, h, cls, innerExtra = '') =>
+    grp(
+      rect(x, y, w, h, c.body, Math.min(c.r - 2, 10)) +
+      path(`M ${x + 2} ${y + 12} L ${x + w - 8} ${y + 2} L ${x + w} ${y + 12} L ${x + 2} ${y + 28} Z`, 'url(#cartoonGloss)') + FX.panel(x, y, w, h, Math.min(c.r - 2, 10)) +
+      innerExtra,
+      `class="cab-panel ${cls}"`
+    );
+
+  const midY = topY + Math.round(c.h * 0.5);
+  let styleExtra = cross(33, midY, 0.95);
+  if (c.style === 'glass') {
+    styleExtra = rect(11, topY + 13, 44, c.h - 28, '#9BC3BE', 6, 'opacity="0.55"') +
+      path(`M 13 ${topY + 26} L 46 ${topY + 15} L 52 ${topY + 24} L 13 ${topY + 38} Z`, 'url(#glassShine)') +
+      cross(33, topY + Math.round(c.h * 0.48), 0.85);
+  } else if (c.style === 'mirror') {
+    const my = topY + Math.round(c.h * 0.46);
+    styleExtra = circle(33, my, 17, '#FFFDF8') + circle(33, my, 13.5, '#A9D2DB') +
+      strokePath(`M 24 ${my - 6} A 10 10 0 0 1 39 ${my - 8}`, '#FFFFFF', 2.5) +
+      cross(33, my, 0.65);
+  } else if (c.style === 'mesh') {
+    styleExtra = rect(12, topY + 14, 42, c.h - 28, '#B5D1C5', 5, 'opacity="0.65"') +
+      strokePath(`M 14 ${topY + 24} L 52 ${topY + 36} M 14 ${topY + 38} L 52 ${topY + 50} M 14 ${topY + 52} L 52 ${topY + 64}`, '#FFFDF8', 1.3) +
+      cross(33, midY, 0.8);
+  } else if (c.style === 'slats') {
+    styleExtra = Array.from({ length: 5 }, (_, i) => rect(14 + i * 9, topY + 12, 2, c.h - 24, c.shade, 1, 'opacity="0.65"')).join('') + cross(33, midY, 0.85);
+  } else if (c.style === 'ribs') {
+    styleExtra = Array.from({ length: 5 }, (_, i) => rect(11, topY + 18 + i * 12, 44, 2, c.shade, 1, 'opacity="0.65"')).join('') + cross(33, midY, 0.85);
+  } else if (c.style === 'label') {
+    styleExtra = rect(21, topY + 14, 24, 7, '#FFFDF8', 2.5) + cross(33, topY + Math.round(c.h * 0.54), 0.85);
+  } else if (c.style === 'rack') {
+    styleExtra = rect(12, topY + c.h - 28, 42, 7, c.shade, 2.5) +
+      rect(17, topY + c.h - 38, 9, 12, '#E39A82', 2.5) + cross(33, topY + Math.round(c.h * 0.36), 0.8);
+  }
+
+  const knob = (x, y) => FX.knob(x, y, c.shade);
+
+  let doors = '';
+  if (c.layout === 'double') {
+    doors = panelFace(6, topY + 6, 26, c.h - 12, 'left', cross(19, topY + Math.round(c.h * 0.48), 0.55) + knob(27, topY + Math.round(c.h * 0.72))) +
+            panelFace(34, topY + 6, 26, c.h - 12, 'right', cross(47, topY + Math.round(c.h * 0.48), 0.55) + knob(39, topY + Math.round(c.h * 0.72)));
+  } else if (c.layout === 'triple') {
+    doors = panelFace(6, topY + 6, 17, c.h - 12, 'left', cross(14.5, midY, 0.42)) +
+            panelFace(24.5, topY + 6, 17, c.h - 12, 'right', cross(33, midY, 0.42)) +
+            panelFace(43, topY + 6, 17, c.h - 12, 'right', cross(51.5, midY, 0.42));
+  } else if (c.layout === 'drawer') {
+    const topH = Math.round((c.h - 15) * 0.65);
+    doors = panelFace(6, topY + 6, 54, topH, 'right', cross(33, topY + 6 + Math.round(topH * 0.5), 0.85) + knob(13, topY + 6 + Math.round(topH * 0.5))) +
+            panelFace(6, topY + 9 + topH, 54, c.h - 15 - topH, 'pull', rect(23, topY + c.h - 18, 20, 3.5, '#FFFDF8', 1.7));
+  } else if (c.layout === 'stack') {
+    const topH = Math.round((c.h - 15) * 0.38);
+    doors = panelFace(6, topY + 6, 54, topH, 'right', knob(13, topY + 6 + Math.round(topH * 0.5))) +
+            panelFace(6, topY + 9 + topH, 54, c.h - 15 - topH, 'right', cross(33, topY + 9 + topH + Math.round((c.h - 15 - topH) * 0.5), 0.85) + knob(13, topY + 9 + topH + Math.round((c.h - 15 - topH) * 0.5)));
+  } else if (c.layout === 'half') {
+    doors = panelFace(6, topY + 6, 28, c.h - 12, 'left', cross(20, midY, 0.6) + knob(28, midY));
+  } else {
+    doors = panelFace(6, topY + 6, 54, c.h - 12, c.layout, styleExtra + knob(13, midY));
+  }
+
+  return grp(rect(3, topY + 5, 66, c.h, '#8A6A4A', c.r, 'opacity="0.13"') + extraTop + interior + grp(doors, 'id="medDoor" data-cabinet-door=""'), 'filter="url(#softCartoonShadow)"');
+}
+
+// kitchen/chair/draw.js
+// --- 3. 20 CHAIRS (in #chairSlot at translate(294, 626)) ---
+const CHAIR_SPECS = [
+  { seat: '#DFB889', shade: '#B88758', legs: 'stool',   seatShape: 'round' },
+  { seat: '#F3D4B8', shade: '#C49F80', legs: 'taper',   seatShape: 'square' },
+  { seat: '#D8C2B0', shade: '#A68E7B', legs: 'taper',   seatShape: 'tri' },
+  { seat: '#C6CDA7', shade: '#929A74', legs: 'taper',   back: 'spindle', seatShape: 'square' },
+  { seat: '#AEC4D0', shade: '#7E96A3', legs: 'taper',   back: 'ladder',  seatShape: 'square' },
+  { seat: '#EDC1A0', shade: '#B88B6A', legs: 'taper',   back: 'xback',   seatShape: 'square' },
+  { seat: '#C8E0D3', shade: '#8FA89B', legs: 'taper',   seatShape: 'rattan' },
+  { seat: '#DFC5C6', shade: '#AD9293', legs: 'taper',   back: 'cushion', seatShape: 'square' },
+  { seat: '#C1CEDB', shade: '#8E9CA9', legs: 'sled',    seatShape: 'square' },
+  { seat: '#F6E2D1', shade: '#B5A190', legs: 'pedestal',seatShape: 'round' },
+  { seat: '#AAC5BD', shade: '#7A968E', legs: 'aframe',  seatShape: 'square' },
+  { seat: '#D5A77C', shade: '#9B714D', legs: 'taper',   back: 'fan',     seatShape: 'round' },
+  { seat: '#C1D9C2', shade: '#8BA68C', legs: 'foldX',   seatShape: 'square' },
+  { seat: '#F5D297', shade: '#BC9962', legs: 'box',     seatShape: 'square' },
+  { seat: '#E6B2A9', shade: '#B07D75', legs: 'pedestal',back: 'armrest', seatShape: 'square' },
+  { seat: '#BBD2D8', shade: '#88A0A7', legs: 'taper',   back: 'panel',   seatShape: 'square' },
+  { seat: '#D0EFDE', shade: '#92B2A1', legs: 'taper',   back: 'fan',     seatShape: 'round' },
+  { seat: '#C4D2DF', shade: '#8E9CA9', legs: 'taper',   back: 'leaf',    seatShape: 'round' },
+  { seat: '#C5DFDB', shade: '#8FAEA9', legs: 'drum',    seatShape: 'drum' },
+  { seat: '#C5D6C6', shade: '#8FA390', legs: 'taper',   back: 'wide',    seatShape: 'bench' }
+];
+
+function buildCartoonChair(id) {
+  const idx = Math.max(0, (parseInt(id.split('-')[1], 10) || 1) - 1);
+  const c = CHAIR_SPECS[idx] || CHAIR_SPECS[0];
+  const hi = '#FFFDF8';
+
+  let legs = '';
+  if (c.legs === 'stool') {
+    legs = path('M 14 22 L 4 136 L 16 136 L 24 24 Z', '#B88758') +
+      path('M 68 22 L 78 136 L 66 136 L 58 24 Z', '#A67649') +
+      rect(14, 76, 54, 8, '#9E6E42', 3);
+  } else if (c.legs === 'pedestal') {
+    legs = rect(35, 30, 12, 98, c.shade, 4) + ellipse(41, 129, 28, 6, c.shade);
+  } else if (c.legs === 'sled') {
+    legs = strokePath('M 10 30 V 118 Q 10 130 22 130 H 60 Q 72 130 72 118 V 30', c.shade, 6.5);
+  } else if (c.legs === 'foldX') {
+    legs = strokePath('M 10 30 L 72 130 M 72 30 L 10 130', c.shade, 7);
+  } else if (c.legs === 'box') {
+    legs = rect(8, 28, 66, 102, c.seat, 8) + rect(25, 52, 32, 10, c.shade, 5);
+  } else if (c.legs === 'drum') {
+    legs = path('M 15 24 Q 24 54 14 82 Q 6 112 20 131 Q 41 138 62 131 Q 76 112 68 82 Q 58 54 67 24 Z', c.seat) +
+      strokePath('M 18 90 Q 41 100 64 90', hi, 3.5, 'opacity="0.8"');
+  } else {
+    legs = strokePath('M 17 30 L 8 130 M 65 30 L 74 130', c.shade, 8) +
+      strokePath('M 26 30 L 21 114 M 56 30 L 61 114', c.shade, 5.5, 'opacity="0.72"') +
+      strokePath('M 14 88 H 68', c.shade, 5);
+    if (c.legs === 'aframe') legs += strokePath('M 12 94 L 41 34 L 70 94', c.seat, 4.5);
+  }
+
+  let back = '';
+  if (c.back === 'spindle') {
+    back = strokePath('M 12 24 V -26 M 70 24 V -26', c.shade, 5) +
+      [20, 33, 46, 58].map(x => rect(x, -26, 5, 44, c.seat, 2.5)).join('') +
+      rect(8, -32, 66, 9, c.shade, 4.5);
+  } else if (c.back === 'ladder') {
+    back = strokePath('M 12 24 V -28 M 70 24 V -28', c.shade, 5.5) +
+      [-28, -14, 0].map(y => rect(10, y, 62, 8, c.seat, 4)).join('');
+  } else if (c.back === 'xback') {
+    back = strokePath('M 12 24 V -28 M 70 24 V -28', c.shade, 5.5) +
+      strokePath('M 14 -24 L 68 12 M 68 -24 L 14 12', c.seat, 5.5) +
+      rect(8, -32, 66, 9, c.shade, 4.5);
+  } else if (c.back === 'cushion') {
+    back = strokePath('M 12 24 V -24 M 70 24 V -24', c.shade, 5) +
+      rect(8, -32, 66, 42, c.shade, 14) + rect(11, -30, 60, 36, c.seat, 12) +
+      strokePath('M 18 -24 H 52', hi, 3, 'opacity="0.65"');
+  } else if (c.back === 'fan') {
+    back = path('M 10 6 Q -2 -26 18 -30 Q 28 -42 41 -36 Q 54 -42 64 -30 Q 84 -26 72 6 Z', c.seat) +
+      strokePath('M 41 6 L 20 -24 M 41 6 V -34 M 41 6 L 62 -24', c.shade, 2.2);
+  } else if (c.back === 'leaf') {
+    back = path('M 14 8 Q 6 -36 68 -34 Q 76 8 14 8 Z', c.seat) + strokePath('M 18 5 L 60 -26', c.shade, 3);
+  } else if (c.back === 'armrest') {
+    back = strokePath('M 4 30 V 6 Q 4 -4 18 -4 M 78 30 V 6 Q 78 -4 64 -4', c.seat, 7) +
+      rect(10, -26, 62, 16, c.seat, 7);
+  } else if (c.back === 'panel' || c.back === 'wide') {
+    back = strokePath('M 12 24 V -26 M 70 24 V -26', c.shade, 5) + rect(4, -30, 74, 24, c.seat, 8);
+  }
+
+  let seat = '';
+  if (c.seatShape === 'round' || c.seatShape === 'rattan' || c.seatShape === 'drum') {
+    seat = ellipse(41, 22, 40, 13, c.shade) + ellipse(41, 17, 39, 12, c.seat) +
+      ellipse(32, 13, 16, 3.5, hi, 'opacity="0.45"');
+    if (c.seatShape === 'rattan') {
+      seat += strokePath('M 14 17 H 68 M 20 12 L 62 22 M 20 22 L 62 12', c.shade, 1.3, 'opacity="0.65"');
+    }
+  } else if (c.seatShape === 'tri') {
+    seat = path('M 41 8 L 79 26 Q 82 34 74 35 H 8 Q 0 34 3 26 Z', c.seat);
+  } else if (c.seatShape === 'bench') {
+    seat = rect(-6, 18, 94, 16, c.shade, 6) + rect(-6, 14, 94, 14, c.seat, 6) +
+      rect(2, 16, 62, 3, hi, 1.5, 'opacity="0.5"');
+  } else {
+    seat = rect(1, 18, 80, 18, c.shade, 7) + rect(1, 14, 80, 15, c.seat, 7) +
+      rect(8, 16, 54, 3, hi, 1.5, 'opacity="0.5"');
+  }
+
+  const dash = 'fill="none" stroke="#FFFDF8" stroke-width="1.3" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.65"';
+  let chairDetail = '';
+  if (c.seatShape === 'round' || c.seatShape === 'drum') chairDetail = `<ellipse cx="41" cy="17" rx="31" ry="8.5" ${dash}/>`;
+  else if (c.seatShape === 'bench') chairDetail = `<rect x="2" y="16.5" width="80" height="9" rx="4" ${dash}/>`;
+  else if (c.seatShape === 'square') chairDetail = `<rect x="8" y="18" width="66" height="8" rx="4" ${dash}/>`;
+  if (c.seatShape !== 'rattan') chairDetail += ellipse(41, 33, 36, 3, '#3A2A1E', 'opacity="0.08"');
+  if (c.legs === 'taper' || c.legs === 'stool') chairDetail += ellipse(8, 131, 5.5, 2.4, '#6B5444') + ellipse(74, 131, 5.5, 2.4, '#6B5444');
+  return grp(
+    FX.floor(41, 136, 40) + legs + back + seat + chairDetail,
+    'filter="url(#softCartoonShadow)"'
+  );
+}
+
+// kitchen/table/draw.js
+// --- 4. 20 TABLES (in #kitchenTable, tabletop aligned at y = 554..608) ---
+const TABLE_SPECS = [
+  { top: '#EED1A8', edge: '#DDB583', leg: '#C99B6B', style: 'counter' },
+  { top: '#E8B37E', edge: '#C48D5B', leg: '#9B6F46', style: 'aframe' },
+  { top: '#FAD0A1', edge: '#D4A87A', leg: '#A6815B', style: 'drawers' },
+  { top: '#DC9A74', edge: '#B37856', leg: '#8A5B40', style: 'turned' },
+  { top: '#DEC09D', edge: '#B89A78', leg: '#8F7558', style: 'shelf' },
+  { top: '#EBB796', edge: '#C28F70', leg: '#7B828A', style: 'uframe' },
+  { top: '#E7E4D3', edge: '#C4C0AC', leg: '#8F8B78', style: 'marble' },
+  { top: '#E6AA7A', edge: '#BE8456', leg: '#91633F', style: 'tiles' },
+  { top: '#E5B796', edge: '#BE9170', leg: '#916C50', style: 'bamboo' },
+  { top: '#FFD3AA', edge: '#D6A880', leg: '#A37B58', style: 'towel' },
+  { top: '#E8C98F', edge: '#C1A168', leg: '#8F774A', style: 'wheels' },
+  { top: '#E4B27D', edge: '#BC8B58', leg: '#8E673E', style: 'cross' },
+  { top: '#E8CAB0', edge: '#C0A289', leg: '#917762', style: 'oval' },
+  { top: '#DCB58C', edge: '#B48E67', leg: '#876849', style: 'stump' },
+  { top: '#FBC790', edge: '#D29E69', leg: '#A1754A', style: 'semi' },
+  { top: '#DFAB7F', edge: '#B68359', leg: '#8A603E', style: 'louver' },
+  { top: '#D9AE87', edge: '#B28862', leg: '#866446', style: 'hframe' },
+  { top: '#E6B78B', edge: '#BE9066', leg: '#8F6A47', style: 'liveEdge' },
+  { top: '#E5B890', edge: '#BD916B', leg: '#8E6B4C', style: 'dropleaf' },
+  { top: '#CCC6AC', edge: '#A6A087', leg: '#7C7762', style: 'pedestal2' }
+];
+
+function buildCartoonTable(id) {
+  const idx = Math.max(0, (parseInt(id.split('-')[1], 10) || 1) - 1);
+  const c = TABLE_SPECS[idx] || TABLE_SPECS[0];
+  const hi = '#FFFDF8';
+
+  if (c.style === 'counter') {
+    return rect(82, 608, 318, 175, '#C99B6B') +
+      [138, 196, 254, 312].map(x => rect(x, 608, 3, 175, '#BC8D5D')).join('') +
+      rect(82, 608, 318, 12, '#B38456') +
+      path('M 74 592 L 96 554 L 398 554 L 398 592 Z', '#EED1A8') +
+      rect(74, 592, 324, 16, '#DDB583', 6) +
+      rect(100, 557, 286, 3.5, hi, 1.8, 'opacity="0.45"') +
+      rect(108, 566, 84, 3, '#E3C196', 1.5) +
+      rect(242, 578, 96, 3, '#E3C196', 1.5) +
+      path('M 74 592 L 96 554 L 398 554 L 398 592 Z', 'url(#woodGrain)', 'opacity="0.5"') +
+      rect(74, 592, 324, 3, '#FFFFFF', 1.5, 'opacity="0.3"') + rect(82, 608, 318, 14, 'url(#shelfShadow)') +
+      [168, 280].map(x => FX.knob(x, 640, '#B38456')).join('');
+  }
+
+  let base = strokePath('M 32 44 L 20 218 M 286 44 L 302 218', c.leg, 12);
+  if (c.style === 'aframe') {
+    base = strokePath('M 48 44 L 10 218 M 46 52 L 84 218 M 272 44 L 238 218 M 276 52 L 312 218', c.leg, 11);
+  } else if (c.style === 'uframe') {
+    base = strokePath('M 22 46 V 214 H 66 V 46 M 266 46 V 214 H 308 V 46', c.leg, 11);
+  } else if (c.style === 'cross') {
+    base = strokePath('M 22 46 L 114 216 M 114 46 L 22 216 M 216 46 L 306 216 M 306 46 L 216 216', c.leg, 11);
+  } else if (c.style === 'shelf' || c.style === 'hframe') {
+    base += rect(20, 160, 280, 10, c.edge, 4);
+  } else if (c.style === 'wheels') {
+    base += circle(20, 214, 9, '#6F7478') + circle(20, 214, 3.5, hi) +
+            circle(302, 214, 9, '#6F7478') + circle(302, 214, 3.5, hi);
+  } else if (c.style === 'oval') {
+    base = rect(142, 46, 32, 164, c.leg, 8) + rect(82, 202, 152, 14, c.leg, 6);
+  } else if (c.style === 'stump') {
+    base = path('M 114 44 Q 140 106 102 214 Q 158 202 214 214 Q 178 128 210 44 Z', c.leg) +
+      strokePath('M 146 66 Q 160 120 138 186', c.edge, 4);
+  } else if (c.style === 'pedestal2') {
+    base = rect(64, 46, 16, 160, c.leg, 5) + rect(246, 46, 16, 160, c.leg, 5) +
+      rect(38, 202, 68, 14, c.leg, 6) + rect(220, 202, 68, 14, c.leg, 6);
+  } else if (c.style === 'turned') {
+    base += ellipse(30, 84, 10, 12, c.edge) + ellipse(290, 84, 10, 12, c.edge) +
+      ellipse(23, 176, 9, 11, c.edge) + ellipse(298, 176, 9, 11, c.edge);
+  } else if (c.style === 'bamboo') {
+    base = [26, 38, 276, 288].map(x => strokePath(`M ${x} 48 V 214`, c.edge, 7) +
+      [82, 136, 188].map(y => rect(x - 4.5, y, 9, 3.5, c.leg, 1.5)).join('')).join('');
+  }
+
+  let apron = '';
+  if (c.style === 'drawers' || c.style === 'towel' || c.style === 'tiles') {
+    apron = rect(12, 50, 306, 58, c.edge, 6) +
+      rect(20, 56, 140, 44, c.top, 5) + rect(72, 74, 36, 5, c.leg, 2.5) +
+      rect(170, 56, 140, 44, c.top, 5) + rect(222, 74, 36, 5, c.leg, 2.5);
+    if (c.style === 'towel') apron += rect(266, 76, 20, 32, '#CBE0C8', 4) + strokePath('M 268 82 H 284', hi, 2);
+  } else if (c.style === 'louver') {
+    apron = rect(16, 52, 296, 148, c.edge, 6) +
+      Array.from({ length: 7 }, (_, i) => rect(26, 66 + i * 18, 124, 6, c.leg, 2.5) + rect(174, 66 + i * 18, 124, 6, c.leg, 2.5)).join('');
+  }
+
+  let topArt = path('M 0 38 L 22 0 H 326 V 40 Z', c.top) +
+    rect(0, 38, 326, 15, c.edge, 6) +
+    rect(26, 4, 286, 3.5, hi, 1.8, 'opacity="0.45"');
+  if (c.style === 'oval' || c.style === 'stump' || c.style === 'semi') {
+    topArt = ellipse(162, 28, 164, 25, c.edge) + ellipse(162, 22, 164, 23, c.top) +
+      ellipse(130, 14, 70, 5, hi, 'opacity="0.32"');
+  } else if (c.style === 'marble') {
+    topArt += strokePath('M 24 22 Q 66 28 96 14 T 174 20 T 274 14', hi, 2.2, 'opacity="0.75"');
+  } else if (c.style === 'tiles') {
+    topArt += Array.from({ length: 10 }, (_, i) => strokePath(`M ${36 + i * 28} 2 L ${20 + i * 28} 36`, hi, 1.6, 'opacity="0.65"')).join('') +
+      strokePath('M 14 16 H 320 M 6 29 H 322', hi, 1.6, 'opacity="0.65"');
+  } else if (c.style === 'dropleaf') {
+    topArt += strokePath('M 62 2 L 48 38 M 252 2 L 244 38', c.leg, 2, 'opacity="0.6"');
+  }
+
+  const round = c.style === 'oval' || c.style === 'stump' || c.style === 'semi';
+  if (c.style !== 'marble' && c.style !== 'tiles') {
+    topArt += round ? ellipse(162, 22, 164, 23, 'url(#woodGrain)', 'opacity="0.55"')
+                    : path('M 0 38 L 22 0 H 326 V 40 Z', 'url(#woodGrain)', 'opacity="0.55"');
+  }
+  topArt += round ? ellipse(162, 36, 150, 5, '#3A2A1E', 'opacity="0.08"')
+                  : rect(0, 38, 326, 3, '#FFFFFF', 1.5, 'opacity="0.3"') + rect(4, 49, 318, 4, '#3A2A1E', 2, 'opacity="0.1"');
+  if (!round) topArt += rect(14, 53, 298, 9, 'url(#shelfShadow)');
+  return grp(FX.floor(163, 219, 150) + base + apron + topArt, 'transform="translate(74, 554)"');
+}
+
+// kitchen/fruit/draw.js
+// --- 5. 20 FRUITS (in #fruitSlot at translate(314, 534)) ---
+function buildCartoonFruit(id) {
+  const sh = ellipse(33, 46, 36, 7, '#B89870', 'opacity="0.3"') + ellipse(33, 44, 34, 6.5, '#FFFDF8') + ellipse(33, 43.5, 27, 4.6, '#F1E4CE') +
+    ellipse(33, 42.5, 22, 3, '#8A6A4A', 'opacity="0.25"');
+  const leaf = (x, y) => grp(
+    path('M0 0 Q3 -12 16 -10 Q13 2 0 0 Z', '#82A871') +
+    strokePath('M2 -1 Q8 -5 13 -8', '#B7D6A7', 1.3),
+    `transform="translate(${x} ${y})"`
+  );
+  const spec = (x, y, r = 2.8) => circle(x, y, r, '#FFFDF8', 'opacity="0.85"');
+
+  const map = {
+    'fruit-1':  sh + path('M30 13 C9 2 3 28 16 40 Q24 46 31 41 Q43 46 51 31 Q59 8 42 10 Q35 10 30 13 Z', '#E67763') +
+      path('M40 12 C51 16 52 33 38 42 Q47 41 51 31 Q57 14 40 12 Z', '#CC5F4D') +
+      strokePath('M16 19 C14 25 15 31 19 34', '#FFF9F0', 3, 'opacity="0.68"') + spec(21, 15, 2.2) +
+      strokePath('M30 13 Q29 7 33 2', '#84634F', 2.6) + leaf(32, 9),
+    'fruit-2':  sh + path('M31 7 Q24 7 24 15 Q24 22 17 28 Q5 43 31 45 Q55 45 47 30 Q37 19 37 13 Q36 7 31 7 Z', '#ACC476') +
+      path('M36 14 Q47 26 47 34 Q45 44 33 45 Q47 43 47 30 Z', '#92AA5F') + spec(24, 28, 3) +
+      strokePath('M31 8 Q30 3 34 0', '#84634F', 2.4) + leaf(33, 8),
+    'fruit-3':  sh + strokePath('M16 29 Q23 16 36 3 Q36 10 45 25', '#84634F', 2.2) + leaf(35, 5) +
+      circle(16, 33, 11.5, '#D46560') + spec(12.5, 29, 2.8) +
+      circle(45, 29, 12, '#BC555E') + spec(41, 25, 3),
+    'fruit-4':  sh +
+      grp(path('M5 21 Q25 47 51 15 Q46 44 18 40 Q8 37 5 21 Z', '#E8B458'), 'transform="translate(0 1)"') +
+      grp(path('M5 21 Q25 47 51 15 Q46 44 18 40 Q8 37 5 21 Z', '#F8CD6A'), 'transform="translate(5 -4)"') +
+      grp(path('M5 21 Q25 47 51 15 Q46 44 18 40 Q8 37 5 21 Z', '#FCE08B') +
+        strokePath('M16 31 Q28 33 42 22', '#FFFDF8', 2.2, 'opacity="0.7"'), 'transform="translate(10 -8)"') +
+      rect(57, 2, 5, 7, '#84634F', 2),
+    'fruit-5':  sh + [[21,16,'#987BA8'],[34,14,'#AF92BC'],[46,16,'#8A6FA0'],[15,24,'#987BA8'],[29,24,'#AF92BC'],[42,26,'#8A6FA0'],[22,33,'#987BA8'],[35,34,'#AF92BC'],[28,41,'#8A6FA0']]
+      .map(([x, y, f]) => circle(x, y, 7.5, f) + spec(x - 2.2, y - 2.2, 1.8)).join('') +
+      leaf(28, 10) + strokePath('M30 11 Q31 5 38 3', '#84634F', 2.2),
+    'fruit-6':  sh + circle(22, 24, 18, '#F2A456') +
+      path('M34 12 C42 20 39 36 24 41 C34 40 41 28 34 12 Z', '#DC8B3E') + spec(15, 17, 3.5) + leaf(21, 9) +
+      path('M27 27 H61 Q58 51 32 37 Z', '#ED9550') +
+      path('M31 29 H56 Q52 44 34 36 Z', '#FFE0A6') +
+      strokePath('M43 29 L37 37 M43 29 L51 35', '#FFFDF8', 1.8),
+    'fruit-7':  sh + path('M4 38 L38 4 L61 39 Q34 49 4 38 Z', '#7FA371') +
+      path('M8 35 L38 4 L58 36 Q34 44 8 35 Z', '#FAE2B4') +
+      path('M11 32 L38 4 L56 33 Q35 40 11 32 Z', '#EC7E76') + spec(36, 12, 2.2) +
+      [[25,28],[33,20],[42,26],[48,31]].map(([x, y]) => ellipse(x, y, 1.3, 2.2, '#5A3F2B')).join(''),
+    'fruit-8':  sh + path('M30 16 L17 6 L27 8 L29 -2 L35 8 L44 0 L41 12 L49 9 L39 19 Z', '#82A470') +
+      ellipse(34, 28, 17, 18.5, '#EBB962') +
+      strokePath('M21 20 L39 40 M27 16 L45 35 M43 18 L26 38 M39 16 L20 33', '#CE974E', 2) + spec(26, 20, 3),
+    'fruit-9':  sh + ellipse(32, 40, 31, 7, '#EFE7D2') +
+      [[5,20],[22,10],[37,23]].map(([x, y]) => grp(
+        path('M1 3 Q10 -4 19 3 Q23 10 11 20 Q-1 12 1 3 Z', '#EB7B6D') +
+        path('M3 2 L8 -1 L9 -4 L12 0 L19 0 L15 4 L10 2 L6 5 Z', '#81A671') +
+        spec(6, 7, 1.6) + circle(13, 8, 1, '#FFF8E6') + circle(10, 13, 1, '#FFF8E6'),
+        `transform="translate(${x} ${y})"`
+      )).join(''),
+    'fruit-10': sh + ellipse(21, 25, 17, 16, '#B28C64') + spec(14, 18, 2.6) +
+      ellipse(43, 29, 20.5, 14.5, '#A67E59') + ellipse(43, 28, 17.5, 11.5, '#B2CA78') +
+      ellipse(43, 28, 5.5, 4, '#F2ECBA') +
+      Array.from({ length: 10 }, (_, i) => circle((43 + Math.cos(i * 0.628) * 9.5).toFixed(1), (28 + Math.sin(i * 0.628) * 6.2).toFixed(1), 1.1, '#5A3F2B')).join(''),
+    'fruit-11': sh + path('M32 15 Q9 -1 8 23 Q8 36 31 45 Q55 36 54 20 Q50 2 32 15 Z', '#F0A08A') +
+      strokePath('M33 16 Q24 29 31 43', '#CE8172', 2.2) + spec(20, 18, 3.2) + leaf(33, 13),
+    'fruit-12': sh + path('M6 28 Q10 1 33 7 Q45 15 31 30 Q25 41 12 40 Q4 40 6 28 Z', '#EEBC58') + spec(17, 15, 3) +
+      path('M28 36 L45 14 L63 24 L49 44 Z', '#FAD274') +
+      strokePath('M34 29 L52 38 M40 21 L58 31 M48 18 L33 37 M55 20 L41 40', '#D29A4B', 1.6),
+    'fruit-13': sh + ellipse(20, 27, 16, 16.5, '#9E80A2') + spec(14, 20, 3) +
+      ellipse(44, 29, 16, 15.5, '#846B8E') + spec(38, 22, 2.8) + leaf(34, 11) +
+      strokePath('M20 12 Q23 5 28 5 M43 15 L41 7', '#84634F', 2.2),
+    'fruit-14': sh + path('M5 35 Q3 12 22 9 L20 3 L31 8 L43 6 L39 11 Q60 13 60 32 Q49 47 27 45 Z', '#E07F99') +
+      ellipse(33, 28, 22.5, 13, '#FFF5E6') +
+      [[19,23],[27,28],[35,23],[43,28],[23,33],[31,32],[39,33],[46,24]].map(([x, y]) => circle(x, y, 1.2, '#5A3F2B')).join(''),
+    'fruit-15': sh + path('M6 30 Q4 10 25 12 L23 4 L30 7 L36 3 L36 12 Q56 16 51 36 Q30 52 6 30 Z', '#D26E65') + spec(16, 20, 3) +
+      ellipse(43, 32, 17.5, 11.5, '#F6C9AC') +
+      [[34,28],[40,32],[46,35],[52,29],[38,36],[44,28],[49,33]].map(([x, y]) => circle(x, y, 2.4, '#C45664')).join(''),
+    'fruit-16': sh + strokePath('M9 8 Q29 8 48 26 M27 11 L18 22', '#84634F', 2.2) +
+      [[13,28],[29,22],[45,28],[32,37]].map(([x, y]) => circle(x, y, 9, '#E09184') + spec(x - 2.5, y - 2.5, 2)).join('') +
+      ellipse(54, 36, 9, 8, '#FFF4D6') + spec(51, 33, 2.2) + leaf(12, 10),
+    'fruit-17': sh + path('M2 30 L22 8 Q37 2 45 14 L25 36 L8 40 Z', '#E5C15E') +
+      strokePath('M5 33 L29 11 M16 37 L39 13', '#F5DF93', 3) +
+      path('M47 17 L51 27 L62 27 L54 34 L57 45 L47 39 L37 45 L39 34 L31 27 L43 27 Z', '#F8D97E') + spec(47, 30, 2.5),
+    'fruit-18': sh + path('M4 35 Q5 24 23 13 Q56 -2 59 15 Q60 34 34 44 Q11 49 4 35 Z', '#AAC076') +
+      path('M9 34 Q11 23 32 13 Q55 4 55 17 Q54 34 31 40 Q13 44 9 34 Z', '#F4A36A') +
+      ellipse(34, 26, 11.5, 6.8, '#775B42') +
+      [[29,24],[34,27],[39,24],[31,28],[37,28]].map(([x, y]) => circle(x, y, 1.5, '#4A3828')).join(''),
+    'fruit-19': sh + path('M9 20 L22 11 H44 L55 22 L50 40 L34 46 L14 40 Z', '#ABC08B') +
+      ellipse(32, 18, 18, 7, '#EFE2BD') + ellipse(32, 18, 9, 3.2, '#84634F') +
+      path('M40 10 L51 2 L63 8 L55 14 Z', '#DDD4A4') + spec(18, 28, 2.5),
+    'fruit-20': sh + ellipse(32, 27, 23.5, 17, '#EE955E') +
+      path('M46 15 C55 22 52 38 34 43 C47 41 56 30 46 15 Z', '#D67C46') + spec(21, 21, 3.2) +
+      path('M18 11 L28 12 L34 5 L36 12 L48 11 L39 17 L30 14 L23 18 Z', '#7B996B') +
+      rect(31, 6, 3, 7, '#84634F', 1)
+  };
+  return grp(map[id] || map['fruit-1'], 'filter="url(#softCartoonShadow)"');
+}
+
+// ui/collection.js
+const categoryNames = {
+  fridge: 'Tủ lạnh', medicine: 'Tủ y tế', outfit: 'Trang phục',
+  chair: 'Ghế', table: 'Bàn', fruit: 'Trái cây',
+  floor: 'Sàn nhà', wall: 'Tường', frame: 'Viền cửa sổ'
+};
+const slotIds = { fridge: 'fridgeHotspot', medicine: 'medicineSlot', chair: 'chairSlot', table: 'kitchenTable', fruit: 'fruitSlot' };
+const settings = {};
+const category = $('collectionCategory');
+const storageKey = 'dailymate.kitchen.v2';
+
+function saveKitchen() {
+  try { localStorage.setItem(storageKey, JSON.stringify(settings)); } catch {}
+}
+
+function paintMix(hex, amount) {
+  const channels = [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16));
+  return 'rgb(' + channels.map(n => Math.round(n + (amount > 0 ? 255 - n : n) * amount)).join(',') + ')';
+}
+
+function paintKitchen(key, color) {
+  const fills = (selector, value) => document.querySelectorAll(selector).forEach(el => el.setAttribute('fill', value));
+  if (key === 'wall') {
+    const stops = $('wallGrad').querySelectorAll('stop');
+    [0, 0.36, -0.075].forEach((shade, i) => stops[i].setAttribute('stop-color', paintMix(color, shade)));
+    $('softTiles').lastElementChild.setAttribute('fill', paintMix(color, 0.12));
+  } else if (key === 'floor') {
+    fills('#floorBase', color);
+    fills('.floor-joint', paintMix(color, -0.09));
+  } else {
+    fills('.frame', color);
+    fills('.frame-shadow', paintMix(color, -0.12));
+    fills('.frame-light', paintMix(color, 0.24));
+    $('windowSash').lastElementChild.setAttribute('stroke', paintMix(color, 0.44));
+  }
+}
+
+function getFurnitureArt(key, item) {
+  const art = getFurnitureArtRaw(key, item);
+  return art ? '<g filter="url(#softVolume)">' + art + '</g>' : art;
+}
+function getFurnitureArtRaw(key, item) {
+  if (key === 'fridge') return buildCartoonFridge(item.id);
+  if (key === 'medicine') return buildCartoonMedicine(item.id);
+  if (key === 'chair') return buildCartoonChair(item.id);
+  if (key === 'table') return buildCartoonTable(item.id);
+  if (key === 'fruit') return buildCartoonFruit(item.id);
+  return '';
+}
+
+function applyFurniture(key, item) {
+  const slot = $(slotIds[key]);
+  slot.innerHTML = getFurnitureArt(key, item);
+  const door = slot.querySelector('[data-cabinet-door]');
+  if (door) door.id = key === 'fridge' ? 'fridgeDoor' : 'medDoor';
+}
+
+function chooseItem(key, id) {
+  const item = collection[key].find(option => option.id === id);
+  if (!item) return;
+  if (key === 'outfit') { selectOption('outfit', id); return; }
+  if (item.color) paintKitchen(key, item.color);
+  else applyFurniture(key, item);
+  const changed = settings[key] !== id;
+  settings[key] = id;
+  saveKitchen();
+  renderChoices();
+  if (changed && !item.color) playScene('gift');
+}
+
+function itemPreview(key, item) {
+  if (item.color) return `<span class="paint-chip" style="background:${item.color}"></span>`;
+  const boxes = {
+    fridge: '-20 284 96 364',
+    medicine: '-4 -10 74 112',
+    outfit: '102 177 116 97',
+    chair: '-10 -44 102 188',
+    table: '70 548 337 238',
+    fruit: '0 -4 67 54'
+  };
+  let art = key === 'outfit' ? getOutfitSVG(item.id) : getFurnitureArt(key, item);
+  art = art.replace(/ id="[^"]*"/g, '').replace(/ onclick="[^"]*"/g, '').replace(/ filter="[^"]*"/g, '');
+  return `<svg aria-hidden="true" viewBox="${boxes[key]}">${art}</svg>`;
+}
+
+function renderChoices() {
+  const key = category.value;
+  if (!key) return;
+  const grid = $('collectionChoices');
+  const top = grid.scrollTop;
+  grid.innerHTML = collection[key].map(item =>
+    `<button type="button" data-item="${item.id}" aria-pressed="${settings[key] === item.id}">${itemPreview(key, item)}<span>${item.name}</span></button>`
+  ).join('');
+  grid.scrollTop = top;
+}
+
+function initCollection() {
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+  for (const { id, name } of collection.outfit) {
+    if (!CATALOG.outfit.some(option => option.id === id)) {
+      CATALOG.outfit.push({ id, name, icon: '👕' });
+    }
+  }
+  for (const [key, label] of Object.entries(categoryNames)) {
+    category.add(new Option(label, key));
+    const item = collection[key].find(option => option.id === stored[key]) || collection[key][0];
+    settings[key] = item.id;
+    if (key === 'outfit') {
+      if (stored.outfit === 'none') settings.outfit = 'none';
+      state.outfit = settings.outfit;
+    } else if (item.color) {
+      paintKitchen(key, item.color);
+    } else {
+      applyFurniture(key, item);
+    }
+  }
+  category.onchange = () => { renderChoices(); $('collectionChoices').scrollTop = 0; };
+  $('collectionChoices').onclick = e => {
+    const button = e.target.closest('button[data-item]');
+    if (button) chooseItem(category.value, button.dataset.item);
+  };
+  renderChoices();
+}
+
+// main.js
+function initScenes() {
+  initCollection();
+  Object.entries(scenes).forEach(([id, label], i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.scene = id;
+    b.innerHTML = `<small>${String(i + 1).padStart(2, '0')}</small>${label}`;
+    b.onclick = () => {
+      if (innerWidth < 820 && $('phoneFrame').getBoundingClientRect().top < -80) $('phoneFrame').scrollIntoView({ block: 'start' });
+      playScene(id);
+    };
+    $('sceneGrid').append(b);
+  });
+  $('weatherChoice').onchange = e => { weather = e.target.value; playScene('window'); };
+
+  const cheek = $('cheekHit');
+  let startX;
+  cheek.onpointerdown = e => {
+    e.stopPropagation();
+    playScene('cheek');
+    dragging = true;
+    startX = e.clientX;
+    cheek.setPointerCapture(e.pointerId);
+  };
+  cheek.onpointermove = e => { if (dragging) pull = Math.max(-26, Math.min(26, (e.clientX - startX) * 0.8)); };
+  cheek.onlostpointercapture = () => { dragging = false; if (state.animation === 'cheek') setAnimation('idle'); };
+
+  $('catPlacement').onclick = e => { if (e.target !== cheek) playScene('jump'); };
+  $('phoneFrame').addEventListener('click', e => {
+    if (e.target.closest('#potHotspot')) playScene('talk');
+  });
+}
+
+window.onload = function () {
+  initScenes();
+  renderAnimButtons();
+  switchTab('outfit');
+  renderModularLayers();
+  requestAnimationFrame(animationLoop);
+};
+  </script>
+</body>
+</html>

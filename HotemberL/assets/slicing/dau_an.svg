@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<path data-mass="" d="M112 22 H208 V126 H112 Z" fill="none"/>
+<g stroke="#694525" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Olive oil bottle -->
+  <rect x="122" y="16" width="22" height="14" rx="3" fill="#c9884c"/>
+  <path d="M124 30 H142 L152 54 V118 Q152 126 142 126 H124 Q114 126 114 118 V54 Z" fill="#d9e082"/>
+  <path d="M118 62 H148 V116 Q148 122 142 122 H124 Q118 122 118 116 Z" fill="#b4c447" stroke="none"/>
+  <line x1="122" y1="60" x2="122" y2="112" stroke="#fffce2" stroke-width="3.5" opacity=".75"/>
+  <!-- Butter pat -->
+  <path d="M168 82 L214 70 L236 88 L190 100 Z" fill="#fff2a6"/>
+  <path d="M168 82 L190 100 V122 L168 104 Z" fill="#f2cf66"/>
+  <path d="M190 100 L236 88 V110 L190 122 Z" fill="#e5b849"/>
+</g></svg>

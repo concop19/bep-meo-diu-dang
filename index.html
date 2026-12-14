@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bếp Mèo Dịu Dàng — Bản Đồ Luồng Giao Diện (UI Flow Graph)</title>
+  <style>
+    :root {
+      --bg: #F6EFE2;
+      --grid-dot: #DFD2BC;
+      --surface: #FFFDF8;
+      --surface-2: #F3E8D4;
+      --border: #DFC9A8;
+      --text: #3E2A1D;
+      --text-muted: #7C6250;
+      --accent: #D66B43;
+      --accent-dark: #B5522D;
+      --green: #4C8C57;
+      --blue: #3F7CAC;
+      --amber: #C9822B;
+      --purple: #845EC2;
+      --teal: #2F8F83;
+      --shadow: 0 10px 28px rgba(74, 52, 37, 0.12);
+      --shadow-lg: 0 18px 42px rgba(74, 52, 37, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      user-select: none;
+    }
+
+    /* Top Toolbar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 60px; z-index: 50;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 18px; gap: 14px;
+      box-shadow: 0 2px 14px rgba(74, 52, 37, 0.06);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #F5A362, #D66B43);
+      display: grid; place-items: center; font-size: 20px;
+      box-shadow: 0 3px 10px rgba(214, 107, 67, 0.3);
+    }
+    .brand h1 { font-size: 15px; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 11.5px; color: var(--text-muted); }
+
+    .filters {
+      display: flex; align-items: center; gap: 6px; overflow-x: auto;
+      padding: 4px 0; scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .filter-pill:hover { border-color: var(--accent); background: #FFF5EC; }
+    .filter-pill.active {
+      background: var(--text); color: #FFFDF8; border-color: var(--text);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .controls {
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+    }
+    .btn {
+      border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 6px 10px; border-radius: 9px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .zoom-readout {
+      min-width: 48px; text-align: center; font-size: 12px; font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Legend Bar */
+    .legend {
+      position: fixed; left: 16px; bottom: 16px; z-index: 40;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 12px;
+      box-shadow: var(--shadow); font-size: 11.5px; color: var(--text-muted);
+      max-width: 680px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .badge-mini {
+      padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    }
+    .st-new { background: #E3F6E8; color: #246A34; border: 1px solid #A8DFB5; }
+    .st-edit { background: #FFF0D6; color: #9C5A0D; border: 1px solid #F1C67E; }
+    .st-keep { background: #E5F0FA; color: #265D8A; border: 1px solid #ADCDEA; }
+    .st-game { background: #F1E8FF; color: #5D359E; border: 1px solid #CCB4F3; }
+
+    /* Viewport & Canvas */
+    #viewport {
+      position: fixed; inset: 60px 0 0 0; overflow: hidden; cursor: grab;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1.4px, transparent 1.4px);
+      background-size: 26px 26px;
+    }
+    #viewport.panning { cursor: grabbing; }
+
+    #world {
+      position: absolute; top: 0; left: 0;
+      width: 2400px; height: 2800px;
+      transform-origin: 0 0;
+    }
+
+    /* Group Backdrop Zones */
+    .zone {
+      position: absolute; border-radius: 26px;
+      border: 2px dashed rgba(74, 52, 37, 0.18);
+      pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .zone-title {
+      position: absolute; top: 14px; left: 20px;
+      font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
+      padding: 5px 12px; border-radius: 999px; color: #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    /* SVG Edges Layer */
+    #edges-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; overflow: visible; z-index: 5;
+    }
+    .edge-path {
+      fill: none; stroke-width: 2.8; stroke-linecap: round;
+      transition: opacity 0.22s ease, stroke-width 0.22s ease;
+    }
+    .edge-path.dashed { stroke-dasharray: 7 6; }
+    .edge-path.dimmed { opacity: 0.12; }
+    .edge-path.highlighted { stroke-width: 4.5; opacity: 1 !important; filter: drop-shadow(0 2px 5px rgba(214,107,67,0.35)); }
+
+    .edge-label-bg {
+      fill: #FFFDF8; stroke: var(--border); stroke-width: 1.2; rx: 8; ry: 8;
+      transition: opacity 0.22s ease;
+    }
+    .edge-label-text {
+      font-size: 11px; font-weight: 700; fill: var(--text);
+      text-anchor: middle; dominant-baseline: middle;
+      transition: opacity 0.22s ease;
+    }
+    .edge-group.dimmed .edge-label-bg,
+    .edge-group.dimmed .edge-label-text { opacity: 0.1; }
+    .edge-group.highlighted .edge-label-bg { stroke: var(--accent); stroke-width: 2; fill: #FFF4EC; }
+    .edge-group.highlighted .edge-label-text { fill: var(--accent-dark); }
+
+    /* Screen Nodes */
+    .node {
+      position: absolute; width: 224px; z-index: 10;
+      background: var(--surface);
+      border: 2px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer; transition: box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.22s ease, transform 0.12s ease;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .node:hover {
+      border-color: var(--accent); box-shadow: var(--shadow-lg);
+      z-index: 20;
+    }
+    .node.selected {
+      border-color: var(--accent); border-width: 3px;
+      box-shadow: 0 0 0 5px rgba(214, 107, 67, 0.22), var(--shadow-lg);
+      z-index: 25;
+    }
+    .node.dimmed { opacity: 0.2; }
+    .node.dragging { cursor: grabbing; z-index: 30; transform: scale(1.02); }
+
+    .node-header {
+      padding: 9px 11px 7px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
+    }
+    .node-id {
+      font-size: 10px; font-weight: 800; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .node-title {
+      font-size: 12.5px; font-weight: 800; line-height: 1.25; margin-top: 2px;
+      color: var(--text);
+    }
+
+    .node-thumb-wrap {
+      position: relative; width: 100%; height: 292px;
+      background: #EFE4D1; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .node-thumb {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      display: block; pointer-events: none;
+    }
+    .node-game-cover {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #86C892 0%, #5BA26C 48%, #5496C2 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px; text-align: center; color: #fff; gap: 10px;
+    }
+    .node-game-cover .big-emoji { font-size: 54px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.22)); }
+    .node-game-cover .game-tag {
+      background: rgba(255,255,255,0.22); backdrop-filter: blur(4px);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .node-game-cover .game-sub { font-size: 12px; line-height: 1.4; opacity: 0.95; }
+
+    .node-footer {
+      padding: 8px 10px; font-size: 11px; line-height: 1.38;
+      color: var(--text-muted); background: var(--surface);
+      border-top: 1px solid #EFE4D1;
+    }
+    .node-footer strong { color: var(--text); }
+
+    /* Right Inspector Drawer */
+    #inspector {
+      position: fixed; top: 60px; right: 0; bottom: 0; width: 390px; max-width: 92vw;
+      background: var(--surface); border-left: 1.5px solid var(--border);
+      box-shadow: -8px 0 30px rgba(74, 52, 37, 0.14);
+      z-index: 45; transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column;
+    }
+    #inspector.open { transform: translateX(0); }
+
+    .insp-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .insp-head h2 { font-size: 15px; font-weight: 800; }
+    .insp-body {
+      flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .insp-preview {
+      width: 100%; max-height: 410px; object-fit: contain;
+      background: #EFE4D1; border-radius: 14px; border: 1.5px solid var(--border);
+      cursor: zoom-in;
+    }
+    .insp-section h3 {
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--text-muted); margin-bottom: 6px;
+    }
+    .insp-box {
+      background: #FAF4E8; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 12.5px; line-height: 1.5;
+    }
+    .insp-file {
+      font-family: Consolas, monospace; font-size: 11px; word-break: break-all;
+      color: var(--text-muted); background: #F2E7D3; padding: 6px 8px; border-radius: 8px;
+    }
+    .link-list { display: flex; flex-direction: column; gap: 6px; }
+    .conn-btn {
+      width: 100%; text-align: left; padding: 8px 10px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--surface); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 600; color: var(--text);
+      transition: all 0.14s ease;
+    }
+    .conn-btn:hover { border-color: var(--accent); background: #FFF5EC; }
+    .conn-reason { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+    /* Fullscreen Image Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(30, 20, 14, 0.86); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 92vw; max-height: 92vh; border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45); border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    /* Stats chip */
+    .stats-chip {
+      position: fixed; right: 16px; bottom: 16px; z-index: 35;
+      background: rgba(255, 253, 248, 0.94); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 8px 12px; font-size: 11.5px; color: var(--text-muted);
+      box-shadow: var(--shadow);
+    }
+    .stats-chip strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🐱</div>
+      <div>
+        <h1>Bếp Mèo Dịu Dàng — UI Flow Graph</h1>
+        <p>24 ảnh màn hình (18 cũ + 6 mới) + 1 game 3D Qua Đường</p>
+      </div>
+    </div>
+
+    <div class="filters" id="filterBar">
+      <button class="filter-pill active" data-group="all">Tất cả (25)</button>
+      <button class="filter-pill" data-group="hub"><span class="dot" style="background:#D66B43"></span>1. Hub & Quầy Khách</button>
+      <button class="filter-pill" data-group="market"><span class="dot" style="background:#2F8F83"></span>2. Tủ Lạnh & Đi Chợ</button>
+      <button class="filter-pill" data-group="cook"><span class="dot" style="background:#C9822B"></span>3. Chế Biến (Cắt & Ướp)</button>
+      <button class="filter-pill" data-group="meta"><span class="dot" style="background:#845EC2"></span>4. Thực Khách & Mèo</button>
+      <button class="filter-pill" data-group="doctor"><span class="dot" style="background:#3F7CAC"></span>5. Tab Bác Sĩ Mèo</button>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="btnZoomOut" title="Thu nhỏ (-)">−</button>
+      <span class="zoom-readout" id="zoomLabel">55%</span>
+      <button class="btn" id="btnZoomIn" title="Phóng to (+)">+</button>
+      <button class="btn" id="btnFit" title="Xem toàn cảnh (0)">Toàn cảnh</button>
+      <button class="btn" id="btnResetLayout" title="Đặt lại vị trí gốc">Reset vị trí</button>
+    </div>
+  </header>
+
+  <main id="viewport">
+    <div id="world">
+      <svg id="edges-svg">
+        <defs>
+          <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C6D53" />
+          </marker>
+          <marker id="arrow-hub" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#D66B43" />
+          </marker>
+          <marker id="arrow-market" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2F8F83" />
+          </marker>
+          <marker id="arrow-cook" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#C9822B" />
+          </marker>
+          <marker id="arrow-meta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#845EC2" />
+          </marker>
+          <marker id="arrow-doctor" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3F7CAC" />
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </main>
+
+  <aside id="inspector">
+    <div class="insp-head">
+      <h2 id="inspTitle">Chi tiết màn hình</h2>
+      <button class="btn" id="btnCloseInsp">✕ Đóng</button>
+    </div>
+    <div class="insp-body" id="inspBody"></div>
+  </aside>
+
+  <div class="legend">
+    <div class="legend-item"><span class="badge-mini st-new">Mới tạo</span> 5 UI Game mới (ui/new/)</div>
+    <div class="legend-item"><span class="badge-mini st-edit">Cần Edit</span> Chuyển từ App tiện ích → Game</div>
+    <div class="legend-item"><span class="badge-mini st-keep">Giữ nguyên</span> Dùng thẳng / Tab Bác Sĩ Mèo</div>
+    <div class="legend-item"><span class="badge-mini st-game">HTML 3D</span> Mini-game chạy trực tiếp</div>
+  </div>
+
+  <div class="stats-chip">
+    Kéo nền để di chuyển • Cuộn chuột để Zoom • <strong>Kéo từng thẻ để sắp xếp lại</strong> • Bấm thẻ để soi chi tiết
+  </div>
+
+  <div id="lightbox" title="Bấm để đóng">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    const GROUP_COLORS = {
+      hub: '#D66B43',
+      market: '#2F8F83',
+      cook: '#C9822B',
+      meta: '#845EC2',
+      doctor: '#3F7CAC'
+    };
+
+    const STATUS_MAP = {
+      new: { label: 'Mới tạo', cls: 'st-new' },
+      edit: { label: 'Cần Edit', cls: 'st-edit' },
+      keep: { label: 'Giữ nguyên', cls: 'st-keep' },
+      game: { label: 'HTML 3D', cls: 'st-game' }
+    };
+
+    const ZONES = [
+      { id: 'z-hub', group: 'hub', title: '1. TRUNG TÂM GIAN BẾP, SẢNH QUÁN 2.5D & DAILY', x: 40, y: 20, w: 2050, h: 495, bg: 'rgba(214, 107, 67, 0.07)' },
+      { id: 'z-market', group: 'market', title: '2. KHO TỦ LẠNH (GRAM) & HÀNH TRÌNH ĐI CHỢ QUA ĐƯỜNG', x: 40, y: 545, w: 1710, h: 495, bg: 'rgba(47, 143, 131, 0.07)' },
+      { id: 'z-meta', group: 'meta', title: '4. SỔ THỰC KHÁCH & TIẾN HÓA MÈO', x: 40, y: 1070, w: 660, h: 495, bg: 'rgba(132, 94, 194, 0.07)' },
+      { id: 'z-cook', group: 'cook', title: '3. LUỒNG CHẾ BIẾN 2 BƯỚC (CẮT GRAM → ƯỚP GIA VỊ)', x: 760, y: 1070, w: 1060, h: 495, bg: 'rgba(201, 130, 43, 0.08)' },
+      { id: 'z-doctor', group: 'doctor', title: '5. TAB BÁC SĨ MÈO & CHỨNG CHỈ BỆNH LÝ (30 CÂU → MỞ KHÓA VIP)', x: 40, y: 1600, w: 1780, h: 1020, bg: 'rgba(63, 124, 172, 0.07)' }
+    ];
+
+    const DEFAULT_NODES = [
+      // Row 1: Hub & Counter
+      {
+        id: 'home', code: 'UI-01', group: 'hub', status: 'keep',
+        title: 'Trang chủ — Gian Bếp',
+        img: 'ui/1796962056574_264229285440552228_3898167534376352663_61d39309e71df442f7438aadb66fdc5d.jpg',
+        x: 80, y: 80,
+        short: 'Hub chính: chạm Tủ lạnh, Nồi, Hộp y tế, Mèo, Cửa hàng & Bản tin ngày.',
+        note: 'Giữ nguyên mỹ thuật ấm áp. Bổ sung thêm Banner Bản tin Hàng ngày, Hũ Tip Cá và nút mở nhanh Quầy Thực Khách.'
+      },
+      {
+        id: 'daily_news', code: 'NEW-01', group: 'hub', status: 'new',
+        title: 'Bản tin Hàng ngày & Chuỗi 7 ngày',
+        img: 'ui/new/ui_daily_news.jpg',
+        x: 420, y: 80,
+        short: 'Đọc tin (+20 Cá), Mini-Quiz 1 câu (+20 Cá), Buff món 24h & Chuỗi 7 ngày.',
+        note: 'Kết nối GitHub Actions (daily_feed.json + HTML) & Android WorkManager để bắn thông báo mỗi sáng.'
+      },
+      {
+        id: 'shop', code: 'UI-02', group: 'hub', status: 'keep',
+        title: 'Cửa hàng Bếp',
+        img: 'ui/1796962057090_264229285440552228_3898167534376352663_260202e8aa4288f1774680b291c93c9d.jpg',
+        x: 760, y: 80,
+        short: 'Mua Tạp dề, Mũ, Đồ dùng bếp, Nội thất bằng Cá & Chuông.',
+        note: 'Áp dụng quy tắc "Sở hữu = Nhận Buff vĩnh viễn" (tăng Độ Ấm Cúng hút VIP, tăng % Tip Cá), tự do bày trí.'
+      },
+      {
+        id: 'dining_hall', code: 'NEW-06', group: 'hub', status: 'new',
+        title: 'Sảnh Quán 2.5D (Tối đa 6 Bàn → Bàn Tròn)',
+        img: 'ui/new/ui_dining_hall.jpg',
+        x: 1120, y: 80,
+        short: 'Góc nhìn 45°, mở tối đa 6 bàn & nâng cấp Bàn Vuông → Bàn Tròn (1–4 chỗ), Mở/Đóng cửa & Rung chuông.',
+        note: 'Bấm Mở Cửa từ Gian Bếp để vào Sảnh Quán. Chạm bàn đang gọi món để vào chế biến, chạm đồng Cá trên bàn để thu tiền & xem MèoReview.'
+      },
+      {
+        id: 'counter', code: 'NEW-02', group: 'hub', status: 'new',
+        title: 'Cận cảnh Quầy & Thẻ Đơn Khách',
+        img: 'ui/new/ui_counter_orders.jpg',
+        x: 1460, y: 80,
+        short: 'Xem cận cảnh khách VIP & Thường, khẩu vị, 2 tim kiên nhẫn & nút vào bếp.',
+        note: 'Mở khi chạm vào bàn/khách trên Sảnh Quán 2.5D. Khách Bệnh lý đã có chứng chỉ tự gọi thẳng món đặc trị giá 2.5x–3.5x.'
+      },
+      {
+        id: 'orders_queue', code: 'UI-07', group: 'hub', status: 'edit',
+        title: 'Đơn Hàng Khách (Edit từ Bữa hôm nay)',
+        img: 'ui/1796962057001_264229285440552228_3898167534376352663_beea8228b05574657c9881b391eb2a4b.jpg',
+        x: 1800, y: 80,
+        short: 'Danh sách tổng hợp tất cả đơn hàng đang chờ trong Sảnh Quán.',
+        note: 'CẦN EDIT: Bỏ bố/Mqny Le/bé an, bỏ ~339k & 950 kcal gia đình. Biến carousel mèo thành các vị khách đang ngồi bàn + nút Cắt & Nấu.'
+      },
+
+      // Row 2: Fridge & Market
+      {
+        id: 'fridge', code: 'UI-03', group: 'market', status: 'edit',
+        title: 'Tủ lạnh của tôi (theo Gram)',
+        img: 'ui/1796962056676_264229285440552228_3898167534376352663_11fa85efef46f4c3309ac5acb62425fe.jpg',
+        x: 80, y: 605,
+        short: 'Kho lưu trữ nguyên liệu dư sau khi cắt (VD: 800g thịt, 500g cá).',
+        note: 'CẦN EDIT NHẸ: Việt hóa 100%, hiển thị số gram tồn trên mỗi ngăn, nút "Cho Mèo ăn phần lẻ <50g" và nút "Đi Chợ Mua Sỉ".'
+      },
+      {
+        id: 'fridge_drawer', code: 'UI-04', group: 'market', status: 'edit',
+        title: 'Ngăn Tủ lạnh (Drawer chi tiết)',
+        img: 'ui/1796962056746_264229285440552228_3898167534376352663_83a7051425857a7d4d5d0140c76d6c04.jpg',
+        x: 420, y: 605,
+        short: 'Xem danh sách chi tiết từng nguyên liệu trong ngăn.',
+        note: 'CẦN EDIT NHẸ: Đổi checkbox chọn thành số gram tồn từng loại + nút chọn mang ra thớt cắt.'
+      },
+      {
+        id: 'crossy_road', code: 'GAME-3D', group: 'market', status: 'game',
+        title: 'Mèo Đầu Bếp Qua Đường (3D)',
+        img: null,
+        href: 'Mèo đầu bếp qua đường.html',
+        x: 760, y: 605,
+        short: 'Mini-game 3D Crossy Road (15–25 hàng) đi từ Nhà tới Chợ, nhặt Cá & mã -10%.',
+        note: 'File HTML Babylon.js có sẵn: Mèo đầu bếp qua đường.html. Bấm nút bên dưới trong Inspector để chơi thử trực tiếp!'
+      },
+      {
+        id: 'market_checkout', code: 'NEW-03', group: 'market', status: 'new',
+        title: 'Chợ Mua Sỉ & Thanh toán',
+        img: 'ui/new/ui_market_checkout.jpg',
+        x: 1120, y: 605,
+        short: 'Mua sỉ 500g / 1kg với Ông Chủ Chợ, áp mã -10% Qua cầu & trả bằng Cá.',
+        note: 'Sau khi thanh toán, toàn bộ số gram nguyên liệu tự động cộng dồn vào Tủ lạnh của tôi (lưu trong localStorage).'
+      },
+      {
+        id: 'pick_ingredients', code: 'UI-05', group: 'market', status: 'edit',
+        title: 'Chọn Nguyên Liệu Mua Sỉ (Sạp hàng)',
+        img: 'ui/1796962056923_264229285440552228_3898167534376352663_e5fc79758c67af86c41f5e21456a5a00.jpg',
+        x: 1460, y: 605,
+        short: 'Kệ chọn sỉ các nguyên liệu theo mùa (Hải sản, Thịt, Rau củ).',
+        note: 'CẦN EDIT NHẸ: Đổi từ "Pick ingredients" sang tiếng Việt, thêm giá Cá theo lô 500g / 1kg để bỏ vào giỏ thanh toán.'
+      },
+
+      // Row 3 Left: Customers & Cat Evolution
+      {
+        id: 'customers_book', code: 'UI-08', group: 'meta', status: 'edit',
+        title: 'Sổ Thực Khách (Edit từ Hồ sơ Gia đình)',
+        img: 'ui/1796962055487_264229285440552228_3898167534376352663_df2c8811bc7dbb56cb9ed58cd0282676.jpg',
+        x: 80, y: 1130,
+        short: 'Xem khách có sẵn, nút + Mua khách mới, Khẩu vị & Bond Lv 1–5.',
+        note: 'CẦN EDIT MẠNH: Bỏ hoàn toàn Cân nặng/Chiều cao/BMI/Nữ/Ăn mặn. Giữ carousel nhân vật để lướt chọn & mua thêm Khách hàng.'
+      },
+      {
+        id: 'chef_detail', code: 'UI-09', group: 'meta', status: 'edit',
+        title: 'Đầu Bếp Mèo: Tiến hóa & Kỹ năng',
+        img: 'ui/1796962055372_264229285440552228_3898167534376352663_d27f76c42f771a9dbe1c65174ded5ec9.jpg',
+        x: 420, y: 1130,
+        short: 'Đổi ngoại hình + 5 mục: Tiến hóa Mèo, Kỹ năng, Công thức, Chứng chỉ, Thành tựu.',
+        note: 'CẦN EDIT MẠNH: Giữ Mèo trên bục gỗ + Đổi ngoại hình; đổi 5 nút bên phải từ chỉ số cơ thể/bệnh nền thành 5 chức năng Game.'
+      },
+
+      // Row 3 Right: Cooking Loop
+      {
+        id: 'good_picks', code: 'UI-06', group: 'cook', status: 'edit',
+        title: 'Chọn Món Phục Vụ (Băng chuyền)',
+        img: 'ui/1796962056829_264229285440552228_3898167534376352663_553672725b77692a957081abd172c2fd.jpg',
+        x: 800, y: 1130,
+        short: 'Chọn công thức đã mở khóa khớp khẩu vị khách để vào thớt nấu.',
+        note: 'CẦN EDIT NHẸ: Bỏ ~103k/serving & 99% match kiểu app tiện ích; hiện Giá bán Cá, Sao 1★–5★ và nút "Vào Thớt Cắt & Nấu".'
+      },
+      {
+        id: 'cooking_slice', code: 'NEW-04', group: 'cook', status: 'new',
+        title: 'Chế biến 1: Thớt Cắt tỷ lệ Gram',
+        img: 'ui/new/ui_cooking_slice.jpg',
+        x: 1150, y: 1130,
+        short: 'Kéo dao cắt SVG nguyên khối đúng khoảng gram (VD: 200g ± 20g).',
+        note: 'Dùng chung cho 400 nguyên liệu bằng kỹ thuật SVG clipPath. Phần dư (VD: 805g) tự động cất lại vào Tủ lạnh.'
+      },
+      {
+        id: 'cooking_season', code: 'NEW-05', group: 'cook', status: 'new',
+        title: 'Chế biến 2: Nồi Ướp Gia Vị & Nấu',
+        img: 'ui/new/ui_cooking_season.jpg',
+        x: 1500, y: 1130,
+        short: 'Gia giảm Muối, Đường, Nước mắm, Chanh để khớp Vùng Xanh Khẩu vị.',
+        note: 'Khớp Vùng Xanh đạt đánh giá 💖 Hoàn Hảo (+50% Tip Cá, 2x EXP Mèo) rồi bưng món ra Quầy Thực Khách.'
+      },
+
+      // Row 4 & 5: Tab Bác Sĩ Mèo (Góc kiến thức)
+      {
+        id: 'doc_intro', code: 'DOC-01', group: 'doctor', status: 'keep',
+        title: 'Tab Bác Sĩ Mèo • Bài học Video',
+        img: 'ui/1796962056445_264229285440552228_3898167534376352663_562eeb88baa5903cce233eee08b549e2.jpg',
+        x: 80, y: 1665,
+        short: 'Tách riêng khỏi bếp nấu: Video bài giảng + tóm tắt bệnh lý.',
+        note: 'Mở từ Hộp Y tế / Tab Bác Sĩ Mèo. Giúp người chơi học kiến thức trước khi thi lấy Chứng chỉ.'
+      },
+      {
+        id: 'doc_roadmap', code: 'DOC-02', group: 'doctor', status: 'keep',
+        title: 'Bản đồ Hành trình 4 Chặng',
+        img: 'ui/1796962056327_264229285440552228_3898167534376352663_76fe22915c29d953e05d03c330636aee.jpg',
+        x: 420, y: 1665,
+        short: 'Lộ trình 4 chặng học + thưởng +50 Cá & chứng chỉ bệnh lý.',
+        note: 'Bổ sung thêm mốc Bài Test 30 câu (3 chặng 10 câu) để cấp Chứng chỉ Bác Sĩ cho từng loại bệnh.'
+      },
+      {
+        id: 'doc_s1_p1', code: 'DOC-03A', group: 'doctor', status: 'keep',
+        title: 'Chặng 1/4: Thiếu Insulin (Popover 1)',
+        img: 'ui/1796962056213_264229285440552228_3898167534376352663_8cd40f0fe8adde2bf9290858e7dc8227.jpg',
+        x: 760, y: 1665,
+        short: 'Sơ đồ gây bệnh — trạng thái xem chi tiết bước 1.',
+        note: 'Giữ nguyên nội dung minh họa trực quan.'
+      },
+      {
+        id: 'doc_s1_p2', code: 'DOC-03B', group: 'doctor', status: 'keep',
+        title: 'Chặng 1/4: Tăng đường máu (Popover 2)',
+        img: 'ui/1796962056121_264229285440552228_3898167534376352663_70f9e91bd2dd685287a5dda74f89c8ee.jpg',
+        x: 1100, y: 1665,
+        short: 'Sơ đồ gây bệnh — trạng thái xem chi tiết bước 2.',
+        note: 'Giữ nguyên nội dung minh họa trực quan.'
+      },
+      {
+        id: 'doc_s1_p3', code: 'DOC-03C', group: 'doctor', status: 'keep',
+        title: 'Chặng 1/4: Gây biến chứng (Popover 3)',
+        img: 'ui/1796962056048_264229285440552228_3898167534376352663_fd6b51bbbda6c648a8dd18fb515a3d5e.jpg',
+        x: 1440, y: 1665,
+        short: 'Sơ đồ gây bệnh — trạng thái xem biến chứng bước 3.',
+        note: 'Giữ nguyên nội dung minh họa trực quan.'
+      },
+      {
+        id: 'doc_s2', code: 'DOC-04', group: 'doctor', status: 'edit',
+        title: 'Chặng 2/4: Con số mục tiêu',
+        img: 'ui/1796962055942_264229285440552228_3898167534376352663_a33c41dd5a2b3befa7fb7c95669fee7d.jpg',
+        x: 420, y: 2170,
+        short: 'Kiến thức tham khảo về năng lượng & tiêu chí bổ sung.',
+        note: 'CẦN EDIT NHẸ: Chuyển từ bảng tính BMI cá nhân thành ví dụ minh họa kiến thức chung trong Tab Bác Sĩ Mèo.'
+      },
+      {
+        id: 'doc_s3_gi', code: 'DOC-05', group: 'doctor', status: 'keep',
+        title: 'Chặng 3/4: Chỉ số GI là gì?',
+        img: 'ui/1796962055836_264229285440552228_3898167534376352663_7b6dc0ad0dadef337784673c01d55fda.jpg',
+        x: 760, y: 2170,
+        short: 'Biểu đồ so sánh đường huyết GI Cao vs GI Thấp.',
+        note: 'Giữ nguyên — kiến thức nền tảng cho Bài Test Chứng chỉ.'
+      },
+      {
+        id: 'doc_s3_table', code: 'DOC-06', group: 'doctor', status: 'keep',
+        title: 'Chặng 3/4: Bảng phân loại GI',
+        img: 'ui/1796962055725_264229285440552228_3898167534376352663_9e4da278d22414eb2e8c5877d3483ab1.jpg',
+        x: 1100, y: 2170,
+        short: 'Phân loại thực phẩm GI Thấp / Vừa / Cao + Lời khuyên Bác Sĩ Mèo.',
+        note: 'Giữ nguyên — kết nối sang Mini-game ôn tập.'
+      },
+      {
+        id: 'doc_s3_minigame', code: 'DOC-07', group: 'doctor', status: 'keep',
+        title: 'Chặng 3/4: Mini-game + Thi 30 câu',
+        img: 'ui/1796962055606_264229285440552228_3898167534376352663_0cdeffea30449524e9ba7cc804471309.jpg',
+        x: 1440, y: 2170,
+        short: 'Mini-game đi chợ GI thấp → Đỗ Bài Test 30 câu cấp Chứng chỉ VIP!',
+        note: 'Hoàn thành Bài Test 30 câu (3 chặng 10 câu) sẽ cấp Chứng chỉ + tặng 1–2 công thức và mở khóa Khách VIP Bệnh lý tới Quầy!'
+      }
+    ];
+
+    const EDGES = [
+      // Hub connections
+      { from: 'home', to: 'daily_news', label: 'Banner bản tin ngày', group: 'hub' },
+      { from: 'home', to: 'shop', label: 'Chạm Cửa hàng', group: 'hub' },
+      { from: 'shop', to: 'dining_hall', label: 'Mua thêm 6 bàn & Bàn Tròn', group: 'hub', dashed: true },
+      { from: 'home', to: 'dining_hall', label: 'Bấm Mở Cửa → Sảnh Quán', group: 'hub' },
+      { from: 'dining_hall', to: 'counter', label: 'Chạm bàn gọi món', group: 'hub' },
+      { from: 'counter', to: 'orders_queue', label: 'Xem danh sách đơn', group: 'hub' },
+
+      // Fridge & Market flow
+      { from: 'home', to: 'fridge', label: 'Chạm Tủ lạnh', group: 'market' },
+      { from: 'fridge', to: 'fridge_drawer', label: 'Mở ngăn xem gram', group: 'market' },
+      { from: 'fridge_drawer', to: 'crossy_road', label: 'Thiếu đồ → Đi Chợ', group: 'market' },
+      { from: 'crossy_road', to: 'market_checkout', label: 'Qua 15–25 hàng (-10%)', group: 'market' },
+      { from: 'market_checkout', to: 'pick_ingredients', label: 'Chọn sỉ theo sạp', group: 'market' },
+      { from: 'market_checkout', to: 'fridge', label: 'Thanh toán → Cất gram', group: 'market', dashed: true },
+
+      // Meta: Customers & Cat
+      { from: 'home', to: 'customers_book', label: 'Tab Thực Khách', group: 'meta' },
+      { from: 'customers_book', to: 'chef_detail', label: 'Tiến hóa & Kỹ năng Mèo', group: 'meta' },
+      { from: 'customers_book', to: 'counter', label: 'Mua khách mới → Tới quầy', group: 'meta', dashed: true },
+
+      // Cooking Loop
+      { from: 'counter', to: 'good_picks', label: 'Nhận đơn khách', group: 'cook' },
+      { from: 'orders_queue', to: 'good_picks', label: 'Chọn món nấu', group: 'cook' },
+      { from: 'good_picks', to: 'cooking_slice', label: 'Vào Thớt cắt gram', group: 'cook' },
+      { from: 'cooking_slice', to: 'cooking_season', label: 'Bỏ vào Nồi ướp', group: 'cook' },
+      { from: 'cooking_slice', to: 'fridge', label: 'Trả phần dư về Tủ', group: 'cook', dashed: true },
+      { from: 'cooking_season', to: 'counter', label: 'Bưng món → Nhận Cá/Tip', group: 'cook' },
+
+      // Doctor Cat Certification Tab
+      { from: 'home', to: 'doc_intro', label: 'Chạm Hộp Y tế (Tab riêng)', group: 'doctor' },
+      { from: 'doc_intro', to: 'doc_roadmap', label: 'Xem 4 chặng', group: 'doctor' },
+      { from: 'doc_roadmap', to: 'doc_s1_p1', label: 'Chặng 1/4', group: 'doctor' },
+      { from: 'doc_s1_p1', to: 'doc_s1_p2', label: 'Bước 2', group: 'doctor' },
+      { from: 'doc_s1_p2', to: 'doc_s1_p3', label: 'Bước 3', group: 'doctor' },
+      { from: 'doc_roadmap', to: 'doc_s2', label: 'Chặng 2/4', group: 'doctor' },
+      { from: 'doc_s2', to: 'doc_s3_gi', label: 'Chặng 3/4', group: 'doctor' },
+      { from: 'doc_s3_gi', to: 'doc_s3_table', label: 'Bảng phân loại', group: 'doctor' },
+      { from: 'doc_s3_table', to: 'doc_s3_minigame', label: 'Ôn tập & Thi 30 câu', group: 'doctor' },
+      { from: 'doc_s3_minigame', to: 'counter', label: 'Đỗ Chứng chỉ → Mở VIP Bệnh lý', group: 'doctor', dashed: true }
+    ];
+
+    const STORAGE_KEY = 'river_ui_flow_positions_v1';
+    let nodes = [];
+    let selectedId = null;
+    let activeGroup = 'all';
+
+    // Camera state
+    let cam = { x: 40, y: 20, scale: 0.54 };
+
+    const viewport = document.getElementById('viewport');
+    const world = document.getElementById('world');
+    const edgesSvg = document.getElementById('edges-svg');
+    const zoomLabel = document.getElementById('zoomLabel');
+    const inspector = document.getElementById('inspector');
+    const inspTitle = document.getElementById('inspTitle');
+    const inspBody = document.getElementById('inspBody');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    function loadNodes() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+      nodes = DEFAULT_NODES.map(n => ({
+        ...n,
+        x: typeof saved[n.id]?.x === 'number' ? saved[n.id].x : n.x,
+        y: typeof saved[n.id]?.y === 'number' ? saved[n.id].y : n.y
+      }));
+    }
+
+    function savePositions() {
+      const map = {};
+      nodes.forEach(n => { map[n.id] = { x: Math.round(n.x), y: Math.round(n.y) }; });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+    }
+
+    function applyTransform() {
+      world.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.scale})`;
+      zoomLabel.textContent = `${Math.round(cam.scale * 100)}%`;
+    }
+
+    function renderZones() {
+      world.querySelectorAll('.zone').forEach(z => z.remove());
+      ZONES.forEach(z => {
+        const el = document.createElement('div');
+        el.className = 'zone';
+        el.dataset.group = z.group;
+        el.style.left = z.x + 'px';
+        el.style.top = z.y + 'px';
+        el.style.width = z.w + 'px';
+        el.style.height = z.h + 'px';
+        el.style.background = z.bg;
+        el.innerHTML = `<div class="zone-title" style="background:${GROUP_COLORS[z.group]}">${z.title}</div>`;
+        world.insertBefore(el, edgesSvg);
+      });
+    }
+
+    function renderNodes() {
+      world.querySelectorAll('.node').forEach(el => el.remove());
+      nodes.forEach(n => {
+        const st = STATUS_MAP[n.status];
+        const card = document.createElement('div');
+        card.className = 'node';
+        card.dataset.id = n.id;
+        card.dataset.group = n.group;
+        card.style.left = n.x + 'px';
+        card.style.top = n.y + 'px';
+
+        const thumbHtml = n.img
+          ? `<img class="node-thumb" src="${n.img}" alt="${n.title}" loading="lazy" />`
+          : `<div class="node-game-cover">
+               <div class="big-emoji">🐱🌉</div>
+               <div class="game-tag">Babylon.js • 3D Crossy Road</div>
+               <div class="game-sub">Mèo nhảy qua đường, sông & đồng cỏ từ Nhà tới Chợ Mua Sỉ</div>
+             </div>`;
+
+        card.innerHTML = `
+          <div class="node-header" style="border-top: 4px solid ${GROUP_COLORS[n.group]}">
+            <div>
+              <div class="node-id">${n.code}</div>
+              <div class="node-title">${n.title}</div>
+            </div>
+            <span class="badge-mini ${st.cls}">${st.label}</span>
+          </div>
+          <div class="node-thumb-wrap">${thumbHtml}</div>
+          <div class="node-footer">${n.short}</div>
+        `;
+
+        setupNodeInteraction(card, n);
+        world.appendChild(card);
+      });
+    }
+
+    function getAnchor(nodeEl, targetEl) {
+      const a = {
+        x: parseFloat(nodeEl.style.left),
+        y: parseFloat(nodeEl.style.top),
+        w: nodeEl.offsetWidth || 224,
+        h: nodeEl.offsetHeight || 410
+      };
+      const b = {
+        x: parseFloat(targetEl.style.left),
+        y: parseFloat(targetEl.style.top),
+        w: targetEl.offsetWidth || 224,
+        h: targetEl.offsetHeight || 410
+      };
+      const acx = a.x + a.w / 2, acy = a.y + a.h / 2;
+      const bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+      const dx = bcx - acx, dy = bcy - acy;
+
+      let p1, p2, c1, c2;
+      if (Math.abs(dx) >= Math.abs(dy) * 0.85) {
+        if (dx >= 0) {
+          p1 = { x: a.x + a.w, y: acy };
+          p2 = { x: b.x, y: bcy };
+        } else {
+          p1 = { x: a.x, y: acy };
+          p2 = { x: b.x + b.w, y: bcy };
+        }
+        const curve = Math.max(60, Math.min(220, Math.abs(p2.x - p1.x) * 0.45));
+        const sign = dx >= 0 ? 1 : -1;
+        c1 = { x: p1.x + curve * sign, y: p1.y };
+        c2 = { x: p2.x - curve * sign, y: p2.y };
+      } else {
+        if (dy >= 0) {
+          p1 = { x: acx, y: a.y + a.h };
+          p2 = { x: bcx, y: b.y };
+        } else {
+          p1 = { x: acx, y: a.y };
+          p2 = { x: bcx, y: b.y + b.h };
+        }
+        const curve = Math.max(60, Math.min(200, Math.abs(p2.y - p1.y) * 0.42));
+        const sign = dy >= 0 ? 1 : -1;
+        c1 = { x: p1.x, y: p1.y + curve * sign };
+        c2 = { x: p2.x, y: p2.y - curve * sign };
+      }
+      return { p1, p2, c1, c2 };
+    }
+
+    function cubicPoint(p1, c1, c2, p2, t) {
+      const mt = 1 - t;
+      return {
+        x: mt*mt*mt*p1.x + 3*mt*mt*t*c1.x + 3*mt*t*t*c2.x + t*t*t*p2.x,
+        y: mt*mt*mt*p1.y + 3*mt*mt*t*c1.y + 3*mt*t*t*c2.y + t*t*t*p2.y
+      };
+    }
+
+    function renderEdges() {
+      edgesSvg.querySelectorAll('.edge-group').forEach(g => g.remove());
+      const ns = 'http://www.w3.org/2000/svg';
+
+      EDGES.forEach((e, idx) => {
+        const fromEl = world.querySelector(`.node[data-id="${e.from}"]`);
+        const toEl = world.querySelector(`.node[data-id="${e.to}"]`);
+        if (!fromEl || !toEl) return;
+
+        const { p1, p2, c1, c2 } = getAnchor(fromEl, toEl);
+        const g = document.createElementNS(ns, 'g');
+        g.classList.add('edge-group');
+        g.dataset.from = e.from;
+        g.dataset.to = e.to;
+        g.dataset.group = e.group;
+
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', `M ${p1.x} ${p1.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${p2.x} ${p2.y}`);
+        path.setAttribute('stroke', GROUP_COLORS[e.group] || '#8C6D53');
+        path.setAttribute('marker-end', `url(#arrow-${e.group || 'default'})`);
+        path.classList.add('edge-path');
+        if (e.dashed) path.classList.add('dashed');
+        g.appendChild(path);
+
+        if (e.label) {
+          const mid = cubicPoint(p1, c1, c2, p2, 0.5);
+          const padW = Math.max(66, e.label.length * 6.3 + 18);
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', mid.x - padW / 2);
+          rect.setAttribute('y', mid.y - 11);
+          rect.setAttribute('width', padW);
+          rect.setAttribute('height', 22);
+          rect.classList.add('edge-label-bg');
+
+          const text = document.createElementNS(ns, 'text');
+          text.setAttribute('x', mid.x);
+          text.setAttribute('y', mid.y + 0.5);
+          text.textContent = e.label;
+          text.classList.add('edge-label-text');
+
+          g.appendChild(rect);
+          g.appendChild(text);
+        }
+
+        edgesSvg.appendChild(g);
+      });
+
+      updateHighlightState();
+    }
+
+    function updateHighlightState() {
+      const nodeEls = world.querySelectorAll('.node');
+      const edgeGroups = edgesSvg.querySelectorAll('.edge-group');
+      const zoneEls = world.querySelectorAll('.zone');
+
+      const connectedIds = new Set();
+      if (selectedId) {
+        connectedIds.add(selectedId);
+        EDGES.forEach(e => {
+          if (e.from === selectedId) connectedIds.add(e.to);
+          if (e.to === selectedId) connectedIds.add(e.from);
+        });
+      }
+
+      nodeEls.forEach(el => {
+        const id = el.dataset.id;
+        const grp = el.dataset.group;
+        el.classList.toggle('selected', id === selectedId);
+        let dim = false;
+        if (activeGroup !== 'all' && grp !== activeGroup) dim = true;
+        if (selectedId && !connectedIds.has(id)) dim = true;
+        el.classList.toggle('dimmed', dim);
+      });
+
+      zoneEls.forEach(z => {
+        z.style.opacity = (activeGroup === 'all' || z.dataset.group === activeGroup) ? '1' : '0.18';
+      });
+
+      edgeGroups.forEach(g => {
+        const from = g.dataset.from, to = g.dataset.to, grp = g.dataset.group;
+        const path = g.querySelector('.edge-path');
+        const isAdj = selectedId && (from === selectedId || to === selectedId);
+        let dim = false;
+        if (activeGroup !== 'all' && grp !== activeGroup) dim = true;
+        if (selectedId && !isAdj) dim = true;
+        g.classList.toggle('dimmed', dim);
+        g.classList.toggle('highlighted', !!isAdj);
+        path.classList.toggle('dimmed', dim);
+        path.classList.toggle('highlighted', !!isAdj);
+      });
+    }
+
+    function openInspector(id) {
+      selectedId = id;
+      updateHighlightState();
+      const n = nodes.find(x => x.id === id);
+      if (!n) return;
+
+      const st = STATUS_MAP[n.status];
+      const incoming = EDGES.filter(e => e.to === id);
+      const outgoing = EDGES.filter(e => e.from === id);
+
+      inspTitle.textContent = `${n.code} • ${n.title}`;
+
+      const previewHtml = n.img
+        ? `<img class="insp-preview" src="${n.img}" alt="${n.title}" id="inspPreviewImg" title="Bấm để phóng to toàn màn hình" />`
+        : `<div class="node-game-cover" style="height:220px; border-radius:14px;">
+             <div class="big-emoji">🐱🌉</div>
+             <div class="game-tag">Mini-game 3D Babylon.js</div>
+             <a href="${encodeURI(n.href)}" target="_blank" class="btn btn-primary" style="text-decoration:none; margin-top:6px;">▶ Mở chơi thử Mèo Qua Đường</a>
+           </div>`;
+
+      const renderConnList = (list, dir) => {
+        if (!list.length) return `<div style="font-size:12px; color:var(--text-muted)">Không có</div>`;
+        return `<div class="link-list">` + list.map(e => {
+          const targetId = dir === 'in' ? e.from : e.to;
+          const t = nodes.find(x => x.id === targetId);
+          return `<button class="conn-btn" data-jump="${targetId}">
+            <span>${dir === 'in' ? '←' : '→'} ${t ? t.title : targetId}</span>
+            <span class="conn-reason">${e.label || ''}</span>
+          </button>`;
+        }).join('') + `</div>`;
+      };
+
+      inspBody.innerHTML = `
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="badge-mini ${st.cls}">${st.label}</span>
+          <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Nhóm: ${n.group.toUpperCase()}</span>
+        </div>
+        ${previewHtml}
+        <div class="insp-section">
+          <h3>Vai trò & Ghi chú chỉnh sửa</h3>
+          <div class="insp-box">${n.note}</div>
+        </div>
+        <div class="insp-section">
+          <h3>Đường dẫn file</h3>
+          <div class="insp-file">${n.img || n.href}</div>
+        </div>
+        <div class="insp-section">
+          <h3>Đi từ màn hình nào tới (${incoming.length})</h3>
+          ${renderConnList(incoming, 'in')}
+        </div>
+        <div class="insp-section">
+          <h3>Đi tiếp tới màn hình nào (${outgoing.length})</h3>
+          ${renderConnList(outgoing, 'out')}
+        </div>
+      `;
+
+      const prevImg = document.getElementById('inspPreviewImg');
+      if (prevImg) {
+        prevImg.addEventListener('click', () => {
+          lightboxImg.src = n.img;
+          lightbox.classList.add('open');
+        });
+      }
+
+      inspBody.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tid = btn.dataset.jump;
+          focusNode(tid);
+          openInspector(tid);
+        });
+      });
+
+      inspector.classList.add('open');
+    }
+
+    function closeInspector() {
+      selectedId = null;
+      inspector.classList.remove('open');
+      updateHighlightState();
+    }
+
+    function focusNode(id) {
+      const n = nodes.find(x => x.id === id);
+      if (!n) return;
+      const vw = viewport.clientWidth - (inspector.classList.contains('open') ? 390 : 0);
+      const vh = viewport.clientHeight;
+      cam.scale = Math.max(cam.scale, 0.72);
+      cam.x = vw / 2 - (n.x + 112) * cam.scale;
+      cam.y = vh / 2 - (n.y + 200) * cam.scale;
+      applyTransform();
+    }
+
+    function fitToScreen() {
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const contentW = 1900;
+      const contentH = 2660;
+      const s = Math.min((vw - 60) / contentW, (vh - 60) / contentH, 0.9);
+      cam.scale = Math.max(0.28, s);
+      cam.x = (vw - contentW * cam.scale) / 2;
+      cam.y = 20;
+      applyTransform();
+    }
+
+    // Dragging nodes
+    function setupNodeInteraction(card, nodeData) {
+      let dragging = false, moved = false;
+      let startX = 0, startY = 0, origX = 0, origY = 0;
+
+      card.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        dragging = true; moved = false;
+        startX = e.clientX; startY = e.clientY;
+        origX = nodeData.x; origY = nodeData.y;
+        card.setPointerCapture(e.pointerId);
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = (e.clientX - startX) / cam.scale;
+        const dy = (e.clientY - startY) / cam.scale;
+        if (Math.hypot(dx, dy) > 4) {
+          moved = true;
+          card.classList.add('dragging');
+        }
+        if (moved) {
+          nodeData.x = origX + dx;
+          nodeData.y = origY + dy;
+          card.style.left = nodeData.x + 'px';
+          card.style.top = nodeData.y + 'px';
+          renderEdges();
+        }
+      });
+
+      card.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        card.classList.remove('dragging');
+        card.releasePointerCapture(e.pointerId);
+        if (moved) {
+          savePositions();
+        } else {
+          openInspector(nodeData.id);
+        }
+      });
+    }
+
+    // Pan & Zoom viewport
+    let isPanning = false, panStartX = 0, panStartY = 0, camStartX = 0, camStartY = 0;
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.node')) return;
+      isPanning = true;
+      viewport.classList.add('panning');
+      panStartX = e.clientX; panStartY = e.clientY;
+      camStartX = cam.x; camStartY = cam.y;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isPanning) return;
+      cam.x = camStartX + (e.clientX - panStartX);
+      cam.y = camStartY + (e.clientY - panStartY);
+      applyTransform();
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isPanning) return;
+      isPanning = false;
+      viewport.classList.remove('panning');
+    });
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.1 : 0.91;
+      const nextScale = Math.min(1.8, Math.max(0.24, cam.scale * factor));
+      cam.x = mx - (mx - cam.x) * (nextScale / cam.scale);
+      cam.y = my - (my - cam.y) * (nextScale / cam.scale);
+      cam.scale = nextScale;
+      applyTransform();
+    }, { passive: false });
+
+    // Toolbar buttons
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      cam.scale = Math.min(1.8, cam.scale * 1.18);
+      applyTransform();
+    });
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      cam.scale = Math.max(0.24, cam.scale / 1.18);
+      applyTransform();
+    });
+    document.getElementById('btnFit').addEventListener('click', fitToScreen);
+    document.getElementById('btnResetLayout').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      loadNodes();
+      renderNodes();
+      renderEdges();
+      fitToScreen();
+    });
+    document.getElementById('btnCloseInsp').addEventListener('click', closeInspector);
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    // Filter pills
+    document.getElementById('filterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      activeGroup = btn.dataset.group;
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+      updateHighlightState();
+      if (activeGroup !== 'all') {
+        const z = ZONES.find(x => x.group === activeGroup);
+        if (z) {
+          const vw = viewport.clientWidth;
+          const vh = viewport.clientHeight;
+          const s = Math.min((vw - 80) / z.w, (vh - 80) / z.h, 0.92);
+          cam.scale = Math.max(0.35, s);
+          cam.x = (vw - z.w * cam.scale) / 2 - z.x * cam.scale;
+          cam.y = (vh - z.h * cam.scale) / 2 - z.y * cam.scale;
+          applyTransform();
+        }
+      } else {
+        fitToScreen();
+      }
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (lightbox.classList.contains('open')) lightbox.classList.remove('open');
+        else closeInspector();
+      } else if (e.key === '0') fitToScreen();
+      else if (e.key === '+' || e.key === '=') { cam.scale = Math.min(1.8, cam.scale * 1.15); applyTransform(); }
+      else if (e.key === '-') { cam.scale = Math.max(0.24, cam.scale / 1.15); applyTransform(); }
+    });
+
+    // Init
+    loadNodes();
+    renderZones();
+    renderNodes();
+    requestAnimationFrame(() => {
+      renderEdges();
+      fitToScreen();
+    });
+  </script>
+</body>
+</html>

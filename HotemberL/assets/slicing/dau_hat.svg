@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+<path data-mass="" d="M78 36 H242 V114 H78 Z" fill="none"/>
+<g stroke="#6b4426" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Peanut -->
+  <path d="M84 82 C76 58 98 38 120 48 C132 54 138 56 148 50 C168 38 192 58 182 82 C174 102 152 104 140 94 C132 88 124 90 116 96 C98 106 90 98 84 82 Z" fill="#e6b877"/>
+  <path d="M98 62 Q132 70 168 62 M96 80 Q132 86 168 78" fill="none" stroke="#b88446" stroke-width="2"/>
+  <!-- Kidney & Soy Beans -->
+  <ellipse cx="212" cy="58" rx="22" ry="14" transform="rotate(-18 212 58)" fill="#b84a3c"/>
+  <ellipse cx="222" cy="96" rx="20" ry="13" transform="rotate(14 222 96)" fill="#6da356"/>
+  <ellipse cx="176" cy="108" rx="16" ry="11" fill="#f2d184"/>
+</g></svg>
