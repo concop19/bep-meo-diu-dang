@@ -24,12 +24,18 @@ function dishImg(key,size=54,cls=''){
 // Unified 414-Ingredient SVG Resolver (405 exact ingredients-by-id SVGs + 167 slicing SVGs + 11-category fallback)
 const SLICE_CAT_FALLBACK={
  'Thịt':'thit_heo','Hải sản':'ca_tuoi','Sữa & Trứng':'trung_ga','Đã chế biến':'do_hop',
- 'Ngũ cốc & Tinh bột':'gao_lut','Dầu & Mỡ':'dau_an','Rau củ':'rau_cu',
+ 'Ngũ cốc & Tinh bột':'gao_lut','Dầu & Mỡ':'dau_an','Rau củ':'rau_cai',
  'Trái cây':'tao','Đậu & Hạt':'dau_hat','Gia vị':'gia_vi_lo','Đồ uống':'do_uong'
 }
 function sliceArtKey(id){
  if(sliceArt[id])return id
  const n=String(id||'')
+ if(n.includes('bong_cai')||n.includes('sup_lo'))return sliceArt.bong_cai?'bong_cai':'rau_cu'
+ if(n.includes('ca_rot'))return sliceArt.ca_rot?'ca_rot':'rau_cai'
+ if(n.includes('ca_chua'))return sliceArt.ca_chua?'ca_chua':'rau_cai'
+ if(n.includes('khoai'))return sliceArt.khoai_tay?'khoai_tay':'rau_cai'
+ if(n.includes('hanh_tay'))return sliceArt.hanh_tay?'hanh_tay':'rau_cai'
+ if(n.includes('hanh'))return sliceArt.hanh_la?'hanh_la':'rau_cai'
  if(n.includes('sua'))return sliceArt.sua?'sua':'trung_ga'
  if(n.includes('suon'))return sliceArt.suon_non?'suon_non':'thit_heo'
  if(n.includes('ba_chi')||n.includes('ba_roi'))return sliceArt.ba_chi?'ba_chi':'thit_heo'
@@ -43,13 +49,13 @@ function sliceArtKey(id){
  if(n.includes('tom')||n.includes('tep'))return sliceArt.tom?'tom':'ca_tuoi'
  if(n.includes('muc')||n.includes('bach_tuoc'))return sliceArt.muc?'muc':'ca_tuoi'
  if(n.includes('cua')||n.includes('ghe'))return sliceArt.cua?'cua':'ca_tuoi'
- if(n.includes('ca_'))return sliceArt.ca_tuoi?'ca_tuoi':'rau_cu'
+ if(n.includes('ca_'))return sliceArt.ca_tuoi?'ca_tuoi':'rau_cai'
  if(n.includes('bun')||n.includes('pho')||n.includes('mi_')||n.includes('mien'))return sliceArt.bun_mi?'bun_mi':'gao_lut'
  if(n.includes('dau_hu')||n.includes('dau_phu'))return sliceArt.dau_phu?'dau_phu':'do_hop'
- if(n.includes('nam_'))return sliceArt.nam_huong?'nam_huong':'rau_cu'
+ if(n.includes('nam_'))return sliceArt.nam_huong?'nam_huong':'rau_cai'
  if(n.includes('cai_')||n.includes('rau_'))return sliceArt.rau_cai?'rau_cai':'rau_cu'
  const fb=SLICE_CAT_FALLBACK[items[id]?.category]
- return (fb&&sliceArt[fb])?fb:'rau_cu'
+ return (fb&&sliceArt[fb])?fb:'rau_cai'
 }
 function ingSvg(id,w=44){
  const raw=ingArt[id]||sliceArt[id]||sliceArt[sliceArtKey(id)]

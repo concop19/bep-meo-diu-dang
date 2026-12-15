@@ -123,6 +123,7 @@ function home(){
  <div class="homeControls">
   ${done?btn(tr('Tổng kết ca','Summary'),'endRealShift()','chip on'):btn(sh.open?tr('Đóng cửa','Close'):tr('Mở cửa','Open'),'toggleRealShift()','chip shiftToggle '+(sh.open?'':'on'))}
   ${!sh.open?btn(tr('📋 Kho','📋 Prep'),'openShiftPrepCheck()','chip'):''}
+  ${!sh.open&&!db.starterSpun?btn(tr('🎁 10 NL','🎁 10 Ing'),'openStarter10Modal()','chip on'):''}
   ${link(tr('Sảnh','Hall'),'hall','chip')}
   ${link(tr('Sách','Books'),'recipes','chip')}
   ${btn(`⭐ ${ar.rep}`,'openEconomyModal()','chip')}
@@ -209,7 +210,7 @@ function orders(){
    ? btn(o.prep?.stage===2?tr('🍲 Vào bếp nêm & nấu tiếp →','🍲 Continue at Pot →'):tr('🔪 Vào bếp Cắt & Nấu ngay →','🔪 Go to Kitchen & Cook →'),"go('cook')",'cta cookCtaPulse')
    : btn(tr('Nhận món','Accept order'),'admit(current())','cta')}
   ${o.place?link(tr('Xem sảnh','View hall'),'hall','line')+btn(tr('❌ Từ chối đơn (-8 Uy tín)','❌ Decline Seated (-8 Rep)'),`handleDeclineOrder(${queue().indexOf(o)})`,'line'):btn(tr('Từ chối (-3 Uy tín)','Decline (-3 Rep)'),'declineRequest(queue().indexOf(current()))','line')}
-  ${Object.entries(d.req).some(([id,n])=>grams(id)<n)?btn(tr('🛒 Đi Chợ mua đồ thiếu →','🛒 Buy Missing in Market →'),`goMarketForMissing('${o.recipe}')`,'line'):''}
+  ${Object.entries(d.req).some(([id,n])=>grams(id)<n)?btn(hasMarketPass()?tr('🛒 Vào Sạp Chợ mua đồ thiếu →','🛒 Buy Missing at Stall →'):tr('🚶 Chạy Đi Chợ 3D mua đồ thiếu →','🚶 Race 3D Market for Missing →'),`goMarketForMissing('${o.recipe}')`,'line'):''}
   <div class="orderLinks">${link(tr('Tủ lạnh','Fridge'),'fridge')}<b>🐟 ${db.currencies.fish}</b>${link(tr('Chợ mua sỉ','Market'),'market')}</div>${link(tr('Thớt tập cắt','Practice Board'),'practice','line')}
  </div>
  ${db.advance?'<small>Còn ứng '+db.advance+' Cá · hoàn tối đa 25% mỗi món</small>':''}`

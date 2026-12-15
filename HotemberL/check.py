@@ -193,6 +193,9 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             if page in ['orders','cook','shop','customers']:shot(page)
         run("go('fridge')")
         shot('fridge')
+        assert run("document.querySelector('.fridgeTools button[onclick*=openMarket3D]').click();route==='river'&&$('shade').hidden&&!$('bottom').offsetHeight&&$('market3dFrame').offsetWidth===innerWidth&&$('market3dFrame').offsetHeight===innerHeight")
+        run("document.querySelector('.riverBack').click()")
+        wait_for("route==='fridge'&&!$('market3dFrame')&&$('bottom').offsetHeight>0")
         assert run("document.querySelectorAll('.bin').length===11 && new Set(bins.flatMap(b=>b.ids)).size===414")
         assert run("bins.every((b,i)=>{document.querySelector('.bin'+i).click();const expected=b.ids.filter(id=>grams(id)>0);return document.querySelectorAll('#binList .stockedRow').length===expected.length})")
         run("closeSheet();gain('tao',500);gain('xoai',500);document.querySelector('.bin7').click()")
@@ -266,7 +269,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         print(run("serve();[db.served,db.currencies,grams('ca_tuoi'),db.cat.xp]"))
         assert run(f"db.served===1&&grams('ca_tuoi')===500-{cooked}&&db.cat.xp===20")
         print(run("go('daily');checkin();dailyWin();let cash=db.currencies.fish;dailyWin();checkin();db.currencies.fish===cash"))
-        assert run(f"go('market');db.currencies.fish=0;go('fridge');advance();buy('ca_tuoi',500);grams('ca_tuoi')===1000-{cooked}&&db.currencies.fish===15")
+        assert run(f"go('market');db.currencies.fish=0;go('fridge');advance();buy('ca_tuoi',500);const blocked=grams('ca_tuoi')===500-{cooked};grantMarketPass();buy('ca_tuoi',500);blocked&&grams('ca_tuoi')===1000-{cooked}&&db.currencies.fish===15")
         assert run("go('shop');trial=0;equip();db.currencies.fish===15&&!db.owned.includes('strawberry_apron')")
         print(run("go('doctor');for(let i=0;i<30;i++)answer(i,1);[db.certificates,queue()[1],JSON.stringify(db).length]"))
     finally:

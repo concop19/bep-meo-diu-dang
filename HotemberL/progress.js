@@ -728,15 +728,15 @@ function toggleForgeSlot(id){
 }
 function forgeCandidates(slots){
  if(slots.length<2)return []
- const exact=[],partial=[],anyHit=[]
+ const matched=RecipeInventoryEngine.matchForgeDishes(slots)
+ if(matched.length)return matched
+ const anyHit=[]
  for(const r of dishCatalog){
   const all=r[17]||r[5].map(x=>x[0])
   const hits=slots.filter(s=>all.includes(s)).length
-  if(hits===slots.length)exact.push({key:'d_'+r[0],name:r[1],stars:r[2],hits})
-  else if(hits>=2)partial.push({key:'d_'+r[0],name:r[1],stars:r[2],hits})
-  else if(hits===1)anyHit.push({key:'d_'+r[0],name:r[1],stars:r[2],hits})
+  if(hits>=1)anyHit.push({key:'d_'+r[0],name:r[1],stars:r[2],hits})
  }
- return exact.length?exact:(partial.length?partial:anyHit)
+ return anyHit
 }
 function forgeSuccessRate(slots){
  if(slots.length<2)return 0
@@ -851,6 +851,7 @@ function draw(){
    <span>${ico('magic_spice',15)} <b>${db.currencies.spice}</b> ${tr('gia vị','spice')}</span>
   </div>
   ${tabs}
+  ${!db.starterSpun?btn(tr('🎁 Quay 10 Nguyên Liệu Khởi Nghiệp → Sinh 5 Món Khớp 100%','🎁 Spin 10 Starter Ingredients → Build 5 Matched Dishes'),'openStarter10Modal()','cta starterCtaBanner'):''}
   ${drawTab==='forge'?renderForgeBox():`
   <section class="gachaStage" onclick="skipGachaSpin()">
    ${drawScenery()}

@@ -4,7 +4,7 @@ const spiceMeta=[
  {key:'sour',name:'Chanh',flavor:'Chua',color:'#e5f279',stroke:'#7aa337',shape:'drop'},
  {key:'spicy',name:'Ớt',flavor:'Cay',color:'#e85631',stroke:'#8c2612',shape:'flake'}
 ]
-const perfectTol=()=>0.25+0.15*db.cat.skills[3]
+const perfectTol=o=>0.25+0.15*db.cat.skills[3]+((o||current())?.prep?.acted?0.1:0)
 const fmtVal=n=>Number.isInteger(n)?String(n):n.toFixed(1)
 
 let pourState=null
@@ -57,6 +57,18 @@ function playPotSfx(kind,levelVal=0){
    gain.gain.setValueAtTime(.07,now);gain.gain.exponentialRampToValueAtTime(.001,now+.2)
    osc.connect(gain).connect(ctx.destination);osc.start(now);osc.stop(now+.21)
    osc.onended=()=>ctx.close()
+  }else if(kind==='sizzle'||kind==='steam'||kind==='toss'){
+   const dur=kind==='steam'?.34:.24
+   const len=Math.floor(ctx.sampleRate*dur),buf=ctx.createBuffer(1,len,ctx.sampleRate),ch=buf.getChannelData(0)
+   for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/len)
+   const src=ctx.createBufferSource(),flt=ctx.createBiquadFilter(),gain=ctx.createGain()
+   src.buffer=buf
+   flt.type=kind==='sizzle'?'highpass':'bandpass'
+   flt.frequency.value=kind==='sizzle'?2600:kind==='steam'?1400:780
+   flt.Q.value=kind==='toss'?1.8:1.1
+   gain.gain.setValueAtTime(kind==='sizzle'?.08:.065,now);gain.gain.exponentialRampToValueAtTime(.001,now+dur)
+   src.connect(flt).connect(gain).connect(ctx.destination);src.start(now)
+   src.onended=()=>ctx.close()
   }
  }catch{}
 }
@@ -76,9 +88,10 @@ function jarMeta(sel){
 }
 
 function potStage(o,g,d){
- const p=o.prep,waterLeft=2-(p.waterUsed||0),tol=perfectTol()
+ const p=o.prep,waterLeft=2-(p.waterUsed||0),tol=perfectTol(o)
  if(!p.dropped)selectedJar=null
- const dishName=d?d.name:getDish(o.recipe).name
+ const dishObj=d||getDish(o.recipe)
+ const dishName=dishObj.name,sm=stationOf(dishObj)
  const allOk=g.taste.every((target,idx)=>flavorStatus(p.taste[idx],target)==='ok')
 
  const bubbles=flavors.map((name,i)=>{
@@ -100,18 +113,20 @@ function potStage(o,g,d){
 
  const waterBtn=`<button type="button" class="spiceJar benchJar waterJar ${selectedJar==='water'?'picked':''}" id="jarWater" onclick="selectJar('water')" ${waterLeft<=0?'disabled':''}>
   <span class="jarArt">${seasonImg('water')}</span>
-  <span class="jarTag"><b>Nước</b><small>×${waterLeft}</small></span>
+  <span class="jarTag"><b>${tr(sm.waterVi,sm.waterEn)}</b><small>×${waterLeft}</small></span>
  </button>`
 
  const activeM=jarMeta(selectedJar)
  const pourerHtml=activeM
   ? `<span class="pourArt">${seasonImg(activeM.key)}</span>`
   : ''
+ const vesselSvg=seasonArt[sm.id]||seasonArt.pot
+ const cookStepHint=dishObj.steps?.find(s=>/FRY|BOIL|SIMMER|STEAM|GRILL|BAKE|MIX|BRAISE|SEASON/.test(s[0]||''))?.[1]||dishObj.steps?.[0]?.[1]||''
 
- return `<section class="cookBench">
+ return `<section class="cookBench station-${sm.id}">
   <header class="benchHead">
    ${link('‹','orders','round')}
-   <div class="woodSign"><span>${dishName}</span></div>
+   <div class="woodSign"><span>${sm.icon} ${dishName}</span></div>
    ${btn('☰','menu()','round')}
   </header>
   ${cookStepper(o,2)}
@@ -124,40 +139,46 @@ function potStage(o,g,d){
    </div>
   </div>
 
+  <button type="button" class="benchStepPill st-${sm.id}" onclick="openCookStepsModal('${dishObj.key}')">
+   <b>${sm.icon} ${tr(sm.nameVi,sm.nameEn)}</b>
+   <span>${cookStepHint?esc(cookStepHint):tr('Xem công thức & bước nấu thật ›','View real cooking steps ›')}</span>
+  </button>
+
   <div class="benchStatusRow">
-   <span class="potBadge ${allOk?'ready':''}" id="potStatus">${allOk?'✨ Chuẩn vị hoàn hảo!':'Đang nêm '+dishName.toLowerCase()+'…'}</span>
+   <span class="potBadge ${allOk?'ready':''}" id="potStatus">${allOk?tr('✨ Chuẩn vị hoàn hảo!','✨ Perfect Seasoning!'):`${tr(sm.verbVi,sm.verbEn)} ${dishName.toLowerCase()}…`}</span>
+   <button type="button" class="stationActionBtn ${p.acted?'done':''}" id="btnStationAct" onclick="doStationAction()">${p.acted?tr(sm.actDoneVi,sm.actDoneEn):tr(sm.actVi,sm.actEn)}</button>
   </div>
 
   <div class="flavorCloud">${bubbles}</div>
 
-  <div class="potScene benchPot" id="potScene">
+  <div class="potScene benchPot station-${sm.id}" id="potScene">
    <button type="button" class="activePourer ${activeM?'ready':''}" id="activePourer" ${activeM?'':'hidden'}
     aria-label="Lắc lọ gia vị đang chọn"
     onpointerdown="startActiveShake(event)" onpointerup="stopActiveShake(event)"
     onpointercancel="stopActiveShake(event)" onlostpointercapture="stopActiveShake(event)"
     oncontextmenu="event.preventDefault()">${pourerHtml}</button>
    <div class="potBurst" id="potBurst" hidden>Chuẩn vị! ✨</div>
-   ${seasonArt.pot}
-   <span class="sideWoodLid" aria-hidden="true">${seasonImg('wood_lid')}</span>
+   ${vesselSvg}
+   ${sm.id==='pot'||sm.id==='steamer'?`<span class="sideWoodLid" aria-hidden="true">${seasonImg('wood_lid')}</span>`:''}
    <button type="button" class="sideFishSauce ${selectedJar==='fish_sauce'?'picked':''}" id="jarFish" onclick="selectJar('fish_sauce')" aria-label="Chọn Nước mắm">
     <span class="sideArt">${seasonImg('fish_sauce')}</span>
     <span class="jarTag"><b>Nước mắm</b></span>
    </button>
-   <button type="button" class="sideTasteBowl" id="btnTaste" onclick="tasteBroth()" aria-label="Nếm thử nước dùng">
+   <button type="button" class="sideTasteBowl" id="btnTaste" onclick="tasteBroth()" aria-label="Nếm thử">
     <span class="sideArt">${seasonImg('taste_bowl')}</span>
     <span class="jarTag"><b>Nếm thử</b></span>
    </button>
   </div>
 
-  <div class="benchGuide" id="benchGuide">${activeM?`👆 Chạm hoặc giữ lọ <b>${activeM.name}</b> phía trên nồi để lắc!`:'👇 Chạm chọn 1 lọ gia vị trên bàn bếp để bắt đầu nêm'}</div>
+  <div class="benchGuide" id="benchGuide">${activeM?`👆 Chạm hoặc giữ lọ <b>${activeM.name}</b> phía trên để lắc!`:'👇 Chạm chọn 1 lọ gia vị trên bàn bếp để bắt đầu nêm'}</div>
 
   <div class="spiceTray benchTray" id="spiceTray">${jars}${waterBtn}</div>
 
   <div class="benchFooter">
-   ${btn('Nấu &amp; phục vụ','serve()','cta benchServe')}
+   ${btn(tr(sm.serveVi,sm.serveEn),'serve()','cta benchServe')}
    <div class="benchSubBtns">
-    ${btn('‹ Cắt lại',"selectedJar=null;current().prep.stage=1;current().prep.dropped=false;render()",'chip')}
-    ${db.recipes[o.recipe]?.stars>=3?btn('★ Nấu tự động','serve(true)','chip'):''}
+    ${btn(tr('‹ Sơ chế lại','‹ Redo Prep'),"selectedJar=null;current().prep.stage=1;current().prep.dropped=false;render()",'chip')}
+    ${db.recipes[o.recipe]?.stars>=3?btn(tr('★ Nấu tự động','★ Auto Cook'),'serve(true)','chip'):''}
    </div>
   </div>
  </section>`
@@ -214,20 +235,28 @@ function mountPot(){
  if(!o||!o.prep||o.prep.stage!==2)return
  const itemsGroup=scene.querySelector('#potItems')
  if(itemsGroup){
-  const reqs=required(o),count=reqs.length
+  const reqs=required(o),count=reqs.length,d=getDish(o.recipe),st=d?.station||'pot'
+  const baseY=st==='pan'?109:st==='bowl'?101:96
   itemsGroup.innerHTML=reqs.map(([k],i)=>{
-   const raw=sliceArt[sliceArtKey(k)]||''
-   const inner=raw.slice(raw.indexOf('>')+1).split('</svg>')[0]
    const line=o.prep.lines?.[i]
+   const cx=count===1?(st==='pan'?152:160):count===2?(i===0?124:188):([112,158,204][i]||160)
+   const cy=baseY+(i%2?4:-2)
+   if(!line&&ingArt[k]){
+    const nested=ingArt[k].replace('<svg','<svg x="-30" y="-26" width="60" height="52"')
+    return `<g class="potDropItem" style="--dx:${cx}px;--dy:${cy}px;--delay:${i*160}ms">
+     <g class="potBobItem" style="--bobDelay:${i*450}ms"><g transform="translate(${cx} ${cy})">${nested}</g></g>
+    </g>`
+   }
+   const raw=sliceArt[k]||sliceArt[sliceArtKey(k)]||''
+   const inner=raw.slice(raw.indexOf('>')+1).split('</svg>')[0]
    const g=line&&sliceGeometry(line)
-   const cx=count===1?160:(i===0?128:192)
-   const cy=count===1?96:(i===0?95:100)
+   const cookSide=o.prep.sides?.[i]||-1
    const clipId=`potClip${i}`
-   const clipPoly=g?g.polygon(-1):'0,0 320,0 320,144 0,144'
+   const clipPoly=g?g.polygon(cookSide):'0,0 320,0 320,144 0,144'
    return `<g class="potDropItem" style="--dx:${cx}px;--dy:${cy}px;--delay:${i*160}ms">
     <g class="potBobItem" style="--bobDelay:${i*450}ms">
      <defs><clipPath id="${clipId}"><polygon points="${clipPoly}"/></clipPath></defs>
-     <g transform="translate(${cx} ${cy}) scale(.46) translate(-160 -72)" clip-path="url(#${clipId})">${inner}</g>
+     <g transform="translate(${cx} ${cy}) scale(${count>=3?.38:.46}) translate(-160 -72)" clip-path="url(#${clipId})">${inner}</g>
     </g>
    </g>`
   }).join('')
@@ -238,8 +267,53 @@ function mountPot(){
   o.prep.dropped=true
   save()
   scene.classList.add('dropping')
-  playPotSfx('splash')
+  const st=getDish(o.recipe)?.station||'pot'
+  playPotSfx(st==='pan'||st==='grill'?'sizzle':st==='steamer'?'steam':st==='bowl'?'toss':'splash')
   setTimeout(()=>scene.classList.remove('dropping'),980)
+ }
+}
+
+function doStationAction(){
+ const o=current()
+ if(!o?.prep||o.prep.stage!==2)return
+ const d=getDish(o.recipe),sm=stationOf(d),st=sm.id
+ const firstTime=!o.prep.acted
+ o.prep.acted=true
+ save()
+ const scene=$('potScene')
+ if(scene){
+  scene.classList.remove('acting')
+  void scene.offsetWidth
+  scene.classList.add('acting')
+  clearTimeout(scene._actT)
+  scene._actT=setTimeout(()=>scene.classList.remove('acting'),720)
+ }
+ playPotSfx(st==='pan'||st==='grill'?'sizzle':st==='steamer'?'steam':'toss')
+ navigator.vibrate?.(16)
+ const btnEl=$('btnStationAct')
+ if(btnEl){
+  btnEl.classList.add('done')
+  btnEl.textContent=tr(sm.actDoneVi,sm.actDoneEn)
+ }
+ if(firstTime){
+  const g=guest(o.guest),tol=perfectTol(o)
+  for(let i=0;i<4;i++){
+   const fg=$('fg'+i)
+   const sw=fg?.querySelector('.fSweet')
+   if(sw){
+    const t=g.taste[i],left=Math.max(0,(t-tol)/5*100),right=Math.min(100,(t+tol)/5*100)
+    sw.style.left=left+'%';sw.style.width=Math.max(8,right-left)+'%'
+   }
+   syncFlavorRow(i,true)
+  }
+  const msg={
+   pot:tr('🍲 Đã khuấy đều nước dùng thơm ngọt! (+chuẩn vị)','🍲 Stirred evenly! (+precision)'),
+   pan:tr('🍳 Xèo xèo! Đã đảo chảo lửa lớn đều tay! (+chuẩn vị)','🍳 Sizzle! Pan tossed evenly! (+precision)'),
+   steamer:tr('💨 Phì phì! Hơi tre ủ chín tới mềm ngọt! (+chuẩn vị)','💨 Steamed to tender perfection! (+precision)'),
+   grill:tr('🔥 Xèo! Đã lật mặt nướng vàng xém thơm lừng! (+chuẩn vị)','🔥 Flipped for golden char! (+precision)'),
+   bowl:tr('🥗 Sột soạt! Đã trộn đều thấm sốt tươi mát! (+chuẩn vị)','🥗 Tossed fresh & evenly! (+precision)')
+  }[st]
+  toast(msg)
  }
 }
 

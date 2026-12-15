@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 214">
+<defs>
+  <radialGradient id="dressingGrad" cx="50%" cy="46%" r="55%">
+    <stop offset="0%" stop-color="#f7fae8"/>
+    <stop offset="68%" stop-color="#dcecc3"/>
+    <stop offset="100%" stop-color="#b2cf8f"/>
+  </radialGradient>
+  <linearGradient id="bowlBodyGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#d7c2a3"/>
+    <stop offset="30%" stop-color="#fff8ea"/>
+    <stop offset="72%" stop-color="#f4e6cc"/>
+    <stop offset="100%" stop-color="#bfa37e"/>
+  </linearGradient>
+  <clipPath id="bowlClip">
+    <ellipse cx="160" cy="100" rx="95" ry="31"/>
+  </clipPath>
+</defs>
+
+<!-- Cool wooden woven trivet (NO gas flames for salads/cold toss dishes) -->
+<g class="bowlTrivet" aria-hidden="true">
+  <ellipse cx="160" cy="186" rx="84" ry="18" fill="#5b3922" opacity=".28"/>
+  <ellipse class="gasRing" cx="160" cy="195" rx="48" ry="8" opacity="0"/>
+  <ellipse cx="160" cy="178" rx="80" ry="17" fill="#d9a86c" stroke="#7d4e2a" stroke-width="3"/>
+  <ellipse cx="160" cy="178" rx="66" ry="12" fill="none" stroke="#f5d9a6" stroke-width="2.2" stroke-dasharray="9 6"/>
+  <ellipse cx="160" cy="178" rx="48" ry="8" fill="none" stroke="#9e6738" stroke-width="1.8" stroke-dasharray="7 6"/>
+</g>
+
+<g class="simmerPot bowlVessel" transform="translate(0 -2)">
+  <!-- Cozy glazed ceramic mixing bowl -->
+  <path d="M54 100 C58 152 102 178 160 178 C218 178 262 152 266 100 Z" fill="url(#bowlBodyGrad)" stroke="#6a4b35" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Sage ceramic stripe accent -->
+  <path d="M62 126 Q160 146 258 126" fill="none" stroke="#7ca96f" stroke-width="6" opacity=".82"/>
+  <path d="M68 140 Q160 158 252 140" fill="none" stroke="#c88d48" stroke-width="2.5" opacity=".7"/>
+  <!-- Ceramic highlight -->
+  <path d="M84 134 Q96 156 126 164" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+
+  <!-- Wide bowl rim & light salad dressing bed -->
+  <ellipse cx="160" cy="100" rx="106" ry="36" fill="#fffdf6" stroke="#6a4b35" stroke-width="3.5"/>
+  <ellipse cx="160" cy="100" rx="97" ry="31" fill="#e5d4b7"/>
+  <ellipse id="brothFill" cx="160" cy="101" rx="95" ry="30" fill="url(#dressingGrad)"/>
+  <ellipse id="brothTint" cx="160" cy="101" rx="95" ry="30" fill="#d9532f" opacity="0"/>
+  <ellipse cx="160" cy="101" rx="84" ry="23" fill="none" stroke="#ffffff" stroke-width="2" opacity=".55"/>
+
+  <!-- Fresh tossed ingredients -->
+  <g id="potItems" clip-path="url(#bowlClip)"></g>
+
+  <!-- Crisp toss ripples -->
+  <g class="splashRings" fill="none" stroke="#ffffff" stroke-width="2.4">
+    <ellipse class="splash s1" cx="160" cy="101" rx="24" ry="7"/>
+    <ellipse class="splash s2" cx="160" cy="101" rx="40" ry="12"/>
+  </g>
+
+  <!-- Fresh herb sparkles (no boiling bubbles) -->
+  <g class="bubbles freshSparkles">
+    <circle class="bub b1" cx="114" cy="96" r="3" fill="#ffffff"/>
+    <circle class="bub b2" cx="158" cy="88" r="3.5" fill="#d7f29b"/>
+    <circle class="bub b3" cx="204" cy="98" r="3" fill="#ffffff"/>
+  </g>
+
+  <!-- Front rim outline -->
+  <path d="M54 101 A106 36 0 0 0 266 101" fill="none" stroke="#6a4b35" stroke-width="3.5"/>
+
+  <g id="particles"></g>
+</g>
+</svg>

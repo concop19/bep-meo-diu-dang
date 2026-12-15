@@ -1,8 +1,8 @@
 $('shade').onclick=e=>{if(e.target===$('shade'))closeSheet()}
-addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()})
+addEventListener('keydown',e=>{if(e.key==='Escape')route==='river'?closeMarket3D():closeSheet()})
 
-const pages={home:['Gian bếp',home],hall:['Sảnh quán',hall],orders:['Đơn hàng',orders],cook:['Cắt & nấu',cook],practice:['Thớt tập cắt',practice],fridge:['Tủ lạnh',fridge],market:['Chợ mua sỉ',market],customers:['Sổ thực khách',customers],chef:['Đầu bếp',chef],shop:['Cửa hàng',shop],recipes:['Sổ công thức',recipes],draw:['Máy quay bí kíp',draw],doctor:['Bác sĩ Mèo',doctor],quiz:['Đi chợ ôn tập',quiz],daily:['Bản tin ngày',daily],journal:['Nhật ký quầy',journal],topup:['Nạp Chuông',topup],settings:['Cài đặt',settings]}
-function links(){return Object.entries(pages).map(([k,[t]])=>link(isEn()?(PAGE_EN[k]||t):t,k,'side '+(k===route?'on':''))).join('')}
+const pages={home:['Gian bếp',home],hall:['Sảnh quán',hall],orders:['Đơn hàng',orders],cook:['Cắt & nấu',cook],practice:['Thớt tập cắt',practice],fridge:['Tủ lạnh',fridge],market:['Chợ mua sỉ',market],river:['Đi chợ qua sông',riverRun],customers:['Sổ thực khách',customers],chef:['Đầu bếp',chef],shop:['Cửa hàng',shop],recipes:['Sổ công thức',recipes],draw:['Máy quay bí kíp',draw],doctor:['Bác sĩ Mèo',doctor],quiz:['Đi chợ ôn tập',quiz],daily:['Bản tin ngày',daily],journal:['Nhật ký quầy',journal],topup:['Nạp Chuông',topup],settings:['Cài đặt',settings]}
+function links(){return Object.entries(pages).filter(([k])=>k!=='river').map(([k,[t]])=>link(isEn()?(PAGE_EN[k]||t):t,k,'side '+(k===route?'on':''))).join('')}
 function go(p){
  const from=route
  if(p==='history'){p='shop';history.replaceState({},'','#shop')}
@@ -16,6 +16,7 @@ function render(keep=false){
  document.body.classList.toggle('still',!db.settings.motion)
  $('device').classList.toggle('large',db.settings.large)
  $('rail').innerHTML=`<div class="brand"><b>${tr('Bếp Mèo','Cat Kitchen')}</b><small>${tr('Dịu Dàng','Cozy Diner')}</small></div>`+links()
+ document.body.classList.toggle('riverMode',route==='river')
  $('view').className=route
  $('view').innerHTML=pages[route][1]()
  const bar=[['home',ico('nav_home',30),tr('Trang chủ',NAV_EN.home)],['draw',uiSvg('draw_gift','ico'),tr('Đập hộp','Draw')],['customers',ico('nav_customers',30),tr('Thực khách',NAV_EN.customers)],['doctor',ico('nav_doctor',30),tr('Bác sĩ Mèo',NAV_EN.doctor)],['shop',ico('nav_shop',30),tr('Cửa hàng',NAV_EN.shop)]]

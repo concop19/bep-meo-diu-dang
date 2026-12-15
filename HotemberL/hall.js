@@ -193,8 +193,42 @@ function startPatienceTicker(){
  if(patienceInterval)return
  patienceInterval=setInterval(tickPatience,1000)
 }
+function activeRacingGuests(){
+ if(demo||!ensureShift().active)return []
+ return queue().filter(o=>o&&(o.place||ensureShift().open)).sort((a,b)=>(a.patienceLeft??999)-(b.patienceLeft??999))
+}
+function marketRaceHudHtml(floating=false){
+ const list=activeRacingGuests()
+ if(!list.length)return `<div id="raceHud" class="raceHud ${floating?'floating':''}" hidden></div>`
+ const urgent=list[0],pi=patienceInfo(urgent),g=guest(urgent.guest),d=getDish(urgent.recipe)
+ const extra=list.length>1?` (+${list.length-1})`:''
+ return `<div id="raceHud" class="raceHud ${floating?'floating':''} ${pi.tone}">
+  <div class="raceHudLeft">
+   <span class="raceRunBadge">🏃 ${tr('Đua với khách!','Guest Waiting!')}</span>
+   <b>${g.name}</b><small>${d?d.name:urgent.recipe}${extra}</small>
+  </div>
+  <div class="raceHudTime"><strong id="raceSec">${pi.left}s</strong><div class="raceBar"><i id="raceFill" style="width:${Math.round(pi.ratio*100)}%"></i></div></div>
+ </div>`
+}
+function updateRaceHud(){
+ const hud=$('raceHud')
+ if(!hud)return
+ const list=activeRacingGuests()
+ if(!list.length){hud.hidden=true;return}
+ hud.hidden=false
+ const urgent=list[0],pi=patienceInfo(urgent),g=guest(urgent.guest),d=getDish(urgent.recipe)
+ const extra=list.length>1?` (+${list.length-1})`:''
+ hud.className=`raceHud ${hud.classList.contains('floating')?'floating':''} ${pi.tone}`
+ hud.innerHTML=`<div class="raceHudLeft">
+  <span class="raceRunBadge">🏃 ${tr('Đua với khách!','Guest Waiting!')}</span>
+  <b>${g.name}</b><small>${d?d.name:urgent.recipe}${extra}</small>
+ </div>
+ <div class="raceHudTime"><strong id="raceSec">${pi.left}s</strong><div class="raceBar"><i id="raceFill" style="width:${Math.round(pi.ratio*100)}%"></i></div></div>`
+}
 function tickPatience(){
- if(demo||!ensureShift().active||!['hall','orders','cook'].includes(route)||!$('shade').hidden)return
+ const racingRoutes=['hall','orders','cook','river','market','fridge']
+ if(demo||!ensureShift().active||!racingRoutes.includes(route))return
+ if(!$('shade').hidden&&route!=='river'&&route!=='market')return
  let expiredSlot=-1
  const q=queue(),activeCookIdx=route==='cook'?queue().indexOf(current()):-1
  for(let i=0;i<q.length;i++){
@@ -204,7 +238,7 @@ function tickPatience(){
    o.patienceMax=orderPatienceMax(getDish(o.recipe),guest(o.guest))
    o.patienceLeft=o.patienceMax
   }
-  // Tick only for seated guests or guests waiting while doors are open
+  // Tick for seated guests or guests waiting while doors are open (1.0x real-time while racing to market!)
   if(!o.place&&!ensureShift().open)continue
   const speed=(i===activeCookIdx)?0.5:1.0
   o.patienceLeft=Math.max(0,o.patienceLeft-speed)
@@ -219,11 +253,13 @@ function tickPatience(){
    if(em)em.textContent=pi.left
   }
  }
+ updateRaceHud()
  if(expiredSlot>=0){
   const res=declineOrder(expiredSlot,'timeout')
   if(res){
    toast(tr(`⏰ ${res.guest.name} chờ quá lâu nên bỏ đi! (${res.repLoss} Uy tín · Giảm tần suất khách)`,`⏰ ${res.guest.name} left after waiting too long! (${res.repLoss} Rep · Slower traffic)`))
-   render(true)
+   if(route==='river')updateRaceHud()
+   else render(true)
   }
  }
 }
@@ -249,7 +285,9 @@ function goMarketForShiftMissing(){
   const pk=packSize(sl),add=Math.ceil(diff/pk)*pk
   marketCart[sl]=Math.max(marketCart[sl]||0,add)
  })
- closeSheet();save();go('market')
+ closeSheet();save()
+ if(hasMarketPass())go('market')
+ else openMarket3D()
 }
 function openShiftPrepCheck(){
  if(demo)return

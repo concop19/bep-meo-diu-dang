@@ -1071,10 +1071,12 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
 /* Wholesale Market Cart & 3D River Bridge */
 .m3dCallout{margin:6px 0}
 .m3dCallout .cta{margin:0;background:linear-gradient(180deg,#5ba972,#3c8353);border-color:#2b633d;box-shadow:0 3px 0 #2b633d}
-.m3dWrap{display:flex;flex-direction:column;gap:8px}
-.m3dSub{margin:0;font-size:.78em;color:#6b4628;text-align:center}
-.m3dFrame{width:100%;height:56vh;min-height:320px;border:2px solid #b57d47;border-radius:14px;background:#b7e3f4}
-.m3dFoot button{margin:0}
+.riverMode{overflow:hidden;background:#b7e3f4}
+.riverMode #rail,.riverMode #reference,.riverMode #bottom,.riverMode #toast{display:none}
+.riverMode #device{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;border:0;border-radius:0;box-shadow:none}
+#view.river{position:relative;padding:0;overflow:hidden;background:#b7e3f4}
+#market3dFrame{position:absolute;inset:0;width:100%;height:100%;background:#b7e3f4}
+.riverBack{position:absolute;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));width:42px;height:42px;border-radius:50%;background:#fff9ee;color:#603821;border:2px solid #8d5a34;box-shadow:0 3px 8px #51322138;font:700 30px/1 Georgia,serif;padding:0 2px 4px 0}
 .cartPanel{padding:9px 10px;border-width:1.5px}
 .cartPanel.active{border-color:#689e52;background:#f6fcef}
 .unitRow{display:flex;gap:4px}
@@ -1434,7 +1436,7 @@ body.still .cookCtaPulse,body.still #toPotBtn.readyPulse{animation:none}
 #view.home~#toast{bottom:138px;padding:7px 10px;font-size:.86em;left:12%;right:12%}
 #view.home~#shade:not([hidden])+#toast{bottom:auto;top:12px}
 .orderCorner b{min-width:21px;padding:3px;border-radius:12px;color:white;background:#aa4a28;font-size:13px}
-.homeControls{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:6px;pointer-events:none}
+.homeControls{position:absolute;bottom:12px;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;padding:0 6px;pointer-events:none}
 .homeControls button{pointer-events:auto;min-height:37px;box-shadow:0 2px 4px #66381440}
 .homeControls .on{background:#35745b;border-color:#265642}
 .room:has(.demoToolbar) .homeControls{display:none}
@@ -1474,3 +1476,101 @@ body.still .cookCtaPulse,body.still #toPotBtn.readyPulse{animation:none}
 .qrBox{text-align:center}
 .qrFake{width:132px;height:132px;margin:10px auto;border:3px solid #513221;border-radius:14px;background:repeating-linear-gradient(45deg,#fff,#fff 8px,#f2e4ce 8px,#f2e4ce 16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .qrFake span{font-size:1.5em;font-weight:900;color:#513221}
+
+
+/* === 5 Cooking Stations (Pot / Pan / Steamer / Grill / Bowl) & Real Recipe Strip === */
+.cookRecipeStrip{margin:6px 0 8px;padding:9px 11px;display:grid;gap:6px;border-left:4px solid #c97236}
+.cookRecipeStrip.st-pan{border-left-color:#494552}
+.cookRecipeStrip.st-steamer{border-left-color:#689e52}
+.cookRecipeStrip.st-grill{border-left-color:#d44b28}
+.cookRecipeStrip.st-bowl{border-left-color:#539968}
+.stationBadge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.74em;font-weight:800;background:#fff1d6;color:#7a3e14;border:1px solid #ddb176}
+.stationBadge.st-pan{background:#ece9f2;color:#363242;border-color:#b6b0c4}
+.stationBadge.st-steamer{background:#e7f4dc;color:#355d28;border-color:#a5c989}
+.stationBadge.st-grill{background:#fde6dc;color:#9b2c15;border-color:#e59d84}
+.stationBadge.st-bowl{background:#e2f5ea;color:#276342;border-color:#93cfa9}
+.recipeStepPreview{display:block;font-size:.76em;line-height:1.35;color:#5f3f2a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ingTagWrap{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ingTagCap{font-size:.72em;color:#835a3d;font-weight:700}
+.chipTag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:#fff8ea;border:1px solid #e3c499;font-size:.7em;color:#5c3a23}
+.chipTag.mainIng{background:#ffe8bc;border-color:#d4923a;font-weight:700}
+.stationModalMeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.serveMetaRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:4px 0 6px}
+.benchStepPill{width:calc(100% - 20px);margin:2px auto 4px;padding:6px 10px;border-radius:12px;background:#fff9ecdb;border:1.5px solid #d9ab70;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;box-shadow:0 2px 5px #4e2a1122}
+.benchStepPill b{font-size:.73em;color:#743c16}
+.benchStepPill span{font-size:.71em;color:#573924;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.benchStatusRow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:0 10px}
+.stationActionBtn{padding:5px 10px;border-radius:999px;border:1.5px solid #c97532;background:linear-gradient(180deg,#fff7df,#f7cf86);color:#653210;font-size:.74em;font-weight:800;box-shadow:0 2px 0 #b86c2f}
+.stationActionBtn.done{background:linear-gradient(180deg,#edf8e2,#cbe8b5);border-color:#5a9145;color:#2f5c20;box-shadow:0 2px 0 #4d803b}
+.cookBench.station-bowl .potScene .steam{display:none}
+.potScene.acting .simmerPot{animation:stationAct .68s cubic-bezier(.3,.9,.4,1)}
+.potScene.station-pan.acting .potBobItem,.potScene.station-bowl.acting .potBobItem{animation:tossArc .64s ease-out}
+.potScene.station-grill.acting .potBobItem{animation:grillFlip .6s ease-in-out}
+.potScene.station-steamer.acting .steam{animation:steamBurst .68s ease-out}
+@keyframes stationAct{0%,100%{transform:translate(0,-4px) rotate(0)}25%{transform:translate(-5px,-9px) rotate(-2.5deg)}55%{transform:translate(5px,-7px) rotate(2.5deg)}80%{transform:translate(-2px,-5px) rotate(-1deg)}}
+@keyframes tossArc{0%,100%{transform:translateY(0) rotate(0)}38%{transform:translateY(-22px) rotate(-14deg) scale(1.06)}70%{transform:translateY(-6px) rotate(8deg)}}
+@keyframes grillFlip{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.22) translateY(-10px)}}
+@keyframes steamBurst{0%,100%{opacity:.9;transform:translateY(0)}45%{opacity:1;transform:translateY(-10px) scale(1.12)}}
+
+
+/* === RecipeInventoryEngine: Starter 10-Ingredient Spin & Strict Fridge Stock Card === */
+.starterCtaBanner{margin:6px 0 8px;background:linear-gradient(180deg,#ffcf68,#e79132);border-color:#a55918;color:#4a230a;font-weight:800}
+.starterBox p{margin:6px 0 0;font-size:.82em;line-height:1.4;color:#5a3924}
+.starterSummary{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;background:#fff4d8;border:1px solid #e0b879;font-size:.78em;margin-bottom:8px}
+.starterIngGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 10px}
+.starterIngChip{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:12px;background:#fffaf0;border:1px solid #e5caa1}
+.starterIngChip b{display:block;font-size:.76em;color:#4d2c19;line-height:1.2}
+.starterIngChip small{display:block;font-size:.7em;color:#7d5336}
+.starterDishList{display:grid;gap:6px;margin:6px 0 10px}
+.starterDishRow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:#fffdf6;border:1px solid #e5caa1}
+.starterDishRow b{display:block;font-size:.8em;color:#4d2c19}
+.starterDishRow small{display:block;font-size:.7em;color:#775135;line-height:1.3}
+.stockCheckCard{border:2px solid #c9583c;background:#fff5f0;display:grid;gap:6px;margin:8px 0}
+.stockCheckList{display:grid;gap:6px;margin-top:4px}
+.stockRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:11px;background:#fffdf9;border:1px solid #e6c6aa}
+.stockRow.ok{border-color:#8ebd7a;background:#f3faee}
+.stockRow.miss{border-color:#d86c51;background:#fff0ea}
+.stockRowInfo{display:flex;align-items:center;gap:7px;min-width:0}
+.stockRowInfo b{display:block;font-size:.8em;color:#4a2b18}
+.stockRowInfo small{display:block;font-size:.7em;color:#7a5337}
+.stockBadgeOk{font-size:.74em;font-weight:800;color:#3d722c;padding:3px 8px;border-radius:999px;background:#e1f3d4}
+
+
+/* === 3D Market Crossing Gate & Live Patience Race HUD === */
+.raceHud{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;margin:4px 0 8px;border-radius:14px;background:#fff8e6;border:2px solid #5d9b54;box-shadow:0 3px 10px #3a20112a}
+.raceHud.floating{position:absolute;top:52px;left:10px;right:10px;z-index:8;margin:0;background:#fff9eef2;backdrop-filter:blur(4px)}
+.raceHud.warn{border-color:#d88b26;background:#fff5df}
+.raceHud.danger{border-color:#d13d2a;background:#ffece8;animation:racePulse .9s infinite}
+.raceHudLeft{min-width:0;display:flex;flex-direction:column;gap:1px}
+.raceRunBadge{font-size:.66em;font-weight:800;color:#9b3e19;text-transform:uppercase;letter-spacing:.02em}
+.raceHudLeft b{font-size:.82em;color:#4a2b17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.raceHudLeft small{font-size:.7em;color:#734d34;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.raceHudTime{flex:none;text-align:right;min-width:62px}
+.raceHudTime strong{display:block;font-size:1em;color:#2e6b29;line-height:1.1}
+.raceHud.warn .raceHudTime strong{color:#b56510}
+.raceHud.danger .raceHudTime strong{color:#c22719}
+.raceBar{width:62px;height:6px;border-radius:999px;background:#e5d2b5;overflow:hidden;margin-top:3px}
+.raceBar i{display:block;height:100%;background:#4f9446;transition:width .35s linear}
+.raceHud.warn .raceBar i{background:#d98b24}
+.raceHud.danger .raceBar i{background:#d43a28}
+@keyframes racePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+.marketGateCard{border:2px solid #c96832;background:linear-gradient(180deg,#fff7e4,#fde6c1);display:grid;gap:6px;margin:6px 0 8px}
+.marketGateCard b{color:#8c3214;font-size:.88em}
+.marketGateCard small{color:#613c24;line-height:1.38;font-size:.76em}
+.marketPassOk{border:2px solid #5e9a50;background:linear-gradient(180deg,#f2fae8,#e0f3ce);margin:6px 0 8px;display:grid;gap:3px}
+.marketPassOk b{color:#2f6324;font-size:.84em}
+.mktLockedList{opacity:.58;filter:grayscale(.25)}
+
+
+/* === 100-Point Slicing & Dish Evaluation Card === */
+.scoreReportCard{margin:6px 0 8px;padding:9px 11px;display:grid;gap:6px;border:2px solid #8dbf78;background:#f4fbee}
+.scoreReportCard.warn{border-color:#dfa246;background:#fff8e8}
+.scoreReportCard.bad{border-color:#d8684d;background:#fff1ec}
+.scoreTotalBadge{font-size:1.05em;color:#2f6322}
+.scoreReportCard.warn .scoreTotalBadge{color:#a85d12}
+.scoreReportCard.bad .scoreTotalBadge{color:#b5301c}
+.returnRatePill{font-size:.74em;padding:3px 8px;border-radius:999px;background:#fffdf7;border:1px solid #d9be95;color:#5a371f}
+.scoreIngList{display:flex;flex-wrap:wrap;gap:4px}
+.scoreIngPill{font-size:.7em;padding:2px 7px;border-radius:999px;border:1px solid #bcd9ac;background:#eef8e7;color:#2f5c23}
+.scoreIngPill.warn{border-color:#e4be7e;background:#fff5dd;color:#8c4e12}
+.scoreIngPill.bad{border-color:#e29c8b;background:#ffeae4;color:#a32b18}

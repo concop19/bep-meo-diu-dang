@@ -26,7 +26,7 @@ def compile_real_data():
     # Canonical slug overrides preserving core gameplay & save compatibility
     canonical_slugs = {
         611: ('ca_tuoi', 'Cá tươi (Cá lóc)', 85, 6),
-        25:  ('rau_cu', 'Rau củ (Bông cải)', 35, 12),
+        25:  ('rau_cu', 'Bông cải xanh', 35, 12),
         2661: ('rau_cai', 'Rau cải ngọt', 30, None),
         71:  ('dau_phu', 'Đậu phụ (Đậu hũ)', 35, 11),
     }
@@ -152,18 +152,28 @@ def compile_real_data():
             taste4 = [2, 1, 0.5, 0]
 
         rows = [r for r in by_dish.get(did, []) if r['ingredient_id'] in id_to_slug]
-        mains = [r for r in rows if r.get('is_main')] or rows
-        # Prioritize sliceable ingredients first so players slice real solid foods (meat, fish, veg, fruit, tofu)
-        slice_mains = [r for r in mains if items_out[id_to_slug[r['ingredient_id']]]['prep'] == 'slice']
-        slice_all = [r for r in rows if items_out[id_to_slug[r['ingredient_id']]]['prep'] == 'slice']
-        ordered_candidates = (
-            sorted(slice_mains, key=lambda z: -(z.get('quantity_g') or 0)) +
-            sorted(slice_all, key=lambda z: -(z.get('quantity_g') or 0)) +
-            sorted(mains, key=lambda z: -(z.get('quantity_g') or 0))
-        )
+        norm_title = slugify(title).replace('_', ' ')
+
+        def title_hits(sl):
+            nm = slugify(items_out[sl]['name']).replace('_', ' ')
+            # Match full name or significant 2-word core (e.g., 'bong cai', 'ca chua', 'thit bo')
+            if nm and len(nm) >= 3 and nm in norm_title:
+                return 2
+            toks = [w for w in nm.split() if len(w) >= 2 and w not in ('thit', 'rau', 'cu', 'qua', 'trai', 'loai', 'tuoi', 'non')]
+            if toks and any(t in norm_title.split() for t in toks):
+                return 1
+            return 0
+
+        # Prioritize solid sliceable foods (meat, seafood, veg, fruit, tofu) matching the dish title first!
+        solid_rows = [r for r in rows if items_out[id_to_slug[r['ingredient_id']]]['prep'] == 'slice' and id_to_slug[r['ingredient_id']] not in free_slugs]
+        other_rows = [r for r in rows if r not in solid_rows and id_to_slug[r['ingredient_id']] not in free_slugs]
+        solid_sorted = sorted(solid_rows, key=lambda z: (-title_hits(id_to_slug[z['ingredient_id']]), -(z.get('is_main') or 0), -(z.get('quantity_g') or 0)))
+        other_sorted = sorted(other_rows, key=lambda z: (-title_hits(id_to_slug[z['ingredient_id']]), -(z.get('is_main') or 0), -(z.get('quantity_g') or 0)))
+
         seen_m = set()
         req_pairs = []
-        for r in ordered_candidates:
+        max_req = 4 if stars >= 4 else 3
+        for r in solid_sorted:
             sl = id_to_slug[r['ingredient_id']]
             if sl in seen_m:
                 continue
@@ -171,10 +181,39 @@ def compile_real_data():
             qty = int(round((r.get('quantity_g') or 150) / 10.0)) * 10
             qty = max(60, min(300, qty))
             req_pairs.append([sl, qty])
-            if len(req_pairs) >= 2:
+            if len(req_pairs) >= max_req:
                 break
+        # Only pull non-sliceable (direct) ingredients if the dish has fewer than 2 solid ingredients
+        if len(req_pairs) < 2:
+            for r in other_sorted:
+                sl = id_to_slug[r['ingredient_id']]
+                if sl in seen_m:
+                    continue
+                seen_m.add(sl)
+                qty = int(round((r.get('quantity_g') or 100) / 10.0)) * 10
+                qty = max(40, min(250, qty))
+                req_pairs.append([sl, qty])
+                if len(req_pairs) >= 2:
+                    break
         if not req_pairs:
             req_pairs = [['rau_cu', 150]]
+
+        # Classify real cooking station from title + dish_cooking_steps actionTypes
+        d_steps = steps_by_dish.get(did, [])
+        d_acts = [s[0] for s in d_steps]
+        tl = title.lower()
+        if any(k in tl for k in ('nướng', 'quay', 'đút lò', 'áp lò')) or any(a in ('GRILL', 'BAKE', 'ROAST_TOAST') for a in d_acts):
+            station_code = 'G'
+        elif any(k in tl for k in ('hấp', 'chưng')) or ('STEAM' in d_acts and not any(k in tl for k in ('canh', 'súp', 'lẩu', 'kho', 'xào', 'chiên'))):
+            station_code = 'S'
+        elif any(k in tl for k in ('salad', 'xà lách', 'gỏi', 'nộm', 'trộn', 'cuốn', 'sinh tố', 'nước ép', 'chè lạnh')) or ('MIX_TOSS' in d_acts and not any(a in ('BOIL', 'SIMMER', 'BRAISE_REDUCE', 'STIR_FRY', 'FRY', 'PAN_FRY', 'STEAM') for a in d_acts)):
+            station_code = 'B'
+        elif (any(k in tl for k in ('canh', 'súp', 'lẩu', 'cháo', 'phở', 'bún ', 'hủ tiếu', 'miến nước', 'hầm', 'ninh', 'kho', 'om', 'luộc', 'rim', 'sốt cà')) or any(a in ('BOIL', 'SIMMER', 'BRAISE_REDUCE', 'STEW_SLOW') for a in d_acts)) and not any(k in tl for k in ('xào', 'chiên', 'rán', 'áp chảo', 'rang')):
+            station_code = 'P'
+        elif any(k in tl for k in ('xào', 'chiên', 'rán', 'áp chảo', 'rang', 'ốp la')) or any(a in ('STIR_FRY', 'FRY', 'PAN_FRY') for a in d_acts):
+            station_code = 'F'
+        else:
+            station_code = 'P'
 
         cogs_val = sum((items_out[sl]['price'] * (qty / 500.0)) for sl, qty in req_pairs if sl in items_out)
         mul, labor, floor_p = markup_cfg[stars]
@@ -212,6 +251,7 @@ def compile_real_data():
             *[x.get(k + '_per_serving') for k in ('purine','sodium','saturated_fat','fiber')],
             all_slugs,
             cogs_int,
+            station_code,
         ])
 
     return items_out, dishes_out, id_to_slug, steps_by_dish
@@ -258,6 +298,9 @@ scripts.append('const mascot = (()=>{\n' + read(studio + 'primitives.js') + '\n'
                '\n' + read(studio + 'cat/face.js') + '\nconst base=' + js(art) + ';\n' + read('mascot.js') + '\n})();')
 
 slices = {p.stem: p.read_text(encoding='utf-8-sig') for p in sorted((root / 'assets/slicing').glob('*.svg'))}
+# Fix canonical ID 25 ('rau_cu' = Bông cải xanh): use real broccoli SVG instead of legacy carrot rau_cu.svg!
+if 'bong_cai' in slices:
+    slices['rau_cu'] = slices['bong_cai']
 ing_icon_only = {}
 ing_svg_dir = root / 'assets/ingredients-by-id'
 if ing_svg_dir.exists():
@@ -301,7 +344,7 @@ if mkt_dir.exists():
         market_art[p.stem] = 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
 scripts.append('const marketArt=' + js(market_art))
 
-scripts += [read(p + '.js') for p in ('model', 'api', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'start')]
+scripts += [read(p + '.js') for p in ('model', 'engine', 'api', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('HotemberL/index.html', len(cats), 'characters', len(items), 'ingredients', len(dish_catalog), 'dishes')

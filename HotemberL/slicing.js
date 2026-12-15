@@ -50,28 +50,60 @@ function measureCut(id,line,total){
  const n=Math.round(total*portion/mass)
  return n>0&&n<total?n:0
 }
-function portionLabel(n,total,target){
- return `<b style="color:${Math.abs(n-target)<=20?'#447140':'#ae4e2b'}">Phần nấu · ${n} g</b><span>Cất lại · ${total-n} g</span>`
+function sliceIngScore(actual,target){
+ if(!target||target<=0)return {score:100,errPct:0,tier:'ok'}
+ const errPct=Math.abs(actual-target)/target
+ const freeTol=0.08+0.02*(db?.cat?.skills?.[2]||0) // 8%..18% perfect tolerance
+ let score
+ if(errPct<=freeTol)score=100
+ else if(errPct<=0.22)score=Math.round(100-((errPct-freeTol)/(0.22-freeTol))*25)
+ else if(errPct<=0.45)score=Math.round(75-((errPct-0.22)/0.23)*40)
+ else score=Math.max(0,Math.round(35-((errPct-0.45)/0.45)*35))
+ const tier=score>=85?'ok':score>=60?'warn':'bad'
+ return {score,errPct:Math.round(errPct*100),tier}
+}
+function measureCutSmart(id,line,total,target){
+ const leftG=measureCut(id,line,total)
+ if(!leftG)return null
+ const rightG=total-leftG
+ if(!target||target<=0){
+  return {grams:leftG,side:-1,reserve:rightG,...sliceIngScore(leftG,target)}
+ }
+ // Automatically pick whichever half (left/upper = -1 or right/lower = +1) is closest to target grams!
+ const leftErr=Math.abs(leftG-target),rightErr=Math.abs(rightG-target)
+ const side=leftErr<=rightErr?-1:1
+ const chosen=side===-1?leftG:rightG
+ const reserve=total-chosen
+ return {grams:chosen,side,reserve,...sliceIngScore(chosen,target)}
+}
+function portionLabel(n,total,target,side=-1){
+ const sc=sliceIngScore(n,target)
+ const col=sc.tier==='ok'?'#3b6e2f':sc.tier==='warn'?'#b5691a':'#b83a24'
+ const diff=n-target
+ const diffTxt=diff===0?'0%':`${diff>0?'+':''}${Math.round(diff/Math.max(1,target)*100)}%`
+ return `<b style="color:${col}">${tr('Phần nấu','Cook')} · ${n} g (${diffTxt}) · ${sc.score}đ</b><span>${tr('Cất lại','Keep')} · ${total-n} g</span>`
 }
 function sliceBoard(id,i,amount,total,target){
  const k=sliceArtKey(id)
  const body=sliceArt[k].slice(sliceArt[k].indexOf('>')+1).split('</svg>')[0]
  const line=route==='practice'?null:current().prep.lines?.[i]
+ const side=route==='practice'?-1:(current().prep.sides?.[i]||-1)
  const g=line&&sliceGeometry(line)
+ const cookSide=side,keepSide=-side
  return `<div class="sliceBlock${line?' separated':''}" id="block${i}">
  <div class="woodBoard" data-item="${id}" data-total="${total}" data-target="${target}"
  onpointerdown="drawCut(event,${i})" onpointermove="drawCut(event,${i})" onpointerup="drawCut(event,${i})"
  onpointercancel="drawCut(event,${i})" onlostpointercapture="drawCut(event,${i})" oncontextmenu="event.preventDefault()">
  <svg viewBox="0 0 320 144" aria-label="${items[id].name}">
  <defs><g id="raw${i}">${body}</g>
- <clipPath id="left${i}"><polygon points="${line?g.polygon(-1):'0,0 320,0 320,144 0,144'}"/></clipPath>
- <clipPath id="right${i}"><polygon points="${line?g.polygon(1):''}"/></clipPath></defs>
- <g class="portion" style="transform:translate(${line?-9*g.nx:0}px,${line?-9*g.ny:0}px)"><use href="#raw${i}" clip-path="url(#left${i})"/></g>
- <g class="reserve" style="transform:translate(${line?9*g.nx:0}px,${line?9*g.ny:0}px)"><use href="#raw${i}" clip-path="url(#right${i})"/></g>
+ <clipPath id="left${i}"><polygon points="${line?g.polygon(cookSide):'0,0 320,0 320,144 0,144'}"/></clipPath>
+ <clipPath id="right${i}"><polygon points="${line?g.polygon(keepSide):''}"/></clipPath></defs>
+ <g class="portion" style="transform:translate(${line?9*cookSide*g.nx:0}px,${line?9*cookSide*g.ny:0}px)"><use href="#raw${i}" clip-path="url(#left${i})"/></g>
+ <g class="reserve" style="transform:translate(${line?9*keepSide*g.nx:0}px,${line?9*keepSide*g.ny:0}px)"><use href="#raw${i}" clip-path="url(#right${i})"/></g>
  <use class="whole" href="#raw${i}"/>
  <g class="marker" stroke-linecap="round"><path stroke="#623b22" stroke-width="5"/><path stroke="#fffceb" stroke-width="2.5" stroke-dasharray="6 4"/></g>
  </svg></div>
- <div class="portionText">${line?portionLabel(amount,total,target):`<span class="sliceCue">${seasonArt.knife||''} Kéo qua nguyên liệu rồi nhả tay để cắt.</span>`}</div></div>`
+ <div class="portionText">${line?portionLabel(amount,total,target,side):`<span class="sliceCue">${seasonArt.knife||''} ${tr(`Kéo dao cắt <b>${items[id].name}</b> (tự chọn miếng gần ${target} g nhất).`,`Swipe to cut <b>${items[id].name}</b> (auto-picks piece closest to ${target} g).`)}</span>`}</div></div>`
 }
 function drawCut(e,i){
  const board=e.currentTarget,block=board.parentElement
@@ -95,26 +127,31 @@ function drawCut(e,i){
  if(e.type!=='pointerup')return
  const p=point(),line=[x,y,p.x,p.y]
  const {item,total,target}=board.dataset
- const n=measureCut(item,line,+total)
- if(!n)return toast('Kéo từ mép này qua hết mép bên kia nhé!')
+ const cutRes=measureCutSmart(item,line,+total,+target)
+ if(!cutRes)return toast('Kéo từ mép này qua hết mép bên kia nhé!')
+ const n=cutRes.grams,cookSide=cutRes.side,keepSide=-cutRes.side
  const g=sliceGeometry(line)
- $('left'+i).firstElementChild.setAttribute('points',g.polygon(-1))
- $('right'+i).firstElementChild.setAttribute('points',g.polygon(1))
- for(const [selector,offset] of [['.portion',-9],['.reserve',9]]){
+ $('left'+i).firstElementChild.setAttribute('points',g.polygon(cookSide))
+ $('right'+i).firstElementChild.setAttribute('points',g.polygon(keepSide))
+ for(const [selector,mult] of [['.portion',9*cookSide],['.reserve',9*keepSide]]){
    const piece=svg.querySelector(selector)
-   piece.style.transform='translate('+offset*g.nx+'px,'+offset*g.ny+'px)'
+   piece.style.transform='translate('+mult*g.nx+'px,'+mult*g.ny+'px)'
    piece.animate([{transform:'translate(0,0)'},{transform:piece.style.transform}],{duration:330,easing:'ease-out'})
  }
  block.classList.add('separated')
- block.querySelector('.portionText').innerHTML=portionLabel(n,+total,+target)
+ block.querySelector('.portionText').innerHTML=portionLabel(n,+total,+target,cookSide)
  if(route!=='practice'){
    const prep=current().prep
    ;(prep.lines??=[])[i]=line
+   ;(prep.sides??=[])[i]=cookSide
    prep.cut[i]=n
    save()
    if(typeof updatePotBtnState==='function')updatePotBtnState()
    const reqs=required(current())
-   if(reqs.every((_,idx)=>prep.cut[idx]>0))toast(tr('✂ Đã cắt xong! Bấm "Cho vào nồi nấu →" để nêm gia vị nhé!','✂ Slicing done! Tap "Put Into Pot →" to season!'))
+   if(reqs.every(([k],idx)=>items[k]?.prep==='direct'?prep.cut[idx]>0:!!prep.lines?.[idx])){
+    const sm=stationOf(getDish(current().recipe))
+    toast(tr(`${sm.icon} Đã sơ chế xong! Bấm chuyển sang ${sm.nameVi.split('/')[0].trim()} nhé!`,`${sm.icon} Prep complete! Tap to continue!`))
+   }
  }
 }
 function practice(){
@@ -125,7 +162,9 @@ function practice(){
 }
 function putInPot(){
  const o=current()
- if(required(o).some((_,i)=>!o.prep.lines?.[i]))return toast('Cắt hết nguyên liệu trên thớt trước nhé!')
+ const chk=RecipeInventoryEngine.validateDishStock(o.recipe)
+ if(!chk.ok)return toast(tr('🚫 Thiếu nguyên liệu trong tủ lạnh!','🚫 Missing ingredients in Fridge!'))
+ if(required(o).some(([k],i)=>items[k]?.prep==='direct'?!o.prep.cut?.[i]:!o.prep.lines?.[i]))return toast(tr('Hoàn tất sơ chế hết nguyên liệu trước nhé!','Finish prepping all ingredients first!'))
  o.prep.stage=2
  o.prep.dropped=false
  o.prep.waterUsed=0

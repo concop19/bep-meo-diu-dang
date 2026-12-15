@@ -8,13 +8,25 @@
     
     
   <meta name="claude:search" content="A 3D Crossy Road-style game where a round ginger chef cat in a green sweater hops across roads, rivers and meadows in soft Ghibli-like colors. Play with arrow keys or on-screen buttons. Similar to Frogger or Crossy Road."><style>:root{color-scheme:dark;font-family:Courier New,Courier,monospace}html,body{margin:0;padding:0;overflow:hidden;width:100%;height:100%}#app{width:100vw;height:100vh!important;overflow:hidden}canvas{width:100vw;height:100vh;display:block}#marketModal[hidden]{display:none!important}
-</style></head>
+</style><style>
+#marketHud{top:calc(10px + env(safe-area-inset-top))!important;left:calc(60px + env(safe-area-inset-left))!important;right:calc(10px + env(safe-area-inset-right))!important}
+#marketHud>div{min-height:38px;box-sizing:border-box;display:flex;align-items:center;gap:3px;white-space:nowrap}
+#pad{bottom:calc(14px + env(safe-area-inset-bottom))!important;right:calc(14px + env(safe-area-inset-right))!important}
+#marketModal>div{box-sizing:border-box}
+@media(max-width:385px){#marketHud>div{font-size:12px!important;padding:6px 8px!important;gap:2px}}
+@media(max-width:340px){#marketHud>div{font-size:11px!important;gap:1px}}
+</style>
+<script>
+window.addEventListener('keydown',event=>{
+ if(event.key==='Escape')window.parent.postMessage({type:'river_exit'},'*')
+})
+</script></head>
   <body>
     <div id="marketHud" style="position:fixed;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;pointer-events:none;z-index:20;font-family:'Segoe UI',sans-serif">
       <div style="background:#fff9ee;color:#513221;border:2px solid #8d5a34;border-radius:16px;padding:7px 12px;box-shadow:0 4px 10px rgba(81,50,33,.22);font-weight:700;font-size:13px;pointer-events:auto">
         🐱 Chặng Chợ: <span id="hudRow">0</span> / 18 &nbsp;·&nbsp; 🐟 <span id="hudFish">0</span> Cá &nbsp;·&nbsp; 🎟 <span id="hudDisc">0%</span>
       </div>
-      <button id="hudSkip" style="pointer-events:auto;background:#fff9ee;color:#ae4e2b;border:2px solid #ae4e2b;border-radius:14px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer">Đi thẳng tới Chợ →</button>
+      <button id="hudSkip" hidden style="display:none;pointer-events:auto;background:#fff9ee;color:#ae4e2b;border:2px solid #ae4e2b;border-radius:14px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer">Đi thẳng tới Chợ →</button>
     </div>
     <div id="marketModal" hidden style="position:fixed;inset:0;background:rgba(50,27,17,.62);display:flex;align-items:center;justify-content:center;z-index:30;font-family:'Segoe UI',sans-serif">
       <div style="background:#fff9ee;color:#513221;border:4px solid #8d5a34;border-radius:22px;padding:22px 24px;max-width:340px;width:90%;text-align:center;box-shadow:0 14px 35px rgba(0,0,0,.35)">
