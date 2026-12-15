@@ -16,61 +16,30 @@ function seasonImg(key,cls=''){
  return raw.startsWith('data:')?`<img class="${cls}" src="${raw}" alt="" draggable="false">`:raw
 }
 
-function playPotSfx(kind,levelVal=0){
- if(!db.settings.sound||!window.AudioContext)return
- try{
-  const ctx=new AudioContext(),now=ctx.currentTime
-  if(kind==='splash'){
-   const osc=ctx.createOscillator(),gain=ctx.createGain()
-   osc.type='sine';osc.frequency.setValueAtTime(340,now)
-   osc.frequency.exponentialRampToValueAtTime(115,now+.12)
-   osc.frequency.exponentialRampToValueAtTime(260,now+.22)
-   gain.gain.setValueAtTime(.09,now);gain.gain.exponentialRampToValueAtTime(.001,now+.24)
-   osc.connect(gain).connect(ctx.destination);osc.start(now);osc.stop(now+.25)
-   osc.onended=()=>ctx.close()
-  }else if(kind==='pick'){
-   const osc=ctx.createOscillator(),gain=ctx.createGain()
-   osc.type='triangle';osc.frequency.setValueAtTime(520,now)
-   osc.frequency.exponentialRampToValueAtTime(740,now+.06)
-   gain.gain.setValueAtTime(.06,now);gain.gain.exponentialRampToValueAtTime(.001,now+.08)
-   osc.connect(gain).connect(ctx.destination);osc.start(now);osc.stop(now+.09)
-   osc.onended=()=>ctx.close()
-  }else if(kind==='sprinkle'){
-   const len=Math.floor(ctx.sampleRate*.09),buf=ctx.createBuffer(1,len,ctx.sampleRate),ch=buf.getChannelData(0)
-   for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len)
-   const src=ctx.createBufferSource(),flt=ctx.createBiquadFilter(),gain=ctx.createGain()
-   src.buffer=buf;flt.type='bandpass';flt.frequency.value=1900+levelVal*360;flt.Q.value=2.4
-   gain.gain.setValueAtTime(.07,now);gain.gain.exponentialRampToValueAtTime(.001,now+.09)
-   src.connect(flt).connect(gain).connect(ctx.destination);src.start(now)
-   src.onended=()=>ctx.close()
-  }else if(kind==='ding'){
-   const osc=ctx.createOscillator(),gain=ctx.createGain()
-   osc.type='triangle';osc.frequency.setValueAtTime(784,now)
-   osc.frequency.setValueAtTime(1046,now+.07)
-   gain.gain.setValueAtTime(.08,now);gain.gain.exponentialRampToValueAtTime(.001,now+.26)
-   osc.connect(gain).connect(ctx.destination);osc.start(now);osc.stop(now+.27)
-   osc.onended=()=>ctx.close()
-  }else if(kind==='water'){
-   const osc=ctx.createOscillator(),gain=ctx.createGain()
-   osc.type='sine';osc.frequency.setValueAtTime(520,now)
-   osc.frequency.exponentialRampToValueAtTime(280,now+.18)
-   gain.gain.setValueAtTime(.07,now);gain.gain.exponentialRampToValueAtTime(.001,now+.2)
-   osc.connect(gain).connect(ctx.destination);osc.start(now);osc.stop(now+.21)
-   osc.onended=()=>ctx.close()
-  }else if(kind==='sizzle'||kind==='steam'||kind==='toss'){
-   const dur=kind==='steam'?.34:.24
-   const len=Math.floor(ctx.sampleRate*dur),buf=ctx.createBuffer(1,len,ctx.sampleRate),ch=buf.getChannelData(0)
-   for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/len)
-   const src=ctx.createBufferSource(),flt=ctx.createBiquadFilter(),gain=ctx.createGain()
-   src.buffer=buf
-   flt.type=kind==='sizzle'?'highpass':'bandpass'
-   flt.frequency.value=kind==='sizzle'?2600:kind==='steam'?1400:780
-   flt.Q.value=kind==='toss'?1.8:1.1
-   gain.gain.setValueAtTime(kind==='sizzle'?.08:.065,now);gain.gain.exponentialRampToValueAtTime(.001,now+dur)
-   src.connect(flt).connect(gain).connect(ctx.destination);src.start(now)
-   src.onended=()=>ctx.close()
-  }
- }catch{}
+function playPotSfx(kind,levelVal=0,meta=''){
+ if(!db.settings.sound)return
+ if(kind==='pick'){AudioEngine?.play('sfx_jar_pick_bench',{volume:0.72,jitter:0.04});return}
+ if(kind==='ding'){AudioEngine?.play('sfx_flavor_sweetspot_ding',{volume:0.78});return}
+ if(kind==='water'){AudioEngine?.play('sfx_ladle_water_dilute',{volume:0.82,jitter:0.03});return}
+ if(kind==='fish_sauce'){AudioEngine?.play('sfx_pour_fish_sauce',{volume:0.85,jitter:0.03});return}
+ if(kind==='sprinkle'){
+  if(meta===2){AudioEngine?.play('sfx_pour_lemon_sour',{volume:0.80,jitter:0.05,cooldown:70});return}
+  if(meta===3){AudioEngine?.play('sfx_shake_chili_pepper',{volume:0.80,jitter:0.05,cooldown:70});return}
+  AudioEngine?.play('sfx_shake_salt_sugar_tap',{volume:0.80,rate:0.92+Math.min(5,levelVal)*0.04,jitter:0.03,cooldown:70})
+  return
+ }
+ if(kind==='drop'){
+  const st=meta||'pot'
+  if(st==='pan'||st==='grill')AudioEngine?.play('sfx_drop_pan_sear',{volume:st==='grill'?0.72:0.86,rate:st==='grill'?0.88:1})
+  else AudioEngine?.play('sfx_drop_pot_splash',{volume:st==='bowl'?0.52:st==='steamer'?0.62:0.85,rate:st==='bowl'?1.25:st==='steamer'?1.12:1})
+  return
+ }
+ if(kind==='act'){
+  const st=meta||'pot'
+  if(st==='pan'||st==='grill')AudioEngine?.play('sfx_act_pan_toss',{volume:0.84,rate:st==='grill'?0.88:1,jitter:0.03})
+  else AudioEngine?.play('sfx_act_pot_stir',{volume:st==='bowl'?0.65:0.84,rate:st==='bowl'?1.18:st==='steamer'?1.1:1,jitter:0.03})
+  return
+ }
 }
 
 function flavorStatus(val,target){
@@ -268,9 +237,10 @@ function mountPot(){
   save()
   scene.classList.add('dropping')
   const st=getDish(o.recipe)?.station||'pot'
-  playPotSfx(st==='pan'||st==='grill'?'sizzle':st==='steamer'?'steam':st==='bowl'?'toss':'splash')
+  playPotSfx('drop',0,st)
   setTimeout(()=>scene.classList.remove('dropping'),980)
  }
+ AudioEngine?.syncScene?.()
 }
 
 function doStationAction(){
@@ -288,7 +258,7 @@ function doStationAction(){
   clearTimeout(scene._actT)
   scene._actT=setTimeout(()=>scene.classList.remove('acting'),720)
  }
- playPotSfx(st==='pan'||st==='grill'?'sizzle':st==='steamer'?'steam':'toss')
+ playPotSfx('act',0,st)
  navigator.vibrate?.(16)
  const btnEl=$('btnStationAct')
  if(btnEl){
@@ -422,7 +392,7 @@ function shakeEquippedOnce(){
  triggerPourAnim(false)
  spawnParticles(i,7)
  stepSpice(i,0.5)
- playPotSfx('sprinkle',o.prep.taste[i])
+ playPotSfx('sprinkle',o.prep.taste[i],i)
  navigator.vibrate?.(10)
  save()
 }
@@ -455,7 +425,7 @@ function startActiveShake(e){
    if(ts-pourState.lastFx>145){
     pourState.lastFx=ts
     spawnParticles(i,3)
-    playPotSfx('sprinkle',o.prep.taste[i])
+    playPotSfx('sprinkle',o.prep.taste[i],i)
    }
   }
   pourState.raf=requestAnimationFrame(loop)
@@ -486,7 +456,7 @@ function addFishSauce(){
  triggerPourAnim(false)
  spawnParticles('fish_sauce',6)
  stepSpice(0,0.3)
- playPotSfx('sprinkle',o.prep.taste[0])
+ playPotSfx('fish_sauce',o.prep.taste[0])
  save()
  toast('Đã rưới 1 muỗng Nước mắm đậm vị (+0.3 Mặn)!')
 }

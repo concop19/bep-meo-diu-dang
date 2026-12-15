@@ -138,6 +138,7 @@ function munFinish(all){
  delete m.summary
  if(m.phase==='done'){
   for(const id of Object.keys(munRecipes))grant(id)
+  AudioEngine?.play('sfx_mun_debt_free_50',{volume:0.9})
  }
  save();munClose();render(true)
  if(m.phase==='done')munOpen()
@@ -177,6 +178,7 @@ function munCollect(){
 function munClose(){
  if(munPending())return
  $('munDialog')?.close()
+ AudioEngine?.syncScene?.()
 }
 function munOpen(confirm=false){
  let box=$('munDialog')
@@ -248,6 +250,7 @@ function munOpen(confirm=false){
  const shadow=$('munPortrait').attachShadow({mode:'open'})
  shadow.innerHTML=munArt.replace('<svg ',`<svg class="${due?'collect':'waving'}" `).replace('100 Cá',due?'600 Cá':'').replace('width="400" height="466"','width="100%" height="100%"')
  if(!box.open)box.showModal()
+ AudioEngine?.syncScene?.()
  if(!db.settings.motion||matchMedia('(prefers-reduced-motion: reduce)').matches)for(const a of shadow.querySelector('svg').getAnimations({subtree:true})){a.pause();a.currentTime=due?8000:0}
  box.scrollTop=0
 }

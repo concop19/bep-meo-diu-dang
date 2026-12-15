@@ -22,6 +22,7 @@ function pets(el){
 function cleanup(){library=library.filter(([node,a])=>{if(node.isConnected)return true;a.destroy();return false})}
 function closeSheet(){$('shade').hidden=true;$('sheet').innerHTML='';cleanup()}
 function show(title,html){
+ AudioEngine?.play('sfx_ui_sheet_open',{volume:0.55})
  $('shade').hidden=false
  $('sheet').innerHTML=row(`<h2>${title}</h2>`,btn('×','closeSheet()','round'))+html
  $('sheet').scrollTop=0;cleanup();pets($('sheet'))

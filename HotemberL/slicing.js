@@ -114,6 +114,7 @@ function drawCut(e,i){
    board.setPointerCapture(e.pointerId)
    board.stroke={id:e.pointerId,from:point()}
    block.classList.add('drawing')
+   AudioEngine?.play('sfx_knife_swipe_guide',{volume:0.65,jitter:0.05})
  }
  if(board.stroke?.id!==e.pointerId)return
  const {x,y}=board.stroke.from
@@ -128,7 +129,8 @@ function drawCut(e,i){
  const p=point(),line=[x,y,p.x,p.y]
  const {item,total,target}=board.dataset
  const cutRes=measureCutSmart(item,line,+total,+target)
- if(!cutRes)return toast('Kéo từ mép này qua hết mép bên kia nhé!')
+ if(!cutRes){AudioEngine?.play('sfx_not_enough_coin',{volume:0.45,rate:1.15});return toast('Kéo từ mép này qua hết mép bên kia nhé!')}
+ AudioEngine?.playSlice(item,cutRes.tier==='ok')
  const n=cutRes.grams,cookSide=cutRes.side,keepSide=-cutRes.side
  const g=sliceGeometry(line)
  $('left'+i).firstElementChild.setAttribute('points',g.polygon(cookSide))

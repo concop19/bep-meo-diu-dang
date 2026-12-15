@@ -265,11 +265,16 @@ function earnCurrency(coin,amount,reason=''){
  if(!amount||amount<=0)return 0
  db.currencies[coin]=(db.currencies[coin]||0)+amount
  recordLedger(coin,amount,reason)
+ if(typeof AudioEngine==='object'){
+  if(coin==='bell')AudioEngine.play('sfx_bell_golden_gain',{volume:0.85,cooldown:120})
+  else if(coin==='fish'&&!String(reason).startsWith('Phục vụ ')&&!String(reason).startsWith('Tip '))AudioEngine.play('sfx_coin_fish_gain',{volume:0.75,cooldown:120})
+ }
  return amount
 }
 function spendCurrency(coin,amount,reason=''){
  if(amount<=0)return true
  if((db.currencies[coin]||0)<amount){
+  AudioEngine?.play?.('sfx_not_enough_coin',{volume:0.75})
   toast('Chưa đủ '+({fish:'Cá',bell:'Chuông',ticket:'Vé',spice:'Gia vị'})[coin])
   return false
  }

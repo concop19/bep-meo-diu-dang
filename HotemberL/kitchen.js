@@ -45,11 +45,13 @@ function applyKitchenWeather(wId){
  const wa=$('weatherArt')
  if(wa)wa.innerHTML=art
  if(windowOpen&&$('speech'))$('speech').textContent=SKY_SPEECH[skyMode]||''
+ if(windowOpen&&skyMode==='snowy')parent.postMessage({sfx:'sfx_cat_chef_shiver'},'*')
 }
 
 addEventListener('load',()=>{
   drawWeather=()=>applyKitchenWeather(skyMode)
   applyKitchenWeather(skyMode)
+  $('catPlacement').addEventListener('click',()=>parent.postMessage({sfx:'sfx_cat_chef_meow_happy'},'*'))
   $('catPlacement').addEventListener('dblclick',()=>send('chef'))
   const send=route=>parent.postMessage({route},'*')
   for(const [id,key] of Object.entries({fridgeHotspot:'fridge',medicineSlot:'doctor',potHotspot:'orders'})){

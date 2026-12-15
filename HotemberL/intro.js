@@ -274,6 +274,7 @@ function onIntroVideoError(){
 function enterIntroStoryboard(){
  if(!introState.open)return
  introState.stage='storyboard'
+ AudioEngine?.syncScene?.()
  const layer=$('introLayer'),sb=$('introStoryboard'),vid=$('introVideo')
  if(vid){try{vid.pause()}catch{};vid.hidden=true}
  if(sb)sb.hidden=false
@@ -430,6 +431,7 @@ function finishIntro(keepRoute=false){
  introState.open=false
  db.introSeen=true
  save()
+ AudioEngine?.syncScene?.()
  const layer=$('introLayer')
  if(layer){
   layer.classList.add('closing')

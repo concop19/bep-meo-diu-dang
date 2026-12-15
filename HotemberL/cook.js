@@ -57,8 +57,8 @@ function buy(id,n){
   toast(tr('🌉 Hãy vượt qua Game Đi Chợ 3D trước khi mua nguyên liệu!','🌉 Cross the 3D Market Run before buying!'))
   return
  }
- if(fridgeUsed()+n>fridgeCap()){toast(`Tủ lạnh đầy (còn trống ${fridgeFree().toLocaleString('vi-VN')} g)! Nâng cấp Tủ lạnh ở Cửa hàng nhé.`);return}
- if(spendCurrency('fish',packPrice(id,n),'Mua nhanh '+items[id].name)){gain(id,n);render(true);toast(label(id))}
+ if(fridgeUsed()+n>fridgeCap()){AudioEngine?.play('sfx_not_enough_coin',{volume:0.7});toast(`Tủ lạnh đầy (còn trống ${fridgeFree().toLocaleString('vi-VN')} g)! Nâng cấp Tủ lạnh ở Cửa hàng nhé.`);return}
+ if(spendCurrency('fish',packPrice(id,n),'Mua nhanh '+items[id].name)){AudioEngine?.play('sfx_buy_item_checkout',{volume:0.8});gain(id,n);render(true);toast(label(id))}
 }
 let marketCart={},marketUnit='retail',marketTab='owned',returnToCook=false
 
@@ -95,6 +95,7 @@ function unlockMarketIng(id){
   return
  }
  if(mv)consumeVoucher(mv.id)
+ AudioEngine?.play('sfx_buy_item_checkout',{volume:0.8})
  ensureUnlockedIngredients().push(id)
  save()
  setBearAnim('deal',tr(`Đã mở khóa ${items[id].name}! Giờ cháu có thể mua sỉ hoặc Đập Hộp Món Ăn đó!`,`Unlocked ${items[id].name}! Ready to buy or fuse in the Dish Box!`))
@@ -153,6 +154,7 @@ function checkoutCart(){
   return
  }
  c.entries.forEach(([id,g])=>gain(id,g))
+ if(c.finalCost>0)AudioEngine?.play('sfx_buy_item_checkout',{volume:0.85})
  if(c.bridgeV)consumeVoucher(c.bridgeV.id)
  if(c.shopV)consumeVoucher(c.shopV.id)
  marketCart={}
@@ -392,10 +394,12 @@ function directPrepBoard(id,i,amount,target){
 function doDirectPrep(i,target){
  const o=current()
  if(!o?.prep)return
+ const reqs=required(o)
+ AudioEngine?.playDirectPrep(reqs[i]?.[0])
  o.prep.cut[i]=target
  save()
  render(true)
- const d=getDish(o.recipe),sm=stationOf(d),reqs=required(o)
+ const d=getDish(o.recipe),sm=stationOf(d)
  if(reqs.every((_,idx)=>o.prep.cut[idx]>0))toast(tr(`${sm.icon} Đã chuẩn bị xong! Bấm chuyển sang ${sm.nameVi.split('/')[0].trim()}!`,`${sm.icon} Prepped! Tap to continue!`))
 }
 function cook(){
@@ -468,7 +472,7 @@ function serve(auto=false){
    <div class="serveMetaRow"><span class="stationBadge st-${sm.id}">${sm.icon} ${tr(sm.nameVi,sm.nameEn)}</span>${p.acted?`<small>✨ ${tr('Kỹ thuật chuẩn (+5đ)','Pro technique (+5pts)')}</small>`:''}</div>
    ${scoreCard}
    <div class="serveSpeech">“${esc(dLine)}”</div>`+tasteChart(g.taste,p.taste,tol)+panel(payBreakdown+(sh.active&&sh.rush?' · ✨ +20% Giờ Đông Khách':''))+(shiftDone?btn('Xem Tổng kết Ca','endRealShift()','cta'):btn('Về quầy','closeSheet()','cta')))
- if(db.settings.sound&&window.AudioContext){const ctx=new AudioContext(),a=ctx.createOscillator(),v=ctx.createGain();a.frequency.value=grade?660:220;v.gain.value=.06;a.connect(v).connect(ctx.destination);a.start();a.stop(ctx.currentTime+.16);a.onended=()=>ctx.close()}
+ AudioEngine?.play(grade===2?'sfx_serve_perfect_win':grade===1?'sfx_serve_good_ok':'sfx_serve_fail_retry',{volume:0.88})
 }
 
 function rescue(){

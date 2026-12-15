@@ -90,17 +90,7 @@ function calcShiftMax(){
  return prof.maxGuests+bReview
 }
 function playBellSfx(){
- if(!db.settings.sound||!window.AudioContext)return
- try{
-  const ctx=new AudioContext(),now=ctx.currentTime
-  ;[880,1318].forEach((freq,k)=>{
-   const osc=ctx.createOscillator(),g=ctx.createGain()
-   osc.type='triangle';osc.frequency.setValueAtTime(freq,now+k*.08)
-   g.gain.setValueAtTime(.08,now+k*.08);g.gain.exponentialRampToValueAtTime(.001,now+k*.08+.32)
-   osc.connect(g).connect(ctx.destination);osc.start(now+k*.08);osc.stop(now+k*.08+.34)
-   if(k===1)osc.onended=()=>ctx.close()
-  })
- }catch{}
+ AudioEngine?.play('sfx_counter_invite_bell',{volume:0.85})
 }
 function spawnHallGuest(preferVIP=false,allowWaiting=false){
  if(demo)return false
@@ -138,6 +128,7 @@ function toggleRealShift(){
  if(demo)return
  const sh=ensureShift()
  if(!sh.open){
+  AudioEngine?.play('sfx_diner_door_open',{volume:0.82})
   if(!sh.active){
    db.shift={...makeShift((sh.number||0)+1),open:true,active:true,maxGuests:calcShiftMax()}
   }else{
@@ -150,10 +141,12 @@ function toggleRealShift(){
   db.shift.welcomed=false
   if(!welcomeGuest()&&!counterGuests().length)spawnHallGuest()
   refreshCounter()
+  AudioEngine?.syncScene?.()
   if(route!=='home')toast(`Đã mở cửa Ca #${db.shift.number} · Tối đa ${db.shift.maxGuests} khách!`)
   return
  }
  sh.open=false;stopHallTimer();save()
+ AudioEngine?.syncScene?.()
  if(!hallOrders().length){endRealShift();return}
  refreshCounter()
  toast(`Đã đóng cửa ngừng đón mới · Còn ${hallOrders().length} khách đang ngồi.`)
@@ -407,6 +400,7 @@ function admit(o){
  if(!demo&&!sh.active)db.shift={...makeShift(sh.number+1),open:true,active:true,maxGuests:calcShiftMax()}
  o.place=place
  arriving=focusedDiner=o
+ AudioEngine?.play('sfx_order_accept_slip',{volume:0.82})
  if(demo){
   demo.seated.push(o)
   removeDemoGuest()

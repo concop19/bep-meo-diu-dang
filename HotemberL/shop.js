@@ -125,6 +125,7 @@ function buyHallDecor(id){
  if(!owns(it.id)){
   const {price:finalCost,voucher:sv}=decorPrice(it)
   if(!spendCurrency(it.coin,finalCost,'Trang trí Sảnh: '+it.name))return
+  AudioEngine?.play('sfx_buy_item_checkout',{volume:0.82})
   db.owned.push(it.id)
   ;(db.decorPaid??={})[it.id]=finalCost
   if(sv)consumeVoucher(sv.id)
@@ -214,6 +215,7 @@ function equip(){
   const sv=coin==='fish'?bestVoucher('shop'):null
   const finalCost=sv?Math.max(1,Math.round(cost*(1-sv.pct))):cost
   if(!spendCurrency(coin,finalCost,'Mua '+goods[trial][1]))return
+  AudioEngine?.play('sfx_buy_item_checkout',{volume:0.82})
   db.owned.push(id)
   ;(db.decorPaid??={})[id]=finalCost
   if(sv)consumeVoucher(sv.id)
@@ -222,6 +224,7 @@ function equip(){
 }
 addEventListener('message',e=>{
  if(!$('kitchen')||e.source!==$('kitchen').contentWindow)return
+ if(e.data.sfx){AudioEngine?.play(e.data.sfx,{volume:0.78,jitter:0.04});return}
  if(e.data.ready){
   $('kitchen').dataset.ready='1'
   sendLook()

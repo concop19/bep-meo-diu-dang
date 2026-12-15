@@ -106,14 +106,7 @@ function setBearAnim(anim,customLine=''){
 function tapBear(){
  const list=BEAR_LINES.tap
  setBearAnim('wave',tr(...list[Math.floor(Math.random()*list.length)]))
- if(db.settings.sound&&window.AudioContext){
-  try{
-   const ctx=new AudioContext(),now=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain()
-   osc.type='triangle';osc.frequency.setValueAtTime(420,now);osc.frequency.exponentialRampToValueAtTime(640,now+.09)
-   g.gain.setValueAtTime(.06,now);g.gain.exponentialRampToValueAtTime(.001,now+.11)
-   osc.connect(g).connect(ctx.destination);osc.start(now);osc.stop(now+.12);osc.onended=()=>ctx.close()
-  }catch{}
- }
+ AudioEngine?.play('sfx_bear_shopkeeper_greet',{volume:0.85,jitter:0.03})
 }
 
 function computeBearTarget(anim,t){

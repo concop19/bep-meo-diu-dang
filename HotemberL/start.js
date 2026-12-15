@@ -37,6 +37,7 @@ function render(keep=false){
  cleanup();pets($('view'))
  if($('kitchen'))$('kitchen').srcdoc=kitchen
  $('view').scrollTop=y;save()
+ AudioEngine?.syncScene?.()
  if(munPending())munOpen()
 }
 addEventListener('popstate',()=>go(location.hash.slice(1)))

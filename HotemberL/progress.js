@@ -39,6 +39,7 @@ function unlockCatalogDish(key){
  const d=getDish(key)
  if(!d||db.recipes[d.key])return
  if(!pay(d.price))return
+ AudioEngine?.play('sfx_buy_item_checkout',{volume:0.8})
  grant(d.key);save();closeSheet();render(true)
  toast('🎉 Đã mở khóa '+d.name+' vào thực đơn quán!')
 }
@@ -184,34 +185,12 @@ const CAPSULE_PALETTE=[
 ]
 let gachaBalls=[],gachaRaf=null,gachaSpin=null,gachaLastTs=0
 
-function playGachaSfx(kind){
- if(!db.settings.sound||!window.AudioContext)return
- try{
-  const ctx=new AudioContext(),now=ctx.currentTime
-  if(kind==='crank'){
-   [240,340,460].forEach((f,i)=>{
-    const o=ctx.createOscillator(),g=ctx.createGain()
-    o.type='triangle';o.frequency.setValueAtTime(f,now+i*.07)
-    g.gain.setValueAtTime(.07,now+i*.07);g.gain.exponentialRampToValueAtTime(.001,now+i*.07+.08)
-    o.connect(g).connect(ctx.destination);o.start(now+i*.07);o.stop(now+i*.07+.09)
-    if(i===2)o.onended=()=>ctx.close()
-   })
-  }else if(kind==='pop'){
-   const o=ctx.createOscillator(),g=ctx.createGain()
-   o.type='sine';o.frequency.setValueAtTime(320+Math.random()*360,now)
-   g.gain.setValueAtTime(.035,now);g.gain.exponentialRampToValueAtTime(.001,now+.055)
-   o.connect(g).connect(ctx.destination);o.start(now);o.stop(now+.06)
-   o.onended=()=>ctx.close()
-  }else if(kind==='win'){
-   [523,659,784,1046].forEach((f,i)=>{
-    const o=ctx.createOscillator(),g=ctx.createGain()
-    o.type='triangle';o.frequency.setValueAtTime(f,now+i*.075)
-    g.gain.setValueAtTime(.08,now+i*.075);g.gain.exponentialRampToValueAtTime(.001,now+i*.075+.28)
-    o.connect(g).connect(ctx.destination);o.start(now+i*.075);o.stop(now+i*.075+.3)
-    if(i===3)o.onended=()=>ctx.close()
-   })
-  }
- }catch{}
+function playGachaSfx(kind,stars=3){
+ if(!db.settings.sound)return
+ if(kind==='crank')AudioEngine?.play('sfx_gacha_crank_turn',{volume:0.84})
+ else if(kind==='shuffle')AudioEngine?.play('sfx_gacha_balls_shuffle',{volume:0.78})
+ else if(kind==='drop')AudioEngine?.play('sfx_gacha_capsule_drop',{volume:0.86})
+ else if(kind==='reveal'||kind==='win')AudioEngine?.play(stars>=5?'sfx_gacha_reveal_5star':stars>=4?'sfx_gacha_reveal_4star':'sfx_gacha_reveal_3star',{volume:0.88})
 }
 
 function initGachaBalls(){
@@ -428,7 +407,7 @@ function startGachaSpin(bestStars,onDone){
  const hintEl=$('gachaHint')
  if(catEl)catEl.classList.add('cheering')
  if(hintEl){hintEl.textContent='✨ Đang xào quả cầu bí kíp... (chạm để bỏ qua)';hintEl.hidden=false}
- let popAcc=0,winPlayed=false
+ let shufflePlayed=false,winPlayed=false
  const finish=()=>{
   if(rig)rig.setAttribute('transform','')
   if(crank)crank.setAttribute('transform','translate(90 144) rotate(0)')
@@ -456,8 +435,7 @@ function startGachaSpin(bestStars,onDone){
   stepGachaPhysics(dt,shuffling)
   paintGachaBalls()
   if(shuffling){
-   popAcc+=dt
-   if(popAcc>.13){popAcc=0;playGachaSfx('pop')}
+   if(!shufflePlayed){shufflePlayed=true;playGachaSfx('shuffle')}
    if(rig){
     const sx=Math.sin(t*58)*2.4,sy=Math.cos(t*46)*1.8,rot=Math.sin(t*36)*1.4
     rig.setAttribute('transform',`translate(${sx.toFixed(2)} ${sy.toFixed(2)}) rotate(${rot.toFixed(2)} 90 165)`)
@@ -467,7 +445,7 @@ function startGachaSpin(bestStars,onDone){
   }
   // Phase 3 (1.38..1.88s): Winning capsule pops out of the dispenser chute!
   if(t>=1.38){
-   if(!winPlayed){winPlayed=true;playGachaSfx('win')}
+   if(!winPlayed){winPlayed=true;playGachaSfx('drop')}
    const u=Math.min(1,(t-1.38)/.46)
    const bounceY=u<.55?(175+u/.55*26):(201-Math.sin((u-.55)/.45*Math.PI)*10)
    const sc=.35+Math.min(1,u*1.7)*.85
@@ -591,41 +569,12 @@ function forgeBoxSvg(){
   </g>
  </svg>`
 }
-function playForgeSfx(kind){
- if(!db.settings.sound||!window.AudioContext)return
- try{
-  const ctx=new AudioContext(),now=ctx.currentTime
-  if(kind==='charge'){
-   const o=ctx.createOscillator(),g=ctx.createGain()
-   o.type='triangle';o.frequency.setValueAtTime(160,now);o.frequency.exponentialRampToValueAtTime(420,now+.45)
-   g.gain.setValueAtTime(.05,now);g.gain.exponentialRampToValueAtTime(.001,now+.48)
-   o.connect(g).connect(ctx.destination);o.start(now);o.stop(now+.5);o.onended=()=>ctx.close()
-  }else if(kind==='crack'){
-   [640,920,1280].forEach((f,i)=>{
-    const o=ctx.createOscillator(),g=ctx.createGain()
-    o.type='sawtooth';o.frequency.setValueAtTime(f,now+i*.06)
-    g.gain.setValueAtTime(.045,now+i*.06);g.gain.exponentialRampToValueAtTime(.001,now+i*.06+.09)
-    o.connect(g).connect(ctx.destination);o.start(now+i*.06);o.stop(now+i*.06+.1)
-    if(i===2)o.onended=()=>ctx.close()
-   })
-  }else if(kind==='win'){
-   [523,659,784,1046,1318].forEach((f,i)=>{
-    const o=ctx.createOscillator(),g=ctx.createGain()
-    o.type='triangle';o.frequency.setValueAtTime(f,now+i*.065)
-    g.gain.setValueAtTime(.09,now+i*.065);g.gain.exponentialRampToValueAtTime(.001,now+i*.065+.36)
-    o.connect(g).connect(ctx.destination);o.start(now+i*.065);o.stop(now+i*.065+.38)
-    if(i===4)o.onended=()=>ctx.close()
-   })
-  }else if(kind==='fail'){
-   [310,250,185].forEach((f,i)=>{
-    const o=ctx.createOscillator(),g=ctx.createGain()
-    o.type='sawtooth';o.frequency.setValueAtTime(f,now+i*.12)
-    g.gain.setValueAtTime(.055,now+i*.12);g.gain.exponentialRampToValueAtTime(.001,now+i*.12+.18)
-    o.connect(g).connect(ctx.destination);o.start(now+i*.12);o.stop(now+i*.12+.2)
-    if(i===2)o.onended=()=>ctx.close()
-   })
-  }
- }catch{}
+function playForgeSfx(kind,stars=3){
+ if(!db.settings.sound)return
+ if(kind==='charge')AudioEngine?.play('sfx_forge_charge_orb',{volume:0.82})
+ else if(kind==='crack')AudioEngine?.play('sfx_forge_crack_tension',{volume:0.86})
+ else if(kind==='win')AudioEngine?.play(stars>=4?'sfx_forge_win_highstar':'sfx_forge_win_common',{volume:0.9})
+ else if(kind==='fail')AudioEngine?.play('sfx_forge_fail_smoke',{volume:0.84})
 }
 function stopForgeAnim(){
  forgeRun=null
@@ -697,7 +646,7 @@ function startForgeAnim(ok,stars,onDone){
   }
   // Phase 3 (1.25..1.85s): Rarity Burst (Win) or Puffed Smoke (Fail)
   else{
-   if(!ended){ended=true;playForgeSfx(ok?'win':'fail')}
+   if(!ended){ended=true;playForgeSfx(ok?'win':'fail',stars)}
    const u=Math.min(1,(t-1.25)/.60)
    if(crate)crate.setAttribute('transform','')
    if(ok){
@@ -931,6 +880,7 @@ function roll(c,n,t){
  }
  save()
  const reveal=()=>{
+  playGachaSfx('reveal',bestStars)
   render(true)
   const html=`<div class="pullGrid">${pulls.map(p=>`<section class="card ${rarityClass(p.stars)} pullItem">
    ${ingSvg(p.id,46)}

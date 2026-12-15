@@ -250,6 +250,7 @@ function visit(i){
 function unlock(i){
  const g=guests[i]
  if(!g||db.unlockedCustomers.includes(g.id)||g.course||i===14&&warmth()<20||!pay(g.price))return
+ AudioEngine?.play('sfx_buy_item_checkout',{volume:0.8})
  db.unlockedCustomers.push(g.id);refill(g.vip);render(true)
 }
 const prices=[100,250,500,1000,2000]
