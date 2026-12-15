@@ -1,0 +1,19 @@
+{
+  "name": "bep-meo-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Workers + D1 Serverless Backend for Bếp Mèo Dịu Dàng (Auth, Cloud Save, Golden Hour Vouchers, VietQR/PayPal, Analytics)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 execute bep-meo-db --local --file=./schema.sql",
+    "db:migrate:remote": "wrangler d1 execute bep-meo-db --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "wrangler": "^4.14.0"
+  }
+}

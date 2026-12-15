@@ -1,18 +1,58 @@
 {
+  "id": "./index.html",
   "name": "Bếp Mèo Dịu Dàng",
   "short_name": "Bếp Mèo",
-  "description": "Game cozy nấu ăn & quản lý quán mèo 9:16",
+  "description": "Game cozy nấu ăn, dinh dưỡng & quản lý quán mèo 9:16",
+  "lang": "vi",
+  "dir": "ltr",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#fff9ee",
   "theme_color": "#ae4e2b",
+  "categories": ["games", "entertainment", "food"],
   "icons": [
     {
       "src": "./assets/ui/pwa_icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/ui/pwa_icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mở Bếp Mèo",
+      "short_name": "Mở Quán",
+      "description": "Vào thẳng gian bếp và sảnh đón khách",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "./assets/ui/pwa_icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Đi Chợ 3D Qua Sông",
+      "short_name": "Đi Chợ 3D",
+      "description": "Mini-game 3D vượt sông săn Cá và mã giảm giá 10%",
+      "url": "./market3d.html",
+      "icons": [
+        {
+          "src": "./assets/ui/pwa_icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }

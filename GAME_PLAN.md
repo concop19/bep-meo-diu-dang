@@ -96,8 +96,10 @@
     * **Mất Uy Tín Quán** (`-5` đến `-10` điểm Uy tín + đánh giá `1★` trên *MèoReview*, và/hoặc bị trừ phí bồi thường nhỏ).
     * **Giảm Tần Suất Khách tạm thời** trong khoảng thời gian kế tiếp (VD: `30 phút – 2 giờ` hoặc `1–2 Ca` tiếp theo, tần suất khách giảm còn `50% – 70%`, khách tới thưa thớt hơn rõ rệt).
   * **Khi duy trì Uy Tín cao** (chuẩn bị đủ kho, phục vụ liên tiếp `Đạt chuẩn / Hoàn hảo`): giữ vững hoặc tăng **Tần Suất Khách** (`100% – 125%`, khách ghé đông vui, dễ gặp VIP).
-* **Kiên nhẫn Cozy & 3 Mức Đánh giá:**
-  * Khách ngồi chờ **không bị trừ thời gian thực** để người chơi thoải mái cắt và ướp. Kiên nhẫn tính theo **2 lần cảnh báo (2-Strike Mood Meter)**: Sai lần 1 $\rightarrow$ Mèo nhắc nhẹ để chỉnh lại; Sai lần 2 (hoặc bấm **Từ chối đơn vì hết hàng**) $\rightarrow$ khách rời quầy và **trừ Uy Tín / giảm Tần Suất Khách**.
+* **Đồng hồ Chờ Đợi trên đầu khách (`Customer Patience Timer`) & Quy tắc Đóng Cửa (`0 / -3 / -8` Uy Tín):**
+  * Trên đầu mỗi khách (ở Sảnh & Quầy Đơn hàng) hiển thị vòng tròn đồng hồ chờ đổi 3 màu (`Xanh > 50%` → `Vàng cam 25–50%` → `Đỏ < 25%`), thời gian chờ tỷ lệ theo độ phức tạp món: **`75s`** (`1` nguyên liệu `1★–2★`), **`105s`** (`2` nguyên liệu `3★–4★`), **`120s`** (`5★` / VIP), cộng thêm **`+5% → +25%`** nhờ **Độ Đẹp Quán**.
+  * **Chống ức chế:** Đồng hồ **chạy chậm `0,5×`** khi đang nấu chính món của khách đó (`cook`) và **tạm dừng** khi mở Cài đặt / Sách / Ví / Bác Sĩ Mèo.
+  * **Nhịp khách vào lệch pha & 3 mức Uy Tín khi Đóng cửa:** Khách 1 vào ngay khi Mở cửa; Khách 2 vào sau `8–14s` (tỷ lệ nghịch với `Tần suất khách`). Đóng cửa **trước khi Khách 2 vào** $\rightarrow$ **`0` mất Uy tín**; từ chối khách đang đứng quầy $\rightarrow$ **`-3` Uy tín**; từ chối hoặc để hết giờ (`0s`) với khách đã ngồi bàn $\rightarrow$ **`-8` Uy tín** + đánh giá `1★` + giảm Tần suất khách (`55%–60%`).
   * **3 Mức Đánh giá:**
     1. **💖 Hoàn Hảo (Pink):** Cắt đúng khoảng gram + Ướp khớp thanh Khẩu vị $\rightarrow$ **`100% Cá gốc` + `Tip Cá` (tăng theo Độ Đẹp Quán) + `2x Điểm Thân Thiết` + `+Uy Tín`** + tỷ lệ rơi `Chuông` / `Vé`. Với VIP kích hoạt **Chúc Phúc của Mèo** (`+20% Cá` trong 3 lượt tới).
     2. **🟢 Đạt Chuẩn (Green):** Đúng món, gram hơi lệch nhẹ hoặc vị chưa khớp hoàn toàn $\rightarrow$ **`100% Cá gốc` + `1x Điểm Thân Thiết` + `+Uy Tín`** + xác suất nhận thêm **Tip Cá** theo **Độ Đẹp Quán (`10% → 85%`)**.

@@ -1,0 +1,71 @@
+name: Daily Nutrition News Feed
+
+on:
+  schedule:
+    # 23:00 UTC = 06:00 AM UTC+7 (Vietnam time)
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Optional target date (YYYY-MM-DD, defaults to today UTC+7)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-nutrition-news
+  cancel-in-progress: false
+
+jobs:
+  generate-daily-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate daily feed and nutrition article
+        env:
+          TARGET_DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$TARGET_DATE" ]; then
+            python tools/generate_daily_feed.py --date "$TARGET_DATE"
+          else
+            python tools/generate_daily_feed.py
+          fi
+
+      - name: Verify generated daily_feed.json and news HTML
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          feed = json.loads(Path('HotemberL/daily_feed.json').read_text(encoding='utf-8'))
+          required = ('date', 'title', 'summary', 'bonus_ingredient', 'bonus_name', 'article_url', 'quiz')
+          for k in required:
+              assert k in feed and feed[k], f'Missing field: {k}'
+          q = feed['quiz']
+          assert len(q['options']) == 3 and q['correctIndex'] in (0, 1, 2)
+          html_path = Path('HotemberL') / feed['article_url']
+          assert html_path.is_file() and html_path.stat().st_size > 1000, f'Missing HTML: {html_path}'
+          print('Verified:', feed['date'], feed['bonus_ingredient'], '->', html_path)
+          "
+
+      - name: Commit and push updated daily news
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add HotemberL/daily_feed.json HotemberL/news/
+          if git diff --cached --quiet; then
+            echo "No daily news changes to commit."
+            exit 0
+          fi
+          FEED_DATE=$(python -c "import json; print(json.load(open('HotemberL/daily_feed.json', encoding='utf-8'))['date'])")
+          git commit -m "chore(news): publish daily nutrition feed for ${FEED_DATE}"
+          git push

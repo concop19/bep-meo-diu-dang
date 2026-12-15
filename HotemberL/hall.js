@@ -171,6 +171,113 @@ function ringBell(){
   toast('Hãy kiểm tra khách đang chờ ở quầy.')
  }
 }
+let patienceInterval=null
+function patienceInfo(o){
+ if(!o)return null
+ const max=o.patienceMax||orderPatienceMax(getDish(o.recipe),guest(o.guest))
+ const left=typeof o.patienceLeft==='number'?o.patienceLeft:max
+ const ratio=Math.max(0,Math.min(1,left/max))
+ const tone=ratio>.5?'ok':ratio>.25?'warn':'crit'
+ return {max,left:Math.ceil(left),ratio,tone}
+}
+function patienceRingHtml(o,slotIdx){
+ if(!o||demo)return ''
+ const pi=patienceInfo(o)
+ const dash=(pi.ratio*62.83).toFixed(1)
+ return `<span class="patClock ${pi.tone}" data-pat-slot="${slotIdx}" title="Thời gian chờ còn ${pi.left}s">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" class="patBg"/><circle cx="12" cy="12" r="10" class="patArc" stroke-dasharray="${dash} 62.83"/></svg>
+  <em>${pi.left}</em>
+ </span>`
+}
+function startPatienceTicker(){
+ if(patienceInterval)return
+ patienceInterval=setInterval(tickPatience,1000)
+}
+function tickPatience(){
+ if(demo||!ensureShift().active||!['hall','orders','cook'].includes(route)||!$('shade').hidden)return
+ let expiredSlot=-1
+ const q=queue(),activeCookIdx=route==='cook'?queue().indexOf(current()):-1
+ for(let i=0;i<q.length;i++){
+  const o=q[i]
+  if(!o)continue
+  if(typeof o.patienceMax!=='number'){
+   o.patienceMax=orderPatienceMax(getDish(o.recipe),guest(o.guest))
+   o.patienceLeft=o.patienceMax
+  }
+  // Tick only for seated guests or guests waiting while doors are open
+  if(!o.place&&!ensureShift().open)continue
+  const speed=(i===activeCookIdx)?0.5:1.0
+  o.patienceLeft=Math.max(0,o.patienceLeft-speed)
+  if(o.patienceLeft<=0&&expiredSlot<0){expiredSlot=i;continue}
+  const el=document.querySelector(`[data-pat-slot="${i}"]`)
+  if(el){
+   const pi=patienceInfo(o)
+   el.className=`patClock ${pi.tone}`
+   const arc=el.querySelector('.patArc')
+   if(arc)arc.setAttribute('stroke-dasharray',`${(pi.ratio*62.83).toFixed(1)} 62.83`)
+   const em=el.querySelector('em')
+   if(em)em.textContent=pi.left
+  }
+ }
+ if(expiredSlot>=0){
+  const res=declineOrder(expiredSlot,'timeout')
+  if(res){
+   toast(tr(`⏰ ${res.guest.name} chờ quá lâu nên bỏ đi! (${res.repLoss} Uy tín · Giảm tần suất khách)`,`⏰ ${res.guest.name} left after waiting too long! (${res.repLoss} Rep · Slower traffic)`))
+   render(true)
+  }
+ }
+}
+function shiftPrepReport(){
+ const keys=Object.keys(db.recipes||{}).filter(k=>getDish(k))
+ const ready=[],missing=[],shortIngs={}
+ for(const k of keys){
+  const d=getDish(k)
+  const lacks=Object.entries(d.req).filter(([sl,need])=>grams(sl)<need)
+  if(!lacks.length)ready.push(d)
+  else{
+   missing.push({dish:d,lacks})
+   lacks.forEach(([sl,need])=>{shortIngs[sl]=Math.max(shortIngs[sl]||0,need-grams(sl))})
+  }
+ }
+ return {total:keys.length,ready,missing,shortIngs}
+}
+function goMarketForShiftMissing(){
+ const rep=shiftPrepReport()
+ marketTab='owned'
+ Object.entries(rep.shortIngs).forEach(([sl,diff])=>{
+  if(!isIngUnlocked(sl))ensureUnlockedIngredients().push(sl)
+  const pk=packSize(sl),add=Math.ceil(diff/pk)*pk
+  marketCart[sl]=Math.max(marketCart[sl]||0,add)
+ })
+ closeSheet();save();go('market')
+}
+function openShiftPrepCheck(){
+ if(demo)return
+ const sh=ensureShift()
+ if(sh.open){toggleRealShift();return}
+ const rep=shiftPrepReport(),ar=arrivalRate()
+ const missHtml=rep.missing.length
+  ? `<div class="prepMissList">${rep.missing.slice(0,5).map(m=>`<div class="prepRow"><span>⚠ <b>${m.dish.name}</b></span><small>${m.lacks.map(([sl,n])=>(items[sl]?.name||sl)+` (${grams(sl)}/${n}g)`).join(', ')}</small></div>`).join('')}</div>`
+  : `<p class="prepAllOk">✅ ${tr('Tuyệt vời! Tủ lạnh đã đủ nguyên liệu cho toàn bộ thực đơn quán!','Awesome! Your Fridge has enough ingredients for your entire menu!')}</p>`
+ show(tr(`Kiểm tra Tủ lạnh · Ca #${(sh.number||0)+1}`,`Pre-Shift Fridge Check · Shift #${(sh.number||0)+1}`),
+  `<section class="card prepSummary">
+   <div class="row"><span>📖 ${tr('Thực đơn trong Sách:','Menu Recipes:')} <b>${rep.total}</b></span><span>⭐ ${tr('Uy tín:','Rep:')} <b>${ar.rep}/100</b></span></div>
+   <div class="row"><small>✅ ${tr('Đủ đồ nấu:','Ready:')} <b>${rep.ready.length}</b></small><small>⚠ ${tr('Thiếu đồ:','Short:')} <b>${rep.missing.length}</b></small><small>${ar.label}</small></div>
+  </section>
+  ${missHtml}
+  ${rep.missing.length?`<small class="prepRiskNote">🎲 ${tr('Lưu ý: Khách có thể gọi bất kỳ món nào trong Sách Công Thức. Mở cửa khi thiếu đồ sẽ có rủi ro mất Uy tín (-3 đến -8) & giảm tần suất khách nếu không nấu được!','Note: Guests can order any recipe in your Recipe Book. Opening short-stocked risks losing Reputation (-3 to -8) & slower traffic!')}</small>`:''}
+  ${rep.missing.length?btn(tr('🛒 Đi Chợ nhập đủ đồ thiếu →','🛒 Buy Missing in Market →'),'goMarketForShiftMissing()','cta'):''}
+  ${btn(rep.missing.length?tr('🎲 Đánh cược Mở cửa Ca ngay','🎲 Gamble & Open Shift Anyway'):tr(`🔔 Mở cửa Ca #${(sh.number||0)+1} ngay →`,`🔔 Open Shift #${(sh.number||0)+1} Now →`),'closeSheet();toggleRealShift()',rep.missing.length?'line':'cta')}
+  ${btn(tr('Để sau','Later'),'closeSheet()','line')}`)
+}
+function handleDeclineOrder(slotIdx){
+ const o=queue()[slotIdx]
+ if(!o)return
+ const res=declineOrder(slotIdx,'decline')
+ if(!res)return
+ toast(tr(`❌ Đã từ chối ${res.guest.name} (${res.repLoss} Uy tín${res.wasSeated?' · Giảm tần suất khách':''})`,`❌ Declined ${res.guest.name} (${res.repLoss} Rep${res.wasSeated?' · Slower traffic':''})`))
+ render(true)
+}
 function scheduleHallArrival(){
  stopHallTimer()
  if(!['hall','home','orders'].includes(route))return
@@ -194,15 +301,16 @@ function scheduleHallArrival(){
  if(sh.served+seated>=sh.maxGuests)return
  const empty=hallTotalSeats()-seated
  if(empty<=0)return
- const baseDelay=empty>=4?2500:empty>=2?4500:9500
+ const baseDelay=empty>=4?8000:empty>=2?10500:14000
  const r=hallRating()
- const rateMul=db.history.length>=3&&r>=4.5?.75:(r>0&&r<3.5?1.3:1)
- const rushMul=sh.rush?.7:1
+ const rateMul=db.history.length>=3&&r>=4.5?.8:(r>0&&r<3.5?1.25:1)
+ const rushMul=sh.rush?.75:1
+ const repMul=Math.max(0.55,arrivalRate().mul)
  hallTimer=setTimeout(()=>{
   if(!['hall','home','orders'].includes(route)||demo||!ensureShift().open)return
   if(!$('shade').hidden){scheduleHallArrival();return}
   if(spawnHallGuest())refreshCounter()
- },Math.round(baseDelay*rateMul*rushMul))
+ },Math.round(baseDelay*rateMul*rushMul/repMul))
 }
 function endRealShift(){
  stopHallTimer()
@@ -330,9 +438,9 @@ function hallTable(t,i,list){
    const o=list[idx],front=j===3
    const position=`left:${50+dx}%;top:${50+dy}%;--walkX:${50-x-dx*.42}cqw;--walkY:${(94-y)*1.33-dy*.266}cqw`
    if(!o)return `<i class="hallChair" style="${position}"></i>`
-   const g=guest(o.guest),dish=getDish(o.recipe)
+   const g=guest(o.guest),dish=getDish(o.recipe),qSlot=queue().indexOf(o)
    return `<button aria-label="${g.name} · ${dish.name}" onclick="pickSeat(${idx})" class="hallGuest seat${j} ${front?'near':''} ${o===focusedDiner?'picked':''} ${o===arriving?'entering':''}" style="${position}">
-    ${icon(o.guest,72,front)}<span>${o.reaction==null?dishImg(o.recipe,28,'miniDish'):o.reaction?'♥':'…'}</span></button>`
+    ${patienceRingHtml(o,qSlot)}${icon(o.guest,72,front)}<span>${o.reaction==null?dishImg(o.recipe,28,'miniDish'):o.reaction?'♥':'…'}</span></button>`
  })
  return `<div class="hallTable tier${t} ${vip?'goldRug':''}" style="${style}">
  ${diners.join('')}
@@ -364,9 +472,10 @@ function hall(){
  arriving=null
  const action=!o?'':!demo?link(o.prep?.stage===2?tr('🍲 Nấu tiếp ở Nồi →','🍲 Continue at Pot →'):tr('🔪 Vào bếp Cắt & Nấu →','🔪 Cook in Kitchen →'),'cook','on cookCtaPulse'):o.reaction===null?
  btn(tr('🔪 Vào bếp nấu →','🔪 Cook Now →'),'cookDemoOrder(focusedDiner)','on cookCtaPulse')+btn('Hài lòng','trialResponse(true)')+btn('Chưa hài lòng','trialResponse(false)'):btn('Dọn bàn','clearTrial()','on')
- const sh=ensureShift(),totalCap=hallTotalSeats(),bt=beautyTier()
+ const sh=ensureShift(),totalCap=hallTotalSeats(),bt=beautyTier(),ar=arrivalRate()
  const shiftBar=demo?'':`<div class="hallShiftBar">
   ${btn(sh.open?`Đang mở · ${sh.served}/${sh.maxGuests}`:sh.active?'Mở lại Ca':'Mở cửa Ca','toggleRealShift()',sh.open?'shiftOpen':'shiftClosed')}
+  ${!sh.open?btn(tr('📋 Kiểm kho','📋 Check Stock'),'openShiftPrepCheck()','chip'):''}
   ${btn(`${ico('bell',15)} Mời khách`,'ringBell()','bellBtn')}
   ${btn(tr('🎨 Trang trí Sảnh','🎨 Decorate Hall'),'openHallDecor()','chip')}
   ${sh.active&&(!sh.open||sh.served>=sh.maxGuests)?btn('Tổng kết Ca','endRealShift()','chip'):''}
@@ -375,10 +484,11 @@ function hall(){
  const hallSky=weatherSkies[currentWeather().id]||weatherSkies.sunny
  const passBg=uiSvg('hall_pass_window','passArt').replaceAll('__HALL_SKY__',hallSky)
  const themeCls=`hallTheme_${db.look.floor||'floor-1'} hallWall_${db.look.wall||'wall-1'} hallTbl_${db.look.table||'table-1'} hallChr_${db.look.chair||'chair-1'}`
- const infoBar=`<section class="hallInfo ${o?'hasOrder':''}">${o?`<div class="hallDish">${dishImg(o.recipe,44)}<div><small>${tr('Bàn','Table')} ${o.place[0]+1} · ${guest(o.guest).name} · <em>${o.prep?.stage===2?tr('Đang nêm ở nồi','Seasoning at pot'):tr('Đang chờ nấu','Waiting to cook')}</em></small><b>${getDish(o.recipe).name}</b></div></div>`:`<b>${esc(chefDialogue('hall'))}</b>`}
- <div class="hallButtons">${action}${btn(demo?'Quầy · '+demo.line.length+' khách':guests.some(g=>!visitPending(g)&&db.unlockedCustomers.includes(g.id)&&!list.some(a=>a.guest===g.id)&&freePlace({guest:g.id}))?tr('Đón khách','Seat Guest'):tr('Về quầy','Counter'),'hallNext()')}</div></section>`
+ const oSlot=o&&!demo?queue().indexOf(o):-1
+ const infoBar=`<section class="hallInfo ${o?'hasOrder':''}">${o?`<div class="hallDish">${dishImg(o.recipe,44)}<div><small>${tr('Bàn','Table')} ${o.place[0]+1} · ${guest(o.guest).name} · <em>${o.prep?.stage===2?tr('Đang nêm ở nồi','Seasoning at pot'):tr('Đang chờ nấu','Waiting to cook')}</em></small><b>${getDish(o.recipe).name}</b></div>${oSlot>=0?patienceRingHtml(o,oSlot):''}</div>`:`<b>${esc(chefDialogue('hall'))}</b>`}
+ <div class="hallButtons">${action}${o&&!demo?btn(tr('❌ Từ chối','❌ Decline'),`handleDeclineOrder(${oSlot})`):''}${btn(demo?'Quầy · '+demo.line.length+' khách':guests.some(g=>!visitPending(g)&&db.unlockedCustomers.includes(g.id)&&!list.some(a=>a.guest===g.id)&&freePlace({guest:g.id}))?tr('Đón khách','Seat Guest'):tr('Về quầy','Counter'),'hallNext()')}</div></section>`
  return head('Sảnh quán',btn('Về bếp',"go('home')",'chip'))+shiftBar+infoBar+
- `<div class="beautyBanner"><span>✨ ${tr('Độ đẹp Sảnh:','Hall Beauty:')} <b>${bt.name} (${bt.score})</b></span><small>+${Math.round(bt.tipChance*100)}% ${tr('cơ hội Tip','Tip chance')} · +${Math.round(bt.tipBonus*100)}% Tip</small></div>`+
+ `<div class="beautyBanner"><span>✨ <b>${bt.name}</b> (+${Math.round(bt.tipChance*100)}% Tip)</span><small>⭐ ${tr('Uy tín','Rep')} <b>${ar.rep}</b> · ${ar.label}</small></div>`+
  `<div class="hallScene ${themeCls}">${hallDecorSvg(db.look,sh.open)}<div class="passWindow">${passBg}<div class="passCatClip">${peekCatHtml}</div>${uiSvg('hall_pass_counter','passFg')}${demo?'<b class="passTip">THỬ</b>':btn('+'+tips()*6+' Cá','collect()','passTip')}</div>
  <div class="hallStats"><b>${demo?'Ca thử':ico('fish',15)+' '+db.currencies.fish+'　'+ico('bell',15)+' '+db.currencies.bell}</b><b>${list.length} / ${totalCap} chỗ</b></div>
  <div class="hallDoor"></div>${room}</div>${demo?'':meoReviewPanel()}`

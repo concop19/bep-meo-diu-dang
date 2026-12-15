@@ -45,7 +45,7 @@
 
 ---
 
-## 4. Việc Còn Lại (Chỉ còn Giai đoạn Production / Thương Mại Hóa — Sprint 4–5)
+## 4. Trạng Thái Hạ Tầng Production (Sprint 4–5 — Đã Sẵn Sàng Deploy)
 
-1. **T4.1:** GitHub Actions tự tạo `daily_feed.json` bản tin hàng ngày lúc `06:00`.
-2. **T5.1–T5.4:** Service Worker PWA (`sw.js`), Backend `Cloudflare Workers + D1` (Cloud Save + giờ chuẩn Server) và cổng thanh toán **VietQR / PayPal**.
+1. **✅ T4.1:** Đã tạo `tools/generate_daily_feed.py` + `.github/workflows/daily-news.yml` + `HotemberL/daily_feed.json` + `HotemberL/news/2026-12-15.html`.
+2. **✅ T5.1–T5.4:** Đã hoàn thiện `HotemberL/sw.js`, `HotemberL/manifest.json`, `HotemberL/market3d.html`, `HotemberL/api.js` (Cửa hàng Nạp Chuông `#topup`), và trọn bộ Backend `backend/` (`Cloudflare Workers + D1 + VietQR PayOS/SePay + PayPal Orders v2`). Chỉ cần nạp secret & chạy deploy theo `backend/README.md` khi xuất bản.

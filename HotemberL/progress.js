@@ -940,12 +940,21 @@ function roll(c,n,t){
 
 const dayNo=()=>Math.floor((Date.now()+7*3600000)/86400000)
 function daily(){
- const d=db.dailyStreak
+ const d=db.dailyStreak,feed=typeof liveDailyFeed!=='undefined'?liveDailyFeed:null
+ const headline=feed?`${esc(feed.title)} — ${esc(feed.summary)}`:tr('Hôm nay bếp có cá tươi! Đọc tin để được tăng 30% tiền tip món cá trong 24 giờ.','Fresh fish today! Read the news for +30% Fish dish tips for 24h.')
+ const quizCard=()=>{
+  if(feed?.quiz?.options?.length){
+   const q=feed.quiz
+   return panel(`<b>${esc(q.question)}</b>`+q.options.map((opt,idx)=>btn(esc(opt),idx===q.correctIndex?'dailyWin()':"toast('Thử lại nhé')",idx===q.correctIndex?'cta':'line')).join(''))
+  }
+  return panel('Món nào dùng cá tươi?'+btn('Cá hấp gừng','dailyWin()','cta')+btn('Thịt kho',"toast('Thử lại nhé')",'line'))
+ }
  return head(tr('Bản tin quán','Daily News'))+
  jitTip('daily','Mẹo Bản Tin Ngày','Điểm danh + trả lời Mini-Quiz mỗi ngày để nhận +40 Cá, +1 Vé Bí Kíp và săn Voucher Khung Giờ Vàng!','Daily News Tip','Check in + answer the daily quiz for +40 Fish, +1 Ticket, and claim Golden Hour Vouchers!')+
- note('Hôm nay bếp có cá tươi! Đọc tin để được tăng 30% tiền tip món cá trong 24 giờ.','market')+
+ note(headline,'market')+
+ (feed?.article_url?`<div class="row"><small>📰 ${esc(feed.date||'Hôm nay')}</small><a class="chip" href="${esc(feed.article_url)}" target="_blank" rel="noopener">${tr('Đọc bài chi tiết ↗','Read Article ↗')}</a></div>`:'')+
  panel('<b>Chuỗi điểm danh · '+d.count+' ngày</b>'+streakStrip()+'<small>Ngày thứ 7 nhận 5 Chuông và 1 Vé Bí Kíp.</small>')+goldenHourCard()+voucherWalletPanel()+
- (d.date!==dayNo()?btn('Điểm danh & đọc · +20 Cá','checkin()','cta'):d.quiz?panel('Đã nhận thưởng đố vui hôm nay'):panel('Món nào dùng cá tươi?'+btn('Cá hấp gừng','dailyWin()','cta')+btn('Thịt kho',"toast('Thử lại nhé')",'line')))+next('Đến quầy','orders')
+ (d.date!==dayNo()?btn('Điểm danh & đọc · +20 Cá','checkin()','cta'):d.quiz?panel('Đã nhận thưởng đố vui hôm nay'):quizCard())+next('Đến quầy','orders')
 }
 function checkin(){
  const d=db.dailyStreak

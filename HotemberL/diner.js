@@ -39,9 +39,10 @@ function openEconomyModal(filter=ledgerFilter){
   `<div class="ecoGrid">${cards}</div>
   <section class="card ecoSummary">
    <div class="row"><span>✨ ${tr('Độ đẹp quán:','Shop Beauty:')} <b>${bt.name} (${bt.score})</b></span><small>+${Math.round(bt.tipChance*100)}% Tip</small></div>
+   <div class="row"><span>⭐ ${tr('Uy tín quán:','Reputation:')} <b>${ensureReputation()}/100</b></span><small>${arrivalRate().label}</small></div>
    <div class="row"><small>${tr('Thu gần đây:','Recent In:')} <b>+${totalIn} 🐟</b></small><small>${tr('Chi gần đây:','Recent Out:')} <b>-${totalOut} 🐟</b></small></div>
    ${db.advance?`<div class="row ecoDebt"><small>⚠ ${tr('Đang ứng trước:','Advance Debt:')} <b>${db.advance} Cá</b> (${tr('trả 25%/món','25% repaid/dish')})</small></div>`:''}
-   <div class="row"><small>🎟 ${tr('Túi Voucher:','Vouchers:')} <b>${vCount} ${tr('mã','active')}</b></small>${btn(tr('Săn thêm / Bản tin','Daily & Vouchers'),"closeSheet();go('daily')",'chip')}</div>
+   <div class="row"><small>🎟 ${tr('Túi Voucher:','Vouchers:')} <b>${vCount} ${tr('mã','active')}</b></small>${btn(tr('🔔 Nạp Chuông','🔔 Top-Up'),"closeSheet();go('topup')",'chip')}${btn(tr('Bản tin','Daily'),"closeSheet();go('daily')",'chip')}</div>
   </section>
   <div class="filterChips">${tabs.map(([k,lbl])=>btn(lbl,`openEconomyModal('${k}')`,'chip'+(filter===k?' on':''))).join('')}</div>
   <div class="ledgerList">${rows}</div>`)
@@ -83,6 +84,7 @@ function reviewRequest(i){
 function declineRequest(i){
  const o=queue()[i]
  if(!o||o.place)return
+ adjustReputation(-3,'Từ chối khách ở quầy')
  queue()[i]=null
  if(!queue().some(Boolean)){
   const other=guests.find(g=>g.id!==o.guest&&!g.vip&&!visitPending(g)&&db.unlockedCustomers.includes(g.id))
@@ -92,7 +94,7 @@ function declineRequest(i){
  seatIndex=queue().findIndex(Boolean)
  if(route==='home')refreshCounter()
  else go('home')
- toast(tr('Đã từ chối món','Order declined'))
+ toast(tr('Đã từ chối món (-3 Uy tín)','Order declined (-3 Rep)'))
 }
 function kitchenQueue(){
  $('toast').hidden=true
@@ -112,7 +114,7 @@ function kitchenQueue(){
   link(tr('Xem sảnh','View hall'),'hall','line'))
 }
 function home(){
- const w=currentWeather(),sh=ensureShift()
+ const w=currentWeather(),sh=ensureShift(),ar=arrivalRate()
  const done=sh.active&&sh.served>=sh.maxGuests&&!hallOrders().length
  const guide=ftueBanner('home')
  return `<section class="room">${room}<div class="homeTop">${btn('☰','menu()','round')}${wallet()}${btn(w.icon+' '+w.short,'openWeatherPicker()','chip weatherChip')}${link('⚙','settings','round')}</div>
@@ -120,8 +122,10 @@ function home(){
  ${btn(ico('nav_orders',24)+tr('Chờ nấu','To cook')+' <b>'+hallOrders().length+'</b>','kitchenQueue()','orderCorner')}
  <div class="homeControls">
   ${done?btn(tr('Tổng kết ca','Summary'),'endRealShift()','chip on'):btn(sh.open?tr('Đóng cửa','Close'):tr('Mở cửa','Open'),'toggleRealShift()','chip shiftToggle '+(sh.open?'':'on'))}
+  ${!sh.open?btn(tr('📋 Kho','📋 Prep'),'openShiftPrepCheck()','chip'):''}
   ${link(tr('Sảnh','Hall'),'hall','chip')}
   ${link(tr('Sách','Books'),'recipes','chip')}
+  ${btn(`⭐ ${ar.rep}`,'openEconomyModal()','chip')}
   ${guide?btn('?',"show(tr('Hướng dẫn','Guide'),ftueBanner('home'))",'round') :''}
  </div><div id="serviceDemo"></div></section>`
 }
@@ -192,7 +196,7 @@ function orders(){
  <div class="speaker">${icon(g.id,240)}</div>
  <div class="request">${esc(guestDialogue(g,o.strikes?'strike1':'order',{dish:d}))}</div>
  ${many?'<button class="round prev" aria-label="Khách trước" onclick="shiftGuest(-1)">‹</button><button class="round after" aria-label="Khách tiếp theo" onclick="shiftGuest(1)">›</button>':''}
- <div class="counterEdge"><strong>${g.vip?ico('crown_vip',18)+' ':''}${g.name}</strong> <span class="hearts">${o.strikes?ico('heart_full',16)+ico('heart_empty',16):ico('heart_full',16)+ico('heart_full',16)}</span>${many?'　'+(waiting.indexOf(o)+1)+' / '+waiting.length:''}</div>
+ <div class="counterEdge"><strong>${g.vip?ico('crown_vip',18)+' ':''}${g.name}</strong> <span class="hearts">${o.strikes?ico('heart_full',16)+ico('heart_empty',16):ico('heart_full',16)+ico('heart_full',16)}</span>${patienceRingHtml(o,queue().indexOf(o))}${many?'　'+(waiting.indexOf(o)+1)+' / '+waiting.length:''}</div>
  </section>
  <article class="ticket">
  <div class="dishLine">${dishImg(o.recipe,54)}<div><h3>${d.name}</h3><small>${'★'.repeat(db.recipes[o.recipe]?.stars||d.stars)} · ${tr('Vốn','Cost')} ${d.cogs} → <b>${d.base} ${tr('Cá','Fish')}</b> (×${d.markupPct}%)</small></div>
@@ -204,7 +208,7 @@ function orders(){
   ${o.place
    ? btn(o.prep?.stage===2?tr('🍲 Vào bếp nêm & nấu tiếp →','🍲 Continue at Pot →'):tr('🔪 Vào bếp Cắt & Nấu ngay →','🔪 Go to Kitchen & Cook →'),"go('cook')",'cta cookCtaPulse')
    : btn(tr('Nhận món','Accept order'),'admit(current())','cta')}
-  ${o.place?link(tr('Xem sảnh','View hall'),'hall','line'):btn(tr('Từ chối','Decline'),'declineRequest(queue().indexOf(current()))','line')}
+  ${o.place?link(tr('Xem sảnh','View hall'),'hall','line')+btn(tr('❌ Từ chối đơn (-8 Uy tín)','❌ Decline Seated (-8 Rep)'),`handleDeclineOrder(${queue().indexOf(o)})`,'line'):btn(tr('Từ chối (-3 Uy tín)','Decline (-3 Rep)'),'declineRequest(queue().indexOf(current()))','line')}
   ${Object.entries(d.req).some(([id,n])=>grams(id)<n)?btn(tr('🛒 Đi Chợ mua đồ thiếu →','🛒 Buy Missing in Market →'),`goMarketForMissing('${o.recipe}')`,'line'):''}
   <div class="orderLinks">${link(tr('Tủ lạnh','Fridge'),'fridge')}<b>🐟 ${db.currencies.fish}</b>${link(tr('Chợ mua sỉ','Market'),'market')}</div>${link(tr('Thớt tập cắt','Practice Board'),'practice','line')}
  </div>
@@ -246,6 +250,8 @@ function settings(){
  panel(row(tr('Ngôn ngữ hiển thị','Language'),`<div class="langToggle">${btn(`${ico('flag_vn',16)} Tiếng Việt`,"setLang('vi')",'chip'+(curLang==='vi'?' on':''))}${btn(`${ico('flag_en',16)} English`,"setLang('en')",'chip'+(curLang==='en'?' on':''))}</div>`))+
  panel(`<b>💾 ${tr('Sao lưu & Khôi phục Save JSON','Backup & Restore Save JSON')}</b><small>${tr('Dung lượng Save hiện tại: ','Current Save size: ')}<b>${JSON.stringify(db).length.toLocaleString('vi-VN')} bytes</b></small><div class="saveBtns">${btn(tr('⬇ Xuất Save JSON','⬇ Export JSON'),'exportSave()','cta')}${btn(tr('⬆ Nhập Save JSON','⬆ Import JSON'),'openImportSave()','line')}</div>`)+
  panel(`<div class="row"><div><b>✨ ${tr('Hướng dẫn Tân thủ 90 giây','90s Onboarding Guide')}</b><small>${tr('Xem lại chuỗi 5 bước mở quán & mẹo nhanh','Replay the 5-step starter guide & tips')}</small></div>${btn(tr('Xem lại','Replay'),'replayFtue()','chip')}</div>`)+
+ panel(`<label>☁ ${tr('Cloudflare Workers API URL (Tùy chọn)','Cloudflare Workers API URL (Optional)')}<input placeholder="https://bep-meo-api.workers.dev" value="${esc(db.settings.apiUrl||'')}" onchange="db.settings.apiUrl=this.value.trim();save();toast('Đã lưu API URL')"></label>`)+
+ btn(tr('🔔 Cửa hàng Nạp Chuông (VietQR / PayPal)','🔔 Bell Top-Up Store (VietQR / PayPal)'),"go('topup')",'cta')+
  btn(tr('Nhật ký Quầy & MèoReview','Diner Journal & Reviews'),"go('journal')",'line')+
  btn(tr('Xem toàn bộ trò chơi','Open Full Menu'),'menu()','cta')+
  btn(tr('Chơi lại từ đầu','Reset Progress'),`show('${tr('Xóa tiến trình quán?','Reset all progress?')}',btn('${tr('Xác nhận chơi lại','Confirm Reset')}','restart()','cta'))`,'line')

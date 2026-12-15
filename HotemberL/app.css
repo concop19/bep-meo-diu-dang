@@ -1448,3 +1448,29 @@ body.still .cookCtaPulse,body.still #toPotBtn.readyPulse{animation:none}
 .kitchenTicket strong{color:#266143;background:#e0efda;border-radius:14px;padding:8px;font-size:.86em}
 #sheet .declineTicket{color:#993822}
 .serviceActions button{font-size:.88em}
+
+/* === Patience Timer Ring, Pre-Shift Prep Check, Direct Prep Card, Top-Up Store === */
+.patClock{position:relative;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fffdf6;box-shadow:0 2px 5px #3d211133;flex:none}
+.hallGuest .patClock{position:absolute;top:-12px;right:-6px;z-index:4;width:26px;height:26px}
+.patClock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.patBg{fill:none;stroke:#e9d8be;stroke-width:3}
+.patArc{fill:none;stroke:#4f9a53;stroke-width:3.2;stroke-linecap:round;transition:stroke-dasharray .4s linear,stroke .25s}
+.patClock.warn .patArc{stroke:#e69b28}
+.patClock.crit .patArc{stroke:#d94131}
+.patClock.crit{animation:cookPulse 1s ease-in-out infinite}
+.patClock em{position:absolute;font-style:normal;font-size:9px;font-weight:900;color:#513221;line-height:1}
+.prepSummary{margin-bottom:8px}
+.prepMissList{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.prepRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:#fff5f0;border:1px solid #ecc2b3;border-radius:10px;font-size:.82em}
+.prepAllOk{text-align:center;color:#3c7a3e;font-weight:700;padding:8px}
+.prepRiskNote{display:block;padding:8px 10px;background:#fff9e6;border:1px solid #ebd191;border-radius:10px;margin:8px 0;color:#744b19}
+.directPrepCard{display:flex;flex-direction:column;gap:10px;padding:12px;background:#fffaf0;border:2px dashed #d3ab78;border-radius:14px}
+.directPrepCard.done{border-style:solid;border-color:#689e52;background:#f4fceb}
+.dpHero{display:flex;align-items:center;gap:10px}
+.topupGrid{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.topupCard{position:relative;padding-top:22px}
+.topupTag{position:absolute;top:6px;left:12px;font-size:.68em;font-weight:800;padding:2px 8px;border-radius:999px;background:#f2b949;color:#4f2b0d}
+.topupBuyBtn{width:auto;margin:0;padding:8px 14px;font-size:.9em;min-width:96px}
+.qrBox{text-align:center}
+.qrFake{width:132px;height:132px;margin:10px auto;border:3px solid #513221;border-radius:14px;background:repeating-linear-gradient(45deg,#fff,#fff 8px,#f2e4ce 8px,#f2e4ce 16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.qrFake span{font-size:1.5em;font-weight:900;color:#513221}

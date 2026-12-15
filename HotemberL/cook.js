@@ -128,10 +128,11 @@ function cartBoxHtml(){
 
 function openMarket3D(){
  market3dOpen=true
+ const m3dSrc=location.protocol==='file:'?'../M%C3%A8o%20%C4%91%E1%BA%A7u%20b%E1%BA%BFp%20qua%20%C4%91%C6%B0%E1%BB%9Dng.html':'./market3d.html'
  show(tr('🚶 Đi Chợ 3D Qua Sông','🚶 3D River Market Run'),
   `<div class="m3dWrap">
    <p class="m3dSub">${tr('Vượt 18 hàng tới Cổng Chợ để nhặt thêm Cá 🐟 và nhận Mã giảm giá -10% Qua cầu!','Cross 18 rows to the Market Gate to earn bonus Fish & a -10% Bridge Discount!')}</p>
-   <iframe id="market3dFrame" class="m3dFrame" title="Đi chợ 3D" src="../M%C3%A8o%20%C4%91%E1%BA%A7u%20b%E1%BA%BFp%20qua%20%C4%91%C6%B0%E1%BB%9Dng.html"></iframe>
+   <iframe id="market3dFrame" class="m3dFrame" title="Đi chợ 3D" src="${m3dSrc}"></iframe>
    <div class="m3dFoot">
     ${btn(tr('Về Chợ Sỉ (Không giảm giá)','Back to Market'),'closeMarket3D()','line')}
    </div>
@@ -260,6 +261,22 @@ function updatePotBtnState(){
   ? tr('🍲 Đã cắt xong! Cho vào nồi nấu →','🍲 Sliced! Put Into Pot →')
   : tr(`✂ Kéo dao cắt đủ nguyên liệu (${done}/${reqs.length}) để vào nồi`,`✂ Slice all ingredients (${done}/${reqs.length}) first`)
 }
+function directPrepBoard(id,i,amount,target){
+ const done=amount>0
+ return `<div class="directPrepCard ${done?'done':''}" id="directPrep${i}">
+  <div class="dpHero">${art(id,64)}<div><b>${items[id].name}</b><small>${tr('Đồ đong/rót/khui lon — không cần cắt thớt','Measure/Pour/Open — no slicing needed')}</small></div></div>
+  ${btn(done?`✓ ${tr(`Đã đong đủ ${amount} g`,`Measured ${amount} g`)}`:`🥣 ${tr(`Đong đủ ${target} g vào nồi`,`Measure ${target} g into Pot`)}`,`doDirectPrep(${i},${target})`,done?'chip on':'cta')}
+ </div>`
+}
+function doDirectPrep(i,target){
+ const o=current()
+ if(!o?.prep)return
+ o.prep.cut[i]=target
+ save()
+ render(true)
+ const reqs=required(o)
+ if(reqs.every((_,idx)=>o.prep.cut[idx]>0))toast(tr('🥣 Đã chuẩn bị xong! Bấm "Cho vào nồi nấu →" để nêm gia vị!','🥣 Prepped! Tap "Put Into Pot →" to season!'))
+}
 function cook(){
  const o=current(),d=getDish(o.recipe),g=guest(o.guest)
  const title=head(d.name,'','orders')+cookStepper(o,o.prep?.stage||1)+note(g.name+' · '+tastes(g),g.id)
@@ -269,8 +286,11 @@ function cook(){
  const p=o.prep
  if(p.stage===2)return potStage(o,g,d)
  const reqs=required(o),done=reqs.filter((_,i)=>p.cut[i]>0).length,allReady=done===reqs.length
- return title+ftueBanner('cook')+'<h3>1 / 2　'+tr('Sơ chế nguyên liệu trên thớt','Step 1/2 · Slice on Board')+'</h3>'+reqs.map(([k,n],i)=>panel(`${row('<b>'+items[k].name+' · '+grams(k)+' g</b>',tr('Mục tiêu ','Target ')+n+' ± 20 g')}${sliceBoard(k,i,p.cut[i],grams(k),n)}`)).join('')+
- `<button id="toPotBtn" class="cta ${allReady?'readyPulse':'notReady'}" onclick="putInPot()">${allReady?tr('🍲 Đã cắt xong! Cho vào nồi nấu →','🍲 Sliced! Put Into Pot →'):tr(`✂ Kéo dao cắt đủ nguyên liệu (${done}/${reqs.length}) để vào nồi`,`✂ Slice all ingredients (${done}/${reqs.length}) first`)}</button>`+
+ return title+ftueBanner('cook')+'<h3>1 / 2　'+tr('Sơ chế nguyên liệu','Step 1/2 · Prep Ingredients')+'</h3>'+reqs.map(([k,n],i)=>{
+  const isDirect=items[k]?.prep==='direct'
+  return panel(`${row('<b>'+items[k].name+' · '+grams(k)+' g</b>',tr('Mục tiêu ','Target ')+n+(isDirect?' g':' ± 20 g'))}${isDirect?directPrepBoard(k,i,p.cut[i],n):sliceBoard(k,i,p.cut[i],grams(k),n)}`)
+ }).join('')+
+ `<button id="toPotBtn" class="cta ${allReady?'readyPulse':'notReady'}" onclick="putInPot()">${allReady?tr('🍲 Đã sơ chế xong! Cho vào nồi nấu →','🍲 Prepped! Put Into Pot →'):tr(`✂ Hoàn tất sơ chế (${done}/${reqs.length}) để cho vào nồi`,`✂ Finish prep (${done}/${reqs.length}) first`)}</button>`+
  (db.recipes[o.recipe].stars>=3?btn(tr('★ Nấu tự động','★ Auto Cook'),'serve(true)','cta'):'')
 }
 function season(i,d){const t=current().prep.taste;t[i]=Math.max(0,Math.min(5,+(t[i]+d).toFixed(1)));render(true)}

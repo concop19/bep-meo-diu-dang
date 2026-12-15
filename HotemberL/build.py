@@ -71,6 +71,17 @@ def compile_real_data():
             price = max(15, min(150, int(round((pkg / 2000.0) / 5.0)) * 5))
 
         pack_g = 200 if cat in ('Gia vị', 'Dầu & Mỡ') else (250 if cat in ('Đậu & Hạt', 'Đồ uống') else 500)
+        name_low = name.lower()
+        slice_white = ('đậu hũ', 'đậu phụ', 'tempeh', 'bacon', 'bánh mì', 'chả', 'xúc xích', 'giò', 'kim chi', 'phô mai', 'bơ', 'đậu que', 'đậu đũa', 'đậu bắp')
+        non_slice_kw = ('bột', 'nước', 'dầu', 'mỡ', 'sữa', 'trứng', 'hộp', 'lon', 'sốt', 'dấm', 'giấm', 'mắm', 'miso', 'ketchup', 'mayo', 'men', 'baking', 'mật', 'đường', 'muối', 'tiêu', 'nghêu', 'sò', 'hàu', 'tép', 'cá cơm', 'ốc', 'rượu', 'bia', 'trà', 'cơm', 'gạo', 'bún', 'miến', 'mì', 'phở', 'nui', 'hủ tiếu', 'yến mạch', 'quinoa', 'hạt', 'mè', 'vừng', 'kê', 'giá đỗ', 'bánh tráng', 'bánh phồng', 'vỏ hoành thánh', 'chà là', 'nho khô', 'ô liu', 'kem')
+        if 'dầu bơ' in name_low or 'sữa' in name_low:
+            prep_mode = 'direct'
+        elif any(k in name_low for k in slice_white):
+            prep_mode = 'slice'
+        elif cat in ('Gia vị', 'Dầu & Mỡ', 'Đồ uống', 'Ngũ cốc & Tinh bột', 'Đậu & Hạt', 'Sữa & Trứng', 'Đã chế biến') or any(k in name_low for k in non_slice_kw):
+            prep_mode = 'direct'
+        else:
+            prep_mode = 'slice'
         old_match = old_ings.get(slug, {})
         icon = old_match.get('icon') or cat_icons.get(cat, '🥗')
         entry = {
@@ -80,6 +91,7 @@ def compile_real_data():
             'icon': icon,
             'price': price,
             'pack': pack_g,
+            'prep': prep_mode,
             'gi': round(x.get('glycemic_index') or 0),
             'kcal': round(x.get('energy_density') or 0)
         }
@@ -141,10 +153,17 @@ def compile_real_data():
 
         rows = [r for r in by_dish.get(did, []) if r['ingredient_id'] in id_to_slug]
         mains = [r for r in rows if r.get('is_main')] or rows
-        # Deduplicate ingredient slugs per dish, keep up to 2 main ingredients for smooth slicing
+        # Prioritize sliceable ingredients first so players slice real solid foods (meat, fish, veg, fruit, tofu)
+        slice_mains = [r for r in mains if items_out[id_to_slug[r['ingredient_id']]]['prep'] == 'slice']
+        slice_all = [r for r in rows if items_out[id_to_slug[r['ingredient_id']]]['prep'] == 'slice']
+        ordered_candidates = (
+            sorted(slice_mains, key=lambda z: -(z.get('quantity_g') or 0)) +
+            sorted(slice_all, key=lambda z: -(z.get('quantity_g') or 0)) +
+            sorted(mains, key=lambda z: -(z.get('quantity_g') or 0))
+        )
         seen_m = set()
         req_pairs = []
-        for r in sorted(mains, key=lambda z: -(z.get('quantity_g') or 0)):
+        for r in ordered_candidates:
             sl = id_to_slug[r['ingredient_id']]
             if sl in seen_m:
                 continue
@@ -282,7 +301,7 @@ if mkt_dir.exists():
         market_art[p.stem] = 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
 scripts.append('const marketArt=' + js(market_art))
 
-scripts += [read(p + '.js') for p in ('model', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'start')]
+scripts += [read(p + '.js') for p in ('model', 'api', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('HotemberL/index.html', len(cats), 'characters', len(items), 'ingredients', len(dish_catalog), 'dishes')

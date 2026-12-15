@@ -104,7 +104,7 @@
 
 ### Sprint 4 — Giữ chân Hàng ngày, Tab Bác Sĩ Mèo & Cài Đặt
 *Mục tiêu: Tạo thói quen quay lại mỗi ngày và hoàn thiện hệ thống mở khóa Khách VIP Bệnh lý.*
-- [ ] **T4.1 — GitHub Actions Tự động (`06:00` sáng hàng ngày):** Script lấy/tổng hợp tin dinh dưỡng tạo cặp `daily_feed.json` (chứa `title`, `bonus_ingredient`, `quiz`) + `YYYY-MM-DD.html` đẩy lên GitHub Pages.
+- [x] **T4.1 — GitHub Actions Tự động (`06:00` sáng hàng ngày):** Đã tạo `tools/generate_daily_feed.py` + `.github/workflows/daily-news.yml` sinh cặp `HotemberL/daily_feed.json` + `HotemberL/news/YYYY-MM-DD.html` và nối live vào `daily()`.
 - [x] **T4.2 — Màn hình Bản Tin Hàng Ngày (`NEW-01`) & Săn Voucher Khung Giờ Vàng:**
   - Đọc bài (`+20 Cá`), Mini-Quiz 1 câu (`+20 Cá + 1 Vé Bí Kíp`), kích hoạt **Buff `+30% Tip Cá` trong 24h** cho `bonus_ingredient`, và **Chuỗi Điểm Danh 7 Ngày** (ngày 7 nhận `+5 Chuông + 1 Vé Cao Cấp`).
   - **Hệ thống Săn Voucher theo Khung Giờ (3 khung giờ ăn trong ngày):**
@@ -119,36 +119,31 @@
 
 ---
 
-### Sprint 4.5 — Chuẩn Bị Kho Trước Ca, Uy Tín Quán & Tần Suất Khách *(Ưu tiên tiếp theo)*
-*Mục tiêu: Hoàn thiện chiến thuật Check Tủ Lạnh $\rightarrow$ Đi Chợ vs Đánh Cược Mở Cửa, cùng hệ quả Uy Tín ảnh hưởng trực tiếp tới Tần Suất Khách ghé quán.*
-- [ ] **T4.5.1 — Màn hình / Modal Check Tủ Lạnh trước khi Mở Ca:**
-  - Đối chiếu toàn bộ món trong **Sách Công Thức (`db.recipes`)** với lượng gram hiện có trong Tủ lạnh.
-  - Hiển thị rõ: `Đủ đồ nấu: X món · Thiếu đồ: Y món`, kèm nút **`🛒 Nhập nhanh đồ thiếu tại Chợ`** hoặc **`🎲 Đánh cược Mở Cửa luôn`**.
-- [ ] **T4.5.2 — Gọi món Risk–Reward & Nút Từ Chối Đơn:**
+### Sprint 4.5 — Chuẩn Bị Kho Trước Ca, Đồng Hồ Chờ, Uy Tín Quán & Phân Loại Thớt Cắt *(Đã triển khai)*
+*Mục tiêu: Hoàn thiện chiến thuật Check Tủ Lạnh $\rightarrow$ Đi Chợ vs Đánh Cược Mở Cửa, Đồng hồ chờ trên đầu khách, Uy Tín ảnh hưởng Tần Suất Khách và phân loại `slice / direct`.*
+- [x] **T4.5.1 — Màn hình / Modal Check Tủ Lạnh trước khi Mở Ca (`openShiftPrepCheck`):**
+  - Đối chiếu toàn bộ món trong **Sách Công Thức (`db.recipes`)** với lượng gram hiện có trong Tủ lạnh (`Đủ đồ X món · Thiếu đồ Y món`), kèm nút **`🛒 Nhập nhanh đồ thiếu tại Chợ`** hoặc **`🎲 Đánh cược Mở Cửa luôn`**.
+- [x] **T4.5.2 — Gọi món Risk–Reward & Nút Từ Chối Đơn (`declineOrder` / `declineRequest`):**
   - Khách gọi món từ toàn bộ `db.recipes` đã sưu tầm (không tự giấu món hết nguyên liệu) và phân tầng chặt Khách Thường (`1★–3★`) vs VIP (`4★–5★` / Bệnh lý).
-  - Thêm nút **`Từ chối đơn (Hết nguyên liệu)`** trên phiếu đơn hàng khi không thể chế biến.
-- [ ] **T4.5.3 — Hệ thống Uy Tín Quán (`reputation`) & Tần Suất Khách (`arrivalRate`):**
-  - Không xử lý được đơn (từ chối do hết hàng / hỏng 2 lần khách rời đi) $\rightarrow$ **trừ Uy Tín** (và/hoặc trừ phí nhỏ + đánh giá `1★`), kích hoạt **Debuff Giảm Tần Suất Khách** (`50%–70%` tốc độ khách tới trong khoảng thời gian / số Ca nhất định).
-  - Phục vụ liên tiếp `Đạt chuẩn / Hoàn hảo` $\rightarrow$ cộng lại Uy Tín & khôi phục / tăng **Tần Suất Khách (`100%–125%`)**, hiển thị trực quan **Đồng hồ Tần Suất Khách & Uy Tín** trên Sảnh và Gian bếp.
-- [ ] **T4.5.4 — Tinh gọn Khởi đầu & Dọn Chế độ Thử:**
-  - Tinh gọn khởi đầu theo Rule of 3 (`2 món` + `3 nguyên liệu × 500g`) và chuyển nút `Thử đón khách` vào `Cài đặt` để luồng chơi chính sạch 100%.
-- [ ] **T4.5.5 — Phân loại Nguyên liệu Lên Thớt (`slice` `254` mục) vs Cho Trực Tiếp (`direct` `160` mục):**
-  - Gắn `prepMode` (`slice` / `direct`) trong `build.py` cho đủ 414 nguyên liệu (loại `Gia vị`, `Dầu & Mỡ`, `Đồ uống`, `Ngũ cốc`, đồ lon/hộp/sốt/bột, hạt rời, hải sản nhỏ vỏ khỏi Thớt Cắt).
-  - Ưu tiên chọn nguyên liệu `slice` làm nguyên liệu cắt chính cho `2.322/2.347` món (`98,9%`); với nguyên liệu `direct`, Bước 1 hiển thị thao tác **Đong / Múc / Khui lon (`🥣 Cho X g vào nồi`)** thay vì thớt dao.
+  - Bổ sung nút **`❌ Từ chối đơn`** với 3 mức phạt Uy Tín (`0` khi đóng cửa trước lúc khách 2 vào / `-3` khi từ chối ở quầy / `-8` khi từ chối hoặc hết giờ ở bàn).
+- [x] **T4.5.3 — Đồng hồ Chờ Đợi trên đầu khách (`patienceRingHtml`), Uy Tín (`reputation`) & Tần Suất Khách (`arrivalRate`):**
+  - Đồng hồ vòng tròn 3 màu (`75s / 105s / 120s`, cộng `+5%–25%` theo Độ Đẹp Quán, chạy `0,5×` khi đang nấu, tạm dừng khi mở menu).
+  - Không xử lý được đơn $\rightarrow$ trừ Uy Tín & giảm Tần Suất Khách (`60%` trong 3 phút), phục vụ chuẩn giúp hồi phục & tăng lên `120%`.
+- [x] **T4.5.4 — Kết nối Live Daily Feed (`daily_feed.json`), `GameApiService` & Cửa Hàng Nạp Chuông (`topup`):**
+  - Hoàn thiện `HotemberL/api.js` (hỗ trợ chế độ offline + kết nối Cloudflare Workers), `topup` tự nhận diện `VNĐ (VietQR)` / `USD (PayPal)`, đăng ký Service Worker `sw.js`.
+- [x] **T4.5.5 — Phân loại Nguyên liệu Lên Thớt (`slice` `254` mục) vs Cho Trực Tiếp (`direct` `160` mục):**
+  - Gắn `prep` (`slice` / `direct`) trong `build.py` cho đủ 414 nguyên liệu và ưu tiên chọn nguyên liệu `slice` cho `2.322/2.347` món (`98,9%`); nguyên liệu `direct` hiện nút **Đong / Múc / Khui lon (`directPrepBoard`)** thay vì thớt dao.
 
 ---
 
-### Sprint 5 — Backend Serverless, Thanh Toán Tiền Thật (VietQR + PayPal) & Launch Marketing
-*Mục tiêu: Bảo mật tài khoản, bật kiếm tiền cho cả khách VN & Quốc tế, deploy bản Production.*
-- [ ] **T5.1 — Backend `Cloudflare Workers + D1`:**
-  - API Đăng nhập (Google / Email) + Đồng bộ Cloud Save (thay ruột `GameApiService` từ Sprint 0, chống hack `localStorage`).
-  - API xác thực **giờ chuẩn Server** cho cơ chế **Săn Voucher Khung Giờ Vàng** (chống người dùng chỉnh đồng hồ máy) & kiểm tra hạn dùng Voucher khi thanh toán.
-- [ ] **T5.2 — Màn hình Cửa Hàng Nạp `Chuông` & Gói Ưu Đãi:**
-  - Tự nhận diện vùng/ngôn ngữ (`VN` hiển thị giá `VNĐ`, `Quốc tế` hiển thị `USD` từ `$2.99+`).
-- [ ] **T5.3 — Tích hợp 2 Cổng Thanh Toán qua Webhook Server:**
-  - **Việt Nam:** **VietQR (PayOS / SePay)** — quét QR ngân hàng 3 giây $\rightarrow$ Webhook báo Workers $\rightarrow$ tự cộng `Chuông` / mở gói đồ.
-  - **Quốc tế:** **PayPal Business (Smart Buttons + Guest Checkout)** (hoặc **Lemon Squeezy / Paddle** nếu muốn thêm Apple Pay / Google Pay).
-- [ ] **T5.4 — Đóng gói PWA & Launch Marketing:**
-  - Cấu hình `manifest.json` + Service Worker (cho phép người chơi bấm *"Thêm vào màn hình chính"* như app thật).
-  - Deploy lên **Cloudflare Pages**, gắn Analytics (theo dõi Day-1 / Day-7 Retention & tỷ lệ hoàn thành màn Thớt/Nồi).
-  - Mở rộng đủ **400 nguyên liệu SVG** vào `ingredients.json`.
+### Sprint 5 — Backend Serverless, Thanh Toán Tiền Thật (VietQR + PayPal) & Launch PWA
+*Mục tiêu: Bảo mật tài khoản, bật kiếm tiền cho cả khách VN & Quốc tế, sẵn sàng deploy bản Production.*
+- [x] **T5.1 — Backend `Cloudflare Workers + D1` (`backend/`):**
+  - Đã xây dựng `backend/src/index.ts`, `backend/schema.sql`, `backend/wrangler.jsonc` (pass `tsc --noEmit` & `wrangler deploy --dry-run`) với API Auth (Guest/Email), Cloud Save (`< 64 KB`, chống gian lận), và xác thực **giờ chuẩn Server UTC+7** cho **Voucher Khung Giờ Vàng**.
+- [x] **T5.2 — Màn hình Cửa Hàng Nạp `Chuông` & Gói Ưu Đãi (`HotemberL/api.js` — route `#topup`):**
+  - Tự nhận diện vùng/ngôn ngữ (`VN` hiển thị giá `VNĐ` + VietQR, `EN` hiển thị `USD` + PayPal), hỗ trợ Sandbox khi offline và nối API Workers khi cấu hình URL.
+- [x] **T5.3 — Tích hợp 2 Cổng Thanh Toán qua Webhook Server (`backend/src/index.ts`):**
+  - **Việt Nam:** **VietQR (PayOS / SePay)** (`/api/payments/vietqr/create` & `/webhook`, xác thực HMAC, cộng `Chuông` idempotent trong D1).
+  - **Quốc tế:** **PayPal Orders v2** (`/api/payments/paypal/create` & `/capture`, xác thực amount/currency & cộng `Chuông` idempotent).
+- [x] **T5.4 — Đóng gói PWA & Sẵn sàng Launch:**
+  - Đã hoàn thiện `HotemberL/manifest.json`, Service Worker `HotemberL/sw.js`, gắn `<link rel="manifest">` vào `shell.html`, sao chép `HotemberL/market3d.html` (tên file không dấu cho Cloudflare Pages), và API Analytics `/api/analytics/event` (đã đủ 414 nguyên liệu SVG & 2.347 món). *(Chỉ cần chạy `wrangler d1 create` + nạp secrets theo `backend/README.md` để bấm nút live production).*
