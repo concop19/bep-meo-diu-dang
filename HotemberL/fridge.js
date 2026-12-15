@@ -46,11 +46,11 @@ function shelfButton(b,i){
 }
 function fridge(){
  return head(tr('Tủ lạnh của tôi','My Fridge'))+
- jitTip('fridge','Mẹo Tủ Lạnh 5 Cấp','Tủ lạnh chỉ lưu trữ những nguyên liệu bạn đang có (gram). Muốn mua thêm hoặc mở khóa nguyên liệu mới hãy vào Chợ Mua Sỉ hoặc Sách Bộ Sưu Tập!','Fridge Tip','Your Fridge only shows ingredients currently in stock (grams). Visit Wholesale Market or the Ingredient Book to unlock & buy more!')+
+ jitTip('fridge','Mẹo Tủ Lạnh 5 Cấp','Tủ lạnh chỉ lưu trữ những nguyên liệu bạn đang có (gram). Nếu tủ đầy, bạn có thể thanh lý bớt nguyên liệu lấy lại 40% Cá hoặc nâng cấp Tủ lạnh!','Fridge Tip','Your Fridge only shows stocked ingredients (grams). If space runs out, sell surplus ingredients back for 40% Fish or upgrade your Fridge!')+
  fridgeCapBar()+
  `<div class="fridgeQuery"><input type="search" id="fridgeSearch" aria-label="Tìm ngăn hoặc nguyên liệu" placeholder="${tr('Tìm đồ đang có trong tủ…','Search stocked ingredients…')}" oninput="filterBins()"></div>
  <div class="icebox">${bins.map(shelfButton).join('')}<div id="binHint" aria-live="polite"></div></div>
- <div class="fridgeTools">${link(tr('Chợ mua sỉ','Market'),'market','chip')}${btn(tr('🧺 Sách Nguyên Liệu','🧺 Ingredient Book'),"recipeTab='ingredients';go('recipes')",'chip')}${btn(tr('🚶 Đi Chợ 3D','🚶 3D Run'),'openMarket3D()','chip')}</div>`+rescue()
+ <div class="fridgeTools">${link(tr('Chợ mua sỉ','Market'),'market','chip')}${fridgeUsed()>0?btn(tr('🧹 Thanh lý (40%)','🧹 Sell 40%'),'openFridgeCleaner()','chip sellBtn'):''}${btn(tr('🧺 Sách Nguyên Liệu','🧺 Ingredient Book'),"recipeTab='ingredients';go('recipes')",'chip')}${btn(tr('🚶 Đi Chợ 3D','🚶 3D Run'),'openMarket3D()','chip')}</div>`+rescue()
 }
 function filterBins(){
  const q=fold($('fridgeSearch').value)
@@ -89,15 +89,89 @@ function listBin(){
  const ownedAll=b.ids.filter(id=>grams(id)>0).length
  $('binTotal').textContent=ownedAll?`${ownedAll} loại đang có · ${weigh(binWeight(b))}`:tr('Ngăn đang trống','Empty tray')
  $('binList').innerHTML=ids.length?ids.map(id=>{
- const item=items[id]
- const scrap=grams(id)>0&&grams(id)<50&&item.price
+ const item=items[id],have=grams(id)
+ const scrap=have>0&&have<50&&item.price
  const giTag=item.gi>0?` · GI ${item.gi}`:''
- return `<div class="ingredient stockedRow"><div class="ingMain">${itemIcon(id)}<div><b>${item.name}</b><small>${weigh(grams(id))}${giTag}</small></div></div>
- ${scrap?btn('Cho mèo ăn (+5 EXP)',`feedScrap('${id}')`,'chip'):''}</div>`
+ const allRef=ingredientRefundFish(id,have)
+ const refTag=item.price?` · 40%: +${allRef} 🐟`:''
+ return `<div class="ingredient stockedRow"><div class="ingMain">${itemIcon(id)}<div class="ingMeta"><b>${item.name}</b><small>${weigh(have)}${giTag}${refTag}</small></div></div>
+ <div class="stockedBtns">${scrap?btn(tr('Cho mèo (+5 EXP)','Feed (+5 XP)'),`feedScrap('${id}')`,'chip'):''}${btn(item.price?tr('💰 Bán 40%','💰 Sell 40%'):tr('🧹 Bỏ bớt','🧹 Clear'),`openLiquidateItem('${id}',false)`,'chip sellBtn')}</div></div>`
  }).join(''):`<section class="card emptyBinCard"><p>${tr('Ngăn này chưa có nguyên liệu nào trong tủ lạnh.','No ingredients stocked in this tray yet.')}</p><small>${tr('Hãy ghé Chợ Mua Sỉ hoặc Quay Nguyên Liệu để nhập thêm hàng tươi ngon nhé!','Visit Wholesale Market or Ingredient Gacha to stock up!')}</small></section>`
 }
 function feedScrap(id){
- if(grams(id)>0&&grams(id)<50&&items[id].price){earnXP(5);db.fridgeGrams[id]=0;render(true);toast('+5 EXP')}
+ if(grams(id)>0&&grams(id)<50&&items[id].price){earnXP(5);delete db.fridgeGrams[id];render(true);toast('+5 EXP')}
+}
+function openLiquidateItem(id,returnToManager=false){
+ const item=items[id],have=grams(id)
+ if(!item||have<=0)return
+ const isFree=!item.price
+ const partials=[100,250,500].filter(n=>n<have)
+ const allRef=ingredientRefundFish(id,have)
+ const binIdx=drawer?.bin?bins.indexOf(drawer.bin):-1
+ const backCmd=returnToManager?'openFridgeCleaner()':(route==='fridge'&&binIdx>=0?`openBin(${binIdx})`:'closeSheet()')
+ const backLbl=returnToManager?tr('← Danh sách dọn tủ','← Back to Fridge List'):(route==='fridge'&&binIdx>=0?tr('← Quay lại ngăn tủ','← Back to Tray'):tr('Đóng','Close'))
+ show(isFree?tr('🧹 Dọn bớt nguyên liệu','🧹 Clear Ingredient'):tr('💰 Thanh lý nguyên liệu (40%)','💰 Sell Ingredient (40%)'),
+  `<div class="liqHead">${itemIcon(id)}<div><b>${item.name}</b><small>${tr('Đang có:','In stock:')} <b>${weigh(have)}</b> · ${tr('Tủ:','Fridge:')} ${weigh(fridgeUsed())} / ${weigh(fridgeCap())}</small></div></div>`+
+  `<p class="sub liqNote">${isFree
+   ? tr('Nguyên liệu vườn nhà miễn phí — dọn bỏ để giải phóng ngay không gian Tủ lạnh (0 Cá).','Free garden item — discard to immediately free Fridge space (0 Fish).')
+   : tr('Bán lại nguyên liệu lấy <b>40% giá gốc (Cá)</b> để giải phóng chỗ chứa trong Tủ lạnh.','Sell back stocked grams for <b>40% of wholesale price (Fish)</b> to free Fridge space.')}</p>`+
+  `<div class="liqOpts">`+
+  partials.map(n=>{
+   const ref=ingredientRefundFish(id,n)
+   return btn(isFree?`🧹 ${tr('Bỏ','Clear')} ${weigh(n)}`:`💰 ${tr('Bán','Sell')} ${weigh(n)} → +${ref} ${tr('Cá','Fish')}`,`doLiquidate('${id}',${n},${returnToManager})`,'line')
+  }).join('')+
+  btn(isFree?`🧹 ${tr('Bỏ hết','Clear all')} ${weigh(have)}`:`💰 ${tr('Bán hết','Sell all')} ${weigh(have)} → +${allRef} ${tr('Cá','Fish')}`,`doLiquidate('${id}',${have},${returnToManager})`,'cta')+
+  `</div>`+
+  btn(backLbl,backCmd,'line'))
+}
+function doLiquidate(id,amount,returnToManager=false){
+ const binIdx=drawer?.bin?bins.indexOf(drawer.bin):-1
+ const name=items[id]?.name||id
+ const res=liquidateIngredient(id,amount)
+ if(!res)return
+ render(true)
+ const cartG=route==='market'&&typeof cartTotals==='function'?cartTotals().gramsSum:0
+ const enoughNow=cartG>0&&fridgeUsed()+cartG<=fridgeCap()
+ if(res.refund>0){
+  toast(enoughNow
+   ? tr(`💰 +${res.refund} Cá · Đủ chỗ cho giỏ hàng rồi!`,`💰 +${res.refund} Fish · Space ready for checkout!`)
+   : tr(`💰 Đã bán ${weigh(res.grams)} ${name} (+${res.refund} Cá)`,`💰 Sold ${weigh(res.grams)} ${name} (+${res.refund} Fish)`))
+ }else{
+  toast(enoughNow
+   ? tr(`🧹 Đã dọn ${weigh(res.grams)} ${name} · Đủ chỗ cho giỏ rồi!`,`🧹 Cleared ${weigh(res.grams)} ${name} · Ready to checkout!`)
+   : tr(`🧹 Đã dọn ${weigh(res.grams)} ${name} khỏi tủ lạnh`,`🧹 Cleared ${weigh(res.grams)} ${name} from Fridge`))
+ }
+ if(enoughNow)return
+ if(returnToManager&&fridgeUsed()>0)openFridgeCleaner()
+ else if(!returnToManager&&route==='fridge'&&binIdx>=0&&binWeight(bins[binIdx])>0)openBin(binIdx)
+}
+function openFridgeCleaner(){
+ const stocked=Object.keys(items).filter(id=>grams(id)>0)
+ if(!stocked.length){toast(tr('Tủ lạnh đang trống!','Fridge is already empty!'));return}
+ const activeNeed=new Set(),menuUse=new Set()
+ for(const o of queue()){
+  if(!o)continue
+  const d=getDish(o.recipe)
+  if(d)Object.keys(d.req||{}).forEach(sl=>activeNeed.add(sl))
+ }
+ for(const rk of Object.keys(db.recipes||{})){
+  const d=getDish(rk)
+  if(d)Object.keys(d.req||{}).forEach(sl=>menuUse.add(sl))
+ }
+ stocked.sort((a,b)=>(activeNeed.has(a)-activeNeed.has(b))||(menuUse.has(a)-menuUse.has(b))||(grams(b)-grams(a)))
+ const cartG=route==='market'&&typeof cartTotals==='function'?cartTotals().gramsSum:0
+ const needClear=cartG>0?Math.max(0,fridgeUsed()+cartG-fridgeCap()):0
+ const capBanner=`<div class="liqSummary"><b>${tr('Sức chứa tủ:','Fridge space:')} ${weigh(fridgeUsed())} / ${weigh(fridgeCap())}</b><small>${tr('Còn trống:','Free:')} ${weigh(fridgeFree())}${needClear>0?` · <span class="liqWarn">${tr('Cần giải phóng thêm','Need to free')} ${weigh(needClear)}</span>`:''}</small></div>`
+ const rows=stocked.map(id=>{
+  const item=items[id],have=grams(id),ref=ingredientRefundFish(id,have)
+  const tag=activeNeed.has(id)?`<span class="liqTag warn">${tr('Đơn đang chờ','Active order')}</span>`:menuUse.has(id)?`<span class="liqTag">${tr('Thực đơn','Menu')}</span>`:''
+  return `<div class="liqRow"><div class="ingMain">${itemIcon(id)}<div class="ingMeta"><b>${item.name} ${tag}</b><small>${weigh(have)}${item.price?` · 40%: +${ref} 🐟`:' · '+tr('Miễn phí','Free')}</small></div></div>${btn(item.price?tr('Bán 40%','Sell 40%'):tr('Bỏ bớt','Clear'),`openLiquidateItem('${id}',true)`,'chip sellBtn')}</div>`
+ }).join('')
+ show(tr('🧹 Dọn Tủ & Thanh Lý (40%)','🧹 Clear & Sell Fridge (40%)'),
+  capBanner+
+  `<p class="sub liqNote">${tr('Chọn nguyên liệu thừa để bán lại nhận <b>40% Cá</b> và mở rộng chỗ trống ngay. Các món không thuộc đơn đang chờ được xếp lên đầu.','Pick surplus ingredients to sell back for <b>40% Fish</b> and free space right away. Non-urgent items are listed first.')}</p>`+
+  `<div class="liqList">${rows}</div>`+
+  btn(tr('Xong','Done'),'closeSheet()','line'))
 }
 function toggleItem(el){
  if(el.checked)drawer.selected.add(el.value)

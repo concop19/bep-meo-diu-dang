@@ -167,6 +167,24 @@ const fridgeCap=()=>fridgeTier().cap
 const fridgeUsed=()=>Object.values(db.fridgeGrams).reduce((s,n)=>s+(n>0?n:0),0)
 const fridgeFree=()=>Math.max(0,fridgeCap()-fridgeUsed())
 const nextFridgeTier=()=>FRIDGE_TIERS.find(t=>t.tier>fridgeTier().tier)||null
+const LIQUIDATE_RATE=0.4
+function ingredientRefundFish(id,g){
+ const p=items[id]?.price||0
+ if(!p||g<=0)return 0
+ return Math.floor(p*(g/500)*LIQUIDATE_RATE)
+}
+function liquidateIngredient(id,g){
+ const have=grams(id)
+ const take=Math.min(have,Math.max(0,Math.floor(Number(g)||0)))
+ if(take<=0)return null
+ const refund=ingredientRefundFish(id,take)
+ const left=Math.max(0,have-take)
+ if(left===0)delete db.fridgeGrams[id]
+ else db.fridgeGrams[id]=left
+ if(refund>0)earnCurrency('fish',refund,'Thanh lý '+(items[id]?.name||id)+` (${take}g)`)
+ save()
+ return {id,grams:take,refund,left}
+}
 const ensureShift=()=>db.shift??=makeShift(0)
 const ensureLearn=()=>db.learn??=makeLearn()
 const ensureFtue=()=>db.ftue??=makeFtue()
@@ -202,7 +220,8 @@ function orderPatienceMax(d,g){
  const reqCount=Object.keys(d?.req||{}).length
  const base=g?.vip||d?.stars>=5?120:reqCount>=2||d?.stars>=3?105:75
  const beautyBoost=1+Math.min(.25,shopBeauty()/800)
- return Math.round(base*beautyBoost)
+ const tierBoost=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.getTrafficProfile().patienceMul:1
+ return Math.round(base*beautyBoost*tierBoost)
 }
 function ensureUnlockedIngredients(){
  if(!Array.isArray(db.unlockedIngredients)){
@@ -293,7 +312,6 @@ function declineOrder(slotIdx,reason='decline'){
   sh.reviews.unshift({guest:g.name,dish:d?d.name:o.recipe,grade:0})
  }
  queue()[slotIdx]=null
- if(sh.open)refill()
  save()
  return {repLoss,wasSeated,guest:g,dish:d}
 }
@@ -316,7 +334,9 @@ function refill(forceVIP=false){
  const g=pickWeightedGuest(eligible(false))
  if(g){assignOrder(i,g);c.pity++}
  }
- if(!q[1]&&eligible(true).length&&(forceVIP||Math.random()<(c.lure?.35:.12)+c.pity*.06)){
+ const baseVip=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.getTrafficProfile().vipChance:.12
+ const vipProb=c.lure?Math.max(.35,baseVip+.15):(baseVip>0?baseVip+c.pity*.04:0)
+ if(!q[1]&&eligible(true).length&&(forceVIP||(vipProb>0&&Math.random()<vipProb))){
  assignOrder(1,pickWeightedGuest(eligible(true)));c.pity=0
  }
 }
@@ -371,15 +391,20 @@ function resolveOrder(i,grade,ev=null){
  if(sh.active){
   sh.served++;sh.fish+=fish;sh.bell+=bell;sh.xp+=grade*10;if(perfect)sh.perfect++
   sh.reviews.unshift({guest:g.name,dish:d.name,grade,score,returnPct})
-  if(!sh.rush&&sh.served>=Math.ceil(sh.maxGuests/2))sh.rush=true
+  const allowRush=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.getTrafficProfile().rushEnabled:true
+  if(allowRush&&!sh.rush&&sh.served>=Math.ceil(sh.maxGuests/2))sh.rush=true
  }
+ if(typeof GuestTrafficEngine==='object')GuestTrafficEngine.noteServed()
  }else{
   o.strikes++
   if(o.strikes>=2)adjustReputation(-8,'Khách rời quầy '+d.name)
  }
  const entry={guest:g.id,recipe:id,grade,score,returnPct,fish,baseFish,tipFish,bell,ticket,at:Date.now(),left:!grade&&o.strikes>=2}
  db.history.unshift(entry);db.history.length=Math.min(80,db.history.length)
- if(grade||entry.left){queue()[i]=null;refill()}
+ if(grade||entry.left){
+  queue()[i]=null
+  if(!ensureShift().active)refill()
+ }
  else delete o.prep
  if(grade)earnXP(grade*10)
  save()

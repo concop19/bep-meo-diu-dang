@@ -2,7 +2,20 @@
 const art=(id,w=68)=>ingSvg(id,w)
 const label=id=>items[id].name+' · '+grams(id)+' g'
 const packSize=id=>items[id]?.pack||500
-const packPrice=(id,g)=>items[id]?.price?Math.max(1,Math.round(items[id].price*(g/500))):0
+const buyTiers=id=>{
+ const pk=packSize(id)
+ return pk>=500?[100,250,500]:[50,100,pk]
+}
+const stepGrams=(id,mode=marketUnit)=>{
+ const t=buyTiers(id)
+ return mode==='bulk'?t[2]:mode==='mid'?t[1]:t[0]
+}
+const packPrice=(id,g)=>{
+ if(!items[id]?.price||g<=0)return 0
+ const pk=packSize(id)
+ const mul=g>=pk?1:(g>=pk*0.45?1.05:1.10)
+ return Math.max(1,Math.round(items[id].price*(g/500)*mul))
+}
 const hasMarketPass=()=>Date.now()<(db.marketPassUntil||0)
 function grantMarketPass(ms=180000){
  db.marketPassUntil=Date.now()+ms
@@ -19,19 +32,22 @@ function lot(id){
   return
  }
  show(label(id),art(id,105)+`<small style="text-align:center;margin-bottom:6px">Tủ lạnh còn trống: <b>${free.toLocaleString('vi-VN')} g</b> / ${fridgeCap().toLocaleString('vi-VN')} g</small>`+
- [pk,pk*2].map(n=>{
+ buyTiers(id).map((n,idx)=>{
   const over=fridgeUsed()+n>fridgeCap(),cost=packPrice(id,n)
-  return btn((over?'🔒 Hết chỗ · ':'＋ ')+n+' g · '+(cost?cost+' Cá':'Vườn nhà miễn phí'),`buy('${id}',${n})`,over?'line':'cta')
+  const tag=[tr('Lẻ','Small'),tr('Vừa','Med'),tr('Sỉ - tiết kiệm','Bulk - best')][idx]
+  return btn((over?'🔒 Hết chỗ · ':'＋ ')+`${n} g (${tag}) · `+(cost?cost+' Cá':'Vườn nhà miễn phí'),`buy('${id}',${n})`,over?'line':idx===2?'cta':'line')
  }).join('')+
+ (needUp&&fridgeUsed()>0?btn(tr('🧹 Dọn bớt tủ (hoàn 40% Cá)','🧹 Clear Fridge (40% back)'),'openFridgeCleaner()','line'):'')+
  (needUp&&nxt?btn(`Nâng cấp ${nxt.name} (${nxt.cap/1000}kg) →`,'openFridgeUpgrade()','cta'):'')+
- (grams(id)>0&&grams(id)<50&&x.price?btn('Cho mèo ăn phần lẻ',`earnXP(5);db.fridgeGrams['${id}']=0;render()`,'line'):''))
+ (grams(id)>0?btn(x.price?tr('💰 Thanh lý món này (40% Cá)','💰 Sell this item (40% back)'):tr('🧹 Dọn bớt món này','🧹 Clear this item'),`openLiquidateItem('${id}',false)`,'line'):'')+
+ (grams(id)>0&&grams(id)<50&&x.price?btn('Cho mèo ăn phần lẻ',`earnXP(5);delete db.fridgeGrams['${id}'];render()`,'line'):''))
 }
 function queueItemForRiver(id){
  if(!isIngUnlocked(id))marketTab='unlock'
  else{
   marketTab='owned'
-  const pk=packSize(id)
-  marketCart[id]=Math.max(marketCart[id]||0,pk)
+  const step=buyTiers(id)[0]
+  marketCart[id]=Math.max(marketCart[id]||0,step)
  }
  returnToCook=(route==='cook'||route==='orders')
  save();openMarket3D()
@@ -44,7 +60,7 @@ function buy(id,n){
  if(fridgeUsed()+n>fridgeCap()){toast(`Tủ lạnh đầy (còn trống ${fridgeFree().toLocaleString('vi-VN')} g)! Nâng cấp Tủ lạnh ở Cửa hàng nhé.`);return}
  if(spendCurrency('fish',packPrice(id,n),'Mua nhanh '+items[id].name)){gain(id,n);render(true);toast(label(id))}
 }
-let marketCart={},marketUnit=1,marketTab='owned',returnToCook=false
+let marketCart={},marketUnit='retail',marketTab='owned',returnToCook=false
 
 function goMarketForMissing(recipeKey){
  const d=getDish(recipeKey)
@@ -53,7 +69,7 @@ function goMarketForMissing(recipeKey){
  Object.entries(d.req).forEach(([id,need])=>{
   if(grams(id)<need){
    if(!isIngUnlocked(id))ensureUnlockedIngredients().push(id)
-   const pk=packSize(id),add=Math.ceil((need-grams(id))/pk)*pk
+   const step=buyTiers(id)[0],add=Math.ceil((need-grams(id))/step)*step
    marketCart[id]=Math.max(marketCart[id]||0,add)
   }
  })
@@ -163,14 +179,14 @@ function cartBoxHtml(){
     <span>${tr('Tổng cộng:','Total:')} <b>${c.finalCost} ${tr('Cá','Fish')}</b>${c.pct&&c.rawCost?` <s>${c.rawCost} Cá</s>`:''}</span>
     <small>${c.entries.length?`${c.entries.length} ${tr('món','items')} · ${c.gramsSum.toLocaleString('vi-VN')} g`:tr('Bấm + trên nguyên liệu để chọn mua sỉ','Tap + on items to fill your basket')}</small>
    </div>
-   <div class="unitRow">${[1,2].map(u=>btn(u===1?tr('1 lô chuẩn','1× Pack'):tr('2 lô lớn','2× Pack'),`marketUnit=${u};if($('list'))$('list').innerHTML=listing();if($('cartBox'))$('cartBox').innerHTML=cartBoxHtml()`,'chip'+(marketUnit===u?' on':''))).join('')}</div>
+   <div class="unitRow">${[['retail',tr('Lẻ 100g','100g')],['mid',tr('Vừa 250g','250g')],['bulk',tr('Sỉ 500g','500g')]].map(([u,lbl])=>btn(lbl,`marketUnit='${u}';if($('list'))$('list').innerHTML=listing();if($('cartBox'))$('cartBox').innerHTML=cartBoxHtml()`,'chip'+(marketUnit===u?' on':''))).join('')}</div>
   </div>
   ${vTags.length?`<div class="mktVoucherPills">${vTags.map(t=>`<span class="mvPill">${t}</span>`).join('')}</div>`:''}
   ${c.entries.length?`<div class="cartItems">${c.entries.map(([id,g])=>`<span class="cPill">${items[id].name} <b>${g}g</b> <i onclick="cartAdd('${id}',-${g})">×</i></span>`).join('')}</div>`:''}
   <div class="mktPayRow">
    ${c.entries.length?btn(tr('Xóa','Clear'),'cartClear()','chip'):''}
-   ${over&&nxt
-    ? btn(`🔒 ${tr('Tủ đầy · Nâng cấp tủ →','Fridge Full · Upgrade →')}`,'openFridgeUpgrade()','cta mktPayBtn')
+   ${over
+    ? btn(`🧹 ${tr('Dọn tủ (40%)','Clear (40%)')}`,'openFridgeCleaner()','cta mktPayBtn')+(nxt?btn(`🔒 ${tr('Nâng tủ →','Upgrade →')}`,'openFridgeUpgrade()','chip'):'')
     : btn(`🛒 ${tr('Thanh toán & Cất Tủ lạnh','Checkout & Store in Fridge')}${c.finalCost?` (${c.finalCost} 🐟)`:''}`,'checkoutCart()','cta mktPayBtn')}
   </div>
  </section>`
@@ -252,12 +268,11 @@ function stock(ids){
  const sorted=ids.slice().sort((a,b)=>(needed.has(b)-needed.has(a))||(menuUsed.has(b)-menuUsed.has(a)))
  return '<div class="mktGrid">'+sorted.map(k=>{
  const inCart=marketCart[k]||0
- const stepG=packSize(k)*marketUnit
- const qty=Math.round(inCart/stepG)
+ const stepG=stepGrams(k)
  const unitPrice=packPrice(k,stepG)
  const needTag=needed.has(k)?`<span class="mktNeedBadge">${tr('Thiếu cho món!','Needed!')}</span>`:menuUsed.has(k)?`<span class="mktMenuBadge">${tr('Thực đơn','Menu')}</span>`:''
  return `<article class="mktTile ${inCart?'inCart':''} ${needed.has(k)?'isNeeded':''}">
-  <span class="mktUnitBadge">${stepG>=1000?(stepG/1000)+'kg':stepG+'g'}</span>
+  <span class="mktUnitBadge">+${stepG}g${marketUnit==='bulk'?' ★':''}</span>
   ${needTag}
   <button type="button" class="mktTileBody" onclick="lot('${k}')">
    ${art(k,60)}
@@ -268,7 +283,7 @@ function stock(ids){
    <span class="mktPrice">${unitPrice?`${ico('fish',13)} ${unitPrice} Cá`:tr('Miễn phí','Free')}</span>
    <div class="mktStep">
     <button type="button" class="stepBtn" onclick="cartAdd('${k}',-${stepG})" ${inCart?'':'disabled'} aria-label="Giảm">−</button>
-    <span class="stepNum">${qty}</span>
+    <span class="stepNum">${inCart?`${inCart}g`:'0'}</span>
     <button type="button" class="stepBtn plus" onclick="cartAdd('${k}',${stepG})" aria-label="Thêm">+</button>
    </div>
   </div>
@@ -384,7 +399,13 @@ function doDirectPrep(i,target){
  if(reqs.every((_,idx)=>o.prep.cut[idx]>0))toast(tr(`${sm.icon} Đã chuẩn bị xong! Bấm chuyển sang ${sm.nameVi.split('/')[0].trim()}!`,`${sm.icon} Prepped! Tap to continue!`))
 }
 function cook(){
- const o=current(),d=getDish(o.recipe),g=guest(o.guest),sm=stationOf(d)
+ const o=current()
+ if(!o){
+  return head(tr('Cắt & nấu','Slice & Cook'),'','home')+
+   panel(tr('Hiện chưa có món nào chờ nấu. Về Gian bếp hoặc bấm Mời khách để nhận đơn mới nhé!','No order waiting to cook yet. Return to Kitchen or invite a guest!'))+
+   btn(tr('Về Gian bếp','Back to Kitchen'),"go('home')",'cta')
+ }
+ const d=getDish(o.recipe),g=guest(o.guest),sm=stationOf(d)
  const title=head(d.name,'','orders')+cookStepper(o,o.prep?.stage||1)+note(g.name+' · '+tastes(g),g.id)
  const chk=RecipeInventoryEngine.validateDishStock(o.recipe)
  if(!chk.ok){
@@ -392,10 +413,13 @@ function cook(){
    <div class="stockRowInfo">${art(it.slug,38)}<div><b>${it.name}</b><small>${tr('Cần','Need')} ${it.need} g · ${tr('Trong tủ','In fridge')} ${it.have} g</small></div></div>
    ${it.ok?`<span class="stockBadgeOk">✓ ${tr('Đủ','OK')}</span>`:btn(it.unlocked?`${tr('Thiếu','Short')} ${it.deficit}g ＋`:tr('🔓 Mở khóa','🔓 Unlock'),it.unlocked?`lot('${it.slug}')`:`marketTab='unlock';query='';catFilter='';go('market')`,'chip')}
   </div>`).join('')
+  const missGrams=chk.items.reduce((s,it)=>s+(it.deficit||0),0)
+  const tightFridge=missGrams>fridgeFree()&&fridgeUsed()>0
   return title+cookRecipeStrip(d)+`<section class="card stockCheckCard">
    <b>🚫 ${tr('Thiếu nguyên liệu — Không thể cắt & phục vụ món này!','Missing ingredients — Cannot prep or serve!')}</b>
    <small>${tr('Tủ lạnh phải có đủ 100% các nguyên liệu cấu thành món ăn trước khi sơ chế.','Your Fridge must hold 100% of this dish’s required ingredients before prepping.')}</small>
    <div class="stockCheckList">${rows}</div>
+   ${tightFridge?`<div class="capWarn"><span>${tr(`Tủ chỉ còn trống <b>${fridgeFree().toLocaleString('vi-VN')} g</b> (cần thêm ${missGrams.toLocaleString('vi-VN')} g).`,`Only <b>${fridgeFree()} g</b> free (need ${missGrams} g).`)}</span>${btn(tr('🧹 Dọn tủ (40%)','🧹 Clear (40%)'),'openFridgeCleaner()','chip sellBtn')}</div>`:''}
   </section>`+btn(hasMarketPass()?tr('🛒 Vào Sạp Chợ mua nguyên liệu thiếu →','🛒 Buy Missing at Market Stall →'):tr('🚶 Vượt Đi Chợ 3D để mua đồ thiếu →','🚶 Run 3D Market to Buy Missing →'),`goMarketForMissing('${o.recipe}')`,'cta')+rescue()
  }
  if(!o.prep)o.prep={cut:[],lines:[],taste:[0,0,0,0],stage:1,dropped:false,waterUsed:0,acted:false}

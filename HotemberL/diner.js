@@ -44,6 +44,7 @@ function openEconomyModal(filter=ledgerFilter){
    ${db.advance?`<div class="row ecoDebt"><small>⚠ ${tr('Đang ứng trước:','Advance Debt:')} <b>${db.advance} Cá</b> (${tr('trả 25%/món','25% repaid/dish')})</small></div>`:''}
    <div class="row"><small>🎟 ${tr('Túi Voucher:','Vouchers:')} <b>${vCount} ${tr('mã','active')}</b></small>${btn(tr('🔔 Nạp Chuông','🔔 Top-Up'),"closeSheet();go('topup')",'chip')}${btn(tr('Bản tin','Daily'),"closeSheet();go('daily')",'chip')}</div>
   </section>
+  ${GuestTrafficEngine.attractionCardHtml()}
   <div class="filterChips">${tabs.map(([k,lbl])=>btn(lbl,`openEconomyModal('${k}')`,'chip'+(filter===k?' on':''))).join('')}</div>
   <div class="ledgerList">${rows}</div>`)
 }
@@ -86,12 +87,12 @@ function declineRequest(i){
  if(!o||o.place)return
  adjustReputation(-3,'Từ chối khách ở quầy')
  queue()[i]=null
- if(!queue().some(Boolean)){
+ if(!ensureShift().active&&!queue().some(Boolean)){
   const other=guests.find(g=>g.id!==o.guest&&!g.vip&&!visitPending(g)&&db.unlockedCustomers.includes(g.id))
   if(other)assignOrder(0,other)
   else refill()
  }
- seatIndex=queue().findIndex(Boolean)
+ seatIndex=Math.max(0,queue().findIndex(Boolean))
  if(route==='home')refreshCounter()
  else go('home')
  toast(tr('Đã từ chối món (-3 Uy tín)','Order declined (-3 Rep)'))
@@ -123,6 +124,7 @@ function home(){
  <div class="homeControls">
   ${done?btn(tr('Tổng kết ca','Summary'),'endRealShift()','chip on'):btn(sh.open?tr('Đóng cửa','Close'):tr('Mở cửa','Open'),'toggleRealShift()','chip shiftToggle '+(sh.open?'':'on'))}
   ${!sh.open?btn(tr('📋 Kho','📋 Prep'),'openShiftPrepCheck()','chip'):''}
+  ${sh.open&&!counterGuests().length&&sh.served+hallOrders().length<sh.maxGuests?btn(tr('🔔 Mời khách','🔔 Invite'),'ringBell()','chip'):''}
   ${!sh.open&&!db.starterSpun?btn(tr('🎁 10 NL','🎁 10 Ing'),'openStarter10Modal()','chip on'):''}
   ${link(tr('Sảnh','Hall'),'hall','chip')}
   ${link(tr('Sách','Books'),'recipes','chip')}
@@ -160,6 +162,7 @@ function shiftGuest(direction){
 }
 function bindGuestSwipe(){
  const scene=$('orderScene')
+ if(!scene)return
  let start
  scene.onpointerdown=e=>{
    if(e.target.closest('button'))return
@@ -186,7 +189,20 @@ function vipSeat(){
  </svg></button>`
 }
 function orders(){
- const o=current(),g=guest(o.guest),d=getDish(o.recipe),waiting=queue().filter(Boolean)
+ const o=current()
+ if(!o){
+  const sh=ensureShift(),prof=GuestTrafficEngine.getTrafficProfile()
+  return head(tr('Đơn hàng','Orders'),link(tr('Sảnh quán','Hall'),'hall','chip'))+
+   `<section class="card" style="text-align:center;padding:18px 14px">
+    ${mascot('chef',110)}
+    <b>${tr('Quán đang yên tĩnh chờ khách kế tiếp…','The diner is calm, waiting for the next guest…')}</b>
+    <small>${tr(`Nhịp hiện tại (${prof.nameVi}): ~${Math.round(prof.minDelayMs/1000)}–${Math.round(prof.maxDelayMs/1000)} giây/khách.`,`Current pace (${prof.nameEn}): ~${Math.round(prof.minDelayMs/1000)}–${Math.round(prof.maxDelayMs/1000)}s/guest.`)}</small>
+   </section>`+
+   (sh.open?btn(tr('🔔 Mời 1 khách vào ngay','🔔 Invite Next Guest Now'),'ringBell();render(true)','cta'):btn(tr('Mở cửa đón khách','Open Diner'),'toggleRealShift();render(true)','cta'))+
+   GuestTrafficEngine.attractionCardHtml()+
+   btn(tr('Về Gian bếp','Back to Kitchen'),"go('home')",'line')
+ }
+ const g=guest(o.guest),d=getDish(o.recipe),waiting=queue().filter(Boolean)
  const many=waiting.length>1
  const vip=queue()[1]
  const skyHref=weatherSkies[currentWeather().id]||weatherSkies.sunny

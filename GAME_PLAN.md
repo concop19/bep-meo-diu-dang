@@ -56,7 +56,7 @@
   * **Cấp 4 — Tủ Lạnh Xanh Bơ (`15 Chuông`):** Dung tích **`18,000g` (`18 kg` · ~2,6 Ca)** + `+5% Cá` món dùng đồ tủ lạnh + Mở khóa VIP *Quý Cô Lá Xanh*.
   * **Cấp 5 — Tủ Lạnh Hai Cánh Hoàng Gia (`30 Chuông`):** Dung tích **`28,000g` (`28 kg` · 3+ Ca)** + tăng `Độ Ấm Cúng`.
   * *Quy tắc hiển thị & chống kẹt:* Thanh dung tích (`Đang dùng / Tối đa`, VD `2,400g / 3,000g`) hiển thị ở `Tủ lạnh` và `Chợ Mua Sỉ` (chặn mua vượt sức chứa và gợi ý nâng cấp tủ). Quà tặng nguyên liệu từ Bond Lv 5 / Chuỗi 7 ngày vẫn được nhận vượt tạm (`overflow`) để không bị mất quà. Dung tích tính theo tủ cấp cao nhất bạn sở hữu, còn màu/skin tủ trên `Trang chủ` được chọn tự do.
-* **Xử lý phần lẻ (Leftover Scraps):** Mua thêm cùng loại sẽ **tự động cộng dồn** (VD: `45g + 1,000g = 1,045g`). Có nút **"Cho Mèo ăn phần lẻ"** (với phần dư `< 50g`) để chuyển thành **EXP Mèo**.
+* **Xử lý phần lẻ & Thanh lý nguyên liệu giải phóng tủ (`40% Cá`):** Mua thêm cùng loại sẽ **tự động cộng dồn** (VD: `45g + 1,000g = 1,045g`). Có nút **"Cho Mèo ăn phần lẻ"** (với phần dư `< 50g`) để chuyển thành **EXP Mèo**. Khi tủ lạnh hết chỗ chứa, người chơi có thể **Thanh lý / Bán lại một nguyên liệu cụ thể** (bán từng phần `100g / 250g / 500g` hoặc bán hết) ngay trong **Tủ lạnh** hoặc nút lối tắt **`🧹 Dọn tủ (40%)`** khi Chợ / Bếp báo đầy để giải phóng gram và **nhận lại `40%` giá gốc (`Cá`)** *(nguyên liệu vườn nhà miễn phí dọn bỏ hoàn `0 Cá`, không thể lợi dụng farm tiền vì giảm giá Chợ tối đa `35%`)*.
 * **Chống kẹt game (Anti-Soft-Lock):** Có **2 nguyên liệu vườn nhà miễn phí** (rau cải, trứng) luôn sẵn có; nếu ví về `0 Cá` và tủ trống, Mèo được **ứng trước `100 Cá`** + `Hũ tiền Tip` tích lũy **`+6 Cá/giờ`** (tối đa 8h = `48 Cá`).
 
 ---
@@ -279,3 +279,22 @@ Toàn bộ game dùng chung **2 màn hình chế biến chuẩn** nhưng phân t
 - **Phase 7 — Tự Động Hóa Bản Tin, Tối Ưu PWA & Backend Production (`Cloudflare Workers + D1` + `VietQR / PayPal`):**
   - GitHub Actions `06:00` sinh `daily_feed.json`; tách asset lazy-load giảm tải `< 2 MB` + Service Worker PWA (`sw.js`) deploy Cloudflare Pages.
   - Backend Cloud Save, xác thực giờ chuẩn Server cho Voucher Khung Giờ Vàng, Analytics phễu thật và 2 cổng thanh toán `VietQR / PayPal`.
+
+
+---
+
+## 9. `GuestTrafficEngine` — Quy hoạch Nhịp độ & Sức Hút Khách (5 Giai đoạn)
+
+Để trải nghiệm đầu game thật nhẹ nhàng, thư thái và tăng nhịp tự nhiên khi quán phát triển, lưu lượng khách được điều phối bởi **`GuestTrafficEngine`** ([engine.js](file:///d:/work_space/river/HotemberL/engine.js)) theo **4 trụ cột Sức Hút (`0–100đ`)**:
+1. **Cấp độ Đầu bếp Mèo (`0–30đ`):** Khóa trần an toàn để Level 1–2 không bị ngập khách.
+2. **Trang trí & Độ Đẹp Quán (`0–30đ`):** Đồ nội thất & Trang trí Sảnh kéo khách đều hơn, tăng Tip & VIP.
+3. **Thực đơn & Độ hiếm Món (`0–20đ`):** Số món sưu tầm & món `3★–5★` hút khách VIP.
+4. **Uy tín & Tỷ lệ Quay lại (`0–20đ`):** Điểm nấu `0–100đ` quyết định tỷ lệ khách quay lại; Uy tín thấp làm giãn nhịp khách (`×1.28–1.55`).
+
+| Hạng Quán | Điều kiện | Khách / Ca | Trần đồng thời | Nhịp khách mới | Thưởng thời gian chờ | Tỷ lệ VIP | Rush Hour |
+| :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: |
+| **1. Quán Nhỏ Mới Mở** | `Lv 1–2` hoặc Sức hút `< 20` | **4** | **2** | **26 – 34s** | `+35%` | `0%` | Tắt |
+| **2. Quán Quen Khu Phố** | `Lv 3–5` & Sức hút `≥ 20` | **6** | **3** | **20 – 26s** | `+20%` | `8%` | Nhẹ (`-10%`) |
+| **3. Quán Xinh Nổi Tiếng** | `Lv 6–9` & Sức hút `≥ 40` | **8** | **4** | **15 – 20s** | `+10%` | `18%` | Chuẩn (`-18%`) |
+| **4. Quán Sang Đắt Khách** | `Lv 10–15` & Sức hút `≥ 65` | **10** | **5** | **11 – 15s** | `+5%` | `28%` | Sôi động (`-22%`) |
+| **5. Bếp Trưởng Hoàng Gia** | `Lv 16+` & Sức hút `≥ 85` | **12** | **6** | **8 – 12s** | Chuẩn | `38%` | Cao trào (`-25%`) |

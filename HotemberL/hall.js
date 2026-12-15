@@ -85,8 +85,9 @@ function startHallPeek(){
  peekRaf=requestAnimationFrame(loop)
 }
 function calcShiftMax(){
- const bReview=db.history.length>=3&&hallRating()>=4.5?2:0
- return 4+hallTotalSeats()*2+bReview
+ const prof=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.getTrafficProfile():{tier:1,maxGuests:4}
+ const bReview=prof.tier>=3&&db.history.length>=3&&hallRating()>=4.7?1:0
+ return prof.maxGuests+bReview
 }
 function playBellSfx(){
  if(!db.settings.sound||!window.AudioContext)return
@@ -106,15 +107,17 @@ function spawnHallGuest(preferVIP=false,allowWaiting=false){
  const sh=ensureShift()
  if(sh.active&&sh.served+hallOrders().length>=sh.maxGuests)return false
  if(welcomeGuest())return true
- // A guest waits at the counter until the player accepts their dish.
+ // A guest waits at the counter until the player accepts their dish, bounded by GuestTrafficEngine tier cap.
  const waiting=queue().filter(o=>o&&!o.place)
- if(waiting.length>=4||sh.served+hallOrders().length+waiting.length>=sh.maxGuests)return false
+ const prof=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.getTrafficProfile():{maxConcurrent:2,vipChance:0}
+ const activeTotal=hallOrders().length+waiting.length
+ if(waiting.length>=4||activeTotal>=prof.maxConcurrent||sh.served+activeTotal>=sh.maxGuests)return false
  const eligible=guests.filter(g=>!visitPending(g)&&db.unlockedCustomers.includes(g.id)&&!queue().some(o=>o?.guest===g.id))
  const available=eligible.filter(g=>freePlace({guest:g.id}))
  const pool=available.length||!allowWaiting||waiting.length?available:eligible
  if(!pool.length)return false
  const vips=pool.filter(g=>g.vip),regs=pool.filter(g=>!g.vip)
- const pick=(preferVIP||db.counter.lure)&&vips.length?pickOne(vips):(vips.length&&Math.random()<.28?pickOne(vips):pickOne(regs.length?regs:vips))
+ const pick=(preferVIP||db.counter.lure)&&vips.length?pickOne(vips):(vips.length&&prof.vipChance>0&&Math.random()<prof.vipChance?pickOne(vips):pickOne(regs.length?regs:vips))
  let slot=queue().findIndex((o,i)=>!o&&(i===1)===pick.vip)
  if(slot<0)slot=queue().length
  assignOrder(slot,pick)
@@ -139,7 +142,11 @@ function toggleRealShift(){
    db.shift={...makeShift((sh.number||0)+1),open:true,active:true,maxGuests:calcShiftMax()}
   }else{
    sh.open=true
+   if(sh.served===0)sh.maxGuests=calcShiftMax()
   }
+  // Keep opening cozy: at most 1 unseated guest greets the player when opening the door (never flood 2-4 at once!)
+  const unseatedSlots=queue().map((o,i)=>o&&!o.place?i:-1).filter(i=>i>=0)
+  for(const extraIdx of unseatedSlots.slice(1))queue()[extraIdx]=null
   db.shift.welcomed=false
   if(!welcomeGuest()&&!counterGuests().length)spawnHallGuest()
   refreshCounter()
@@ -165,8 +172,10 @@ function ringBell(){
   toast('Đã đủ khách cho Ca này! Phục vụ nốt để Tổng kết Ca nhé.')
   return
  }
- if(welcomeGuest()||spawnHallGuest(true)){
-  save();render(true);toast('🔔 Có khách mới ở quầy!')
+ if(welcomeGuest()||spawnHallGuest(true,true)){
+  if(route==='home')refreshCounter()
+  else{save();render(true)}
+  toast('🔔 Có khách mới ở quầy!')
  }else{
   toast('Hãy kiểm tra khách đang chờ ở quầy.')
  }
@@ -282,7 +291,7 @@ function goMarketForShiftMissing(){
  marketTab='owned'
  Object.entries(rep.shortIngs).forEach(([sl,diff])=>{
   if(!isIngUnlocked(sl))ensureUnlockedIngredients().push(sl)
-  const pk=packSize(sl),add=Math.ceil(diff/pk)*pk
+  const step=buyTiers(sl)[0],add=Math.ceil(diff/step)*step
   marketCart[sl]=Math.max(marketCart[sl]||0,add)
  })
  closeSheet();save()
@@ -302,6 +311,7 @@ function openShiftPrepCheck(){
    <div class="row"><span>📖 ${tr('Thực đơn trong Sách:','Menu Recipes:')} <b>${rep.total}</b></span><span>⭐ ${tr('Uy tín:','Rep:')} <b>${ar.rep}/100</b></span></div>
    <div class="row"><small>✅ ${tr('Đủ đồ nấu:','Ready:')} <b>${rep.ready.length}</b></small><small>⚠ ${tr('Thiếu đồ:','Short:')} <b>${rep.missing.length}</b></small><small>${ar.label}</small></div>
   </section>
+  ${GuestTrafficEngine.attractionCardHtml()}
   ${missHtml}
   ${rep.missing.length?`<small class="prepRiskNote">🎲 ${tr('Lưu ý: Khách có thể gọi bất kỳ món nào trong Sách Công Thức. Mở cửa khi thiếu đồ sẽ có rủi ro mất Uy tín (-3 đến -8) & giảm tần suất khách nếu không nấu được!','Note: Guests can order any recipe in your Recipe Book. Opening short-stocked risks losing Reputation (-3 to -8) & slower traffic!')}</small>`:''}
   ${rep.missing.length?btn(tr('🛒 Đi Chợ nhập đủ đồ thiếu →','🛒 Buy Missing in Market →'),'goMarketForShiftMissing()','cta'):''}
@@ -336,19 +346,18 @@ function scheduleHallArrival(){
  }
  if(!sh.open)return
  const seated=hallOrders().length
+ const waitingCount=queue().filter(o=>o&&!o.place).length
+ const prof=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.getTrafficProfile():{maxConcurrent:2}
  if(sh.served+seated>=sh.maxGuests)return
+ if(seated+waitingCount>=prof.maxConcurrent)return
  const empty=hallTotalSeats()-seated
  if(empty<=0)return
- const baseDelay=empty>=4?8000:empty>=2?10500:14000
- const r=hallRating()
- const rateMul=db.history.length>=3&&r>=4.5?.8:(r>0&&r<3.5?1.25:1)
- const rushMul=sh.rush?.75:1
- const repMul=Math.max(0.55,arrivalRate().mul)
+ const delayMs=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.computeNextArrivalMs(sh):26000
  hallTimer=setTimeout(()=>{
   if(!['hall','home','orders'].includes(route)||demo||!ensureShift().open)return
   if(!$('shade').hidden){scheduleHallArrival();return}
-  if(spawnHallGuest())refreshCounter()
- },Math.round(baseDelay*rateMul*rushMul/repMul))
+  if(spawnHallGuest(false,true))refreshCounter()
+ },delayMs)
 }
 function endRealShift(){
  stopHallTimer()
@@ -399,7 +408,8 @@ function admit(o){
  }else{
   seatIndex=queue().indexOf(o)
   if(route==='home'){
-   if(ensureShift().open)spawnHallGuest(false,true)
+   // Cozy pacing: do NOT instantly shove another guest to the counter right after accepting!
+   // GuestTrafficEngine's scheduleHallArrival() will bring the next guest gently after 26-34s (Lv 1).
    refreshCounter()
   }else go('home')
  }
@@ -529,5 +539,5 @@ function hall(){
  `<div class="beautyBanner"><span>✨ <b>${bt.name}</b> (+${Math.round(bt.tipChance*100)}% Tip)</span><small>⭐ ${tr('Uy tín','Rep')} <b>${ar.rep}</b> · ${ar.label}</small></div>`+
  `<div class="hallScene ${themeCls}">${hallDecorSvg(db.look,sh.open)}<div class="passWindow">${passBg}<div class="passCatClip">${peekCatHtml}</div>${uiSvg('hall_pass_counter','passFg')}${demo?'<b class="passTip">THỬ</b>':btn('+'+tips()*6+' Cá','collect()','passTip')}</div>
  <div class="hallStats"><b>${demo?'Ca thử':ico('fish',15)+' '+db.currencies.fish+'　'+ico('bell',15)+' '+db.currencies.bell}</b><b>${list.length} / ${totalCap} chỗ</b></div>
- <div class="hallDoor"></div>${room}</div>${demo?'':meoReviewPanel()}`
+ <div class="hallDoor"></div>${room}</div>${demo?'':GuestTrafficEngine.attractionCardHtml()+meoReviewPanel()}`
 }

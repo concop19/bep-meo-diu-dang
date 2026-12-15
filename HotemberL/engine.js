@@ -275,3 +275,105 @@ function confirmStarter10Spin(){
  go('home')
  toast(tr('🎉 Đã nạp 10 nguyên liệu vào Tủ lạnh & mở 5 món ăn tương ứng!','🎉 Stocked 10 ingredients & unlocked 5 matched dishes!'))
 }
+
+// =========================================================================
+// GuestTrafficEngine:
+// Regulates cozy guest arrival pacing, shift guest caps, concurrent caps,
+// VIP frequency, and patience cushion across 5 Restaurant Tiers based on:
+//   1. Chef Level (0-30)
+//   2. Shop Beauty / Decor (0-30)
+//   3. Recipe Book Depth & Rarity (0-20)
+//   4. Reputation & Customer Return Rate (0-20)
+// =========================================================================
+
+const GuestTrafficEngine=(()=>{
+ const TIERS=[
+  {tier:1,nameVi:'Quán Nhỏ Mới Mở',nameEn:'Cozy Newcomer',maxGuests:4,maxConcurrent:2,minDelayMs:26000,maxDelayMs:34000,patienceMul:1.35,vipChance:0,rushEnabled:false,rushFactor:1,breatherMs:5000,nextVi:'Lên Lv 3 & đạt 20đ Sức hút để mở Hạng Quán Quen Khu Phố (6 khách/Ca).',nextEn:'Reach Lv 3 & 20 Attraction to unlock Neighborhood Favorite (6 guests/shift).'},
+  {tier:2,nameVi:'Quán Quen Khu Phố',nameEn:'Neighborhood Favorite',maxGuests:6,maxConcurrent:3,minDelayMs:20000,maxDelayMs:26000,patienceMul:1.2,vipChance:0.08,rushEnabled:true,rushFactor:0.9,breatherMs:3500,nextVi:'Lên Lv 6 & đạt 40đ Sức hút (mua thêm đồ Sảnh & đập món 3★) để mở Quán Xinh Nổi Tiếng.',nextEn:'Reach Lv 6 & 40 Attraction (decor & 3★ dishes) for Charming Hotspot.'},
+  {tier:3,nameVi:'Quán Xinh Nổi Tiếng',nameEn:'Charming Hotspot',maxGuests:8,maxConcurrent:4,minDelayMs:15000,maxDelayMs:20000,patienceMul:1.1,vipChance:0.18,rushEnabled:true,rushFactor:0.82,breatherMs:2000,nextVi:'Lên Lv 10 & đạt 65đ Sức hút để mở Quán Sang Đắt Khách (10 khách/Ca).',nextEn:'Reach Lv 10 & 65 Attraction for Bustling Bistro (10 guests/shift).'},
+  {tier:4,nameVi:'Quán Sang Đắt Khách',nameEn:'Bustling Bistro',maxGuests:10,maxConcurrent:5,minDelayMs:11000,maxDelayMs:15000,patienceMul:1.05,vipChance:0.28,rushEnabled:true,rushFactor:0.78,breatherMs:1000,nextVi:'Lên Lv 16 & đạt 85đ Sức hút để đạt danh hiệu Bếp Trưởng Hoàng Gia!',nextEn:'Reach Lv 16 & 85 Attraction to attain Royal Master Chef!'},
+  {tier:5,nameVi:'Bếp Trưởng Hoàng Gia',nameEn:'Royal Master Chef',maxGuests:12,maxConcurrent:6,minDelayMs:8000,maxDelayMs:12000,patienceMul:1.0,vipChance:0.38,rushEnabled:true,rushFactor:0.75,breatherMs:0,nextVi:'Quán đã đạt đỉnh cao Hoàng gia — phục vụ tự do & sưu tầm đủ 2.347 món!',nextEn:'Peak Royal Diner reached — enjoy collecting all 2,347 dishes!'}
+ ]
+
+ let lastServedAt=0
+ function noteServed(){lastServedAt=Date.now()}
+
+ function getAttractionBreakdown(){
+  const lv=typeof level==='function'?level():1
+  const beauty=typeof shopBeauty==='function'?shopBeauty():0
+  const recEntries=Object.entries(db?.recipes||{})
+  const recCount=recEntries.length
+  const rareCount=recEntries.filter(([k,v])=>(v?.stars||getDish(k)?.stars||1)>=3).length
+  const rep=typeof ensureReputation==='function'?ensureReputation():100
+  const retVals=Object.values(db?.customerReturn||{})
+  const avgReturn=retVals.length?Math.round(retVals.reduce((s,n)=>s+n,0)/retVals.length):75
+
+  const chefPts=Math.min(30,Math.round(2+lv*1.8))
+  const decorPts=Math.min(30,Math.round(beauty/7))
+  const menuPts=Math.min(20,Math.round(recCount*0.8+rareCount*2.5))
+  const repPts=Math.min(20,Math.round((rep/100)*12+(avgReturn/100)*8))
+  const total=Math.min(100,chefPts+decorPts+menuPts+repPts)
+
+  // Strict Level-gated progression so Lv 1-2 is ALWAYS gentle and cozy even at 100 Reputation
+  let idx=0
+  if(lv>=16&&total>=85)idx=4
+  else if(lv>=10&&total>=65)idx=3
+  else if(lv>=6&&total>=40)idx=2
+  else if(lv>=3&&total>=20)idx=1
+  const stage=TIERS[idx]
+  return {lv,beauty,recCount,rareCount,rep,avgReturn,chefPts,decorPts,menuPts,repPts,total,stage}
+ }
+
+ function getTrafficProfile(){
+  const b=getAttractionBreakdown()
+  return {...b.stage,attraction:b.total,breakdown:b}
+ }
+
+ function computeNextArrivalMs(sh){
+  const p=getTrafficProfile(),b=p.breakdown
+  // Interpolate smoothly inside tier band [minDelayMs, maxDelayMs] (higher attraction = slightly brisker within tier)
+  const tierFloor=[0,20,40,65,85][p.tier-1]
+  const tierSpan=[20,20,25,20,15][p.tier-1]
+  const frac=Math.max(0,Math.min(1,(b.total-tierFloor)/tierSpan))
+  let delay=p.maxDelayMs-frac*(p.maxDelayMs-p.minDelayMs)
+
+  // Reputation & customer satisfaction slow traffic when poor
+  const ar=typeof arrivalRate==='function'?arrivalRate():{mul:1,inDebuff:false}
+  if(ar.inDebuff||b.rep<50)delay*=1.55
+  else if(b.rep<75)delay*=1.28
+  if(b.avgReturn<55)delay*=1.2
+  if(sh?.rush&&p.rushEnabled)delay*=p.rushFactor
+
+  // Gentle breathing pause after serving a dish in early tiers
+  if(p.breatherMs>0&&Date.now()-lastServedAt<10000)delay+=p.breatherMs
+  return Math.round(delay)
+ }
+
+ function attractionCardHtml(){
+  const p=getTrafficProfile(),b=p.breakdown
+  const sMin=Math.round(p.minDelayMs/1000),sMax=Math.round(p.maxDelayMs/1000)
+  const bars=[
+   [tr('👨‍🍳 Cấp Mèo','👨‍🍳 Chef Lv'),`Lv ${b.lv}`,b.chefPts,30],
+   [tr('✨ Trang trí','✨ Decor'),`${b.beauty}đ`,b.decorPts,30],
+   [tr('📖 Thực đơn','📖 Menu'),`${b.recCount} ${tr('món','dishes')}`,b.menuPts,20],
+   [tr('⭐ Uy tín & Quay lại','⭐ Rep & Return'),`${b.rep} · ${b.avgReturn}%`,b.repPts,20]
+  ]
+  return `<section class="card trafficCard">
+   <div class="row"><b>📣 ${tr(p.nameVi,p.nameEn)}</b><span class="trafficPill">${tr('Sức hút','Attraction')} <b>${b.total}/100</b></span></div>
+   <div class="trafficMeta">
+    <span>🐾 ${p.maxGuests} ${tr('khách/Ca','guests/shift')}</span>
+    <span>⏱ ${sMin}–${sMax}s/${tr('khách','guest')}</span>
+    <span>🪑 ${tr('Tối đa','Max')} ${p.maxConcurrent} ${tr('cùng lúc','at once')}</span>
+   </div>
+   <div class="trafficBars">${bars.map(([lbl,val,pts,max])=>`<div class="tBarRow">
+    <span>${lbl} <small>(${val})</small></span>
+    <div class="tBarTrack"><i style="width:${Math.round(pts/max*100)}%"></i></div>
+    <b>${pts}/${max}</b>
+   </div>`).join('')}</div>
+   <small class="trafficNext">💡 ${tr(p.nextVi,p.nextEn)}</small>
+  </section>`
+ }
+
+ return {TIERS,noteServed,getAttractionBreakdown,getTrafficProfile,computeNextArrivalMs,attractionCardHtml}
+})()
+
