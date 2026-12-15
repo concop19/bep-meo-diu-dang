@@ -1,5 +1,5 @@
 $('shade').onclick=e=>{if(e.target===$('shade'))closeSheet()}
-addEventListener('keydown',e=>{if(e.key==='Escape')route==='river'?closeMarket3D():closeSheet()})
+addEventListener('keydown',e=>{if(e.key==='Escape')introState?.open?skipIntro():route==='river'?closeMarket3D():closeSheet()})
 
 const pages={home:['Gian bếp',home],hall:['Sảnh quán',hall],orders:['Đơn hàng',orders],cook:['Cắt & nấu',cook],practice:['Thớt tập cắt',practice],fridge:['Tủ lạnh',fridge],market:['Chợ mua sỉ',market],river:['Đi chợ qua sông',riverRun],customers:['Sổ thực khách',customers],chef:['Đầu bếp',chef],shop:['Cửa hàng',shop],recipes:['Sổ công thức',recipes],draw:['Máy quay bí kíp',draw],doctor:['Bác sĩ Mèo',doctor],quiz:['Đi chợ ôn tập',quiz],daily:['Bản tin ngày',daily],journal:['Nhật ký quầy',journal],topup:['Nạp Chuông',topup],settings:['Cài đặt',settings]}
 function links(){return Object.entries(pages).filter(([k])=>k!=='river').map(([k,[t]])=>link(isEn()?(PAGE_EN[k]||t):t,k,'side '+(k===route?'on':''))).join('')}
@@ -7,6 +7,7 @@ function go(p){
  const from=route
  if(p==='history'){p='shop';history.replaceState({},'','#shop')}
  route=Object.hasOwn(pages,p)?p:'home'
+ if(typeof introState==='object'&&introState.open&&route!=='home')finishIntro(true)
  if(location.hash!=='#'+route)history.pushState({from},'','#'+route)
  render()
 }
@@ -36,9 +37,11 @@ function render(keep=false){
  cleanup();pets($('view'))
  if($('kitchen'))$('kitchen').srcdoc=kitchen
  $('view').scrollTop=y;save()
+ if(munPending())munOpen()
 }
 addEventListener('popstate',()=>go(location.hash.slice(1)))
 startPatienceTicker()
 GameApiService.init()
 go(location.hash.slice(1))
+maybeStartIntro()
 

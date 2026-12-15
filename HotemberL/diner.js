@@ -44,6 +44,7 @@ function openEconomyModal(filter=ledgerFilter){
    ${db.advance?`<div class="row ecoDebt"><small>⚠ ${tr('Đang ứng trước:','Advance Debt:')} <b>${db.advance} Cá</b> (${tr('trả 25%/món','25% repaid/dish')})</small></div>`:''}
    <div class="row"><small>🎟 ${tr('Túi Voucher:','Vouchers:')} <b>${vCount} ${tr('mã','active')}</b></small>${btn(tr('🔔 Nạp Chuông','🔔 Top-Up'),"closeSheet();go('topup')",'chip')}${btn(tr('Bản tin','Daily'),"closeSheet();go('daily')",'chip')}</div>
   </section>
+  ${munButton()}
   ${GuestTrafficEngine.attractionCardHtml()}
   <div class="filterChips">${tabs.map(([k,lbl])=>btn(lbl,`openEconomyModal('${k}')`,'chip'+(filter===k?' on':''))).join('')}</div>
   <div class="ledgerList">${rows}</div>`)
@@ -116,12 +117,13 @@ function kitchenQueue(){
 }
 function home(){
  const w=currentWeather(),sh=ensureShift(),ar=arrivalRate()
- const done=sh.active&&sh.served>=sh.maxGuests&&!hallOrders().length
+ const done=sh.active&&(sh.served>=sh.maxGuests||(!sh.open&&sh.served>0))&&!hallOrders().length
  const guide=ftueBanner('home')
  return `<section class="room">${room}<div class="homeTop">${btn('☰','menu()','round')}${wallet()}${btn(w.icon+' '+w.short,'openWeatherPicker()','chip weatherChip')}${link('⚙','settings','round')}</div>
  <div class="utility">${link('Lv '+level()+' · '+tr('Đầu bếp','Chef'),'chef')}${btn(tr('Hũ tip +','Tip +')+tips()*6,'collect()')}${link(tr('Bản tin','Daily'),'daily')}${link(tr('Chợ sỉ','Market'),'market')}</div>
  ${btn(ico('nav_orders',24)+tr('Chờ nấu','To cook')+' <b>'+hallOrders().length+'</b>','kitchenQueue()','orderCorner')}
  <div class="homeControls">
+  ${munButton()}
   ${done?btn(tr('Tổng kết ca','Summary'),'endRealShift()','chip on'):btn(sh.open?tr('Đóng cửa','Close'):tr('Mở cửa','Open'),'toggleRealShift()','chip shiftToggle '+(sh.open?'':'on'))}
   ${!sh.open?btn(tr('📋 Kho','📋 Prep'),'openShiftPrepCheck()','chip'):''}
   ${sh.open&&!counterGuests().length&&sh.served+hallOrders().length<sh.maxGuests?btn(tr('🔔 Mời khách','🔔 Invite'),'ringBell()','chip'):''}
@@ -266,6 +268,7 @@ function settings(){
  ['motion','large','sound'].map((k,i)=>row([tr('Chuyển động','Motion'),tr('Chữ lớn','Large Text'),tr('Âm thanh','Sound FX')][i],btn(db.settings[k]?tr('Bật','On'):tr('Tắt','Off'),`db.settings.${k}=!db.settings.${k};render()`,'chip'))).join('')+
  panel(row(tr('Ngôn ngữ hiển thị','Language'),`<div class="langToggle">${btn(`${ico('flag_vn',16)} Tiếng Việt`,"setLang('vi')",'chip'+(curLang==='vi'?' on':''))}${btn(`${ico('flag_en',16)} English`,"setLang('en')",'chip'+(curLang==='en'?' on':''))}</div>`))+
  panel(`<b>💾 ${tr('Sao lưu & Khôi phục Save JSON','Backup & Restore Save JSON')}</b><small>${tr('Dung lượng Save hiện tại: ','Current Save size: ')}<b>${JSON.stringify(db).length.toLocaleString('vi-VN')} bytes</b></small><div class="saveBtns">${btn(tr('⬇ Xuất Save JSON','⬇ Export JSON'),'exportSave()','cta')}${btn(tr('⬆ Nhập Save JSON','⬆ Import JSON'),'openImportSave()','line')}</div>`)+
+ panel(`<div class="row"><div><b>🎬 ${tr('Cốt truyện Mở đầu (Video Intro)','Opening Story (Intro Video)')}</b><small>${tr('Xem lại 4 cảnh khởi nguồn Mèo Đầu Bếp & Đại Ca Mèo Xám','Replay the 4-scene origin story cutscene')}</small></div>${btn(tr('Xem lại','Replay'),'replayIntro()','chip')}</div>`)+
  panel(`<div class="row"><div><b>✨ ${tr('Hướng dẫn Tân thủ 90 giây','90s Onboarding Guide')}</b><small>${tr('Xem lại chuỗi 5 bước mở quán & mẹo nhanh','Replay the 5-step starter guide & tips')}</small></div>${btn(tr('Xem lại','Replay'),'replayFtue()','chip')}</div>`)+
  panel(`<label>☁ ${tr('Cloudflare Workers API URL (Tùy chọn)','Cloudflare Workers API URL (Optional)')}<input placeholder="https://bep-meo-api.workers.dev" value="${esc(db.settings.apiUrl||'')}" onchange="db.settings.apiUrl=this.value.trim();save();toast('Đã lưu API URL')"></label>`)+
  btn(tr('🔔 Cửa hàng Nạp Chuông (VietQR / PayPal)','🔔 Bell Top-Up Store (VietQR / PayPal)'),"go('topup')",'cta')+
@@ -273,5 +276,4 @@ function settings(){
  btn(tr('Xem toàn bộ trò chơi','Open Full Menu'),'menu()','cta')+
  btn(tr('Chơi lại từ đầu','Reset Progress'),`show('${tr('Xóa tiến trình quán?','Reset all progress?')}',btn('${tr('Xác nhận chơi lại','Confirm Reset')}','restart()','cta'))`,'line')
 }
-function restart(){db=newGame();seatIndex=0;go('home')}
-
+function restart(){db=newGame();seatIndex=0;go('home');maybeStartIntro()}

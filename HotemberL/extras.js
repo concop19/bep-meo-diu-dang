@@ -66,13 +66,14 @@ function applyImportSave(rawText){
    throw new Error('invalid')
   }
   const base=newGame()
-  db={...base,...parsed,
+  db={...base,...parsed,mun:parsed.mun??null,
    player:{...base.player,...parsed.player},
    currencies:{...base.currencies,...parsed.currencies},
    cat:{...base.cat,...parsed.cat},
    settings:{...base.settings,...(parsed.settings||{})},
    learn:{...makeLearn(),...(parsed.learn||{})},
    ftue:{...makeFtue(),...(parsed.ftue||{})},
+   introSeen:typeof parsed.introSeen==='boolean'?parsed.introSeen:!!(parsed.served>0||parsed.ftue?.done||parsed.ftue?.dismissed),
    vouchers:Array.isArray(parsed.vouchers)?parsed.vouchers:[],
    voucherClaimed:parsed.voucherClaimed||{},
    courseExams:parsed.courseExams||{},

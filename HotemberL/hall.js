@@ -237,6 +237,7 @@ function updateRaceHud(){
 function tickPatience(){
  const racingRoutes=['hall','orders','cook','river','market','fridge']
  if(demo||!ensureShift().active||!racingRoutes.includes(route))return
+ if($('munDialog')?.open)return
  if(!$('shade').hidden&&route!=='river'&&route!=='market')return
  let expiredSlot=-1
  const q=queue(),activeCookIdx=route==='cook'?queue().indexOf(current()):-1
@@ -338,7 +339,7 @@ function scheduleHallArrival(){
   toast('✨ Giờ ăn đông khách! Toàn bộ đơn +20% Tip Cá!')
   if(sh.open){
    hallTimer=setTimeout(()=>{
-    if(!$('shade').hidden){scheduleHallArrival();return}
+    if(!$('shade').hidden||$('munDialog')?.open){scheduleHallArrival();return}
     if(['hall','home','orders'].includes(route)&&!demo&&ensureShift().open&&spawnHallGuest())refreshCounter()
    },180)
    return
@@ -355,15 +356,18 @@ function scheduleHallArrival(){
  const delayMs=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.computeNextArrivalMs(sh):26000
  hallTimer=setTimeout(()=>{
   if(!['hall','home','orders'].includes(route)||demo||!ensureShift().open)return
-  if(!$('shade').hidden){scheduleHallArrival();return}
+  if(!$('shade').hidden||$('munDialog')?.open){scheduleHallArrival();return}
   if(spawnHallGuest(false,true))refreshCounter()
  },delayMs)
 }
 function endRealShift(){
+ if(munPending())return munOpen()
  stopHallTimer()
  const sh=ensureShift()
  const snap={number:sh.number||1,served:sh.served,maxGuests:sh.maxGuests,perfect:sh.perfect,fish:sh.fish,bell:sh.bell,xp:sh.xp,reviews:sh.reviews.slice(0,3)}
  db.shift=makeShift(snap.number)
+ munEnd(snap)
+ if(munPending()){save();render(true);return}
  if(route==='home'&&!document.querySelector('.shiftToggle'))render(true)
  else refreshCounter()
  const r=hallRating()||5.0
@@ -380,6 +384,7 @@ function endRealShift(){
    ${r>=4.5&&db.history.length>=3?`<div class="hotStamp">${uiSvg('stamp_hot')}</div>`:''}
    <div class="revList">${revHtml}</div>
   </section>
+  ${munButton()}
   ${btn('Mở Ca mới ngay','closeSheet();toggleRealShift()','cta')}
   ${btn('Về Gian Bếp',"closeSheet();go('home')",'line')}
  `)
@@ -522,6 +527,7 @@ function hall(){
  btn(tr('🔪 Vào bếp nấu →','🔪 Cook Now →'),'cookDemoOrder(focusedDiner)','on cookCtaPulse')+btn('Hài lòng','trialResponse(true)')+btn('Chưa hài lòng','trialResponse(false)'):btn('Dọn bàn','clearTrial()','on')
  const sh=ensureShift(),totalCap=hallTotalSeats(),bt=beautyTier(),ar=arrivalRate()
  const shiftBar=demo?'':`<div class="hallShiftBar">
+  ${munButton()}
   ${btn(sh.open?`Đang mở · ${sh.served}/${sh.maxGuests}`:sh.active?'Mở lại Ca':'Mở cửa Ca','toggleRealShift()',sh.open?'shiftOpen':'shiftClosed')}
   ${!sh.open?btn(tr('📋 Kiểm kho','📋 Check Stock'),'openShiftPrepCheck()','chip'):''}
   ${btn(`${ico('bell',15)} Mời khách`,'ringBell()','bellBtn')}

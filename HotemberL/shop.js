@@ -126,6 +126,7 @@ function buyHallDecor(id){
   const {price:finalCost,voucher:sv}=decorPrice(it)
   if(!spendCurrency(it.coin,finalCost,'Trang trí Sảnh: '+it.name))return
   db.owned.push(it.id)
+  ;(db.decorPaid??={})[it.id]=finalCost
   if(sv)consumeVoucher(sv.id)
  }
  const scroll=$('stockGrid')?.scrollTop||0
@@ -214,6 +215,7 @@ function equip(){
   const finalCost=sv?Math.max(1,Math.round(cost*(1-sv.pct))):cost
   if(!spendCurrency(coin,finalCost,'Mua '+goods[trial][1]))return
   db.owned.push(id)
+  ;(db.decorPaid??={})[id]=finalCost
   if(sv)consumeVoucher(sv.id)
  }
  db.look[k]=id;go(k.startsWith('hall_')||k==='table'||k==='chair'?'hall':'home');toast('Đã trang bị & tăng Độ Đẹp Quán!')

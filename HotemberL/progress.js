@@ -132,6 +132,7 @@ function renderIngredientBook(){
  }).join('')}</div>`
 }
 function recipes(){
+ if(recipeTab==='mun'&&db.mun?.phase!=='done')recipeTab='owned'
  const ownedKeys=Object.keys(db.recipes).filter(k=>getDish(k)).sort((a,b)=>(db.recipes[b]?.stars||1)-(db.recipes[a]?.stars||1))
  const lockedCore=Object.keys(book).filter(k=>!db.recipes[k])
  const unlockedIngN=ensureUnlockedIngredients().length
@@ -156,15 +157,16 @@ function recipes(){
  const cardFor=k=>{
   const d=getDish(k),r=db.recipes[k],st=r?.stars||d.stars
   return `<section class="card ${rarityClass(st)}">
-   <div class="recRow" onclick="inspectDish('${k}')">${dishImg(k,60)}<div class="recMeta"><b>${d.name}</b><small>${d.base} ${tr('Cá','Fish')} · ${'★'.repeat(st)}${d.steps?.length?` · ${d.steps.length} ${tr('bước','steps')}`:''}</small><div class="hTagRow">${dishHealthTags(d)}</div></div></div>
+   <div class="recRow" onclick="inspectDish('${k}')">${dishImg(k,60)}<div class="recMeta"><b>${munRecipes[k]?'🐾 Mun · ':''}${d.name}</b><small>${d.base} ${tr('Cá','Fish')} · ${'★'.repeat(st)}${d.steps?.length?` · ${d.steps.length} ${tr('bước','steps')}`:''}</small><div class="hTagRow">${dishHealthTags(d)}</div></div></div>
    <div class="recActs">${r?(r.stars<5?btn(tr('Nâng sao','Star Up')+' · '+r.shards+'/'+costs[r.stars-1]+' '+tr('mảnh','shards'),`upgrade('${k}')`,'line'):`<span class="maxBadge">★ ${tr('Đã tối đa','MAX')}</span>`)+btn(tr('Nấu ngay','Cook Now'),`cookCatalogDish('${k}')`,'chip')
    :d.price?btn(tr('Mua','Buy')+' · '+d.price+' '+tr('Cá','Fish'),`unlockCatalogDish('${k}')`,'chip'):academyMeals.has(k)?link(tr('Thi chứng chỉ','Cert Exam'),'doctor','chip'):btn(tr('🔨 Đập hộp','🔨 Forge'),"drawTab='forge';go('draw')",'chip')}</div>
   </section>`
  }
  return head(tr('Sách Công Thức','Recipe Book'))+row(wallet(),btn(tr('🔨 Đập Hộp Món','🔨 Dish Forge'),"drawTab='forge';go('draw')",'chip'))+tabs+
  `<section class="card bookProgress"><div class="row"><b>📖 ${tr('Sách Công Thức Đã Lưu','Saved Recipes')}</b><b>${ownedKeys.length} / ${dishCatalog.length.toLocaleString('vi-VN')} ${tr('món','dishes')}</b></div><small>${tr('Chạm vào từng món để xem đầy đủ Các bước nấu (Cooking Steps). Đập Hộp Món Ăn để sưu tầm thêm!','Tap any dish to read full Cooking Steps. Use the Dish Forge Box to discover more!')}</small></section>`+
- ownedKeys.map(cardFor).join('')+
- (lockedCore.length?`<div class="gachaDivider"><span>${tr('Món cốt lõi chưa mở','Locked Core Dishes')}</span></div>`+lockedCore.map(cardFor).join(''):'')
+ (db.mun?.phase==='done'?btn(recipeTab==='mun'?tr('Xem tất cả','Show all'):tr('🐾 50 món nhà Mun','🐾 Mun’s 50 dishes'),"recipeTab='"+(recipeTab==='mun'?'owned':'mun')+"';render()", 'line'):'')+
+ ownedKeys.filter(k=>recipeTab!=='mun'||munRecipes[k]).map(cardFor).join('')+
+ (recipeTab!=='mun'&&lockedCore.length?`<div class="gachaDivider"><span>${tr('Món cốt lõi chưa mở','Locked Core Dishes')}</span></div>`+lockedCore.map(cardFor).join(''):'')
 }
 function upgrade(k){
  let r=db.recipes[k],n=costs[r.stars-1]

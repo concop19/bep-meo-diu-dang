@@ -26,4 +26,4 @@ function show(title,html){
  $('sheet').innerHTML=row(`<h2>${title}</h2>`,btn('×','closeSheet()','round'))+html
  $('sheet').scrollTop=0;cleanup();pets($('sheet'))
 }
-function menu(){show('Tất cả màn hình',links())}
+function menu(){show('Tất cả màn hình',munButton()+links())}

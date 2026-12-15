@@ -55,14 +55,14 @@ function calcCostPlus(req,stars){
  return {cogs:Math.max(1,Math.round(cogs)),base,markupPct:Math.round(mul*100)}
 }
 function getDish(key){
- if(book[key]){
-  const b=book[key],raw=b[6]?dishMap.get(b[6]):null
+ if(book[key]||munRecipes[key]){
+  const b=book[key]||munRecipes[key],raw=b[6]?dishMap.get(b[6]):null
   const cp=calcCostPlus(b[3],b[4])
-  const station=BOOK_STATIONS[key]||(raw&&STATION_CODE_MAP[raw[19]])||'pot'
+  const station=b[7]||BOOK_STATIONS[key]||(raw&&STATION_CODE_MAP[raw[19]])||'pot'
   return {
    key,name:b[0],sprite:b[1],base:cp.base,cogs:cp.cogs,markupPct:cp.markupPct,req:b[3],stars:b[4],price:b[5]||0,dishId:b[6]||'',
    station,stationMeta:STATION_META[station]||STATION_META.pot,
-   taste:raw?raw[4]:[2,1,1,0],glSafe:raw?raw[6]:(key==='ginger'||key==='soup'?.95:.7),
+   taste:b[8]||(raw?raw[4]:[2,1,1,0]),glSafe:raw?raw[6]:(key==='ginger'||key==='soup'?.95:.7),
    naSafe:raw?raw[7]:.7,coolScore:raw?raw[8]:.5,kcal:raw?raw[9]:320,
    fam:raw?raw[10]:'D',region:raw?raw[11]:'Q',cookMin:raw?raw[12]:20,
    allIngs:raw&&raw[17]?raw[17]:Object.keys(b[3]),
@@ -118,8 +118,10 @@ const WEATHER_LIST=[
  {id:'stormy',icon:'⛈️',short:'Bão',name:'Giông bão',temp:'19°C',tip:'Sấm chớp ngoài trời, trong Bếp Mèo vẫn ấm áp nhé!'},
  {id:'watercolor',icon:'🎨',short:'Màu nước',name:'Chiều mơ màng',temp:'25°C',tip:'Bầu trời màu nước dịu êm như tranh truyện cổ tích.'}
 ]
+const baseOwned=['fish_apron','chef_hat','steel','fridge-3','chair-1','table-1','hall_lamp_1','hall_plant_1','hall_rug_1']
+const baseLook={outfit:'fish_apron',headwear:'chef_hat',fridge:'fridge-3',chair:'chair-1',table:'table-1',pot:'steel',hall_lamp:'hall_lamp_1',hall_plant:'hall_plant_1',hall_rug:'hall_rug_1'}
 function newGame(){
- return {version:1,player:{id:crypto.randomUUID(),name:'Chủ quán',created:Date.now()},
+ return {version:1,mun:munNew(),player:{id:crypto.randomUUID(),name:'Chủ quán',created:Date.now()},
  currencies:{fish:300,bell:5,ticket:1,spice:0},fridgeGrams:{ca_tuoi:500,rau_cu:500,ca_rot:300,thit_heo:400,hanh_tim:200},
  cat:{xp:0,skills:[0,0,0,0]},recipes:{fish:makeRecipe(),soup:makeRecipe(),pork:makeRecipe()},
  unlockedCustomers:guests.slice(0,3).map(g=>g.id),
@@ -128,16 +130,19 @@ function newGame(){
  customersBond:{},customerReturn:{},certificates:[],
  counter:{queue:[{guest:guests[0].id,recipe:'fish',strikes:0,patienceMax:75,patienceLeft:75},null],pity:0,lure:false,extra:false,blessing:0},
  shift:makeShift(0),
- owned:['fish_apron','chef_hat','steel','fridge-3','chair-1','table-1','hall_lamp_1','hall_plant_1','hall_rug_1'],
- look:{outfit:'fish_apron',headwear:'chef_hat',fridge:'fridge-3',chair:'chair-1',table:'table-1',pot:'steel',hall_lamp:'hall_lamp_1',hall_plant:'hall_plant_1',hall_rug:'hall_rug_1'},
+ owned:[...baseOwned],
+ look:{...baseLook},
  dailyStreak:{date:'',count:0,quiz:false,buff:0},tipsSince:Date.now(),draws:0,forgePity:0,ledger:[],
  reputation:100,arrivalDebuffUntil:0,marketPassUntil:0,
- exam:{index:0,correct:0},courseExams:{},learn:makeLearn(),ftue:makeFtue(),vouchers:[],voucherClaimed:{},weather:'sunny',history:[],served:0,settings:{motion:true,large:false,sound:true,lang:'vi',apiUrl:''}}
+ exam:{index:0,correct:0},courseExams:{},learn:makeLearn(),ftue:makeFtue(),introSeen:false,vouchers:[],voucherClaimed:{},weather:'sunny',history:[],served:0,settings:{motion:true,large:false,sound:true,lang:'vi',apiUrl:''}}
 }
 let db,storageOK=true
 try{
  const old=JSON.parse(localStorage.getItem(key))
  db=old?.version===1?old:newGame()
+ if(old?.version===1&&typeof db.introSeen!=='boolean'){
+  db.introSeen=!!(db.served>0||db.ftue?.done||db.ftue?.dismissed)
+ }
 }catch{db=newGame()}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(db));storageOK=true}

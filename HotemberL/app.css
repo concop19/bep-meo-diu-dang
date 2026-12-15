@@ -1605,3 +1605,127 @@ body.still .cookCtaPulse,body.still #toPotBtn.readyPulse{animation:none}
 .tBarTrack{height:6px;border-radius:999px;background:#ead5b4;overflow:hidden}
 .tBarTrack i{display:block;height:100%;background:linear-gradient(90deg,#e09b3e,#6aa453);border-radius:999px}
 .trafficNext{font-size:.71em;color:#734b2e;line-height:1.35}
+
+/* === Opening Story Intro Cutscene (Thought Bubble -> BOOM! -> 4-Scene 9:16 Video) === */
+.introLayer{position:absolute;inset:0;z-index:60;overflow:hidden;border-radius:inherit;background:#241710;transition:opacity .22s ease}
+.introLayer[hidden]{display:none!important}
+.introLayer.closing{opacity:0;pointer-events:none}
+
+/* Stage 1: Warm Kitchen Thought Bubble */
+.introBubbleStage{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 14px 16px;background:radial-gradient(circle at 50% 34%,#fff7e4f2 0%,#f5dec0f0 56%,#d7b084f5 100%);backdrop-filter:blur(4px);z-index:2;transition:opacity .25s ease,transform .25s ease}
+.introLayer.stage-video .introBubbleStage,.introLayer.stage-storyboard .introBubbleStage{display:none}
+.introLayer.bursting .memoryBubble{animation:introBubblePop .34s cubic-bezier(.34,1.56,.64,1) forwards}
+.introBubbleTop{display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:3}
+.introOriginTag{font-size:.76em;font-weight:800;color:#6b3b1c;background:#fff9ee;border:1.5px solid #ddb57d;padding:5px 10px;border-radius:999px;box-shadow:0 2px 6px #5132211a}
+.introSkipBtn{flex:none;padding:6px 11px;border-radius:999px;border:1.5px solid #ffffff55;background:#2b1a10cc;color:#fff9ee;font-size:.76em;font-weight:800;cursor:pointer;box-shadow:0 2px 8px #00000030}
+.introSkipBtn:active{transform:scale(.96)}
+
+.introBubbleCenter{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 0}
+.memoryBubble{position:relative;width:min(88%,296px);aspect-ratio:1/1.02;border-radius:50% 48% 52% 48%/48% 52% 48% 52%;border:4px solid #fffdf7;background:#fff9ee;padding:0;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px #51322138,0 0 0 4px #e2b87f66,inset 0 0 22px #fff9eecc;animation:introBubbleFloat 2.8s ease-in-out infinite}
+.memoryBubble:active{transform:scale(.96)}
+.memoryThumb{position:absolute;inset:0;overflow:hidden}
+.memoryThumb img{width:100%;height:100%;object-fit:cover;filter:blur(1.5px) saturate(1.08);transform:scale(1.06)}
+.memoryVeil{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fff9ee55 0%,#3a201099 100%)}
+.memoryText{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px;text-align:center}
+.memoryQuote{font-size:.9em;font-weight:800;line-height:1.3;color:#fffdf8;text-shadow:0 2px 8px #261207cc}
+.memoryCta{display:inline-block;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#e56b38,#ae4e2b);color:#fffdf8;font-size:.86em;font-weight:900;border:2px solid #ffe7b8;box-shadow:0 4px 12px #51210e55;animation:introCtaPulse 1.5s ease-in-out infinite}
+.memoryText small{font-size:.72em;color:#fff4df;font-weight:700;text-shadow:0 1px 4px #1f0e06cc}
+
+.thoughtDots{display:flex;flex-direction:column;align-items:center;gap:5px;margin:-2px 0 2px}
+.thoughtDots i{display:block;border-radius:50%;background:#fffdf7;border:2px solid #c99663;box-shadow:0 2px 5px #51322126}
+.thoughtDots .td3{width:20px;height:20px;margin-left:18px;animation:introDotBob 2.2s ease-in-out infinite .15s}
+.thoughtDots .td2{width:14px;height:14px;margin-right:10px;animation:introDotBob 2.2s ease-in-out infinite .3s}
+.thoughtDots .td1{width:9px;height:9px;margin-left:6px;animation:introDotBob 2.2s ease-in-out infinite .45s}
+.introCatHero{cursor:pointer;filter:drop-shadow(0 8px 12px #5132212e);transition:transform .2s ease}
+.introCatHero:active{transform:scale(.95)}
+
+/* Comic BOOM Burst */
+.introBurst{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none;display:none;place-items:center;opacity:0}
+.introLayer.bursting .introBurst{display:grid;opacity:1}
+.introShockwave{width:64px;height:64px;border-radius:50%;border:6px solid #fff7dc;box-shadow:0 0 0 8px #f2b949aa;opacity:0}
+.introLayer.bursting .introShockwave{animation:introWave .38s ease-out forwards}
+.introBoomBadge{position:absolute;padding:10px 22px;border-radius:20px;background:linear-gradient(180deg,#ffe066,#f29f29);color:#512312;border:3.5px solid #513221;font:900 1.75em/1 Cambria,Georgia,serif;letter-spacing:.04em;box-shadow:0 8px 24px #00000055;transform:scale(.2)}
+.introLayer.bursting .introBoomBadge{animation:introBoomPop .36s cubic-bezier(.22,1.6,.5,1) forwards}
+.introSpark{position:absolute;width:10px;height:24px;border-radius:999px;background:#ffe793;border:1.5px solid #513221;transform:rotate(var(--a)) translateY(0);opacity:0}
+.introLayer.bursting .introSpark{animation:introSparkFly .38s ease-out forwards}
+
+/* Stage 2: 9:16 Video & 4-Scene Story Chrome */
+.introVideoStage{position:absolute;inset:0;z-index:3;background:#160e0a;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.introLayer.stage-video .introVideoStage,.introLayer.stage-storyboard .introVideoStage{opacity:1;pointer-events:auto}
+.introVideo,.introStoryboard,.introStoryboard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.introTapArea{position:absolute;inset:0;z-index:2;display:grid;place-items:center;cursor:pointer}
+.introPauseIcon{width:62px;height:62px;border-radius:50%;background:#1e120bcc;border:2.5px solid #fff6e0cc;color:#fff9ee;font-size:1.5em;display:grid;place-items:center;padding-left:4px;box-shadow:0 6px 20px #00000066}
+.introPauseIcon[hidden]{display:none!important}
+
+.introTopBar{position:absolute;top:0;left:0;right:0;z-index:4;padding:10px 10px 16px;background:linear-gradient(180deg,#180e08dd 0%,#180e0880 65%,transparent 100%);display:flex;flex-direction:column;gap:8px}
+.introSegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.introSeg{height:16px;padding:6px 0;background:transparent;border:0;cursor:pointer;display:flex;align-items:center}
+.introSeg::before{content:"";position:relative;display:none}
+.introSeg{position:relative}
+.introSeg::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;transform:translateY(-50%);border-radius:999px;background:#ffffff45}
+.introSegFill{position:relative;z-index:1;display:block;height:4px;width:0;border-radius:999px;background:linear-gradient(90deg,#ffd56b,#ff9f43);transition:width .18s linear}
+.introSeg.active .introSegFill{box-shadow:0 0 8px #ffd56baa}
+
+.introMetaRow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.introTimePill{font-size:.73em;font-weight:800;font-variant-numeric:tabular-nums;color:#fff6e2;background:#1e120b99;border:1px solid #ffffff30;padding:4px 9px;border-radius:999px}
+.introCtrlGroup{display:flex;align-items:center;gap:5px}
+.introCtrlBtn{width:31px;height:31px;border-radius:50%;border:1.5px solid #ffffff45;background:#24150dcc;color:#fff9ee;font-size:.82em;display:grid;place-items:center;cursor:pointer;padding:0}
+.introCtrlBtn:active{transform:scale(.94)}
+
+.introCapBar{position:absolute;left:10px;right:10px;bottom:12px;z-index:4;padding:10px 12px;border-radius:16px;background:#20120ad9;border:1.5px solid #f4cc8a55;backdrop-filter:blur(6px);color:#fff9ee;box-shadow:0 8px 22px #00000055}
+.introCapHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.introSceneBadge{font-size:.75em;font-weight:900;color:#ffe29a;line-height:1.2}
+.introJumpBtns{display:flex;gap:4px;flex:none}
+.introJumpBtn{width:24px;height:24px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff1a;color:#fff9ee;font-weight:900;font-size:.9em;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center}
+.introCapText{margin:0;font-size:.81em;line-height:1.34;color:#fff7e8}
+
+/* Stage 3: End Drop-In Card */
+.introEndOverlay{position:absolute;inset:0;z-index:6;background:#1d110ab8;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px}
+.introEndOverlay[hidden]{display:none!important}
+.introEndCard{width:100%;max-width:320px;background:#fff9ee;border:2.5px solid #513221;border-radius:22px;padding:18px 16px;text-align:center;box-shadow:0 14px 36px #00000066;display:flex;flex-direction:column;gap:10px}
+.introEndBadge{align-self:center;font-size:.74em;font-weight:900;color:#8e2e19;background:#ffe8d6;border:1.5px solid #e08d58;padding:4px 10px;border-radius:999px}
+.introEndCard h2{margin:0;font-size:1.15em;line-height:1.22;color:#513221}
+.introEndCard p{margin:0;font-size:.84em;line-height:1.4;color:#6c482d}
+.introStartBtn{margin:2px 0 0;font-size:.96em}
+.introReplayLink{margin:0}
+
+@keyframes introBubbleFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.025)}}
+@keyframes introDotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes introCtaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes introBubblePop{0%{transform:scale(1);opacity:1}55%{transform:scale(1.18);opacity:1}100%{transform:scale(1.45);opacity:0}}
+@keyframes introWave{0%{transform:scale(.4);opacity:1}100%{transform:scale(6.2);opacity:0}}
+@keyframes introBoomPop{0%{transform:scale(.2) rotate(-8deg);opacity:0}60%{transform:scale(1.12) rotate(3deg);opacity:1}100%{transform:scale(1.25) rotate(0deg);opacity:0}}
+@keyframes introSparkFly{0%{transform:rotate(var(--a)) translateY(10px) scale(.6);opacity:1}100%{transform:rotate(var(--a)) translateY(-135px) scale(1.1);opacity:0}}
+
+body.still .memoryBubble,body.still .memoryCta,body.still .thoughtDots i{animation:none!important}
+@media(max-width:345px){
+ .memoryBubble{width:min(88%,248px)}
+ .memoryQuote{font-size:.82em}
+ .memoryCta{font-size:.8em;padding:7px 12px}
+ .introCapBar{padding:8px 10px;bottom:8px}
+ .introSceneBadge{font-size:.71em}
+ .introCapText{font-size:.76em}
+}
+@media(max-height:660px){
+ .memoryBubble{width:min(76%,232px)}
+ .introCatHero svg{width:120px!important;height:auto!important}
+}
+
+#munDialog{box-sizing:border-box;margin:auto;width:min(94vw,390px);max-height:93dvh;padding:16px 18px;border:2px solid #774326;border-radius:24px;background:linear-gradient(#fff9ee,#f9edda);color:#513221;text-align:center;font:600 15px/1.4 system-ui;box-shadow:0 14px 50px #35242a44;overflow:auto;overscroll-behavior:contain}
+#munDialog::backdrop{background:#27181899}
+#munDialog h3,#munDialog p{margin:8px 0}
+#munDialog details{font-size:13px;text-align:left;margin-top:14px}
+#munDialog summary{cursor:pointer}
+#munPortrait{height:clamp(104px,22dvh,195px);margin:auto}
+.munLine,.munTop,.munTrack{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.munLine{border-bottom:1px dashed #ddc6ab;padding:6px 0;text-align:left;font-size:.94em}
+.munLine b{white-space:nowrap}
+.munTop{font-size:18px}
+.munTrack span{flex:1;padding:4px;border-radius:9px;background:#e9d8c2}
+.munTrack .now,.munChip{background:#ae4e2b;color:#fff9ee}
+.munTrack .paid{background:#35745b;color:white}
+.munAction{display:block;width:100%;margin-top:10px;min-height:42px}
+.munWarn{color:#932f21;background:#ffe4cd;padding:9px;border-radius:12px}
+.munReceipt{background:#fffdf6;padding:8px;border-radius:10px;font-size:14px}
+#munDialog small{display:block;margin-top:8px}
+@media(max-height:660px){#munPortrait{height:105px}#munDialog{padding:10px 14px;font-size:14px}}

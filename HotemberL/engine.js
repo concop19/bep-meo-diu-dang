@@ -146,7 +146,8 @@ const RecipeInventoryEngine=(()=>{
   db.unlockedIngredients=[...new Set(res.ingredients)]
   db.fridgeGrams={}
   for(const [sl,g] of Object.entries(res.gramsMap))db.fridgeGrams[sl]=g
-  db.recipes={}
+  db.recipes=Object.fromEntries(Object.entries(db.recipes).filter(([k])=>munRecipes[k]))
+  for(const k of Object.keys(db.recipes))grant(k)
   for(const d of res.dishes){
    db.recipes[d.key]=makeRecipe(d.stars)
   }

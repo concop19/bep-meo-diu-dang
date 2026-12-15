@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đại Ca Mun · Bếp Mèo Dịu Dàng</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-content:center;text-align:center;background:radial-gradient(#fff9ee,#f9edda);color:#513221;font:16px system-ui}svg{height:auto;aspect-ratio:400/466;width:min(92vw,52vh,440px);display:block;margin:auto}h1{font-size:24px}button{border:0;border-radius:2em;padding:12px 24px;color:white;background:#ae4e2b;font:inherit;cursor:pointer}
+
+main{width:min(96vw,470px)}h1{font-size:21px;margin:6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px auto}
+button{font-size:14px;font-weight:600;padding:10px 13px;background:#f2ddbf;color:#60361e}
+button:hover{background:#edc69c}button[aria-pressed=true]{color:white;background:#ae4e2b}
+input{accent-color:#ae4e2b;width:83%;cursor:pointer}
+</style>
+<main>
+<svg id="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 466" width="400" height="466" role="img" aria-labelledby="title">
+<style>
+
+ .waving #rig-root {transform-origin:200px 419px; animation:breathe 2.6s ease-in-out infinite}
+ .waving #rig-head {transform-origin:203px 208px; animation:nod 2.6s ease-in-out infinite}
+ .waving #rig-arm-r {transform-origin:282px 249px; animation:hello 2.6s ease-in-out infinite}
+ .waving #rig-tail {transform-origin:123px 361px; animation:sway 2.6s ease-in-out infinite}
+ .waving #glasses {animation:peek 5.2s ease-in-out infinite}
+ .waving #chain {transform-origin:218px 218px; animation:nod 1.3s ease-in-out infinite}
+ @keyframes breathe {50%{transform:scale(1.006,.985)}}
+ @keyframes nod {50%{transform:rotate(-3deg) translateY(3px)}}
+ @keyframes hello {14%,42%{transform:rotate(7deg)} 28%,56%{transform:rotate(-3deg)}}
+ @keyframes sway {50%{transform:rotate(19deg)}}
+ @keyframes peek {0%,62%,90%,100%{transform:translateY(0)} 72%,81%{transform:translateY(-42px)}}
+
+ .collect #rig-head {transform-origin:203px 208px;animation:look 8s both}
+ .collect #glasses {animation:lift 8s both}
+ .collect #eyes {animation:glance 8s both}
+ .collect #mouth {transform-origin:211px 169px;animation:speak 8s both}
+ .collect #rig-arm-l {transform-origin:119px 243px;animation:reach 8s both}
+ .collect #hidden-arm {animation:drawStick 8s both}
+ .collect #stick {transform-origin:55px 300px;animation:turnStick 8s both}
+ .collect #rig-arm-r {transform-origin:282px 249px;animation:offer 8s both}
+ .collect #paw-r {animation:closePaw 8s both}
+ @keyframes closePaw {0%,62%{opacity:1} 65%,100%{opacity:0}}
+ .collect #note {transform-origin:344px 307px;animation:present 8s both}
+ .collect #rig-tail {transform-origin:123px 361px;animation:sway 2s 4}
+ .collect #chain {transform-origin:218px 218px;animation:nod 2s 4}
+ @keyframes look {
+  0%,100%{transform:none} 12%,20%{transform:translate(-7px,5px) rotate(-5deg)}
+  26%,31%{transform:translate(6px,4px) rotate(4deg)}
+  39%{transform:translate(10px,9px) rotate(7deg)}
+  54%,64%{transform:rotate(-4deg)} 73%,87%{transform:translateY(-5px)}
+  77%,91%{transform:translateY(3px) rotate(2deg)}
+ }
+ @keyframes lift {0%,5%,41%,100%{transform:none} 11%,32%{transform:translateY(-44px)}}
+ @keyframes glance {0%,36%{transform:none} 12%,20%{transform:translateX(-14px)} 24%,32%{transform:translateX(14px)}}
+ @keyframes speak {0%,100%{transform:none} 8%,44%,74%,82%,90%{transform:scaleY(.12)} 68%,78%,86%,94%{transform:scaleY(1.12)}}
+ @keyframes reach {
+  0%,27%{transform:none;opacity:1}
+  34%{transform:rotate(35deg) scaleX(.77);opacity:1}
+  38%,100%{transform:translateX(14px) rotate(31deg) scale(.4);opacity:0}
+ }
+ @keyframes drawStick {
+  0%,31%{opacity:0;transform:translate(115px,2px)}
+  35%{opacity:1;transform:translate(75px,4px)}
+  42%{transform:translate(30px,13px)}
+  52%{transform:translate(-4px,-5px)}
+  58%,100%{opacity:1;transform:none}
+ }
+ @keyframes turnStick {
+  0%,36%{transform:rotate(20deg)}
+  46%{transform:rotate(7deg)}
+  54%{transform:rotate(-10deg)}
+  61%,100%{transform:rotate(-6deg)}
+ }
+ @keyframes offer {
+  0%,54%{transform:none} 62%{transform:rotate(93deg) scale(.78)}
+  73%,100%{transform:rotate(96deg)}
+ }
+ @keyframes present {
+  0%,61%{opacity:0;transform:translate(-14px,2px) rotate(-32deg) scale(.04,.45)}
+  64%{opacity:1;transform:translate(-8px,4px) rotate(-15deg) scale(.2,.65)}
+  74%,87%{opacity:1;transform:rotate(3deg) scale(1.04)}
+  80%,100%{opacity:1;transform:rotate(-3deg)}
+ }
+</style>
+<title id="title">Đại Ca Mun</title>
+<defs>
+ <radialGradient id="fur" cx=".37" cy=".21" r=".83"><stop stop-color="#85766b"/><stop offset=".53" stop-color="#605650"/><stop offset=".86" stop-color="#473f3f"/><stop offset="1" stop-color="#352f34"/></radialGradient>
+ <radialGradient id="milk" cx=".58" cy=".36" r=".7"><stop stop-color="#fffef5"/><stop offset=".72" stop-color="#fff5e6"/><stop offset="1" stop-color="#dfbfaa"/></radialGradient>
+ <linearGradient id="leather" x2=".42" y2="1"><stop stop-color="#726765"/><stop offset=".24" stop-color="#464246"/><stop offset=".65" stop-color="#302e35"/><stop offset="1" stop-color="#1f1e26"/></linearGradient>
+ <linearGradient id="lapel" x2="1" y2=".7"><stop stop-color="#827370"/><stop offset=".4" stop-color="#52494a"/><stop offset="1" stop-color="#2c2931"/></linearGradient>
+ <linearGradient id="glass" x2=".22" y2="1"><stop stop-color="#18161c"/><stop offset=".54" stop-color="#332e34"/><stop offset="1" stop-color="#754e43"/></linearGradient>
+ <linearGradient id="gold" x2=".24" y2="1"><stop stop-color="#fff8ad"/><stop offset=".33" stop-color="#f3aa31"/><stop offset=".62" stop-color="#fff29a"/><stop offset="1" stop-color="#cd741c"/></linearGradient>
+ <radialGradient id="rose"><stop stop-color="#f79285" stop-opacity=".88"/><stop offset="1" stop-color="#ef8274" stop-opacity="0"/></radialGradient>
+ <g id="foot" fill="url(#milk)"><path d="M-21-15Q-38 4-26 13C-14 22 19 20 26 12Q35 1 17-15Z"/><path d="M-16 16q-2-7 2-10M-4 18q-2-6 1-9" stroke="#b88d7c" stroke-width="2" fill="none"/></g>
+ <g id="ear"><path d="M92 102C78 83 73 24 86 19Q100 9 156 57L135 96Z" fill="url(#fur)"/><path d="M96 82Q84 28 96 32Q112 38 134 59Z" fill="#e99086" stroke="#473637"/><path d="M97 66L95 40L108 53L103 51L108 64" fill="#ffb5a1" stroke="none"/></g>
+ <g id="link"><rect x="-8" y="-5" width="16" height="10" rx="5" fill="none" stroke="#673a22" stroke-width="6"/><rect x="-8" y="-5" width="16" height="10" rx="5" fill="none" stroke="url(#gold)" stroke-width="4"/></g>
+ <g id="lens"><path d="M-50-12C-48-21 42-20 47-12C52-2 31 32 10 34C-25 39-53 21-50-12Z" fill="url(#glass)" stroke="#211b20" stroke-width="6"/><path d="M-45-9Q-23-16 34-11" stroke="#b8a294" stroke-width="2" fill="none"/><path d="M-36 18L-12-14H5L-25 25ZM-17 28L14-14H20L-11 30Z" fill="#fff6de" opacity=".18" stroke="none"/><circle cx="-42" cy="-5" r="2.6" stroke="none" fill="#ffe9a0"/></g>
+</defs>
+<g stroke="#35242a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<ellipse id="shadow" cx="195" cy="438" rx="144" ry="13" fill="#79472b" opacity=".16" stroke="none"/>
+<g id="rig-root" data-pivot="200 419">
+ <g id="rig-tail" data-pivot="123 361">
+  <path d="M133 352Q57 376 45 321C39 293 6 303 12 328Q27 403 135 389Z" fill="url(#fur)"/>
+  <path d="M25 360Q39 342 56 344L46 327C41 293 6 303 12 328Q16 348 25 360Z" fill="url(#milk)"/>
+  <path d="M46 378Q48 359 66 353M73 386Q71 368 86 362" stroke="#30262c" opacity=".52" stroke-width="10" fill="none"/>
+ </g>
+ <g id="rig-leg-l" data-pivot="151 370"><use href="#foot" transform="translate(121 421) rotate(-9)"/><path d="M113 348L96 405Q118 418 146 414L194 364Z" fill="url(#leather)"/></g>
+ <g id="rig-leg-r" data-pivot="250 370"><use href="#foot" transform="translate(276 419) scale(-1 1) rotate(-8)"/><path d="M291 342L301 403Q286 415 247 411L209 366Z" fill="url(#leather)"/></g>
+ <g id="rig-arm-r" data-pivot="282 249">
+  <path d="M266 203Q308 202 322 187L371 206Q362 274 288 293Z" fill="url(#leather)"/>
+  <path d="M317 208Q332 227 364 230L374 202L323 184Z" fill="url(#lapel)"/>
+  <path d="M324 231L346 237L335 242" stroke="#786a65" stroke-width="3" fill="none"/>
+  <g id="paw-r" data-pivot="347 202" transform="rotate(19 352 183)">
+   <path d="M326 188C315 171 326 155 336 158C342 140 359 142 363 155C377 150 386 166 379 179C385 206 354 219 335 205Q325 200 326 188Z" fill="url(#milk)"/>
+   <g fill="#ef9189" stroke="#c86c68" stroke-width="1.5"><ellipse cx="335" cy="172" rx="5" ry="7"/><ellipse cx="350" cy="161" rx="5" ry="7"/><ellipse cx="369" cy="168" rx="5" ry="7"/><path d="M341 185Q351 165 362 183Q377 198 355 195Q333 201 341 185Z"/></g>
+  </g>
+ </g>
+ <g id="hidden-arm" opacity="0" data-pivot="120 244">
+  <path d="M160 230Q89 204 47 278L63 322Q121 315 182 274Z" fill="url(#leather)"/>
+  <path d="M58 274L83 264L97 313L68 321Z" fill="url(#lapel)"/>
+  <circle cx="85" cy="300" r="4" fill="url(#gold)" stroke-width="2"/>
+  <g id="stick" data-pivot="55 300">
+   <path d="M45 338L39 148Q39 130 55 130Q71 130 71 148L65 338Z" fill="#a55c36"/>
+   <path d="M48 151L51 265" stroke="#eaa56b" stroke-width="6"/>
+   <path d="M62 149Q55 201 63 237M61 256L60 271" fill="none" stroke="#743b28" stroke-width="3"/>
+   <rect x="42" y="268" width="26" height="12" rx="4" fill="url(#gold)"/>
+   <rect x="41" y="331" width="28" height="12" rx="5" fill="url(#gold)"/>
+  </g>
+  <g id="grip-l"><path d="M72 289Q61 275 39 284Q26 289 32 300Q25 312 40 317Q64 324 75 309Z" fill="url(#milk)"/>
+   <path d="M32 300L46 301M35 311L47 311" stroke="#bd947f" stroke-width="2"/></g>
+ </g>
+ <g id="rig-body" data-pivot="202 349">
+  <path d="M103 332Q109 408 201 395Q283 400 294 332" fill="#28252c"/>
+  <path d="M144 202Q201 165 270 200Q308 254 285 352Q232 383 131 349Z" fill="url(#milk)"/>
+  <path d="M139 217Q206 268 275 218L280 201H141Z" fill="#a57d69" opacity=".35" stroke="none"/>
+  <path d="M145 195Q78 207 88 291L85 374Q127 399 181 380Q172 242 145 195Z" fill="url(#leather)"/>
+  <path d="M261 194Q298 193 308 252L320 369Q301 386 265 381Q289 301 261 194Z" fill="url(#leather)"/>
+  <path d="M102 238L142 194Q176 243 181 326L118 266L137 252Z M267 201L302 232L284 250L305 260L278 321Q280 257 267 201Z" fill="url(#lapel)" stroke-width="3"/>
+  <path d="M163 277L174 371M281 311L274 371" stroke="#d4b184" stroke-width="4" stroke-dasharray="1 5"/>
+  <path d="M93 367Q123 381 169 370M282 369L312 361M114 329L147 317" fill="none" stroke="#766664" stroke-width="3"/>
+  <g fill="url(#gold)" stroke-width="2"><circle cx="137" cy="266" r="5"/><circle cx="291" cy="262" r="5"/><circle cx="157" cy="365" r="5"/></g>
+  <g id="chain" data-pivot="218 218">
+   <path d="M156 211Q207 291 271 213" stroke="#865022" stroke-width="9" fill="none"/>
+   <path d="M156 211Q207 291 271 213" stroke="#f7be49" stroke-width="6" fill="none"/>
+   <use href="#link" transform="translate(166 225) rotate(49)"/><use href="#link" transform="translate(180 238) rotate(33)"/><use href="#link" transform="translate(197 247) rotate(18)"/><use href="#link" transform="translate(216 251)"/><use href="#link" transform="translate(235 247) rotate(-20)"/><use href="#link" transform="translate(252 236) rotate(-37)"/><use href="#link" transform="translate(265 222) rotate(-49)"/>
+  </g>
+ </g>
+ <g id="rig-arm-l" data-pivot="119 243">
+  <path d="M119 216C77 219 53 280 82 312Q101 339 142 315L133 276L112 275Q134 255 119 216Z" fill="url(#leather)"/>
+  <path d="M83 269Q87 244 105 236M79 284L103 278L91 290" fill="none" stroke="#827574" stroke-width="4"/>
+  <path d="M106 319Q94 292 119 270L141 278L132 322Z" fill="url(#lapel)"/>
+  <g id="paw-l" data-pivot="132 299"><path d="M120 307C115 289 133 278 149 286Q168 297 152 311Q133 323 120 307Z" fill="url(#milk)"/><path d="M139 314L137 308M148 311L146 305" stroke="#be9080" stroke-width="2"/></g>
+ </g>
+ <g id="rig-head" data-pivot="203 208">
+  <g id="rig-ear-l" data-pivot="120 73"><use href="#ear"/></g>
+  <g id="rig-ear-r" data-pivot="284 73"><use href="#ear" transform="translate(407 -4) scale(-1 1)"/></g>
+  <path d="M75 124C83 64 150 39 201 42C265 37 325 71 331 125C347 189 285 230 207 229C126 231 56 193 75 124Z" fill="url(#fur)"/>
+  <path d="M120 76Q147 51 182 52M247 54Q283 64 298 83" stroke="#b8997e" opacity=".45" fill="none" stroke-width="3"/>
+  <path d="M169 47Q174 67 192 76L185 44M201 44L210 72L222 43M237 46L231 71L253 51" fill="#453b3b" opacity=".5" stroke="none"/>
+  <path d="M111 202C145 193 177 186 197 140Q208 108 222 136C239 176 260 188 302 199Q271 227 208 227Q149 227 111 202Z" fill="url(#milk)" stroke="none"/>
+  <g stroke="none" fill="url(#rose)"><ellipse cx="126" cy="169" rx="36" ry="16"/><ellipse cx="289" cy="166" rx="32" ry="15"/></g>
+  <g id="eyes" fill="#2e2226" stroke="none"><ellipse cx="146" cy="139" rx="9" ry="13"/><ellipse cx="273" cy="139" rx="9" ry="13"/><g fill="white"><circle cx="149" cy="134" r="3"/><circle cx="276" cy="134" r="3"/></g></g>
+  <g id="whiskers" stroke="#4e3832" stroke-width="2.6" fill="none">
+   <path d="M110 169L53 161M111 178L58 188M121 185L82 207M299 165L341 146M302 174L324 173"/>
+  </g>
+  <g id="mouth" data-pivot="211 169">
+   <path d="M194 169Q211 171 227 165Q225 192 213 192Q201 192 194 169Z" fill="#6c3034" stroke-width="3"/>
+   <path d="M202 182Q209 175 222 180Q214 201 202 182" stroke="none" fill="#fb8b82"/>
+   <path d="M198 169L204 177L207 169M218 168L221 175L225 167" fill="#fffdf3" stroke="none"/>
+  </g>
+  <path d="M185 163Q194 175 211 163Q226 173 235 160M211 163V155" fill="none" stroke-width="3.5"/>
+  <path d="M202 151Q211 147 220 151Q220 155 211 160Q202 156 202 151Z" fill="#e28377" stroke-width="2.5"/>
+  <g id="glasses" data-pivot="210 129">
+   <path d="M78 119L109 126M184 131Q211 114 240 130M310 124L328 115" stroke="#241c20" stroke-width="8" fill="none"/>
+   <use href="#lens" transform="translate(144 128) rotate(7)"/><use href="#lens" transform="translate(275 125) rotate(-9) scale(-1 1)"/>
+   <path d="M195 126Q210 117 224 125" stroke="#edc377" stroke-width="2" fill="none"/>
+  </g>
+  <path d="M137 90Q159 92 176 104M246 102Q264 88 283 87" stroke="#392d2e" stroke-width="6" fill="none"/>
+ </g>
+ <g id="note" opacity="0" data-pivot="344 307">
+  <path d="M129 249H329L353 273V393L129 396Z" stroke="none" fill="#201622" opacity=".24"/>
+  <path d="M122 241H322L346 265V386H122Z" fill="#fff2cd" stroke="#603b2c"/>
+  <path d="M322 241V265H346" fill="#e7bd84" stroke="#805337" stroke-width="2"/>
+  <path d="M137 287H330M137 292H330M137 344H330" stroke="#bd8f61" stroke-width="2"/>
+  <g font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" stroke="none">
+   <text x="232" y="277" fill="#62361e" font-size="24">GIẤY NỢ</text>
+   <text x="231" y="331" fill="#ae3927" font-size="36">100 Cá</text>
+   <text x="231" y="371" fill="#a43629" font-size="20">TRẢ NỢ NGAY!</text>
+  </g>
+  <g id="grip-r"><path d="M357 286Q337 278 324 291Q315 301 321 308Q316 324 338 326Q362 331 368 312Q375 295 357 286Z" fill="url(#milk)"/>
+  <path d="M321 308L338 307M325 318L339 317" stroke="#bd947f" stroke-width="2"/></g>
+ </g>
+</g>
+</g>
+</svg><h1>Đại Ca Mun</h1>
+<input aria-label="Tua cảnh đòi nợ" type="range" min="0" max="8000" step="10" value="0">
+<nav>
+<button data-part="0">Liếc quanh</button>
+<button data-part="1">Rút gậy</button>
+<button data-part="2">Đưa giấy nợ</button>
+</nav>
+<nav>
+<button data-part="3">Diễn cả cảnh</button>
+<button data-part="4">Vẫy tay</button>
+<button data-part="5">Đứng yên</button>
+</nav>
+</main>
+<script>
+const cat=document.querySelector('svg'),bar=document.querySelector('input');
+const buttons=[...document.querySelectorAll('button')];
+const parts=[[0,2400],[2400,4350],[4350,8000],[0,8000]];
+let frame,tracks=[];
+function select(i){
+ cancelAnimationFrame(frame);
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+ cat.setAttribute('class',i===5?'':i===4?'waving':'collect');
+ tracks=cat.getAnimations({subtree:true});
+ if(i!==4) tracks.forEach(a=>a.pause());
+ bar.value=0;
+}
+function seek(ms){
+ tracks.forEach(a=>a.currentTime=ms);
+ bar.value=ms;
+}
+function play(i){
+ select(i);
+ if(i>=4)return;
+ const [start,end]=parts[i],now=performance.now();
+ function step(t){
+  const ms=Math.min(end,start+Math.max(0,t-now));
+  seek(ms);
+  if(ms<end)frame=requestAnimationFrame(step);
+ }
+ step(now);
+}
+buttons.forEach((b,i)=>b.onclick=()=>play(i));
+bar.oninput=()=>{const ms=+bar.value;select(-1);seek(ms)};
+play(matchMedia('(prefers-reduced-motion: reduce)').matches?5:3);
+</script></html>

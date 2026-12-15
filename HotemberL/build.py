@@ -344,7 +344,8 @@ if mkt_dir.exists():
         market_art[p.stem] = 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
 scripts.append('const marketArt=' + js(market_art))
 
-scripts += [read(p + '.js') for p in ('model', 'engine', 'api', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'start')]
+scripts.append('const munArt=' + js(read(studio+'characters/dai-ca-mun.svg')))
+scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('HotemberL/index.html', len(cats), 'characters', len(items), 'ingredients', len(dish_catalog), 'dishes')

@@ -174,6 +174,9 @@ self.addEventListener('fetch', (event) => {
   // Only handle same-origin resources in SW caches (let external CDNs like Babylon.js use browser HTTP cache or network)
   if (url.origin !== self.location.origin) return;
 
+  // Bypass SW cache for media Range requests and videos (avoid 206 Partial Content cache errors)
+  if (request.headers.has('range') || /\.(?:mp4|webm|mov)$/i.test(url.pathname)) return;
+
   if (isSwrTarget(request, url)) {
     const ignoreSearch = /(?:^|\/)daily_feed\.json$/i.test(url.pathname) || request.mode === 'navigate';
     event.respondWith(staleWhileRevalidate(request, SHELL_CACHE, ignoreSearch));
