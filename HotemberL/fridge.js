@@ -39,66 +39,62 @@ let drawer
 function shelfButton(b,i){
  const [l,t,w,h]=trays[i]
  const total=binWeight(b)
+ const ownedCount=b.ids.filter(id=>grams(id)>0).length
  return `<button class="bin bin${i} ${total?'stocked':''}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%" onclick="openBin(${i})" aria-haspopup="dialog">
  <img class="binArt" src="${fridgeBins['bin_'+i]}" alt="" draggable="false">
- <span class="binLabel"><b>${b.title}</b><small>${b.ids.length} loại${total?' · '+weigh(total):''}</small></span></button>`
+ <span class="binLabel"><b>${b.title}</b><small>${ownedCount?ownedCount+' loại · '+weigh(total):tr('Đang trống','Empty')}</small></span></button>`
 }
 function fridge(){
  return head(tr('Tủ lạnh của tôi','My Fridge'))+
- jitTip('fridge','Mẹo Tủ Lạnh 5 Cấp','Mở từng ngăn để xem 414 nguyên liệu & chỉ số GI thật. Phần lẻ < 50g có thể cho Mèo ăn lấy EXP, hoặc nâng cấp tủ lên tới 25 kg!','Fridge Tip','Tap any tray to browse 414 real ingredients & GI ratings. Feed scraps <50g to Chef Cat for EXP!')+
+ jitTip('fridge','Mẹo Tủ Lạnh 5 Cấp','Tủ lạnh chỉ lưu trữ những nguyên liệu bạn đang có (gram). Muốn mua thêm hoặc mở khóa nguyên liệu mới hãy vào Chợ Mua Sỉ hoặc Sách Bộ Sưu Tập!','Fridge Tip','Your Fridge only shows ingredients currently in stock (grams). Visit Wholesale Market or the Ingredient Book to unlock & buy more!')+
  fridgeCapBar()+
- `<div class="fridgeQuery"><input type="search" id="fridgeSearch" aria-label="Tìm ngăn hoặc nguyên liệu" placeholder="${tr('Tìm nguyên liệu (tôm, bí, xoài…)','Search ingredients…')}" oninput="filterBins()"></div>
+ `<div class="fridgeQuery"><input type="search" id="fridgeSearch" aria-label="Tìm ngăn hoặc nguyên liệu" placeholder="${tr('Tìm đồ đang có trong tủ…','Search stocked ingredients…')}" oninput="filterBins()"></div>
  <div class="icebox">${bins.map(shelfButton).join('')}<div id="binHint" aria-live="polite"></div></div>
- <div class="fridgeTools">${link(tr('Chợ mua sỉ','Market'),'market','chip')}<b>${ico('fish',15)} ${db.currencies.fish}</b>${btn(tr('🚶 Đi Chợ 3D','🚶 3D Run'),'openMarket3D()','chip')}</div>`+rescue()
+ <div class="fridgeTools">${link(tr('Chợ mua sỉ','Market'),'market','chip')}${btn(tr('🧺 Sách Nguyên Liệu','🧺 Ingredient Book'),"recipeTab='ingredients';go('recipes')",'chip')}${btn(tr('🚶 Đi Chợ 3D','🚶 3D Run'),'openMarket3D()','chip')}</div>`+rescue()
 }
 function filterBins(){
  const q=fold($('fridgeSearch').value)
  let count=0
  bins.forEach((b,i)=>{
-   const hit=fold(b.title).includes(q)||b.ids.some(id=>fold(items[id].name).includes(q))
+   const ownedIds=b.ids.filter(id=>grams(id)>0)
+   const hit=!q||(fold(b.title).includes(q)||ownedIds.some(id=>fold(items[id].name).includes(q)))
    const el=document.querySelector('.bin'+i)
-   el.classList.toggle('match',!!q&&hit)
+   el.classList.toggle('match',!!q&&hit&&ownedIds.length>0)
    el.classList.toggle('dim',!hit)
-   if(hit)count++
+   if(q&&hit)count++
  })
- $('binHint').textContent=q?(count?'Tìm thấy '+count+' ngăn phù hợp':'Không tìm thấy nguyên liệu'):''
+ $('binHint').textContent=q?(count?'Tìm thấy '+count+' ngăn có nguyên liệu phù hợp':'Không có nguyên liệu này trong tủ lạnh'):''
 }
 function openBin(index){
  const bin=bins[index],q=$('fridgeSearch').value
- drawer={bin,selected:new Set(),size:500,onlyStock:false}
+ drawer={bin}
  show(bin.title,`<div class="binPanel" role="dialog" aria-label="${bin.title}">
- <div class="guide"><div>${index===7?'Trái cây tươi ngon lắm! 🍓':bin.title+' đây rồi!'}<br>Chạm để chọn nha!</div><i></i></div>
+ <div class="guide"><div>${index===7?'Trái cây đang có trong tủ nè! 🍓':bin.title+' đang có sẵn trong tủ!'}</div><i></i></div>
  <div class="grab"></div>
  <div class="drawerTitle"><div class="drawerIcon"><img class="drawerBinImg" src="${fridgeBins['bin_'+index]}" alt="" draggable="false"></div>
- <div><h2>${bin.title}</h2><small id="binTotal"></small></div>
- <label><input type="checkbox" id="selectShown" onchange="selectVisible(this.checked)"> Tất cả</label>
- ${btn('Bỏ chọn','drawer.selected.clear();listBin()')}</div>
- <div class="fridgeQuery"><input type="search" id="itemSearch" aria-label="Tìm trong ngăn" placeholder="Tìm trong ${bin.title.toLowerCase()}…" oninput="listBin()"></div>
+ <div><h2>${bin.title}</h2><small id="binTotal"></small></div></div>
+ <div class="fridgeQuery"><input type="search" id="itemSearch" aria-label="Tìm trong ngăn" placeholder="Tìm trong ${bin.title.toLowerCase()} đang có…" oninput="listBin()"></div>
  <div id="binList"></div>
- <div class="binActions"><label><input type="checkbox" onchange="drawer.onlyStock=this.checked;listBin()"> Có sẵn</label>
- ${[500,1000].map(n=>btn(weigh(n),'drawer.size='+n+';listBin()','chip weight')).join('')}<b>${ico('fish',15)} ${db.currencies.fish}</b></div>
- <div id="binCapNote"></div>
- <button class="cta" id="binBuy" onclick="buyBin()"></button>
+ <div class="binActions">${btn(tr('🛒 Chợ Mua Sỉ →','🛒 Wholesale Market →'),"closeSheet();go('market')",'cta')}${btn(tr('🚶 Đi Chợ 3D','🚶 3D Run'),"closeSheet();openMarket3D()",'chip')}</div>
  ${btn('Đóng ngăn','closeSheet()','line')}</div>`)
  $('itemSearch').value=fold(bin.title).includes(fold(q))?'':q
  listBin()
 }
 function visibleItems(){
  const q=fold($('itemSearch').value)
- return drawer.bin.ids.filter(id=>(!drawer.onlyStock||grams(id)>0)&&fold(items[id].name).includes(q))
+ return drawer.bin.ids.filter(id=>grams(id)>0&&fold(items[id].name).includes(q))
 }
 function listBin(){
  const ids=visibleItems(),b=drawer.bin
- $('binTotal').textContent=b.ids.length+' loại · '+weigh(binWeight(b))
- $('binList').innerHTML=ids.map(id=>{
+ const ownedAll=b.ids.filter(id=>grams(id)>0).length
+ $('binTotal').textContent=ownedAll?`${ownedAll} loại đang có · ${weigh(binWeight(b))}`:tr('Ngăn đang trống','Empty tray')
+ $('binList').innerHTML=ids.length?ids.map(id=>{
  const item=items[id]
  const scrap=grams(id)>0&&grams(id)<50&&item.price
  const giTag=item.gi>0?` · GI ${item.gi}`:''
- return `<div class="ingredient"><label><input type="checkbox" value="${id}" ${drawer.selected.has(id)?'checked':''} onchange="toggleItem(this)">
- ${itemIcon(id)}<div>${item.name}<small>${weigh(grams(id))} · ${item.price?item.price*drawer.size/500+' Cá':'Miễn phí'}${giTag}</small></div></label>
- ${scrap?btn('Cho mèo ăn',`feedScrap('${id}')`,'chip'):''}</div>`
- }).join('')||'<p>Không có nguyên liệu phù hợp.</p>'
- quoteBin()
+ return `<div class="ingredient stockedRow"><div class="ingMain">${itemIcon(id)}<div><b>${item.name}</b><small>${weigh(grams(id))}${giTag}</small></div></div>
+ ${scrap?btn('Cho mèo ăn (+5 EXP)',`feedScrap('${id}')`,'chip'):''}</div>`
+ }).join(''):`<section class="card emptyBinCard"><p>${tr('Ngăn này chưa có nguyên liệu nào trong tủ lạnh.','No ingredients stocked in this tray yet.')}</p><small>${tr('Hãy ghé Chợ Mua Sỉ hoặc Quay Nguyên Liệu để nhập thêm hàng tươi ngon nhé!','Visit Wholesale Market or Ingredient Gacha to stock up!')}</small></section>`
 }
 function feedScrap(id){
  if(grams(id)>0&&grams(id)<50&&items[id].price){earnXP(5);db.fridgeGrams[id]=0;render(true);toast('+5 EXP')}

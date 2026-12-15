@@ -19,7 +19,7 @@ Chạy python HotemberL/build.py từ thư mục river để ghép HTML. Cần c
 
 ## Học viện Bác Sĩ Mèo
 
-Mở mục **Bác sĩ Mèo**, chọn một trong bốn thẻ chứng chỉ. Trong ba khóa mới, xem bài mở đầu và chọn chặng trên bản đồ. Chạm hình nhỏ để đổi tranh lớn và lời giải thích ngay trong bảng. Chặng 4 của Gút và Tăng huyết áp, chặng 5 của Tim mạch có ví dụ kéo thanh trước khi mở mini-game riêng. Chặng cuối cho phép khám phá mâm cơm và nhận thưởng. Có thể rời khóa để học xen kẽ. Mỗi kỳ thi có 3 vòng, mỗi vòng 10 câu. Cần đúng ít nhất 24 câu.
+Mở mục **Bác sĩ Mèo**, chọn một trong bốn thẻ chứng chỉ. Trong ba khóa mới, xem bài mở đầu và chọn chặng trên bản đồ. Chạm hình nhỏ để đổi tranh lớn và lời giải thích ngay trong bảng. Chặng 4 của Gút có trò đi chợ. Tăng huyết áp và Tim mạch cho phép đọc bài rồi sang chặng tiếp theo, không cần chơi trò chơi. Chặng cuối cho phép khám phá mâm cơm và nhận thưởng. Có thể rời khóa để học xen kẽ. Mỗi kỳ thi có 3 vòng, mỗi vòng 10 câu. Cần đúng ít nhất 24 câu.
 
 | Khóa | Chặng | Khách | Hai công thức |
 | --- | ---: | --- | --- |

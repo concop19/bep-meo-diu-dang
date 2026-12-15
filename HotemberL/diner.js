@@ -1,17 +1,129 @@
 
 let seatIndex=0
-const current=()=>queue()[seatIndex]||queue()[0]
-const wallet=()=>`<span class="walletHud">${ico('fish',16)} ${db.currencies.fish}　${ico('bell',16)} ${db.currencies.bell}　${ico('ticket',16)} ${db.currencies.ticket}</span>`
+const current=()=>queue()[seatIndex]||queue().find(Boolean)
+const wallet=(clickable=true)=>clickable
+ ?`<button type="button" class="walletHud walletBtn" onclick="openEconomyModal()" title="${tr('Mở Ví & Sổ Thu Chi','Open Wallet & Ledger')}">${ico('fish',16)} ${db.currencies.fish}　${ico('bell',16)} ${db.currencies.bell}　${ico('ticket',16)} ${db.currencies.ticket}</button>`
+ :`<span class="walletHud">${ico('fish',16)} ${db.currencies.fish}　${ico('bell',16)} ${db.currencies.bell}　${ico('ticket',16)} ${db.currencies.ticket}</span>`
 const tips=()=>Math.max(0,Math.min(8,Math.floor((Date.now()-db.tipsSince)/3600000)))
 function collect(){
  if(!tips())return toast('Hũ tích 6 Cá mỗi giờ, tối đa 48 Cá')
- db.currencies.fish+=tips()*6;db.tipsSince=Date.now();render()
+ const amt=tips()*6
+ earnCurrency('fish',amt,'Thu hoạch Hũ Tip')
+ db.tipsSince=Date.now();render()
+ toast(`+${amt} Cá từ Hũ Tip!`)
+}
+let ledgerFilter='all'
+function openEconomyModal(filter=ledgerFilter){
+ ledgerFilter=filter
+ const list=ensureLedger().filter(x=>filter==='all'||x.coin===filter)
+ const c=db.currencies,bt=beautyTier(),vCount=activeVouchers().length
+ const coinMeta={
+  fish:{ico:'fish',name:tr('Cá','Fish')},
+  bell:{ico:'bell',name:tr('Chuông','Bell')},
+  ticket:{ico:'ticket',name:tr('Vé Bí Kíp','Ticket')},
+  spice:{ico:'magic_spice',name:tr('Gia vị Vạn Năng','Magic Spice')}
+ }
+ const cards=Object.entries(coinMeta).map(([k,m])=>`<div class="ecoCard">${ico(m.ico,20)}<b>${c[k]||0}</b><small>${m.name}</small></div>`).join('')
+ const totalIn=ensureLedger().filter(x=>x.coin==='fish'&&x.delta>0).reduce((s,x)=>s+x.delta,0)
+ const totalOut=ensureLedger().filter(x=>x.coin==='fish'&&x.delta<0).reduce((s,x)=>s+Math.abs(x.delta),0)
+ const rows=list.length?list.slice(0,20).map(x=>{
+  const m=coinMeta[x.coin]||coinMeta.fish
+  const dt=new Date(x.at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})
+  return `<div class="ledgerRow ${x.delta>0?'in':'out'}">
+   <span>${ico(m.ico,15)} <b>${esc(x.reason||tr('Giao dịch','Transaction'))}</b><small>${dt}</small></span>
+   <b>${x.delta>0?'+':''}${x.delta}</b>
+  </div>`
+ }).join(''):`<small class="ledgerEmpty">${tr('Chưa có giao dịch nào được ghi nhận.','No transactions recorded yet.')}</small>`
+ const tabs=[['all',tr('Tất cả','All')],['fish',tr('Cá','Fish')],['bell',tr('Chuông','Bell')],['ticket',tr('Vé','Ticket')],['spice',tr('Gia vị','Spice')]]
+ show(tr('Ví & Sổ Thu Chi','Wallet & Ledger'),
+  `<div class="ecoGrid">${cards}</div>
+  <section class="card ecoSummary">
+   <div class="row"><span>✨ ${tr('Độ đẹp quán:','Shop Beauty:')} <b>${bt.name} (${bt.score})</b></span><small>+${Math.round(bt.tipChance*100)}% Tip</small></div>
+   <div class="row"><small>${tr('Thu gần đây:','Recent In:')} <b>+${totalIn} 🐟</b></small><small>${tr('Chi gần đây:','Recent Out:')} <b>-${totalOut} 🐟</b></small></div>
+   ${db.advance?`<div class="row ecoDebt"><small>⚠ ${tr('Đang ứng trước:','Advance Debt:')} <b>${db.advance} Cá</b> (${tr('trả 25%/món','25% repaid/dish')})</small></div>`:''}
+   <div class="row"><small>🎟 ${tr('Túi Voucher:','Vouchers:')} <b>${vCount} ${tr('mã','active')}</b></small>${btn(tr('Săn thêm / Bản tin','Daily & Vouchers'),"closeSheet();go('daily')",'chip')}</div>
+  </section>
+  <div class="filterChips">${tabs.map(([k,lbl])=>btn(lbl,`openEconomyModal('${k}')`,'chip'+(filter===k?' on':''))).join('')}</div>
+  <div class="ledgerList">${rows}</div>`)
+}
+function counterGuests(){
+ const sh=ensureShift()
+ if(!sh.open)return []
+ return queue().filter(o=>o&&!o.place).sort((a,b)=>(a.arrival||0)-(b.arrival||0)).slice(0,Math.max(0,Math.min(4,sh.maxGuests-sh.served-hallOrders().length)))
+}
+function refreshCounter(){
+ save()
+ if(route!=='home')return render(true)
+ closeSheet()
+ document.querySelector('.orderCorner b').textContent=hallOrders().length
+ const door=document.querySelector('.shiftToggle')
+ if(door){
+  const open=ensureShift().open
+  door.textContent=open?tr('Đóng cửa','Close'):tr('Mở cửa','Open')
+  door.classList.toggle('on',!open)
+ }
+ animateService()
+ scheduleHallArrival()
+}
+function counterDiners(){
+ return counterGuests().map(o=>({id:o.guest,seat:queue().indexOf(o),name:guest(o.guest).name,dish:getDish(o.recipe).name,animation:cats[o.guest]}))
+}
+function reviewRequest(i){
+ $('toast').hidden=true
+ const o=queue()[i]
+ if(!o||o.place)return
+ const d=getDish(o.recipe)
+ show(tr('Khách gọi món','New order'),`
+  <div class="kitchenTicket">${dishImg(o.recipe,65)}<div><b>${d.name}</b><small>${guest(o.guest).name} · ${d.base} ${tr('Cá','Fish')}</small></div></div>
+  ${Object.entries(d.req).map(([id,n])=>row(items[id].name,`<b>${grams(id)<n?tr('Thiếu ','Short ')+ (n-grams(id)):n} g</b>`)).join('')}
+  ${freePlace(o)?btn(tr('Nhận món','Accept'),`admit(queue()[${i}])`,'cta acceptTicket'):
+   `<p>${tr('Chưa có bàn trống phù hợp. Khách sẽ chờ ở quầy.','No suitable table yet. This guest will wait at the counter.')}</p>`+btn(tr('Xem món chờ nấu','View cooking queue'),'kitchenQueue()','cta')}
+  ${btn(tr('Từ chối','Decline'),`declineRequest(${i})`,'line declineTicket')}`)
+}
+function declineRequest(i){
+ const o=queue()[i]
+ if(!o||o.place)return
+ queue()[i]=null
+ if(!queue().some(Boolean)){
+  const other=guests.find(g=>g.id!==o.guest&&!g.vip&&!visitPending(g)&&db.unlockedCustomers.includes(g.id))
+  if(other)assignOrder(0,other)
+  else refill()
+ }
+ seatIndex=queue().findIndex(Boolean)
+ if(route==='home')refreshCounter()
+ else go('home')
+ toast(tr('Đã từ chối món','Order declined'))
+}
+function kitchenQueue(){
+ $('toast').hidden=true
+ const accepted=hallOrders().filter(o=>!demo||o.reaction===null)
+ const pending=demo?[]:counterGuests()
+ const card=(o,ready)=>{
+  const index=demo?demo.seated.indexOf(o):queue().indexOf(o)
+  const cmd=!ready?`reviewRequest(${index})`:demo?`cookDemoOrder(demo.seated[${index}])`:`seatIndex=${index};focusedDiner=current();go('cook')`
+  const status=ready?tr('Bàn ','Table ')+(o.place[0]+1)+' · ':''
+  const action=ready?(o.prep?tr('Nấu tiếp','Resume'):tr('Nấu','Cook')):tr('Xem','View')
+  return btn(`${dishImg(o.recipe,48)}<div><b>${getDish(o.recipe).name}</b><small>${status}${guest(o.guest).name}</small></div><strong>${action} ›</strong>`,cmd,'kitchenTicket')
+ }
+ show(tr('Món chờ nấu','Cooking queue')+' · '+accepted.length,
+  (accepted.length?accepted.map(o=>card(o,true)).join(''):`<p>${tr('Chưa có món chờ nấu.','No accepted orders yet.')}</p>`)+
+  (pending.length?`<h3>${tr('Chờ xác nhận','New requests')}</h3>`+pending.map(o=>card(o,false)).join(''):'')+
+  (!demo&&!ensureShift().open?btn(tr('Mở cửa','Open diner'),'toggleRealShift()','cta'):'')+
+  link(tr('Xem sảnh','View hall'),'hall','line'))
 }
 function home(){
- const w=currentWeather()
- return `<section class="room">${room}<div class="homeTop">${btn('☰','menu()','round')}${link(wallet(),'daily','chip')}${btn(w.icon+' '+w.short,'openWeatherPicker()','chip weatherChip')}${link('⚙','settings','round')}</div>
- <div class="homeFtueWrap">${ftueBanner('home')}</div>
- <div class="utility">${link('Lv '+level()+' · '+tr('Đầu bếp','Chef'),'chef')}${btn(tr('Hũ tip +','Tip +')+tips()*6,'collect()')}${link(tr('Bản tin','Daily'),'daily')}${link(tr('Sảnh quán','Hall'),'hall')}</div><div id="serviceDemo"></div></section>`
+ const w=currentWeather(),sh=ensureShift()
+ const done=sh.active&&sh.served>=sh.maxGuests&&!hallOrders().length
+ const guide=ftueBanner('home')
+ return `<section class="room">${room}<div class="homeTop">${btn('☰','menu()','round')}${wallet()}${btn(w.icon+' '+w.short,'openWeatherPicker()','chip weatherChip')}${link('⚙','settings','round')}</div>
+ <div class="utility">${link('Lv '+level()+' · '+tr('Đầu bếp','Chef'),'chef')}${btn(tr('Hũ tip +','Tip +')+tips()*6,'collect()')}${link(tr('Bản tin','Daily'),'daily')}${link(tr('Chợ sỉ','Market'),'market')}</div>
+ ${btn(ico('nav_orders',24)+tr('Chờ nấu','To cook')+' <b>'+hallOrders().length+'</b>','kitchenQueue()','orderCorner')}
+ <div class="homeControls">
+  ${done?btn(tr('Tổng kết ca','Summary'),'endRealShift()','chip on'):btn(sh.open?tr('Đóng cửa','Close'):tr('Mở cửa','Open'),'toggleRealShift()','chip shiftToggle '+(sh.open?'':'on'))}
+  ${link(tr('Sảnh','Hall'),'hall','chip')}
+  ${link(tr('Sách','Books'),'recipes','chip')}
+  ${guide?btn('?',"show(tr('Hướng dẫn','Guide'),ftueBanner('home'))",'round') :''}
+ </div><div id="serviceDemo"></div></section>`
 }
 function openWeatherPicker(){
  const cur=currentWeather()
@@ -78,18 +190,24 @@ function orders(){
  `<section id="orderScene">${counterRoom}
  ${!vip?vipSeat():''}
  <div class="speaker">${icon(g.id,240)}</div>
- <div class="request">Cho mình <b>${d.name.toLowerCase()}</b> nhé!</div>
+ <div class="request">${esc(guestDialogue(g,o.strikes?'strike1':'order',{dish:d}))}</div>
  ${many?'<button class="round prev" aria-label="Khách trước" onclick="shiftGuest(-1)">‹</button><button class="round after" aria-label="Khách tiếp theo" onclick="shiftGuest(1)">›</button>':''}
  <div class="counterEdge"><strong>${g.vip?ico('crown_vip',18)+' ':''}${g.name}</strong> <span class="hearts">${o.strikes?ico('heart_full',16)+ico('heart_empty',16):ico('heart_full',16)+ico('heart_full',16)}</span>${many?'　'+(waiting.indexOf(o)+1)+' / '+waiting.length:''}</div>
  </section>
  <article class="ticket">
- <div class="dishLine">${dishImg(o.recipe,54)}<div><h3>${d.name}</h3><small>${'★'.repeat(db.recipes[o.recipe]?.stars||d.stars)} · Giá gốc ${d.base} Cá${d.kcal?' · '+d.kcal+' kcal':''}</small></div>
+ <div class="dishLine">${dishImg(o.recipe,54)}<div><h3>${d.name}</h3><small>${'★'.repeat(db.recipes[o.recipe]?.stars||d.stars)} · ${tr('Vốn','Cost')} ${d.cogs} → <b>${d.base} ${tr('Cá','Fish')}</b> (×${d.markupPct}%)</small></div>
  <button class="lure" aria-pressed="${db.counter.lure}" onclick="db.counter.lure=!db.counter.lure;render(true)">Bảng VIP<br>${db.counter.lure?'Đang bật':'Đang tắt'}</button></div>
  <div class="flavors">${flavors.map((f,i)=>'<div>'+ico('flavor_'+FLAVOR_KEYS[i],15)+f+' <b>'+g.taste[i]+'</b></div>').join('')}</div>
  ${Object.entries(d.req).map(([id,n])=>row('<b>'+items[id].name+' · '+n+' g</b>',btn((grams(id)<n?'Thiếu · ':'Trong tủ · ')+grams(id)+' g ＋',`lot('${id}')`,'chip'))).join('')}
  </article>
- <div class="orderActions">${btn(o.place?'Đến bàn '+(o.place[0]+1):'Nhận món · Mời vào bàn','admit(current())','cta')}
- <div class="orderLinks">${link('Tủ lạnh','fridge')}<b>🐟 ${db.currencies.fish}</b>${link('Chợ mua sỉ','market')}</div>${link('Thớt tập cắt','practice','line')}</div>
+ <div class="orderActions">
+  ${o.place
+   ? btn(o.prep?.stage===2?tr('🍲 Vào bếp nêm & nấu tiếp →','🍲 Continue at Pot →'):tr('🔪 Vào bếp Cắt & Nấu ngay →','🔪 Go to Kitchen & Cook →'),"go('cook')",'cta cookCtaPulse')
+   : btn(tr('Nhận món','Accept order'),'admit(current())','cta')}
+  ${o.place?link(tr('Xem sảnh','View hall'),'hall','line'):btn(tr('Từ chối','Decline'),'declineRequest(queue().indexOf(current()))','line')}
+  ${Object.entries(d.req).some(([id,n])=>grams(id)<n)?btn(tr('🛒 Đi Chợ mua đồ thiếu →','🛒 Buy Missing in Market →'),`goMarketForMissing('${o.recipe}')`,'line'):''}
+  <div class="orderLinks">${link(tr('Tủ lạnh','Fridge'),'fridge')}<b>🐟 ${db.currencies.fish}</b>${link(tr('Chợ mua sỉ','Market'),'market')}</div>${link(tr('Thớt tập cắt','Practice Board'),'practice','line')}
+ </div>
  ${db.advance?'<small>Còn ứng '+db.advance+' Cá · hoàn tối đa 25% mỗi món</small>':''}`
 }
 function customers(){

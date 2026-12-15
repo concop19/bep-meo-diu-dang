@@ -143,6 +143,14 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
 #view.orders{padding:0 0 8px;display:flex;flex-direction:column;container-type:inline-size}
 .orders>*{flex:none}
 .orders header{padding:0 14px;min-height:54px}
+.drawPage .pityGift{width:26px;height:26px}
+#bottom .uiSvg.ico{--is:30px}
+.orderCorner{position:absolute;left:10px;top:94px;display:flex;align-items:center;gap:4px;border:1px solid #dca462;background:#fff8e9f5;border-radius:15px;padding:4px 7px;color:#693b21;font-size:11px;box-shadow:0 2px 0 #bb794580}
+.room:has(.demoToolbar) .orderCorner{display:none}
+@media(max-width:370px){
+ .homeTop{gap:4px;left:2%;right:2%}
+ .homeTop .walletBtn{font-size:12px;padding:5px 6px;gap:2px}
+}
 #orderScene{position:relative;isolation:isolate;overflow:hidden;height:clamp(77cqw,44dvh,98cqw);touch-action:pan-y;user-select:none}
 #orderScene>svg{display:block;width:100%;height:100%;position:absolute;inset:0;z-index:-1}
 .speaker{position:absolute;bottom:-1%;left:50%;transform:translateX(-50%);width: auto;height:76%;aspect-ratio:1;pointer-events:none}
@@ -361,10 +369,18 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
 @keyframes burstPop{0%{opacity:0;transform:translate(-50%,10px) scale(.85)}18%{opacity:1;transform:translate(-50%,0) scale(1.06)}75%{opacity:1;transform:translate(-50%,-10px) scale(1)}100%{opacity:0;transform:translate(-50%,-22px) scale(.95)}}
 
 /* Boiling bubbles, flames & steam */
-.potFlames .flame{transform-box:fill-box;transform-origin:center bottom;animation:flameFlicker .55s ease-in-out infinite alternate}
-.potFlames .f2{animation-duration:.42s}.potFlames .f3{animation-duration:.62s}
-.potFlames .flameInner{transform-box:fill-box;transform-origin:center bottom;animation:flameFlicker .36s ease-in-out infinite alternate-reverse}
-@keyframes flameFlicker{0%{transform:scaleY(.88) skewX(-3deg)}100%{transform:scaleY(1.12) skewX(3deg)}}
+.potFlames .flame{transform-origin:0 0;animation:flameFlicker .53s ease-in-out infinite alternate}
+.potFlames .f2{animation-duration:.39s;animation-delay:-.28s}
+.potFlames .f3{animation-duration:.47s;animation-delay:-.13s}
+.potFlames .f4{animation-duration:.61s;animation-delay:-.48s}
+.potFlames .burnerGlow{animation:burnerPulse .72s ease-in-out infinite alternate}
+@keyframes flameFlicker{
+ 0%{transform:scale(.93,.76) skewX(-6deg)}
+ 40%{transform:scale(1.03,1.02) skewX(3deg)}
+ 72%{transform:scale(.97,.89) skewX(-2deg)}
+ 100%{transform:scale(1,1.12) skewX(5deg)}
+}
+@keyframes burnerPulse{from{opacity:.58}to{opacity:1}}
 .bubbles .bub{transform-box:fill-box;transform-origin:center;animation:boilBubble 1.35s ease-in infinite}
 .bubbles .b2{animation-delay:.22s;animation-duration:1.15s}.bubbles .b3{animation-delay:.48s;animation-duration:1.45s}
 .bubbles .b4{animation-delay:.7s;animation-duration:1.2s}.bubbles .b5{animation-delay:.92s;animation-duration:1.3s}
@@ -795,7 +811,6 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
 .ribbonTitle span{font:700 1.05em Cambria,Georgia,serif;color:#513221;white-space:nowrap}
 .gachaWallet{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
 .gachaWallet>span{display:inline-flex;align-items:center;gap:3px;padding:4px 8px;background:#fffaf0;border:1.5px solid #d4aa77;border-radius:999px;font-size:.76em;box-shadow:0 2px 0 #b8875433;white-space:nowrap}
-.gachaStage{position:relative;aspect-ratio:16/10;border-radius:18px;border:3px solid #9c6234;overflow:hidden;background:url(assets/gacha_bg.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 2px #f6d9a6,0 4px 10px #5c33182a;display:flex;align-items:flex-end;justify-content:space-around;padding:0 6px 4px;cursor:pointer}
 .gachaMachineWrap{width:46%;max-width:162px;flex:none;margin-bottom:2px;filter:drop-shadow(0 4px 5px #4e2a1033)}
 .gachaMachineWrap svg{display:block;width:100%;height:auto}
 .gachaCat{width:44%;max-width:148px;display:flex;justify-content:center;align-items:flex-end;margin-bottom:2px;filter:drop-shadow(0 4px 4px #4e2a102e);transition:transform .2s}
@@ -909,7 +924,7 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
 
 /* Full-Bleed Kitchen Bench Seasoning Screen (Stage 2/2) */
 #view.cook:has(.cookBench){padding:0}
-.cookBench{position:relative;min-height:calc(100dvh - 68px);padding:8px 10px 14px;background:url(assets/cook_bench_bg.jpg) center top/cover no-repeat,#d9a468;display:flex;flex-direction:column;justify-content:space-between;gap:5px;overflow:hidden}
+.cookBench{position:relative;min-height:calc(100dvh - 68px);padding:8px 10px 14px;background:url(assets/cook_bench_bg.jpg) 45.37% top/auto var(--benchHeight,100%) no-repeat,#d9a468;display:flex;flex-direction:column;justify-content:space-between;gap:5px;overflow:hidden}
 .benchHead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px}
 .woodSign{flex:1;min-width:0;padding:6px 12px;text-align:center;background:linear-gradient(180deg,#b87946,#8d5228);border:2.5px solid #593118;border-radius:12px;box-shadow:inset 0 2px 0 #e6b48266,0 3px 5px #3c1e0c44}
 .woodSign span{display:block;font:700 .98em Cambria,Georgia,serif;color:#fff7e4;text-shadow:0 1px 2px #401e0a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -937,13 +952,12 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
 
 /* Transparent Boiling Pot Stage Centered Over Gas Stove */
 .potScene.benchPot{position:relative;margin:-10px 0 -4px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;padding:0 11% 22px}
-.potScene.benchPot>svg{position:relative;z-index:2;width:100%;height:auto;transform:translate(-3%,-22px);filter:drop-shadow(0 6px 8px #3c1e0b38)}
+.potScene.benchPot>svg{position:relative;z-index:2;width:100%;height:auto;transform:translate(-6.3%,-22px);filter:drop-shadow(0 6px 8px #3c1e0b38)}
 
 /* Interactive Hovering Equipped Spice Jar (Click/Hold to Shake!) */
-.benchPot .activePourer{position:absolute;top:-32px;left:47%;width:82px;height:92px;padding:0;border:0;background:transparent;transform:translateX(-30%) rotate(-122deg);transform-origin:50% 55%;z-index:6;pointer-events:auto;cursor:pointer;touch-action:none;user-select:none;-webkit-touch-callout:none;filter:drop-shadow(0 5px 8px #3f1f0a55)}
+.benchPot .activePourer{position:absolute;top:-22px;left:46%;width:clamp(58px,18vw,72px);height:clamp(64px,20vw,80px);padding:0;border:0;background:transparent;transform:translateX(-30%) rotate(-122deg);transform-origin:50% 55%;z-index:6;pointer-events:auto;cursor:pointer;touch-action:none;user-select:none;-webkit-touch-callout:none;filter:drop-shadow(0 5px 8px #3f1f0a55)}
 .benchPot .activePourer .pourArt{display:block;width:100%;height:100%}
 .benchPot .activePourer img,.benchPot .activePourer svg{width:100%;height:100%;object-fit:contain;display:block}
-.benchPot .activePourer .pourCue{position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(122deg);background:#513221eb;color:#ffefb8;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 5px #0004;pointer-events:none}
 .benchPot .activePourer.jarSwapIn{animation:jarSwapIn .32s cubic-bezier(.34,1.4,.64,1)}
 @keyframes jarSwapIn{0%{opacity:0;transform:translateX(-30%) translateY(24px) scale(.65) rotate(-75deg)}100%{opacity:1;transform:translateX(-30%) translateY(0) scale(1) rotate(-122deg)}}
 
@@ -986,8 +1000,6 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
 }
 
 /* FTUE 90s Spotlight Banner & Just-in-Time Tips */
-.homeFtueWrap{position:absolute;bottom:52px;left:8px;right:8px;z-index:4;pointer-events:none}
-.homeFtueWrap .ftueCard{pointer-events:auto;margin:0}
 .ftueCard{margin:6px 0 8px;padding:9px 11px;background:linear-gradient(180deg,#fffdf2,#fcebc4);border:2px solid #d4943e;border-radius:15px;box-shadow:0 4px 10px #5e331229}
 .ftueCard.done{background:linear-gradient(180deg,#f2fae8,#e1f3ce);border-color:#689e52}
 .ftueHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
@@ -1162,10 +1174,19 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
 .focusPicture.loop1:after{left:80%;top:48%;border-color:#c54625}
 .focusPicture.loop2:after{left:21%;top:48%}
 .focusTag{font-size:.83em;font-weight:700;color:#774121;text-align:center;line-height:1.25}
-.lessonBoard .popBody p{font-size:.89em}
+.teacherNote{text-align:left;padding:10px 13px 14px}
+.teacherTitle{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.teacherTitle>:first-child{flex:none}
+.teacherTitle h4{font-size:1em;line-height:1.35;color:#943d1c;margin:0;text-wrap:pretty}
+.teacherNote p{font-size:max(14px,.94em);line-height:1.52;margin:0;color:#523622}
+.teacherNote p+p{margin-top:9px}
+.mealNotes p{line-height:1.47}
 .lessonBoard .popHead{align-items:center}
 .layerFlare{position:absolute;inset:0}
 .miniMeter{display:inline-block;color:#ffe29b;background:#423020;border:3px solid #c89a6e;border-radius:11px;padding:4px 11px;font:bold 1.1em/1.15 monospace;text-align:right}
+.focusPicture.butterFocus{overflow:hidden}
+.focusPicture.butterFocus img{transform:scale(1.55)}
+.focusPicture.butterFocus:after{content:"";position:absolute;left:48%;top:40%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px dashed #087f83;border-radius:50%;box-shadow:0 0 0 2px #fffc}
 .focusPicture .miniMeter{font-size:2.2em;padding:12px 25px}
 .oilPair{display:flex;align-items:center;width:100%;height:90%;justify-content:center}
 .oilPair .docSvg{width:42%}
@@ -1202,7 +1223,8 @@ select{width:100%;border:1px solid #dfc29f;border-radius:12px;background:#fff8e8
 .trayMeal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:18px;padding:6px;background:#edc18d;border:2px solid #b77740}
 .mealDish{margin:0;min-width:0;display:flex;align-items:center;flex-direction:column;padding:3px 1px 6px;background:#fffbec;border-radius:12px;border:2px solid transparent}
 .mealDish b{font-size:.78em;color:#623614}
-.dishDrawing{width:100%;aspect-ratio:1}
+.dishDrawing{width:min(100%,144px);aspect-ratio:1;flex:none}
+.dishDrawing>.docSvg,.focusPicture>.docSvg{position:absolute;inset:0}
 .selectedDish{border-color:#d06226;background:#ffefb9}
 .lessFood{transform:scale(.7);opacity:.65}
 .mealNotes p{font-size:.89em;padding:8px;border-radius:10px;background:#edf6df;margin:5px 0}
@@ -1226,3 +1248,203 @@ body:not(.still) .focusPicture{animation:lessonReveal .24s ease-out}
 .lessonBoard .focusPicture .docSvg img{max-width:100%}
 .samples .foodScene .plateBase+.foodLayer{inset:1%;width:98%;height:98%}
 @media(max-width:340px){.basketItem,.basketItem .docSvg{width:21px;height:21px}}
+.marketArt{display:grid;place-items:center;width:100%;height:100%;min-height:0}
+.marketArt .ingSvg,.focusPicture .marketArt .ingSvg{position:static;width:100%;height:100%;max-width:100%;min-width:0}
+.marketArt svg{width:100%;height:100%;max-height:100%}
+.marketPick{background:#fffaf0;border:2px solid #d79e58;border-radius:16px;color:#66351d;display:grid;grid-template-rows:100px auto;align-items:center;gap:8px;padding:10px 4px;min-width:0;font-size:14px}
+.marketPick:disabled{opacity:1}
+.marketPick.right{background:#e4f4d9;border-color:#568d4e}
+.marketPick.retry{background:#ffe4d5;border-color:#be5230}
+.marketArt{overflow:hidden;grid-template:100% / 100%}
+.marketPlate{display:grid;grid-template:repeat(3,1fr)/100%;height:100%;width:min(100%,128px);margin:auto;background:#fff;border:4px double #b7cfc6;box-shadow:0 3px 0 #dab990;border-radius:50%;padding:7px 0}
+.marketPlate .ingSvg{width:100%;height:100%;min-height:0}
+.marketPlate .ingSvg:nth-child(2){transform:translateX(9%)}
+.marketPlate .ingSvg svg{transform:scale(1.22)}
+
+/* === Lifecycle, Economy Modal, Hall Decor & Beauty, Market Tabs, Ingredient Book, Cooking Steps, Dish Forge === */
+.walletBtn{cursor:pointer;border:1.5px solid #d5b489;background:#fff9ee;border-radius:999px;padding:5px 10px;font-weight:800;color:#513221;display:inline-flex;align-items:center;gap:4px;box-shadow:0 2px 0 #c69c6d40}
+.ecoGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.ecoCard{background:#fffdf6;border:1.5px solid #e4c79c;border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ecoCard b{font-size:1.05em;color:#513221}.ecoCard small{font-size:.7em;color:#825c42}
+.ecoSummary{margin-bottom:8px}.ecoDebt b{color:#c0392b}
+.ledgerList{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto;margin-top:8px}
+.ledgerRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#fffdf6;border:1px solid #ead4b4;font-size:.84em}
+.ledgerRow span{display:flex;align-items:center;gap:6px;min-width:0}.ledgerRow span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ledgerRow span small{color:#8b6c54;font-size:.78em}.ledgerRow.in>b{color:#2f7d44}.ledgerRow.out>b{color:#b04128}
+.ledgerEmpty{display:block;text-align:center;padding:16px;color:#8b6c54}
+
+.beautyBanner{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;margin:4px 0 8px;background:linear-gradient(90deg,#fff6de,#fde8c3);border:1.5px solid #e0b467;border-radius:12px;font-size:.82em;color:#5b371b}
+.beautyBanner small{font-weight:700;color:#9b5718}
+.hallDecorLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hallTheme_floor-2{background:linear-gradient(95deg,#a97149,#deb98e 25%,#d4a97a 55%,#c59260)}
+.hallTheme_floor-3{background:linear-gradient(95deg,#8d9984,#cfd9c5 25%,#becbb2 55%,#9fb095)}
+.hallTheme_floor-4{background:linear-gradient(95deg,#99837a,#e6d9d2 25%,#d6c3b9 55%,#b89f93)}
+.hallTbl_table-2 .tableTop{background:#f2dfb9;border-color:#7d5333}
+.hallTbl_table-3 .tableTop{background:#d7e8cf;border-color:#53734a}
+.hallChr_chair-2 .hallChair{background:#e7c99b;border-color:#7b5230}
+
+.mktTabs,.drawTabs,.recipeTabs{display:flex;gap:6px;margin:6px 0}
+.mktTabs button,.drawTabs button,.recipeTabs button{flex:1;min-width:0;font-size:.82em;padding:7px 6px}
+.mktNeedBadge,.mktMenuBadge{position:absolute;top:6px;left:6px;font-size:.66em;font-weight:800;padding:2px 6px;border-radius:999px;z-index:2}
+.mktNeedBadge{background:#e5533d;color:#fff}.mktMenuBadge{background:#e9f4df;color:#3d7a36;border:1px solid #96c788}
+.mktTile.isNeeded{border-color:#e5533d;background:#fff8f5}
+.mktTile.lockedIng{background:#faf4eb;border-style:dashed}
+.emptyBinCard{text-align:center;padding:16px}
+.stockedRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px dashed #e9d2b0}
+.stockedRow .ingMain{display:flex;align-items:center;gap:8px}
+
+.bookProgress{margin:6px 0 8px}
+.ingBookGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.ingBookCard{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 4px;border-radius:12px;border:1.5px solid #e4c79c;background:#fffdf6;gap:3px;min-width:0}
+.ingBookCard b{font-size:.76em;line-height:1.15;color:#513221;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ingBookCard small{font-size:.68em;color:#785a43}
+.ingBookCard.locked{background:#f3ece1;border-style:dashed;opacity:.82}
+.ingBookCard.locked .ingBookPic{filter:grayscale(1) contrast(.75);opacity:.65}
+
+.stepsList{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.cookStepRow{display:flex;gap:8px;align-items:flex-start;font-size:.84em;line-height:1.35}
+.stepNumBadge{flex:none;width:22px;height:22px;border-radius:50%;background:#ae4e2b;color:#fff;font-weight:800;font-size:.8em;display:grid;place-items:center;margin-top:2px}
+.actTag{display:inline-block;font-style:normal;font-size:.72em;font-weight:800;padding:1px 6px;border-radius:6px;background:#f4e3c8;color:#704220;margin-right:5px}
+.cookStepRow p{margin:2px 0 0;color:#4a2f1d}
+
+.forgeBoxCard{margin:8px 0}
+.forgeSlotRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.forgeSlot{position:relative;aspect-ratio:1/1.05;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center}
+.forgeSlot.empty{border:2px dashed #c8a274;background:#fbf4e7;color:#9c754d}
+.forgeSlot.filled{border:2px solid #ae4e2b;background:#fffdf6;color:#513221}
+.forgeSlot.filled i{position:absolute;top:4px;right:6px;font-style:normal;font-weight:900;color:#ae4e2b}
+.forgeSlot small{font-size:.7em;line-height:1.15}
+.forgeStats{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;font-size:.84em}
+.forgeStats .okRate{color:#2f7d44}
+.forgeBuffChk{display:flex;align-items:center;gap:6px;font-size:.86em;color:#5b371b;background:#fff7e3;padding:6px 8px;border-radius:8px;border:1px solid #ebd09d}
+.forgeIngGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.forgeIngBtn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:12px;border:1.5px solid #e4c79c;background:#fffdf6;text-align:center;min-width:0}
+.forgeIngBtn.on{border-color:#ae4e2b;background:#fff1e8;box-shadow:0 0 0 2px #ae4e2b33}
+.forgeIngBtn span{font-size:.75em;font-weight:700;color:#513221;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.forgeIngBtn small{font-size:.68em;color:#825c42}
+.forgeFailBox{text-align:center;padding:12px;background:#fff4f0;border-radius:12px;margin-bottom:10px}
+.forgeResBtns{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.serveSpeech{margin:6px 0 8px;padding:8px 12px;background:#fff9ee;border:1.5px solid #e0c195;border-radius:12px;font-style:italic;color:#513221;text-align:center;font-size:.88em}
+.tipTag{color:#b66412}
+
+.binActions,.fridgeTools{flex-wrap:wrap;gap:6px}
+.binActions .cta{flex:1 1 180px;min-width:0}
+
+/* Shop navigation remains in place when the hall replaces the kitchen preview. */
+.shop #departments,.shop #checkout,.shop .beautyBanner{flex:none}
+.shop .tabs{margin:4px 0 8px;padding:3px;background:#f1dbba}
+.shop .tabs button{min-height:40px;font-size:.83em;line-height:1.16}
+.shop .subcats{margin-bottom:6px}
+.shop .subcats button{padding:7px 9px}
+.shop .subcats .on{background:#ffe6c0;color:#893c20;box-shadow:inset 0 0 0 1.5px #c57840}
+.shop.decorMode .preview{display:none}
+.decorMode #stockGrid{gap:8px;margin-top:2px}
+.decorMode #stockGrid button{display:flex;flex-direction:column;align-items:center;padding:4px 3px 8px;gap:3px;line-height:1.2;font-size:.88em}
+.decorMode #stockGrid svg{width:100%;height:clamp(64px,10dvh,94px);background:radial-gradient(ellipse,#ffe7b3,transparent 72%)}
+.decorMode #stockGrid b{margin:auto 0;text-wrap:balance}
+.decorMode #stockGrid small{margin-top:auto;padding:3px 6px;border-radius:12px;background:#fae8cc;font-size:.92em}
+.decorMode #stockGrid .worn{color:#386448;background:#e1eed5}
+.decorMode #checkout{text-align:center;padding-top:6px}
+.decorMode #checkout small{margin-bottom:4px}
+@media(max-width:350px),(max-height:690px){
+ .decorMode #stockGrid{gap:5px}
+ .decorMode #stockGrid svg{height:56px}
+ .shop .subcats button{padding:7px}
+}
+
+.decorMode .jitTip,#decorPreview{display:none}
+.decorMode #decorPreview:not(:empty){display:block;flex:1 1 0;min-height:0;overflow:hidden;border-radius:15px;background:repeating-linear-gradient(90deg,#f7d3a1 0 18px,#f8d9ae 18px 36px)}
+#decorPreview svg{display:block;width:100%;height:100%}
+.decorMode #stockGrid:has(+ #decorPreview:not(:empty)){flex:0 1 auto;margin-bottom:6px}
+@media(max-height:700px){
+ .shop .jitTip{display:none}
+ .shop .preview{height:115px}
+ .shop .tabs button{min-height:34px}
+ .shop .subcats button{padding:6px 4px}
+}
+
+.forgeCrateWrap{position:relative;width:180px;height:172px;display:grid;place-items:center;z-index:2}
+.forgeSvg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px #4a240933)}
+
+/* === Clear Order -> Kitchen -> Slice -> Pot Flow Cues === */
+.cookStepper{display:flex;align-items:center;justify-content:center;gap:4px;margin:4px 0 8px;padding:6px 8px;background:#fff8ea;border:1.5px solid #e4c79c;border-radius:12px;font-size:.73em;font-weight:700;color:#8c6a4e;flex-wrap:wrap}
+.cookStepper span.done{color:#3c7a3e}
+.cookStepper span.cur{background:#ae4e2b;color:#fff;padding:2px 8px;border-radius:999px}
+.cookStepper i{font-style:normal;opacity:.55}
+.hallInfo.hasOrder{border:2px solid #d4793c;background:#fffbf0;box-shadow:0 3px 10px #ae4e2b1f;margin:4px 0 6px}
+@keyframes cookPulse{0%,100%{transform:scale(1);box-shadow:0 3px 0 #7b3016,0 0 0 0 #ae4e2b55}50%{transform:scale(1.018);box-shadow:0 4px 0 #7b3016,0 0 0 6px #ae4e2b00}}
+.cookCtaPulse,#toPotBtn.readyPulse{animation:cookPulse 1.6s ease-in-out infinite}
+body.still .cookCtaPulse,body.still #toPotBtn.readyPulse{animation:none}
+#toPotBtn.notReady{opacity:.76;background:#a6876d;box-shadow:0 3px 0 #6e5540}
+
+/* The props, mascot and animated machines share a 400 × 240 stage. */
+.drawPage{--accent:#277665;gap:7px}
+.forgePage{--accent:#704779}
+.drawPage .drawHead{min-height:38px;margin:0}
+.drawHead .ribbonTitle{background:none;box-shadow:none;border:0;padding:2px}
+.drawHead .ribbonTitle:before,.drawHead .ribbonTitle:after{display:none}
+.drawHead .ribbonTitle span{font-size:1.42em}
+.drawPage .drawTabs{padding:4px;background:#e9d2b3;margin:2px 0;gap:3px;border-radius:16px}
+.drawPage .drawTabs button{font-size:.9em;min-height:37px;border-radius:13px}
+.drawTabs button.on{background:var(--accent);color:white;box-shadow:0 2px 3px #53291138}
+.gachaStage{position:relative;aspect-ratio:5/3;isolation:isolate;border-radius:21px;overflow:hidden;box-shadow:0 3px 0 #ab714c,0 6px 10px #5c33182a;background:#ffe1a6}
+.gachaStage:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #834329,inset 0 0 0 4px #ffdb8859;pointer-events:none}
+.gachaStage .drawBackdrop,.drawSparkles{position:absolute;inset:0;pointer-events:none}
+.gachaStage .nightMarket,.forgeStage .sunMarket{display:none}
+.forgeStage .nightMarket{display:inline}
+.forgeStage{--sky:#282458;--horizon:#bd83aa;--wood:#a76559;--shine:#e49c73;--cloth:#583e75;--stripe:#b05472;--stand:#884284;--cushion:#ffbb9d;--beam:#854653}
+.gachaStage .catStand{position:absolute;width:41%;right:4%;bottom:4%}
+.gachaStage .gachaCat{position:absolute;width:35%;right:7%;bottom:12%;margin:0;max-width:none;filter:drop-shadow(0 2px 1px #56233250)}
+.gachaStage .gachaMachineWrap{position:absolute;width:46%;left:3%;bottom:4%;margin:0;max-width:none}
+.gachaStage .forgeCrateWrap{position:absolute;width:55%;height:auto;bottom:1%;left:-1%;z-index:auto}
+.forgeStage.charge1{--giftLight:#63d5be;--giftDark:#228286;--lidLight:#cbf8bb;--seal:#237871}
+.forgeStage.charge2{--giftLight:#c989fe;--giftDark:#64409d;--lidLight:#ffd5fd;--seal:#833b97}
+.forgeStage.charge3{--giftLight:#ffb329;--giftDark:#de4b28;--lidLight:#fff6a2}
+.charge2 .forgeSvg,.charge3 .forgeSvg{filter:drop-shadow(0 0 10px #ffed81)}
+.drawSparkles{z-index:1}
+.drawSparkles i{position:absolute;width:4%;aspect-ratio:1;background:#fffbc3;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);animation:drawTwinkle 2.6s ease-in-out infinite}
+@keyframes drawTwinkle{0%,100%{transform:scale(.55);opacity:.45}50%{transform:scale(1.1);opacity:1}}
+.gachaStage .gachaHint{z-index:3;font-size:.78em;max-width:96%;white-space:normal;text-align:center}
+.drawPage .scrollRoll{display:none}
+.drawPage .scrollBody,.drawPage .forgeBoxCard{margin:3px 0 0;border:1px solid #deb986;border-radius:17px;background:#fffbef;box-shadow:0 3px 0 #b9814924;padding:10px 12px}
+.drawPage .rBadge{font-size:.83em;padding:3px 10px}
+.drawPage .pityNote{font-size:.83em;margin:6px 0}
+.drawPage .pityFill{background:linear-gradient(90deg,#75ccb0,#32897b)}
+.drawPage .gBtn{min-height:43px;border:1px solid #874b2d66;box-shadow:inset 0 2px 0 #ffffff60,0 3px 0 #864520;font-size:.9em}
+.drawPage .gBtn.gold{background:linear-gradient(#ffe295,#ffbd4f);color:#663510;text-shadow:none}
+.drawPage .gBtn.mint{background:linear-gradient(#408e79,#266e61);box-shadow:0 3px 0 #194e40}
+.drawPage .gBtn.coral,.drawPage .gBtn.red{background:linear-gradient(#d86347,#b84731)}
+.drawPage .gBtn.big{font-size:1em}
+.drawPage .gachaDivider{font-size:.82em;margin:4px 0}
+.drawPage .forgeSlot{aspect-ratio:auto;min-height:68px;gap:2px}
+.drawPage .forgeSlot.empty{background:#fff4e4;color:#915d39;border-color:#d7aa78}
+.forgeSlot.empty span{font-size:1.6em;line-height:1}
+.drawPage .forgeSlot small{font-size:.82em}
+.drawPage .forgeStats{font-size:.9em}
+.drawPage .forgeBuffChk{font-size:.92em}
+.drawPage .forgeBoxCard .cta{margin:0 0 4px;background:linear-gradient(#945b93,#6c4078);box-shadow:0 3px 0 #432d50}
+.drawPage .forgeIngGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.drawPage .forgeIngBtn.on{background:#fae8fc;color:#5d3064;border-color:#905697;box-shadow:inset 0 0 0 1px #905697}
+@media(max-width:345px){.drawPage .gBtn{font-size:.8em}.drawPage .gBtn.big{font-size:.87em}.drawPage .rBadge{padding:3px 6px}.drawPage .drawTabs button{font-size:.82em}}
+
+/* === Fix Home Overlay Dock & Demo Button Positioning === */
+.room .openDemo{top:94px;right:10px;left:auto;transform:none;padding:6px 11px;font-size:.78em;opacity:.92}
+.room .openDemo:active{transform:scale(.96)}
+
+#view.home~#toast{bottom:138px;padding:7px 10px;font-size:.86em;left:12%;right:12%}
+#view.home~#shade:not([hidden])+#toast{bottom:auto;top:12px}
+.orderCorner b{min-width:21px;padding:3px;border-radius:12px;color:white;background:#aa4a28;font-size:13px}
+.homeControls{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:6px;pointer-events:none}
+.homeControls button{pointer-events:auto;min-height:37px;box-shadow:0 2px 4px #66381440}
+.homeControls .on{background:#35745b;border-color:#265642}
+.room:has(.demoToolbar) .homeControls{display:none}
+.requestBubble{animation:appear .18s ease-out;position:absolute;bottom:57%;transform:translateX(-50%);background:#fff9eb;border:2px solid #ba7644;border-radius:16px;box-shadow:0 3px 6px #71392138;padding:3px 6px;display:grid;justify-items:center;gap:2px;font-size:clamp(11px,3.4cqw,14px);line-height:1.15}
+.requestBubble span:not(.ico){max-width:30cqw;text-wrap:balance}
+.requestBubble:after{content:'';position:absolute;bottom:-7px;width:10px;height:10px;background:#fff9eb;border:solid #ba7644;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.requestBubble .food,.kitchenTicket .food{margin:0}
+.kitchenTicket{display:flex;width:100%;align-items:center;text-align:left;gap:10px;margin:9px 0;padding:10px;background:#fffdf6;border:1px solid #e3bc89;border-radius:16px}
+.kitchenTicket div{flex:1;min-width:0;overflow-wrap:anywhere}
+.kitchenTicket small{margin-top:4px}
+.kitchenTicket strong{color:#266143;background:#e0efda;border-radius:14px;padding:8px;font-size:.86em}
+#sheet .declineTicket{color:#993822}
+.serviceActions button{font-size:.88em}

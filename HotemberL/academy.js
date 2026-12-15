@@ -10,7 +10,6 @@ function courseProgress(c){
 function studyLinks(c){
  return '<p class="sources">Đọc thêm · '+c.refs.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join(' · ')+'</p>'
 }
-// One map per course. An illustrated lesson, a worked example and a game are distinct views.
 function trackCourse(c){
  const courses=ensureLearn().courses??={}
  const t=courses[c.id]??={done:[],stage:0,tab:0}
@@ -67,7 +66,7 @@ function docExtraCourse(){
    return `<button class="mapNode ${i%2?'right':'left'} ${done?'done':''}" onclick="studyOpen(${i})">
     <span class="mapPin">${done?'✓':i+1}</span>
     <span class="mapArt lessonPin">${lessonImage(art)}</span>
-    <div class="mapTxt"><b>${i+1}. ${title}</b><small>${b.topic[i]}</small><em class="mapTag">${done?'✓ Xem lại':locked?'Chưa mở':i===count-2?'Xem ví dụ · Chơi thử':i===count-1?'Tổng kết':'Khám phá'}</em></div>
+    <div class="mapTxt"><b>${i+1}. ${title}</b><small>${b.topic[i]}</small><em class="mapTag">${done?'✓ Xem lại':locked?'Chưa mở':b.rounds&&i===count-2?'Học và đi chợ':i===count-1?'Tổng kết':'Khám phá'}</em></div>
    </button>`
   }).join('')}
   <button class="mapExamGate ${has?'done':''}" onclick="studyExam()">${uiSvg(c.art,'gateCert')}<div><b>${has?'Xem bằng '+c.title:'Thi chứng chỉ · 30 câu'}</b><small>${t.reward?'Đạt 24/30 · 10 Chuông và 2 công thức':'Hoàn thành các chặng để mở phòng thi'}</small></div></button>
@@ -84,8 +83,8 @@ function studyOpen(n){
  openDoc('practiceStage')
 }
 function finishStudy(){
- const {t,n,count}=studyContext()
- if(n===count-2&&!t.game?.passed)return
+ const {t,n,count,b}=studyContext()
+ if(b.rounds&&n===count-2&&!t.game?.passed)return
  if(n===t.done.length)t.done.push(n)
  if(t.done.length===count&&!t.reward){
   t.reward=true;db.currencies.fish+=50;toast('Hoàn thành khóa · +50 Cá')
@@ -99,6 +98,11 @@ function studyBar(){
  <div class="stageDots">${Array.from({length:count},(_,j)=>btn(t.done.includes(j)?'✓':j+1,'studyOpen('+j+')','stDot '+(t.done.includes(j)?'done ':'')+(j===n?'cur':''))).join('')}</div></div>`
 }
 function lessonImage(key){
+ if(key==='moreBeef'||key==='moreGreens'){
+  const parts=['thit_bo',key==='moreBeef'?'thit_bo':'rau_cai','rau_cai']
+  return '<span class="marketPlate">'+parts.map(id=>ingSvg(id,60)).join('')+'</span>'
+ }
+ if(['thit_bo','rau_cai','trung_ga','dau_phu'].includes(key))return '<span class="marketArt">'+ingSvg(key,140)+'</span>'
  if(key==='flare')return docSvg('gout_foot','')+docSvg('gout_flare','layerFlare')
  if(key==='meter')return '<span class="miniMeter">128<br>78</span>'
  if(key==='swap')return '<span class="oilPair">'+docSvg('cardio_butter')+'→'+docSvg('cardio_olive')+'</span>'
@@ -115,14 +119,23 @@ function lessonImage(key){
 function studyTab(i){
  const {t,n}=studyContext()
  t.tab=i;t.tabs[n]=i;render(true)
+ const view=$('view'),note=view.querySelector('.teacherNote')
+ if(!note)return
+ const bottom=note.getBoundingClientRect().bottom-view.getBoundingClientRect().bottom+10
+ if(bottom>0)view.scrollTop+=Math.ceil(bottom)
 }
 function catExplains(title,body,pos=1){
- return `<div class="causePopover pos${pos}" aria-live="polite"><div class="popHead"><div class="popDoc">${mascot('doctor',68)}</div><div class="popBody"><h4>${title}</h4><p>${body}</p></div></div></div>`
+ return `<div class="causePopover teacherNote pos${pos}" aria-live="polite">
+ <div class="teacherTitle">${mascot('doctor',52)}<h4>${title}</h4></div>
+ ${[body].flat().map(p=>`<p>${p}</p>`).join('')}</div>`
+}
+function explainCard([label,question,reason,example],i){
+ return catExplains(question,[reason,example],i)
 }
 function studyCardsRow(cards,arts,tab,flow){
  const {c,n}=studyContext()
  const loop=c.id==='tim_mach'&&n===0
- const artFor=i=>loop?['bp_contract','artery_clear','cardio_loop'][i]:arts[i]
+ const artFor=i=>loop?['bp_contract','artery_clear','cardio_loop'][i]:arts[i]==='veg_butter'?'cardio_butter':arts[i]
  return `<div class="causeFlow ${flow?'':'separatePics'}">${cards.map(([label],i)=>`
   ${flow&&i?'<span class="causeArr">➜</span>':''}
   <button class="causeBox ${tab===i?'active':''}" aria-pressed="${tab===i}" onclick="studyTab(${i})">
@@ -139,8 +152,8 @@ function boardDetail(c,n,i){
 }
 function exploreBoard(){
  const {c,b,n,t}=studyContext(),i=t.tab
- const cards=studyCards[c.id][n].map(s=>s.split('|')),arts=b.art[n]
- const focus=c.id==='gout'&&n===0?['urate','needles','swelling'][i]:c.id==='tim_mach'&&n===0?'loop'+i:''
+ const cards=studyCards[c.id][n],arts=b.art[n]
+ const focus=arts[i]==='veg_butter'?'butterFocus':c.id==='gout'&&n===0?['urate','needles','swelling'][i]:c.id==='tim_mach'&&n===0?'loop'+i:''
  const extra=c.id==='gout'&&n===2&&i===0?ingSvg('ca_tuoi',55):''
  return `<section class="woodFrame chalkFrame lessonBoard">
  <div class="chalkBanner">${b.topic[n]}</div>
@@ -150,119 +163,70 @@ function exploreBoard(){
    <span class="focusTag">${b.tags[n][i]}</span>
  </div>
  ${boardDetail(c,n,i)}
- ${catExplains(cards[i][0],cards[i][1],i)}
+ ${explainCard(cards[i],i)}
  <p class="chalkHint">Chạm từng hình để xem gần và đọc lời giải thích.</p></section>`
-}
-function portionText(n){return String(n).replace('.',',')}
-function foodScene(key,qty=1){
- const plate=key.startsWith('veg_')
- const scale=Math.min(1.12,.62+.26*Math.sqrt(qty))
- return `<div class="foodScene">${plate?docSvg('portion_plate','plateBase'):''}<div class="foodLayer" style="transform:scale(${scale})">${lessonImage(key)}</div></div>`
-}
-function demoTotals(d,q){
- const values=d.values.map((value,i)=>value*q[i])
- return `<div class="ledBox"><small>${d.name} · Số liệu minh họa</small>
- ${values.map((v,i)=>`<div class="measureBar"><b>${i?'B':'A'}</b><i><em style="width:${v/Math.max(...values)*100}%"></em></i><strong>${portionText(v)} ${d.unit}</strong></div>`).join('')}
- <span>${values[0]===values[1]?'Hai bên bằng nhau':'Bên '+(values[0]<values[1]?'A':'B')+' thấp hơn '+portionText(Math.abs(values[0]-values[1]))+' '+d.unit}</span></div>`
-}
-function adjustExample(i,value){
- const {t,b}=studyContext(),d=b.demo
- t.example[i]=Number(value)
- if(activeExtraId==='tim_mach')t.example[1-i]=Number(value)
- document.getElementById('demoBars').innerHTML=demoTotals(d,t.example)
- t.example.forEach((num,j)=>{
-  const block=document.getElementById('example'+j)
-  block.querySelector('output').textContent=portionText(num)+' '+d.per
-  block.querySelector('input').value=num
-  block.querySelector('.foodLayer').style.transform='scale('+Math.min(1.12,.62+.26*Math.sqrt(num))+')'
-  block.querySelector('small').textContent=calcText(d,j,num)
- })
- save()
-}
-function calcText(d,i,num){return d.values[i]+' × '+portionText(num)+' = '+portionText(num*d.values[i])+' '+d.unit}
-function exampleBoard(){
- const {b,t,n,c}=studyContext(),d=b.demo,q=t.example??=[1,1]
- const cards=studyCards[c.id][n].map(s=>s.split('|'))
- return `<section class="woodFrame chalkFrame">
- <div class="chalkBanner">${b.topic[n]}</div>
- <div class="calcTop">${mascot('doctor',62)}<div class="calcHeadTxt"><b>${d.hint}</b><small>Thử tự do · Không tính điểm</small></div></div>
- <div id="demoBars">${demoTotals(d,q)}</div>
- <div class="samples">${d.labels.map((name,i)=>`<div class="sliderBlock" id="example${i}"><b>${name}</b>${foodScene(d.images[i],q[i])}
- <output class="miniLed">${portionText(q[i])} ${d.per}</output>
- <input aria-label="${name}" type="range" min="${d.step}" max="${d.max}" step="${d.step}" value="${q[i]}" oninput="adjustExample(${i},this.value)">
- <small>${calcText(d,i,q[i])}</small></div>`).join('')}</div>
- <p class="chalkHint">${d.tip}</p></section>
- <section class="spiralCard"><div class="spiralRings"><i></i><i></i><i></i><i></i></div>
- <ul class="spiralList">${cards.map(([label,body])=>`<li><b>${label}.</b> ${body}</li>`).join('')}</ul></section>`
 }
 function studyMeal(){
  const {b,c,t,n}=studyContext(),i=t.tab
- const cards=studyCards[c.id][n].map(s=>s.split('|'))
- const plate=b.meal
+ const cards=studyCards[c.id][n]
+ const plate=b.meal.slice()
+ const egg=['Trứng gà','Đổi đậu lấy trứng thì bữa ăn thay đổi thế nào?','Trứng cung cấp đạm và chứa ít purin. Những hôm không có đậu phụ, ông vẫn có thể luộc một quả trứng ăn cùng rau hầm.','Ông có thể thay đổi giữa hai món tùy khẩu vị. Điểm chung là bữa ăn vẫn có cả rau lẫn một nguồn đạm.']
  const extra=t.side===true
- const values=c.id==='gout'?['35 + 55 = 90 mg purin','35 + 27,5 = 62,5 mg purin','Nửa phần đậu','Cả phần đậu']:
- c.id==='huyet_ap'?['180 + 150 = 330 mg natri','180 + 150 + 90 = 420 mg natri','Thêm nước chấm','Bớt nước chấm']:
- ['2 g béo bão hòa · 2 g xơ','3 g béo bão hòa · 5 g xơ','Thêm rau','Bớt rau']
+ if(c.id==='gout'&&extra)plate[1]=['trung_ga',egg[0]]
+ const swap=c.id==='gout'?btn(extra?'Đổi trứng lấy đậu':'Đổi đậu lấy trứng','toggleMeal()','chip'):''
  const picture=plate.map(([art,name],j)=>{
-  const dim=(c.id==='gout'?j===1&&extra:j===2&&!extra)
-  return `<button aria-pressed="${i===j}" class="mealDish ${i===j?'selectedDish':''}" onclick="studyTab(${j})"><span class="dishDrawing ${dim?'lessFood':''}">${lessonImage(art)}</span><b>${name}</b></button>`
+  return `<button aria-pressed="${i===j}" class="mealDish ${i===j?'selectedDish':''}" onclick="studyTab(${j})"><span class="dishDrawing">${lessonImage(art)}</span><b>${name}</b></button>`
  }).join('')
  return `<section class="woodFrame chalkFrame">
  <div class="chalkBanner">${b.topic[n]}</div>
  <div class="trayMeal">${picture}</div>
- ${catExplains(plate[i][1],plate[i][2],i)}
- <div class="mealMath"><small>Ví dụ cho một người · ${c.id==='gout'?(extra?'Nửa phần đậu':'Cả phần đậu'):c.id==='huyet_ap'?(extra?'Có nước chấm':'Chưa thêm nước chấm'):(extra?'Có thêm rau':'Chưa thêm rau')}</small>
- <b>${values[+extra]}</b>${btn(values[extra?3:2],'toggleMeal()','chip')}</div></section>
- <section class="card mealNotes">${cards.map(([heading,content])=>`<p><b>${heading}</b> · ${content}</p>`).join('')}</section>`
+ ${explainCard(c.id==='gout'&&extra&&i===1?egg:cards[i],i)}
+ ${swap}</section>
+ <section class="card mealNotes">${b.notes.map(([heading,content])=>`<p><b>${heading}</b><br>${content}</p>`).join('')}</section>`
 }
-function toggleMeal(){const t=studyContext().t;t.side=!t.side;render(true)}
+function toggleMeal(){const t=studyContext().t;t.side=!t.side;studyTab(1)}
 function practiceStage(){
  const {c,t,n,count}=studyContext()
- const demo=n===count-2,last=n===count-1
- const title=last?'Mâm cơm tổng kết':demo?'Ví dụ trực quan':c.titles[n]
+ const demo=studyContext().b.rounds&&n===count-2,last=n===count-1
+ const title=last?'Mâm cơm tổng kết':c.titles[n]
  return docHead('Chặng '+(n+1)+'/'+count+' · '+title,c.title,'course')+studyBar()+
- (last?studyMeal():demo?exampleBoard():exploreBoard())+
+ (last?studyMeal():exploreBoard())+
  (demo?btn('Chơi thử · '+studyContext().b.demo.game,'startStudyGame()','cta'):'')+
  (!demo||t.done.includes(n)?btn(last?(t.reward?'Xem phòng thi':'Nhận 50 Cá · Vào thi'):'Đã hiểu · Sang chặng '+(n+2)+' →','finishStudy()','cta'):'')+
  btn('‹ Về bản đồ',"openDoc('course')",'line')+studyLinks(c)
 }
 function startStudyGame(){
  const {t,n,count}=studyContext()
- if(n!==count-2)return
- if(!t.game||t.game.passed)t.game={qty:[1,1],moved:false,feedback:'',passed:false}
+ if(n!==count-2||!studyContext().b.rounds)return
+ if(!Number.isInteger(t.game?.round)||t.game.passed)t.game={round:0,passed:false}
  openDoc('courseGame')
 }
-function gameAdjust(i,dir){
- const {t,b}=studyContext(),g=t.game,d=b.demo
- if(!g||g.passed)return
- const next=Math.min(d.max,Math.max(d.step,g.qty[i]+dir*d.step))
- if(g.qty[i]===next)return
- g.qty[i]=next;g.moved=true;g.feedback='';render(true)
-}
-function chooseSample(i){
- const {b,t}=studyContext(),d=b.demo,g=t.game
- if(!g||g.passed||!g.moved)return
- const total=g.qty.map((n,j)=>n*d.values[j])
- g.passed=total[i]<total[1-i]
- const info='A · '+calcText(d,0,g.qty[0])+'   /   B · '+calcText(d,1,g.qty[1])
- g.feedback=(g.passed?'Đúng rồi! ':total[0]===total[1]?'Hai bên bằng nhau. Đổi số '+d.per+' nhé. ':'Thử lại nhé. Nhân với số '+d.per+' trước khi so. ')+info
+function marketPick(i){
+ const {t,b}=studyContext(),g=t.game
+ if(g.solved||!b.rounds[g.round].choices[i])return
+ g.pick=i
+ g.solved=i===b.rounds[g.round].answer
+ g.passed=g.solved&&g.round===b.rounds.length-1
  render(true)
 }
+function marketNext(){
+ const g=studyContext().t.game
+ if(g.solved&&!g.passed){g.round++;g.solved=false;delete g.pick;render(true)}
+}
+function goutMarket({t,b,v}){
+ const g=t.game,r=b.rounds[g.round]
+ return docHead(b.demo.game,'Gút · Thực hành','practiceStage')+studyBar()+
+ `<section class="woodFrame chalkFrame">
+ <div class="chalkBanner">Đi chợ · Lượt ${g.round+1}/${b.rounds.length}</div>
+ <div class="guestQuestion">${icon(v[0],62)}<div><b>${v[1]}</b><p>${r.ask}</p></div></div>
+ <div class="samples">${r.choices.map(([art,name],i)=>`<button class="marketPick ${g.pick===i?(g.solved?'right':'retry'):''}" onclick="marketPick(${i})" ${g.solved?'disabled':''}>${lessonImage(art)}<b>${name.replace(' · ','<br>')}</b></button>`).join('')}</div>
+ ${g.pick==null?'<p class="chalkHint">Chạm vào lựa chọn của bạn.</p>':catExplains(g.solved?'Đúng rồi!':'Thử lại nhé',g.solved?r.why:r.retry)}
+ </section>`+
+ (g.passed?btn('Xem mâm cơm →','finishStudy()','cta'):g.solved?btn('Tiếp tục đi chợ →','marketNext()','cta'):'')+
+ btn('‹ Xem lại bài giảng',"openDoc('practiceStage')",'line')
+}
 function courseGame(){
- const {t,b,n,count,c}=studyContext(),g=t.game,d=b.demo
- if(!g||n!==count-2)return docExtraCourse()
- const art=c.id==='gout'?'cart_cat':c.id==='huyet_ap'?'bp_spoon':'cardio_butter'
- return docHead(d.game,c.title+' · Thực hành','practiceStage')+studyBar()+
- `<section class="woodFrame gameShelf">
- <div class="sceneMentor">${mascot('doctor',64)}<div><b>${d.ask}</b><small>Thử đổi số ${d.per} rồi chọn A hoặc B.</small></div>${docSvg(art,'gameTool')}</div>
- <div class="samples">${d.labels.map((label,j)=>`<div class="sampleCard"><b>${label}</b>
- ${foodScene(d.images[j],g.qty[j])}
- <small>${d.values[j]} ${d.unit} / ${d.per}</small>
- <div class="sampleAdjust"><button aria-label="Bớt ${label}" onclick="gameAdjust(${j},-1)" ${g.passed||g.qty[j]<=d.step?'disabled':''}>−</button><strong>${portionText(g.qty[j])}</strong><button aria-label="Thêm ${label}" onclick="gameAdjust(${j},1)" ${g.passed||g.qty[j]>=d.max?'disabled':''}>+</button></div>
- <button class="cta" onclick="chooseSample(${j})" ${!g.moved||g.passed?'disabled':''}>Chọn ${j?'B':'A'}</button></div>`).join('')}</div>
- <div class="shelfBeam"></div>
- <div class="basketScene" aria-label="Lượng đã chọn">${g.qty.map((num,j)=>`<div><b>${j?'B':'A'}</b>${Array.from({length:Math.ceil(num)},(_,k)=>`<span class="basketItem ${k+1>num?'halfServing':''}">${lessonImage(c.id==='huyet_ap'?'bp_spoon':d.images[j])}</span>`).join('')}</div>`).join('')}</div>
- <p class="gameReply ${g.passed?'pass':''}" role="status">${g.feedback||'Số liệu minh họa · Chạm + hoặc − để điều chỉnh.'}</p></section>`+
- (g.passed?btn('Xem mâm cơm →','finishStudy()','cta'):'')+
- btn('‹ Xem lại ví dụ',"openDoc('practiceStage')",'line')
+ const ctx=studyContext()
+ if(ctx.n!==ctx.count-2||!ctx.b.rounds||!Number.isInteger(ctx.t.game?.round))return practiceStage()
+ return goutMarket(ctx)
 }

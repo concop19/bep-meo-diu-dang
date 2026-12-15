@@ -59,10 +59,6 @@ addEventListener('load',()=>{
     if(e.source!==parent)return
     if(e.data.setWeather){applyKitchenWeather(e.data.setWeather);return}
     if(e.data.serviceChange){changeGuests(e.data);return}
-    if(e.data.refreshGuests){
-      placeGuests(e.data.diners,e.data.motion)
-      return
-    }
     if(!e.data.look)return
     const {outfit,headwear,fridge,chair,table,pot,motion,weather:wId}=e.data.look
     if(wId)applyKitchenWeather(wId)
@@ -96,19 +92,18 @@ addEventListener('load',()=>{
 
 // Kitchen coordinates. The counter drawn after this layer hides the guests' feet.
 const guestPlayers=[]
+const guestPositions=[
+ [],[[110,150]],[[110,150],[265,150]],
+ [[100,132],[205,132],[305,132]],
+ [[85,109],[165,109],[245,109],[325,109]]
+]
 function placeGuests(diners,motion){
   guestPlayers.splice(0).forEach(actor=>actor.player.destroy())
   const layer=$('waitingGuests')
   layer.replaceChildren()
-  const positions=[
-    [], [[263,164]],
-    [[108,150],[263,164]],
-    [[104,136],[207,141],[287,141]],
-    [[104,126],[217,113],[277,114],[337,110]]
-  ]
-  diners.forEach((diner,index)=>mountGuest(diner,positions[diners.length][index],motion))
+  diners.forEach((diner,index)=>mountGuest(diner,guestPositions[diners.length][index],motion))
 }
-function mountGuest({seat,name,dish,animation},[cx,width],motion){
+function mountGuest({id,seat,name,dish,animation},[cx,width],motion){
     const layer=$('waitingGuests')
     const y=476-width*.68
     const group=document.createElementNS(layer.namespaceURI,'g')
@@ -139,53 +134,69 @@ function mountGuest({seat,name,dish,animation},[cx,width],motion){
     group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
     group.dataset.seat=seat
     const player=lottie.loadAnimation({container:wrap,renderer:'svg',animationData:animation,loop:true,autoplay:motion})
-    const actor={group,player,cx,width,y}
+    const actor={id,group,player,cx,width,size:width}
     guestPlayers.push(actor)
     return actor
 }
 
 
-// Animate in viewBox units so that the fridge and counter occlude the walk.
-function walkGuest(actor,entering){
-  const {group,cx,width,y}=actor
-  const from=entering?450:cx, to=entering?cx:-55
-  const duration=850+Math.abs(to-from)*3.2
-  const steps=Math.round(duration/315)
-  return new Promise(resolve=>{
-    const start=performance.now()
-    function frame(now){
-      const t=Math.min(1,Math.max(0,(now-start)/duration))
-      const progress=t*t*(3-2*t)
-      const phase=progress*Math.PI*steps
-      const x=from+(to-from)*progress
-      const lift=Math.abs(Math.sin(phase))*4
-      const lean=-4*Math.sin(Math.PI*t)+2*Math.sin(phase*2)
-      group.setAttribute('transform',`translate(${x-width/2} ${y-lift}) rotate(${lean} ${width/2} ${width*.68})`)
-      if(t<1)requestAnimationFrame(frame)
-      else resolve()
-    }
-    frame(start)
-  })
-}
-async function changeGuests({diners,leaving,motion,serviceChange}){
-  const layer=$('waitingGuests')
-  const keep=new Set(diners.map(d=>d.seat))
-  const survivor=diners.length===1&&leaving.length===1&&leaving[0]===0
-    ?guestPlayers.find(a=>a.group.dataset.seat==='1'):null
-  const exiting=guestPlayers.filter(a=>a!==survivor&&(leaving.includes(+a.group.dataset.seat)||!keep.has(+a.group.dataset.seat)))
-  await Promise.all(exiting.map(async actor=>{
-    layer.prepend(actor.group)
-    if(motion)await walkGuest(actor,false)
-    actor.player.destroy()
-    actor.group.remove()
-    guestPlayers.splice(guestPlayers.indexOf(actor),1)
-  }))
-  if(survivor)survivor.group.dataset.seat=0
-  for(const d of diners){
-    if(guestPlayers.some(a=>+a.group.dataset.seat===d.seat))continue
-    const actor=mountGuest(d,d.side==='left'?[108,150]:[263,164],motion)
-    layer.prepend(actor.group)
-    if(motion)await walkGuest(actor,true)
+// Keep the same Lottie players while the line advances. A new update
+// starts from the last painted positions, even mid-stride.
+let guestFrame=0
+function changeGuests({diners,motion,serviceChange}){
+ cancelAnimationFrame(guestFrame)
+ const layer=$('waitingGuests')
+ const moves=[]
+ const plan=(actor,to,size,delay,exit=false)=>{
+  const distance=Math.abs(to-actor.cx)
+  const duration=motion&&distance>1?Math.min(1420,220+distance*3.1):0
+  moves.push({actor,from:actor.cx,startSize:actor.size,to,size,delay:duration?delay:0,duration,exit,steps:Math.max(1,Math.round(distance/46))})
+ }
+ const remaining=new Map(guestPlayers.map(a=>[a.id,a]))
+ let arrivals=0
+ diners.forEach((d,i)=>{
+  const [x,width]=guestPositions[diners.length][i]
+  let actor=remaining.get(d.id)
+  if(actor){
+   remaining.delete(d.id)
+   actor.group.dataset.seat=d.seat
+   plan(actor,x,width,i*65)
+  }else{
+   actor=mountGuest(d,[480,width],motion)
+   plan(actor,x,width,arrivals++*370)
   }
+ })
+ let leaving=0
+ for(const actor of remaining.values()){
+  layer.prepend(actor.group)
+  plan(actor,-90,actor.size,leaving++*120,true)
+ }
+ const start=performance.now()
+ layer.style.pointerEvents='none'
+ function frame(now){
+  let busy=false
+  for(const m of moves){
+   const {actor,from,startSize,to,size,delay,duration,steps}=m
+   const t=duration?Math.min(1,Math.max(0,(now-start-delay)/duration)):1
+   const p=t*t*(3-2*t)
+   actor.cx=from+(to-from)*p
+   actor.size=startSize+(size-startSize)*p
+   const phase=p*Math.PI*steps
+   const lift=Math.abs(Math.sin(phase))*3.6
+   const lean=Math.sign(to-from)*2.5*Math.sin(Math.PI*t)+1.4*Math.sin(phase*2)
+   const w=actor.size
+   actor.group.setAttribute('transform',`translate(${actor.cx-w/2} ${476-w*.68-lift}) scale(${w/actor.width}) rotate(${lean} ${actor.width/2} ${actor.width*.68})`)
+   if(t<1)busy=true
+  }
+  if(busy){guestFrame=requestAnimationFrame(frame);return}
+  for(const {actor,exit} of moves){
+   if(!exit)continue
+   actor.player.destroy()
+   actor.group.remove()
+   guestPlayers.splice(guestPlayers.indexOf(actor),1)
+  }
+  layer.style.pointerEvents=''
   parent.postMessage({serviceDone:serviceChange},'*')
+ }
+ frame(start)
 }

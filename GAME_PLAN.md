@@ -47,13 +47,14 @@
 
 ### Quy tắc Kho Tủ Lạnh (`Tủ lạnh của tôi` theo Gram) & Nâng Cấp Dung Tích
 
-* **Mua sỉ – Dùng dần:** Mua nguyên liệu theo lô lớn (`500g`, `1,000g`), dùng bao nhiêu cắt bấy nhiêu, phần còn lại tự động giữ nguyên số gram trong `Tủ lạnh của tôi`.
+* **Chỉ hiển thị đồ đang có:** Khi mở từng ngăn tủ lạnh, **chỉ hiển thị những nguyên liệu thực sự đang có trong tủ (`grams > 0`)**; ngăn trống sẽ gợi ý sang `Chợ Mua Sỉ` hoặc `Quay Nguyên Liệu`.
+* **Mua sỉ theo Lô chuẩn từng nhóm – Dùng dần:** Nhóm `Thịt / Hải sản / Rau củ / Trái cây / Ngũ cốc` mua theo lô **`500g / 1kg`**; nhóm `Đậu & Hạt / Đồ uống` mua theo lô **`250g / 500g`**; nhóm `Gia vị / Dầu mỡ` mua theo lô nhỏ **`200g / 400g`** để không chiếm oan chỗ tủ lạnh. Dùng bao nhiêu cắt bấy nhiêu, phần dư tự động giữ nguyên số gram trong `Tủ lạnh của tôi`.
 * **Nâng cấp Tủ Lạnh tăng Dung Tích Lưu Trữ (mua tại `Cửa hàng Bếp`):**
-  * **Cấp 1 — Tủ Lạnh Kem Cơ Bản (Khởi đầu):** Dung tích **`3,000g` (`3 kg`)**.
-  * **Cấp 2 — Tủ Lạnh Gỗ Sồi (`400 Cá`):** Dung tích **`6,000g` (`6 kg`)**.
-  * **Cấp 3 — Tủ Lạnh Trắng Cổ Điển (`900 Cá`):** Dung tích **`10,000g` (`10 kg`)**.
-  * **Cấp 4 — Tủ Lạnh Xanh Bơ (`15 Chuông`):** Dung tích **`16,000g` (`16 kg`)** + `+5% Cá` món dùng đồ tủ lạnh + Mở khóa VIP *Quý Cô Lá Xanh*.
-  * **Cấp 5 — Tủ Lạnh Hai Cánh Hoàng Gia (`30 Chuông`):** Dung tích **`25,000g` (`25 kg`)** + tăng `Độ Ấm Cúng`.
+  * **Cấp 1 — Tủ Lạnh Kem Cơ Bản (Khởi đầu):** Dung tích **`3,500g` (`3,5 kg` · ~1,2 Ca)**.
+  * **Cấp 2 — Tủ Lạnh Gỗ Sồi (`400 Cá`):** Dung tích **`7,000g` (`7 kg` · ~1,6 Ca)**.
+  * **Cấp 3 — Tủ Lạnh Trắng Cổ Điển (`900 Cá`):** Dung tích **`12,000g` (`12 kg` · ~2,1 Ca)**.
+  * **Cấp 4 — Tủ Lạnh Xanh Bơ (`15 Chuông`):** Dung tích **`18,000g` (`18 kg` · ~2,6 Ca)** + `+5% Cá` món dùng đồ tủ lạnh + Mở khóa VIP *Quý Cô Lá Xanh*.
+  * **Cấp 5 — Tủ Lạnh Hai Cánh Hoàng Gia (`30 Chuông`):** Dung tích **`28,000g` (`28 kg` · 3+ Ca)** + tăng `Độ Ấm Cúng`.
   * *Quy tắc hiển thị & chống kẹt:* Thanh dung tích (`Đang dùng / Tối đa`, VD `2,400g / 3,000g`) hiển thị ở `Tủ lạnh` và `Chợ Mua Sỉ` (chặn mua vượt sức chứa và gợi ý nâng cấp tủ). Quà tặng nguyên liệu từ Bond Lv 5 / Chuỗi 7 ngày vẫn được nhận vượt tạm (`overflow`) để không bị mất quà. Dung tích tính theo tủ cấp cao nhất bạn sở hữu, còn màu/skin tủ trên `Trang chủ` được chọn tự do.
 * **Xử lý phần lẻ (Leftover Scraps):** Mua thêm cùng loại sẽ **tự động cộng dồn** (VD: `45g + 1,000g = 1,045g`). Có nút **"Cho Mèo ăn phần lẻ"** (với phần dư `< 50g`) để chuyển thành **EXP Mèo**.
 * **Chống kẹt game (Anti-Soft-Lock):** Có **2 nguyên liệu vườn nhà miễn phí** (rau cải, trứng) luôn sẵn có; nếu ví về `0 Cá` và tủ trống, Mèo được **ứng trước `100 Cá`** + `Hũ tiền Tip` tích lũy **`+6 Cá/giờ`** (tối đa 8h = `48 Cá`).
@@ -84,13 +85,23 @@
 2. **Bảng Thu hút tại Quầy (Counter Lure):** Đặt bảng chủ đề (VD: *"Hôm nay có Hải sản tươi"*, *"Món Đặc sản"*) để roll 35% ra đúng nhóm VIP chủ đề trước khi roll khách thường.
 3. **VIP Pity:** Mỗi lượt khách thường đến quầy mà không có VIP sẽ tăng nhẹ xác suất VIP cho lượt kế tiếp.
 
-### 2.3. Kiên Nhẫn Cozy & Đánh giá 3 Tầng
+### 2.3. Quy tắc Gọi Món (Risk–Reward), Uy Tín Quán & Tần Suất Khách
 
-* **Kiên nhẫn Cozy (Không đếm ngược theo giây):** Khách ngồi chờ **không bị trừ thời gian thực** để người chơi thoải mái cắt nguyên liệu và ướp gia vị. Kiên nhẫn tính theo **2 lần cảnh báo (2-Strike Mood Meter)**: Sai lần 1 $\rightarrow$ Mèo nhắc nhẹ để chỉnh lại; Sai lần 2 $\rightarrow$ khách lịch sự rời quầy.
-* **3 Mức Đánh giá:**
-  1. **💖 Hoàn Hảo (Pink):** Cắt đúng khoảng gram + Ướp khớp thanh Khẩu vị $\rightarrow$ **`100% Cá gốc` + `+50% Tip Cá` + `2x Điểm Thân Thiết`** + tỷ lệ rơi `Chuông` / `Vé Bí Kíp`. Với VIP kích hoạt **Chúc Phúc của Mèo** (`+20% Cá` trong 3 lượt tới).
-  2. **🟢 Đạt Chuẩn (Green):** Đúng món, gram hơi lệch nhẹ hoặc vị chưa khớp hoàn toàn $\rightarrow$ **`100% Cá gốc` + `1x Điểm Thân Thiết`** (`0 Tip`).
-  3. **🚨 Chưa Đạt (Red):** Sai món, cắt lệch quá xa hoặc ướp quá mặn/ngọt $\rightarrow$ **`0 Cá`** + `-1 Điểm Kiên Nhẫn`.
+* **Khách gọi món từ Sách Công Thức (`db.recipes`) — Có yếu tố Đánh Cược:**
+  * Thực khách ghé quán **chỉ gọi các món người chơi đã sưu tầm trong Sách Công Thức (`db.recipes`)** (không bao giờ gọi món chưa sở hữu).
+  * Tuy nhiên, hệ thống **không tự ẩn các món đang hết nguyên liệu trong Tủ lạnh**: trước khi mở cửa, người chơi nên **Check Tủ Lạnh $\rightarrow$ Đi Chợ Mua Sỉ** cho đủ đồ. Nếu thiếu tiền, người chơi vẫn có thể **đánh cược Mở cửa** để hy vọng khách gọi trúng món đang có sẵn đồ trong tủ kiếm vốn xoay vòng.
+* **Cơ chế Uy Tín Quán (`Reputation`) & Tần Suất Khách (`Customer Arrival Frequency`):**
+  * **Đơn vị Tần suất khách:** Quyết định số lượng khách ghé quán trong một khoảng thời gian (nhịp khách vào bàn trong Ca).
+  * **Khi Mở cửa mà KHÔNG xử lý được đơn** (thiếu nguyên liệu buộc phải từ chối khách, hoặc làm sai 2 lần khiến khách bỏ đi):
+    * **Mất Uy Tín Quán** (`-5` đến `-10` điểm Uy tín + đánh giá `1★` trên *MèoReview*, và/hoặc bị trừ phí bồi thường nhỏ).
+    * **Giảm Tần Suất Khách tạm thời** trong khoảng thời gian kế tiếp (VD: `30 phút – 2 giờ` hoặc `1–2 Ca` tiếp theo, tần suất khách giảm còn `50% – 70%`, khách tới thưa thớt hơn rõ rệt).
+  * **Khi duy trì Uy Tín cao** (chuẩn bị đủ kho, phục vụ liên tiếp `Đạt chuẩn / Hoàn hảo`): giữ vững hoặc tăng **Tần Suất Khách** (`100% – 125%`, khách ghé đông vui, dễ gặp VIP).
+* **Kiên nhẫn Cozy & 3 Mức Đánh giá:**
+  * Khách ngồi chờ **không bị trừ thời gian thực** để người chơi thoải mái cắt và ướp. Kiên nhẫn tính theo **2 lần cảnh báo (2-Strike Mood Meter)**: Sai lần 1 $\rightarrow$ Mèo nhắc nhẹ để chỉnh lại; Sai lần 2 (hoặc bấm **Từ chối đơn vì hết hàng**) $\rightarrow$ khách rời quầy và **trừ Uy Tín / giảm Tần Suất Khách**.
+  * **3 Mức Đánh giá:**
+    1. **💖 Hoàn Hảo (Pink):** Cắt đúng khoảng gram + Ướp khớp thanh Khẩu vị $\rightarrow$ **`100% Cá gốc` + `Tip Cá` (tăng theo Độ Đẹp Quán) + `2x Điểm Thân Thiết` + `+Uy Tín`** + tỷ lệ rơi `Chuông` / `Vé`. Với VIP kích hoạt **Chúc Phúc của Mèo** (`+20% Cá` trong 3 lượt tới).
+    2. **🟢 Đạt Chuẩn (Green):** Đúng món, gram hơi lệch nhẹ hoặc vị chưa khớp hoàn toàn $\rightarrow$ **`100% Cá gốc` + `1x Điểm Thân Thiết` + `+Uy Tín`** + xác suất nhận thêm **Tip Cá** theo **Độ Đẹp Quán (`10% → 85%`)**.
+    3. **🚨 Chưa Đạt / Từ Chối Đơn (Red):** Sai món, lố vị nặng hoặc hết nguyên liệu không phục vụ được $\rightarrow$ **`0 Cá`** + `-1 Kiên Nhẫn` (rời quầy sẽ **trừ Uy Tín & giảm Tần Suất Khách**).
 
 ### 2.4. Độ Thân Thiết (Bond Lv 1–5)
 
@@ -102,25 +113,40 @@
 
 ## 3. Cơ chế Nấu Ăn (Cắt & Ướp), Công thức & Gacha
 
-### 3.1. Quy trình Nấu Ăn 2 Bước (Ít UI – Giàu Tương Tác)
+### 3.1. Quy trình Nấu Ăn 2 Bước & Phân Loại Nguyên Liệu Được Cắt (`prepMode`)
 
-Toàn bộ game dùng chung **2 màn hình chế biến chuẩn** cho cả 400 nguyên liệu:
+Toàn bộ game dùng chung **2 màn hình chế biến chuẩn** nhưng phân tách rõ **nguyên liệu nào được lên Thớt Cắt (`slice` — `254/414` mục)** và **nguyên liệu nào Đong/Múc/Rót/Khui lon trực tiếp (`direct` — `160/414` mục)** để hợp logic đời thực:
 
-1. **Bước 1 — Màn hình Thớt (Cắt đúng tỷ lệ Gram):**
-   - Áp dụng cho **1–2 nguyên liệu chính** của món (thịt, cá, củ quả lớn).
-   - Kéo vạch dao trên khối nguyên liệu SVG để cắt ra phần trọng lượng mục tiêu (VD: `200g ± 20g` từ khối `1,000g`).
-   - Cắt trúng vùng tâm (`190g–210g`) được cộng điểm **Hoàn Hảo**; phần dư (`800g`) tự động trả về `Tủ lạnh của tôi`.
-2. **Bước 2 — Màn hình Nồi Rắc Gia Vị (Hold & Tap trên Vector 7 Vị):**
-   - Nguyên liệu vừa cắt ở Bước 1 tự đóng góp sẵn **~65% vị nền** (bao gồm 100% vị tự nhiên `bitter` Đắng & `astringent` Chát).
-   - Màn hình hiển thị tối đa **3–4 thanh vị quan trọng nhất** của món (scale `0.00–0.50` thành `0–100%`) kèm **Vùng Xanh** của khách.
-   - Bỏ nút `-`; dùng **5 Hũ Gia Vị** (`Muối`, `Đường`, `Chanh/Me`, `Ớt/Tiêu`, và `Nước mắm` tăng kép `umami + salty`): **Nhấn giữ (Hold)** để nghiêng hũ rót liên tục, **Chạm nhanh (Tap)** để rắc 1 nhúm nhỏ tinh chỉnh, kèm **1 Gáo Nước Lọc** (làm loãng `× 0.85` để cứu món nếu lỡ quá tay).
-   - *(Tùy chọn 3★ Mastery)*: Đạt **3★ Thông thạo** cho phép bật **Cắt & Ướp Tự Động**.
+| Nhóm trong 11 Danh mục (`414` mục) | Lên Thớt Cắt (`slice`) | Cho Trực Tiếp vào Nồi (`direct`) | Cơ chế xử lý khi nấu |
+| :--- | :---: | :---: | :--- |
+| **Thịt (`45`)** | **`45`** (`100%`) | `0` | Kéo dao cắt đúng gram trên thớt |
+| **Rau củ (`115`)** | **`110`** | `5` *(giá đỗ, hạt rời...)* | Củ/quả/rau lên thớt; đồ rời thả thẳng vào nồi |
+| **Hải sản (`68`)** | **`59`** *(cá, mực, tôm, cua)* | `9` *(nghêu, sò, hàu, tép, cá cơm, trứng cá)* | Cá/mực cắt thớt; hải sản nhỏ/vỏ thả nguyên con |
+| **Trái cây (`33`)** | **`30`** *(dứa, xoài, táo, chanh...)* | `3` *(chà là, nho khô, ô liu)* | Trái cây tươi cắt lát trên thớt |
+| **Đã chế biến (`35`)** | **`6`** *(đậu hũ, tempeh, bacon, bánh mì, kim chi)* | **`29`** *(đồ hộp/lon, sốt, dấm, bột, miến, mì)* | Chỉ dạng khối rắn mới cắt; **lon/hộp/sốt/bột/sợi** khui & đổ thẳng |
+| **Sữa & Trứng (`9`)** | **`2`** *(bơ khối, phô mai khối)* | **`7`** *(sữa, sữa chua, trứng nguyên quả)* | Bơ/phô mai cắt lát; sữa/trứng đập hoặc rót thẳng |
+| **Đậu & Hạt (`18`)** | **`2`** *(đậu que, đậu đũa)* | **`16`** *(đậu xanh, đậu đen, mè, hạt điều...)* | Quả dài cắt khúc; hạt rời đong bát thả vào nồi |
+| **Gia vị (`60`)** | `0` | **`60`** (`100%`) | **Tuyệt đối không đưa lên thớt cắt** — xử lý ở Bước 2 (Nồi Rắc Gia Vị) |
+| **Dầu & Mỡ (`6`) · Đồ uống (`7`)** | `0` | **`13`** (`100%`) | Rót trực tiếp vào nồi (dầu ăn, nước dừa, bia, rượu...) |
+| **Ngũ cốc & Tinh bột (`18`)** | `0` | **`18`** (`100%`) | Đong bát / thả sợi (gạo, cơm, bún, phở, nui, bột...) |
 
-### 3.2. Ba con đường Mở khóa Công thức & Nâng Sao (1★–5★)
+* **Cơ chế kỹ thuật 2 tầng (`build.py` + `cook.js`):**
+  1. **Ưu tiên chọn nguyên liệu cắt khi ghép đơn (`2.322 / 2.347` món = `98,9%` có ít nhất 1 nguyên liệu `slice`):** Khi chọn `1–2` nguyên liệu chính cho mỗi món, luôn ưu tiên lấy nhóm `slice` trước để người chơi không bao giờ bị bắt cắt `nước mắm`, `hộp cá ngừ`, `muối ớt` hay `gạo`.
+  2. **Bước 1 — Màn hình Sơ chế (`Thớt Cắt` vs `Đong/Rót/Khui lon`):**
+     - Nguyên liệu `slice`: Kéo vạch dao trên khối SVG để cắt ra trọng lượng mục tiêu (VD: `200g ± 20g` từ khối `1,000g`); cắt trúng tâm cộng điểm **Hoàn Hảo**, phần dư tự trả về Tủ lạnh.
+     - Nguyên liệu `direct` *(cho ~`1,1%` món như chè đậu, trứng hấp, cá hộp)*: **Không hiện thớt dao** — thay bằng thao tác **Đong / Múc / Khui lon (`🥣 Cho X g vào nồi`)** rồi chuyển sang Bước 2.
+  3. **Bước 2 — Màn hình Nồi Rắc Gia Vị (Hold & Tap trên Vector 7 Vị):**
+     - Nguyên liệu từ Bước 1 tự đóng góp sẵn **~65% vị nền** (bao gồm 100% vị tự nhiên `bitter` Đắng & `astringent` Chát).
+     - Màn hình hiển thị tối đa **3–4 thanh vị quan trọng nhất** của món (scale `0.00–0.50` thành `0–100%`) kèm **Vùng Xanh** của khách.
+     - Bỏ nút `-`; dùng **5 Hũ Gia Vị** (`Muối`, `Đường`, `Chanh/Me`, `Ớt/Tiêu`, và `Nước mắm` tăng kép `umami + salty`): **Nhấn giữ (Hold)** để nghiêng hũ rót liên tục, **Chạm nhanh (Tap)** để rắc 1 nhúm nhỏ tinh chỉnh, kèm **1 Gáo Nước Lọc** (làm loãng `× 0.85` để cứu món nếu lỡ quá tay).
+     - *(Tùy chọn 3★ Mastery)*: Đạt **3★ Thông thạo** cho phép bật **Cắt & Ướp Tự Động**.
 
-1. **Mua trực tiếp (`Sổ Tay Công Thức`):** Dùng `Cá` (`200–800 Cá`) để mua món cơ bản.
-2. **Quay Gacha (`Máy Quay Bí Kíp`):** Quay ra công thức **3★–5★** (Đặc sản / Món Hoàng Gia).
-3. **Thưởng Thân Thiết / Chứng chỉ:** Đạt Bond Lv 3 với VIP hoặc nhận Chứng chỉ Bác Sĩ Mèo.
+### 3.2. Sách Công Thức, Sách Bộ Sưu Tập Nguyên Liệu & Đập Hộp Món Ăn (`1★–5★`)
+
+1. **Quay Nguyên Liệu (`Máy Quay Nguyên Liệu`):** Quay Gacha bằng `Cá / Vé / Chuông` để nhận **Nguyên liệu (`3★–5★`)**, lưu vào **Sách Bộ Sưu Tập Nguyên Liệu** và cộng gram vào Tủ lạnh (quay trùng cộng thêm gram + `Gia vị Vạn Năng`).
+2. **Đập Hộp Món Ăn (`Hộp Đập Phôi` kiểu FIFA Online):** Chọn `2–3` nguyên liệu đã mở khóa bỏ vào hộp $\rightarrow$ hệ thống lọc các món ăn có thể nấu từ những nguyên liệu đó (xếp theo độ hiếm `1★–5★`) $\rightarrow$ **Đập 1 phát** (**có tỷ lệ Thành công hoặc Fail**; thành công mở ra Món Ăn lưu vào **Sách Công Thức**; Fail hoàn `Gia vị Vạn Năng` + cộng `+10%` may mắn lần sau).
+3. **Sách Công Thức & Cooking Steps:** Lưu trữ toàn bộ món ăn đã có được, bấm vào từng món để xem đầy đủ **Các bước chế biến (`Cooking Steps`)** từ `dish_cooking_steps.json` và nâng sao (`1★–5★`, `3★` mở **Nấu Tự Động**).
+4. **Thưởng Thân Thiết / Chứng chỉ:** Đạt Bond Lv 3 với VIP hoặc nhận Chứng chỉ Bác Sĩ Mèo.
 
 **Nâng cấp Sao Thông Thạo (`10 / 20 / 40 / 80` Mảnh mỗi cấp):**
 
@@ -147,7 +173,16 @@ Toàn bộ game dùng chung **2 màn hình chế biến chuẩn** cho cả 400 n
 - **Tài sản khởi đầu:** `300 Cá`, `5 Chuông`, `1 Vé Bí Kíp`, kèm sẵn **`500g Cá` + `500g Rau củ`** trong tủ lạnh.
 - **3 Công thức Khởi đầu miễn phí:** *Cá Hấp Gừng*, *Canh Rau Củ Thanh Mát*, *Thịt Kho Gia Đình*.
 
-### 4.2. Cân bằng Nguồn Kiếm (Faucets) & Nguồn Tiêu (Sinks)
+### 4.2. Định giá Món Ăn Theo Giá Vốn (Cost-Plus Pricing) & Cân bằng Faucets / Sinks
+
+* **Công thức Định giá Món (`100%` không lỗ vốn trên cả `2.347` món):**
+  $$\text{Giá vốn (COGS)} = \sum \text{Giá sỉ}_{500g} \times \frac{\text{gram tiêu thụ}}{500}$$
+  $$\text{Giá bán gốc (BaseFish)} = \max\big(\text{Sàn theo sao},\; \text{COGS} \times \text{Hệ số Markup} + \text{Công bếp}\big)$$
+  * **`1★` (Phổ thông):** `× 220%` vốn + `15 Cá` công bếp *(sàn `45 Cá`)*
+  * **`2★` (Quen thuộc):** `× 240%` vốn + `20 Cá` công bếp *(sàn `60 Cá`)*
+  * **`3★` (Đặc sản):** `× 270%` vốn + `25 Cá` công bếp *(sàn `80 Cá`)*
+  * **`4★` (VIP Ẩm thực):** `× 310%` vốn + `45 Cá` công bếp *(sàn `130 Cá`)*
+  * **`5★` (VIP Hoàng Gia):** `× 350%` vốn + `55 Cá` công bếp *(sàn `165 Cá`)*
 
 | Tiền tệ                           | Nguồn kiếm (Faucets)                                                                                                                                                                                                                                            | Nguồn tiêu (Sinks)                                                                                                                                                                                                                                                                                                                                           |
 | :---------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -167,9 +202,9 @@ Toàn bộ game dùng chung **2 màn hình chế biến chuẩn** cho cả 400 n
   3. *Bàn Tay Vàng (Cắt Chuẩn):* Nới rộng vùng tâm khi cắt trên thớt, giảm hao hụt nguyên liệu.
   4. *Bậc Thầy Gia Vị:* Mở rộng vùng xanh (Sweet Spot) khi ướp gia vị, tăng thưởng Tip.
 
-### 4.4. Trang trí Nhà & Bếp (`Cửa hàng Bếp`)
+### 4.4. Trang trí Nhà, Sảnh Phòng Ăn & Cơ chế "Quán Đẹp Tăng Tiền Tip" (`Cửa hàng Bếp`)
 
-Áp dụng quy tắc **"Sở hữu = Nhận Buff vĩnh viễn" (Own-for-Passive-Bonus)**: Mua `Tạp dề & Mũ`, `Đồ dùng bếp`, `Nội thất` là nhận ngay chỉ số cộng dồn (tăng **Độ Ấm Cúng**, tăng `% Tip Cá`), còn bày trí trên `Trang chủ` hoàn toàn tự do theo gu thẩm mỹ.
+Áp dụng quy tắc **"Sở hữu = Nhận Buff vĩnh viễn" (Own-for-Passive-Bonus)**: Mua `Tạp dề & Mũ`, `Đồ dùng bếp`, `Nội thất & Trang trí Sảnh` (`Đèn sảnh`, `Cây sảnh`, `Thảm sảnh`, `Bàn`, `Ghế`, `Sàn`, `Tường`) là đồng bộ giao diện lên cả **Gian Bếp** lẫn **Sảnh Phòng Ăn 2.5D**, đồng thời tăng **Độ Đẹp Quán (`shopBeauty`)** giúp **tăng xác suất khách bo thêm tiền Tip (`10% → 85%`)** ngay cả ở mức `Đạt chuẩn` và **tăng giá trị Tip (`+10% → +60%`)**.
 
 ---
 
@@ -232,10 +267,13 @@ Toàn bộ game dùng chung **2 màn hình chế biến chuẩn** cho cả 400 n
 
 ---
 
-## 7. Lộ trình Triển khai (5 Phases)
+## 7. Lộ trình Triển khai & Kế Hoạch Sắp Tới
 
-- **Phase 1 — Chuyển đổi UI sang 100% Game & Kinh tế:** Edit lại `Bữa hôm nay`, `Hồ sơ Gia đình`, `Chi tiết Hồ sơ` thành màn hình Game; xây dựng `ingredients.json` (400 SVG) + save state; thiết lập `300 Cá / 5 Chuông`, 3 món khởi đầu, `Chợ Mua Sỉ` và `Cửa hàng Bếp`.
-- **Phase 2 — Hành trình Đi Chợ, Quầy Thực Khách, Cắt & Ướp:** Tích hợp **`Mèo đầu bếp qua đường.html`** làm chặng đi từ Nhà tới Chợ (15–25 hàng + JS Bridge truyền thưởng); xây dựng `Quầy Phục Vụ` (2 ghế đầu), `Màn hình Thớt (Cắt gram)` dùng `SVG clipPath`, `Màn hình Nồi (Ướp gia vị)`, Đánh giá 3 tầng và `Lịch sử`.
-- **Phase 3 — Sổ Tay Công Thức, Gacha & Mua Khách:** Ra mắt `Sổ Tay Công Thức` (mua bằng Cá, nâng sao `1★–5★`), `Máy Quay Bí Kíp` (Pity 10/30), và cơ chế **mua/mở khóa Khách hàng mới** trong `Sổ Thực Khách`.
-- **Phase 4 — Khách VIP, Tiến hóa Mèo & Daily Retention:** Thêm nhóm `Khách VIP`, Ghế VIP cố định + Bảng Lure, 4 nhánh Kỹ năng Đầu bếp, 3 cấp Tiến hóa Mèo, và tích hợp **GitHub Actions (`daily_feed.json` + HTML) + Android `WorkManager` + Chuỗi 7 ngày**.
-- **Phase 5 — Tab Bác Sĩ Mèo & Chứng chỉ Bệnh lý:** Tách riêng **Tab Bác Sĩ Mèo** (Giới thiệu bệnh lý + Mini-game + **Bài Test 30 câu chia 3 chặng**). Đạt Chứng chỉ bệnh nào sẽ mở khóa nhóm **Khách VIP Bệnh lý** đó ghé quầy (khách tự gọi thẳng món phù hợp).
+- **Phase 1–5 *(Đã hoàn thành trong `HotemberL/`)*:** Core Gameplay 2 bước (Thớt Cắt + Nồi Nêm 7 vị), Hành trình Đi Chợ 3D, Chợ 2 tab & Lô mua chuẩn (`200g/250g/500g`), Định giá Cost-Plus (`COGS × 220%–350%`), Tủ lạnh 5 cấp chỉ hiện đồ đang có (`3,5kg→28kg`), Trang trí Sảnh 2.5D & Độ Đẹp Quán tăng Tip, Quay Nguyên Liệu & Đập Hộp Món Ăn kiểu FIFA Online, Sách Công Thức (`15.779` Cooking Steps) & Sách Bộ Sưu Tập Nguyên Liệu, Ví & Sổ Thu Chi, Lời thoại VI/EN và 4/4 Chứng chỉ Bác Sĩ Mèo.
+- **Phase 6 — Siết Vòng Lặp Chuẩn Bị (Check Tủ $\rightarrow$ Đi Chợ), Uy Tín & Tần Suất Khách *(Ưu tiên tiếp theo)*:**
+  - Màn hình **Check Tủ Lạnh đối chiếu Sách Công Thức** trước khi bấm Mở cửa Ca (báo rõ bao nhiêu món đủ đồ / thiếu đồ + lối tắt 1 chạm đi Chợ mua bù).
+  - Cơ chế **Từ chối đơn / Không xử lý được món $\rightarrow$ Trừ Uy Tín Quán (`reputation`) & Giảm Tần Suất Khách (`arrivalRate`) trong X giờ / Ca**, cùng cơ chế hồi phục Uy tín.
+  - Phân tách chặt đơn VIP (`4★–5★` / Y khoa) vs đơn Thường (`1★–3★`) và dọn chế độ `Thử đón khách` khỏi màn chính.
+- **Phase 7 — Tự Động Hóa Bản Tin, Tối Ưu PWA & Backend Production (`Cloudflare Workers + D1` + `VietQR / PayPal`):**
+  - GitHub Actions `06:00` sinh `daily_feed.json`; tách asset lazy-load giảm tải `< 2 MB` + Service Worker PWA (`sw.js`) deploy Cloudflare Pages.
+  - Backend Cloud Save, xác thực giờ chuẩn Server cho Voucher Khung Giờ Vàng, Analytics phễu thật và 2 cổng thanh toán `VietQR / PayPal`.

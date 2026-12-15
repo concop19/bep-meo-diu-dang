@@ -75,7 +75,9 @@ function applyImportSave(rawText){
    ftue:{...makeFtue(),...(parsed.ftue||{})},
    vouchers:Array.isArray(parsed.vouchers)?parsed.vouchers:[],
    voucherClaimed:parsed.voucherClaimed||{},
-   courseExams:parsed.courseExams||{}
+   courseExams:parsed.courseExams||{},
+   ledger:Array.isArray(parsed.ledger)?parsed.ledger:[],
+   unlockedIngredients:Array.isArray(parsed.unlockedIngredients)?parsed.unlockedIngredients:undefined
   }
   save();closeSheet();go('home')
   toast(tr('Khôi phục Save thành công! Chào mừng trở lại, '+db.player.name,'Save restored! Welcome back, '+db.player.name))
@@ -116,10 +118,10 @@ const FTUE_STEPS=[
  },
  {
   id:'gacha',
-  titleVi:'Bước 5/5 · Quay Bí Kíp đầu tiên (100% trúng 4★!)',
-  titleEn:'Step 5/5 · First Recipe Gacha (Guaranteed 4★!)',
-  descVi:'Bạn đang có sẵn 1 Vé Bí Kíp miễn phí — bấm quay để nhận món 4★ đầu tiên!',
-  descEn:'You have 1 free Recipe Ticket — spin now for a guaranteed 4★ dish!'
+  titleVi:'Bước 5/5 · Quay Nguyên Liệu 4★ & Đập Hộp Món!',
+  titleEn:'Step 5/5 · Spin 4★ Ingredient & Forge a Dish!',
+  descVi:'Dùng 1 Vé miễn phí quay Nguyên liệu 4★ mới, sau đó thử sang tab 🔨 Đập Hộp Món Ăn để ghép món đầu tiên!',
+  descEn:'Use your free Ticket to spin a 4★ Ingredient, then try the 🔨 Dish Forge tab to craft your first dish!'
  }
 ]
 
@@ -181,7 +183,8 @@ function ftueBanner(screen){
    <div class="ftueHead"><b>🎉 ${tr('Hoàn tất Hướng dẫn 90 giây!','90s Onboarding Complete!')}</b>
     <button type="button" class="ftueSkip" onclick="ftueStepAction()">${tr('Đóng ✓','Done ✓')}</button>
    </div>
-   <p>${tr('Tuyệt vời! Quán của bạn đã sẵn sàng đón thật nhiều thực khách đáng yêu.','Awesome! Your cozy cat kitchen is ready for busy shifts.')}</p>
+   <p>${tr('Tuyệt vời! Bạn đã có Nguyên liệu mới — hãy thử Đập Hộp Món Ăn hoặc mở Ca đón khách ngay nhé!','Awesome! You got a new Ingredient — try the Dish Forge Box or open a shift now!')}</p>
+   <div class="ftueFoot">${btn(tr('🔨 Thử Đập Hộp Món Ăn →','🔨 Try Dish Forge →'),"ftueStepAction();drawTab='forge';go('draw')",'cta ftueBtn')}</div>
   </section>`
  }
  // Show relevant spotlight banner on key screens without blocking interaction
@@ -194,7 +197,7 @@ function ftueBanner(screen){
   tr('Vào quầy đón khách →','Go to Orders →'),
   tr('Cắt nguyên liệu →','Slice Ingredients →'),
   tr('Nêm gia vị & Phục vụ','Season & Serve'),
-  tr('Đi Quay Bí Kíp 4★ →','Spin Guaranteed 4★ →')
+  tr('Đi Quay Nguyên Liệu 4★ →','Spin 4★ Ingredient →')
  ][st]
  return `<section class="ftueCard" data-step="${st}">
   <div class="ftueHead">
@@ -345,7 +348,7 @@ function journal(){
     <span class="jTag ${tagCls}">${tagTxt}</span>
     <span class="jPay">${h.fish?`+${h.fish} 🐟`:''}${h.bell?` +${h.bell} 🔔`:''}${h.ticket?` +${h.ticket} 🎟`:''}</span>
    </div>
-   <small class="jCmt">“${cmt}”</small>
+   <div class="row"><small class="jCmt">“${cmt}”</small>${d?btn(tr('📖 Cách nấu','📖 Steps'),`inspectDish('${h.recipe}')`,'chip'):''}</div>
   </article>`
  }).join(''):panel(tr('Chưa có lượt phục vụ nào trong mục này. Hãy mở cửa đón khách nhé!','No served orders in this filter yet. Open the diner to welcome guests!'))
 

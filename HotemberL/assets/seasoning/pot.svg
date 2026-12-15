@@ -14,18 +14,45 @@
   <clipPath id="potBrothClip">
     <ellipse cx="160" cy="96" rx="92" ry="29"/>
   </clipPath>
+  <radialGradient id="burnerLight">
+    <stop stop-color="#d5fbff" stop-opacity=".94"/>
+    <stop offset=".52" stop-color="#42ccff" stop-opacity=".68"/>
+    <stop offset="1" stop-color="#3973ff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gasBlue" x2="0" y2="1">
+    <stop stop-color="#ffdf93"/>
+    <stop offset=".19" stop-color="#72efff"/>
+    <stop offset=".65" stop-color="#289dff"/>
+    <stop offset="1" stop-color="#2855c5"/>
+  </linearGradient>
+  <g id="gasJet">
+    <path d="M0 0C-15 0-9-18-14-24Q-9-23-7-18Q-8-28-1-39C-3-24 14-19 8-6Q6 0 0 0Z" fill="url(#gasBlue)"/>
+    <path d="M0-2Q-9-4-4-14L-3-23Q8-12 4-5Z" fill="#84f4ff"/>
+    <path d="M0-2Q-5-3-1-14Q5-5 0-2" fill="#f1ffff"/>
+  </g>
 </defs>
 
-<!-- Soft pot contact shadow & glowing blue gas flames underneath -->
-<ellipse cx="160" cy="196" rx="86" ry="12" fill="#2b1a1044"/>
-<g class="potFlames">
-  <ellipse cx="160" cy="192" rx="68" ry="9" fill="#46a8f544"/>
-  <path class="flame f1" d="M104 196 Q98 180 112 174 Q118 184 124 176 Q130 186 122 197 Z" fill="#3da2f7"/>
-  <path class="flame f2" d="M138 202 Q132 180 160 172 Q178 183 184 177 Q190 190 176 202 Z" fill="#5ec4ff"/>
-  <path class="flame f3" d="M196 196 Q190 180 202 174 Q210 184 216 177 Q220 187 210 197 Z" fill="#3da2f7"/>
-  <path class="flameInner" d="M148 200 Q145 186 160 180 Q175 187 172 200 Z" fill="#daf5ff"/>
+<!-- The gas ring is fixed to the stove. Only the individual jets flicker. -->
+<g class="potFlames" aria-hidden="true">
+  <ellipse cx="160" cy="194" rx="74" ry="13" fill="#30232a" opacity=".68"/>
+  <ellipse class="gasRing" cx="160" cy="195" rx="48" ry="8" fill="#30354e" stroke="#1a253e" stroke-width="3"/>
+  <ellipse class="burnerGlow" cx="160" cy="180" rx="86" ry="36" fill="url(#burnerLight)"/>
+  <ellipse cx="160" cy="193" rx="45" ry="6" fill="#63caff" stroke="#b2f4ff" stroke-width="2"/>
+  <g transform="translate(114 192) rotate(-21)"><use class="flame" href="#gasJet"/></g>
+  <g transform="translate(130 196) rotate(-12)"><use class="flame f2" href="#gasJet"/></g>
+  <g transform="translate(145 198) rotate(-6)"><use class="flame f3" href="#gasJet"/></g>
+  <g transform="translate(160 199)"><use class="flame f4" href="#gasJet"/></g>
+  <g transform="translate(175 198) scale(-1 1) rotate(-6)"><use class="flame f2" href="#gasJet"/></g>
+  <g transform="translate(190 196) scale(-1 1) rotate(-12)"><use class="flame f3" href="#gasJet"/></g>
+  <g transform="translate(206 192) scale(-1 1) rotate(-21)"><use class="flame f4" href="#gasJet"/></g>
+  <g stroke="#372824" stroke-width="2.3" stroke-linejoin="round">
+    <path d="M85 196L88 162L107 153L111 159L98 169L96 194Z" fill="#534741"/>
+    <path d="M235 196L232 162L213 153L209 159L222 169L224 194Z" fill="#534741"/>
+    <path d="M89 190L91 165L103 159M231 190L229 165L217 159" stroke="#ab9380" fill="none" stroke-linecap="round"/>
+  </g>
 </g>
 
+<g class="simmerPot" transform="translate(0 -4)">
 <!-- Cute rounded terracotta pot handles -->
 <path d="M58 98 C34 95 33 122 59 124" fill="none" stroke="#513221" stroke-width="12" stroke-linecap="round"/>
 <path d="M58 98 C34 95 33 122 59 124" fill="none" stroke="#e27140" stroke-width="6" stroke-linecap="round"/>
@@ -33,8 +60,8 @@
 <path d="M262 98 C286 95 287 122 261 124" fill="none" stroke="#c3502b" stroke-width="6" stroke-linecap="round"/>
 
 <!-- Warm terracotta clay pot body -->
-<path d="M57 96 L62 152 C66 179 109 187 160 187 C211 187 254 179 258 152 L263 96 Z" fill="url(#potBodyGrad)" stroke="#513221" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M82 126 C84 150 96 167 114 173" fill="none" stroke="#ffbd8c" stroke-width="5.5" stroke-linecap="round" opacity=".55"/>
+<path d="M57 96 L62 137 C66 161 109 167 160 167 C211 167 254 161 258 137 L263 96 Z" fill="url(#potBodyGrad)" stroke="#513221" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M83 129 Q87 148 114 154" fill="none" stroke="#ffbd8c" stroke-width="5.5" stroke-linecap="round" opacity=".55"/>
 
 <!-- Cream glazed clay pot rim -->
 <ellipse cx="160" cy="96" rx="103" ry="35" fill="#fff4df" stroke="#513221" stroke-width="3.5"/>
@@ -77,4 +104,5 @@
 
 <!-- Falling spice crystals / droplets -->
 <g id="particles"></g>
+</g>
 </svg>

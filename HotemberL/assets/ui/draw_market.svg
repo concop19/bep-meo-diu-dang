@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="drawSky" x2="0" y2="1"><stop stop-color="var(--sky,#76d5de)"/><stop offset="1" stop-color="var(--horizon,#fffdcd)"/></linearGradient>
+ <linearGradient id="drawWood" x2="0" y2="1"><stop stop-color="var(--wood,#f3b875)"/><stop offset=".7" stop-color="var(--shine,#ffda94)"/><stop offset="1" stop-color="var(--wood,#f3b875)"/></linearGradient>
+ <radialGradient id="drawGlow"><stop stop-color="#ffffbb" stop-opacity=".95"/><stop offset="1" stop-color="#ffe191" stop-opacity="0"/></radialGradient>
+ <g id="drawPlant" stroke="#386958" stroke-width="2" stroke-linejoin="round">
+  <path fill="#549d72" d="M0 0Q-47-9-43-45Q-13-45 0 0Q-16-43 8-62Q28-43 0 0Q17-42 42-33Q40-4 0 0"/>
+  <path fill="#a5ce68" d="M0 0Q-28-29-41-13Q-25 6 0 0Q-12-24 1-34Q15-27 0 0Q29-25 36-12Q24 7 0 0"/>
+  <g fill="#ff8461" stroke="#ac5639"><circle cx="-21" cy="-17" r="8"/><circle cx="-8" cy="-9" r="9"/><circle cx="19" cy="-14" r="7"/></g>
+  <path stroke="#ffe5ac" stroke-width="3" stroke-linecap="round" d="M-24-19l2-2M-12-11l2-2M17-16l1-1"/>
+ </g>
+ <g id="drawLantern">
+  <circle r="45" fill="url(#drawGlow)"/>
+  <g stroke="#7a433b" stroke-width="2"><rect x="-8" y="-24" width="16" height="48" rx="4" fill="#edaa4f"/>
+  <rect x="-17" y="-18" width="34" height="36" rx="13" fill="#ff9862"/>
+  <ellipse rx="11" ry="17" fill="#ffdf87" stroke="none"/><path d="M-15-9H15M-15 9H15M0 24V37" stroke="#bc5b36"/>
+  <path fill="#ffd672" d="M0 29l5 9-5 8-5-8Z"/></g>
+ </g>
+</defs>
+<rect width="400" height="200" fill="url(#drawSky)"/>
+<g class="sunMarket">
+ <circle cx="209" cy="62" r="68" fill="url(#drawGlow)"/><circle cx="209" cy="62" r="29" fill="#fff9ce"/>
+ <g fill="#fffcdf"><path d="M0 86Q20 61 45 78C56 43 106 57 105 81Q122 67 139 85Q169 82 177 96H0ZM237 86Q243 72 262 76Q274 57 296 68Q311 31 347 58Q369 51 374 76L400 70V92H237Z"/></g>
+ <path fill="#82ba93" d="M0 89Q42 65 126 114Q200 78 269 110Q360 69 400 104V180H0"/>
+ <path fill="#bbd781" d="M0 119Q60 87 176 132Q294 90 400 112V180H0"/>
+ <path stroke="#6b985e" stroke-width="12" stroke-dasharray="4 5" d="M0 143H400"/>
+</g>
+<g class="nightMarket">
+ <circle cx="197" cy="66" r="64" fill="url(#drawGlow)" opacity=".45"/>
+ <path d="M211 38A31 31 0 1 0 225 88A32 32 0 0 1 211 38" fill="#fff4b2"/>
+ <path stroke="#fff2ae" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 27 1 47 1 18" d="M4 49L397 110M8 106L388 30M0 126L400 71"/>
+ <path fill="#55457c" d="M0 120L36 93L72 114L110 85L153 127L191 100L212 117L249 87L306 129L354 92L400 112V180H0"/>
+ <path fill="#38305f" d="M0 141L50 109L110 141L132 122L171 140L207 119L235 140L313 100L384 132L400 116V180H0"/>
+ <path stroke="#ffcd77" stroke-width="7" stroke-dasharray="5 4 5 24" d="M0 146H400"/>
+</g>
+<g stroke="#784834" stroke-width="3" fill="var(--beam,#c27b46)">
+ <path d="M0 0H32V173H0ZM368 0H400V173H368Z"/><rect x="-5" y="155" width="410" height="22"/>
+ <path d="M7 0V153M392 0V153M0 162H400" stroke="#f0aa64"/>
+</g>
+<g class="sunMarket">
+ <use href="#drawPlant" x="25" y="160"/><use href="#drawPlant" x="377" y="162"/>
+ <use href="#drawPlant" transform="translate(196 159) scale(.68)"/>
+ <path d="M2 0Q200 89 398 0" fill="none" stroke="#805039" stroke-width="2"/>
+ <path fill="#f38a63" d="M122 37l20 4-13 18ZM251 41l20-3-6 21Z"/>
+ <path fill="#359c8b" d="M151 42l20 1-11 18ZM225 44l18-2-7 18Z"/>
+</g>
+<g stroke="#7b4531" stroke-width="2">
+ <path fill="var(--cloth,#ed7653)" d="M0 0H400V18Q380 43 360 18Q340 43 320 18Q300 43 280 18Q260 43 240 18Q220 43 200 18Q180 43 160 18Q140 43 120 18Q100 43 80 18Q60 43 40 18Q20 43 0 18Z"/>
+ <path fill="var(--stripe,#fff0bf)" d="M40-2V18Q60 43 80 18V-2M120-2V18Q140 43 160 18V-2M200-2V18Q220 43 240 18V-2M280-2V18Q300 43 320 18V-2M360-2V18Q380 43 400 18V-2"/>
+</g>
+<path stroke="#65352c" stroke-width="3" d="M25 30V66M375 30V66"/>
+<use href="#drawLantern" x="25" y="79"/><use href="#drawLantern" x="375" y="79"/>
+<rect y="171" width="400" height="69" fill="url(#drawWood)"/>
+<path d="M0 171H400M0 191H400M0 218H400M160 171L120 240M238 171L280 240M46 171L0 214M354 171L400 214" stroke="#824734" stroke-width="2" opacity=".52"/>
+<path d="M0 174H400M0 194H400M0 221H400" stroke="#ffebad" stroke-width="2" opacity=".5"/>
+<path d="M0 231H400V240H0" fill="#925136" stroke="#673729" stroke-width="3"/>
+</svg>

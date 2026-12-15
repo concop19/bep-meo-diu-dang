@@ -12,11 +12,11 @@
 | 2 | **Đơn Hàng Khách (Hàng chờ)** | Xem chi tiết món khách đang gọi trên từng ghế, bấm vào chế biến | `UI-07` *(Edit)* |
 | 3 | **Màn hình Làm Món 1 — Thớt Cắt** | Cắt 1–2 nguyên liệu chính bằng `SVG clipPath` đúng khoảng gram, trả dư về tủ | `NEW-04` |
 | 4 | **Màn hình Làm Món 2 — Nồi Ướp & Nấu** | Gia giảm Muối/Đường/Nước mắm/Chanh khớp Vùng Xanh Khẩu vị $\rightarrow$ Chấm 3 tầng | `NEW-05` + `UI-06` |
-| 5 | **Tủ Lạnh Của Tôi (theo Gram)** | Xem gram tồn theo ngăn, cho Mèo ăn phần lẻ `<50g` lấy EXP, nút Đi Chợ | `UI-03` + `UI-04` *(Edit)* |
+| 5 | **Tủ Lạnh Của Tôi (theo Gram)** | **Chỉ hiển thị nguyên liệu đang có (`grams > 0`)**, cho Mèo ăn phần lẻ `<50g` lấy EXP, nút sang Chợ | `UI-03` + `UI-04` *(Edit)* |
 | 6 | **Mini-game 3D Đi Chợ Qua Sông/Đường** | Vượt 15–25 hàng bằng `Mèo đầu bếp qua đường.html`, nhặt `Cá` & mã `-10%` | `GAME-3D` *(Có sẵn)* |
-| 7 | **Chợ Mua Sỉ & Thanh Toán Cá** | Chọn mua sỉ `500g / 1kg`, áp mã `-10%`, thanh toán bằng `Cá` với Ông Chủ Chợ | `NEW-03` + `UI-05` |
-| 8 | **Cửa Hàng Bếp** | Mua Tạp dề, Mũ, Đồ bếp, Nội thất (Sở hữu = Nhận Buff vĩnh viễn) | `UI-02` |
-| 9 | **Sổ Tay Công Thức & Gacha Bí Kíp** | Mua công thức bằng `Cá`, nâng sao `1★–5★` (3★ mở Nấu tự động), quay Gacha có Pity | *Mới (Chưa có ảnh)* |
+| 7 | **Chợ Mua Sỉ & Mở Khóa Nguyên Liệu** | 2 Tab: **Sạp Đã Mở** (ưu tiên đồ thiếu cho thực đơn) & **Mở Khóa Phôi Mới**, thanh toán bằng `Cá` | `NEW-03` + `UI-05` |
+| 8 | **Cửa Hàng Bếp & Trang trí Sảnh** | Mua Tạp dề, Mũ, Đồ bếp, Nội thất & Đồ Sảnh (`Đèn, Cây, Thảm`) đồng bộ lên Sảnh 2.5D, **tăng Độ Đẹp Quán → tăng tỷ lệ & giá trị Tip** | `UI-02` |
+| 9 | **Sách Công Thức, Bộ Sưu Tập & Đập Hộp Món** | **Quay Nguyên Liệu** + **Đập Hộp Món Ăn** (có Fail & Độ hiếm) $\rightarrow$ lưu vào **Sách Công Thức** (kèm **Cooking Steps** từ `dish_cooking_steps.json`) & **Sách Nguyên Liệu** | *Mới* |
 | 10 | **Sổ Thực Khách & Mua Khách Mới** | Xem khách có sẵn, nút `+ Mua khách mới`, theo dõi Bond `Lv 1–5` & món tủ | `UI-08` *(Edit)* |
 | 11 | **Đầu Bếp Mèo (Tiến hóa & Kỹ năng)** | 3 cấp Tiến hóa Mèo, 4 nhánh Kỹ năng Đầu bếp, Đổi ngoại hình | `UI-09` *(Edit)* |
 | 12 | **Lịch Sử (Khách đã ăn gì)** | Nhật ký từng khách đã phục vụ, món đã ăn, đánh giá, tổng `Cá`/`Chuông` | *Mới (Chưa có ảnh)* |
@@ -116,6 +116,25 @@
   - Tách riêng khỏi bếp nấu; hiển thị bài học, sơ đồ, mini-game chọn đồ ăn.
   - Thêm **Bài Test Chứng Chỉ 30 câu (chia 3 chặng 10 câu)** $\rightarrow$ Đỗ (≥ 80%) cấp Chứng chỉ + tặng 1–2 công thức + mở khóa nhóm **Khách VIP Bệnh lý** tới Quầy.
 - [x] **T4.4 — Màn hình Cài Đặt:** Bật/tắt âm thanh (ASMR cắt/sôi) & nhạc nền, chọn ngôn ngữ **`Tiếng Việt / English`** (để chuẩn bị kéo khách quốc tế), Export/Import Save JSON.
+
+---
+
+### Sprint 4.5 — Chuẩn Bị Kho Trước Ca, Uy Tín Quán & Tần Suất Khách *(Ưu tiên tiếp theo)*
+*Mục tiêu: Hoàn thiện chiến thuật Check Tủ Lạnh $\rightarrow$ Đi Chợ vs Đánh Cược Mở Cửa, cùng hệ quả Uy Tín ảnh hưởng trực tiếp tới Tần Suất Khách ghé quán.*
+- [ ] **T4.5.1 — Màn hình / Modal Check Tủ Lạnh trước khi Mở Ca:**
+  - Đối chiếu toàn bộ món trong **Sách Công Thức (`db.recipes`)** với lượng gram hiện có trong Tủ lạnh.
+  - Hiển thị rõ: `Đủ đồ nấu: X món · Thiếu đồ: Y món`, kèm nút **`🛒 Nhập nhanh đồ thiếu tại Chợ`** hoặc **`🎲 Đánh cược Mở Cửa luôn`**.
+- [ ] **T4.5.2 — Gọi món Risk–Reward & Nút Từ Chối Đơn:**
+  - Khách gọi món từ toàn bộ `db.recipes` đã sưu tầm (không tự giấu món hết nguyên liệu) và phân tầng chặt Khách Thường (`1★–3★`) vs VIP (`4★–5★` / Bệnh lý).
+  - Thêm nút **`Từ chối đơn (Hết nguyên liệu)`** trên phiếu đơn hàng khi không thể chế biến.
+- [ ] **T4.5.3 — Hệ thống Uy Tín Quán (`reputation`) & Tần Suất Khách (`arrivalRate`):**
+  - Không xử lý được đơn (từ chối do hết hàng / hỏng 2 lần khách rời đi) $\rightarrow$ **trừ Uy Tín** (và/hoặc trừ phí nhỏ + đánh giá `1★`), kích hoạt **Debuff Giảm Tần Suất Khách** (`50%–70%` tốc độ khách tới trong khoảng thời gian / số Ca nhất định).
+  - Phục vụ liên tiếp `Đạt chuẩn / Hoàn hảo` $\rightarrow$ cộng lại Uy Tín & khôi phục / tăng **Tần Suất Khách (`100%–125%`)**, hiển thị trực quan **Đồng hồ Tần Suất Khách & Uy Tín** trên Sảnh và Gian bếp.
+- [ ] **T4.5.4 — Tinh gọn Khởi đầu & Dọn Chế độ Thử:**
+  - Tinh gọn khởi đầu theo Rule of 3 (`2 món` + `3 nguyên liệu × 500g`) và chuyển nút `Thử đón khách` vào `Cài đặt` để luồng chơi chính sạch 100%.
+- [ ] **T4.5.5 — Phân loại Nguyên liệu Lên Thớt (`slice` `254` mục) vs Cho Trực Tiếp (`direct` `160` mục):**
+  - Gắn `prepMode` (`slice` / `direct`) trong `build.py` cho đủ 414 nguyên liệu (loại `Gia vị`, `Dầu & Mỡ`, `Đồ uống`, `Ngũ cốc`, đồ lon/hộp/sốt/bột, hạt rời, hải sản nhỏ vỏ khỏi Thớt Cắt).
+  - Ưu tiên chọn nguyên liệu `slice` làm nguyên liệu cắt chính cho `2.322/2.347` món (`98,9%`); với nguyên liệu `direct`, Bước 1 hiển thị thao tác **Đong / Múc / Khui lon (`🥣 Cho X g vào nồi`)** thay vì thớt dao.
 
 ---
 

@@ -105,7 +105,7 @@ function potStage(o,g,d){
 
  const activeM=jarMeta(selectedJar)
  const pourerHtml=activeM
-  ? `<span class="pourArt">${seasonImg(activeM.key)}</span><span class="pourCue">Lắc ${activeM.name}!</span>`
+  ? `<span class="pourArt">${seasonImg(activeM.key)}</span>`
   : ''
 
  return `<section class="cookBench">
@@ -114,6 +114,7 @@ function potStage(o,g,d){
    <div class="woodSign"><span>${dishName}</span></div>
    ${btn('☰','menu()','round')}
   </header>
+  ${cookStepper(o,2)}
 
   <div class="orderWire">
    <div class="orderSlip">
@@ -184,7 +185,7 @@ function selectJar(key){
  // Pop the chosen jar into position tilted above the boiling pot!
  const p=$('activePourer')
  if(p&&m){
-  p.innerHTML=`<span class="pourArt">${seasonImg(m.key)}</span><span class="pourCue">Lắc ${m.name}!</span>`
+  p.innerHTML=`<span class="pourArt">${seasonImg(m.key)}</span>`
   p.hidden=false
   p.classList.remove('tapPour','holdPour','jarSwapIn')
   void p.offsetWidth
@@ -194,9 +195,21 @@ function selectJar(key){
  if(guide&&m)guide.innerHTML=`👆 Chạm hoặc giữ lọ <b>${m.name}</b> trên miệng nồi để lắc rắc!`
 }
 
+// The painted burner sits at (245,505) in the 540 × 960 bench artwork.
+const benchLayout=new ResizeObserver(([entry])=>{
+ const bench=entry.target
+ const ring=bench.querySelector('.gasRing')
+ if(!bench.isConnected||!ring)return
+ const {top,height}=ring.getBoundingClientRect()
+ const gasY=top+height/2
+ const offset=gasY-bench.getBoundingClientRect().top
+ bench.style.setProperty('--benchHeight',offset*960/505+'px')
+})
 function mountPot(){
+ benchLayout.disconnect()
  const scene=$('potScene')
  if(!scene)return
+ benchLayout.observe(scene.closest('.cookBench'))
  const o=current()
  if(!o||!o.prep||o.prep.stage!==2)return
  const itemsGroup=scene.querySelector('#potItems')

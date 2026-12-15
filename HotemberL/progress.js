@@ -51,26 +51,38 @@ function cookCatalogDish(key){
  save();closeSheet();go('orders')
  toast('🍽 Đã đưa '+d.name+' lên quầy phục vụ!')
 }
+const ACTION_LABELS={
+ WASH_CLEAN:['Rửa sạch','Wash'],CUT_SLICE:['Cắt thái','Slice'],CRUSH_POUND:['Giã / Băm','Crush'],MARINATE:['Ướp','Marinate'],
+ MIX_TOSS:['Trộn đều','Mix'],DRAIN:['Vắt ráo','Drain'],ADD_INGREDIENT:['Thêm đồ','Add'],STIR_FRY:['Xào','Stir-fry'],
+ BOIL_SIMMER:['Đun / Ninh','Simmer'],STEAM:['Hấp','Steam'],FRY_SEAR:['Chiên / Áp chảo','Pan-fry'],GRILL_ROAST:['Nướng','Grill'],
+ SEASON:['Nêm nếm','Season'],PLATE_SERVE:['Trình bày','Plate']
+}
+const actionLbl=a=>ACTION_LABELS[a]?tr(ACTION_LABELS[a][0],ACTION_LABELS[a][1]):a
 function inspectDish(key){
  const d=getDish(key)
  if(!d)return
  const owned=!!db.recipes[d.key]
  const reqHtml=Object.entries(d.req).map(([sl,g])=>{
   const it=items[sl]
-  return row(`<b>${it?it.name:sl} · ${g} g</b>`,btn((grams(sl)<g?'Thiếu · ':'Có · ')+grams(sl)+' g ＋',`lot('${sl}')`,'chip'))
+  return row(`<b>${it?it.name:sl} · ${g} g</b>`,btn((grams(sl)<g?tr('Thiếu · ','Short · '):tr('Có · ','Have · '))+grams(sl)+' g ＋',`lot('${sl}')`,'chip'))
  }).join('')
+ const stepsHtml=(d.steps&&d.steps.length)
+  ? d.steps.map(([ins,act],idx)=>`<div class="cookStepRow"><span class="stepNumBadge">${idx+1}</span><div>${act?`<em class="actTag">${actionLbl(act)}</em>`:''}<p>${esc(ins)}</p></div></div>`).join('')
+  : `<div class="cookStepRow"><span class="stepNumBadge">1</span><div><em class="actTag">${tr('Sơ chế','Prep')}</em><p>${tr(`Cắt nguyên liệu chính đúng gram trên thớt (${Object.entries(d.req).map(([sl,g])=>(items[sl]?.name||sl)+' '+g+'g').join(', ')}).`,`Slice main ingredients to target weight (${Object.entries(d.req).map(([sl,g])=>(items[sl]?.name||sl)+' '+g+'g').join(', ')}).`)}</p></div></div>
+     <div class="cookStepRow"><span class="stepNumBadge">2</span><div><em class="actTag">${tr('Nêm nếm','Season')}</em><p>${tr(`Nấu khoảng ${d.cookMin} phút và nêm gia vị khớp khẩu vị khách hàng.`,`Cook for ~${d.cookMin} min and season to match guest preferences.`)}</p></div></div>`
  show(d.name,`<div class="inspectHero">${dishImg(d.key,128,'inspectImg')}
   <div class="inspectMeta">
    <span class="insStars">${'★'.repeat(owned?db.recipes[d.key].stars:d.stars)}</span>
-   <small>${REGION_LABELS[d.region]||'Toàn quốc'} · ${d.cookMin} phút · ${d.kcal||'—'} kcal</small>
-   <small>Giá phục vụ gốc: <b>${d.base} Cá</b></small>
+   <small>${REGION_LABELS[d.region]||'Toàn quốc'} · ${d.cookMin} ${tr('phút','min')} · ${d.kcal||'—'} kcal</small>
+   <small>${tr('Giá phục vụ gốc:','Base price:')} <b>${d.base} ${tr('Cá','Fish')}</b></small>
    <div class="hTagRow">${dishHealthTags(d)}</div>
   </div></div>`+
-  panel('<b>Nguyên liệu chính cần sơ chế</b>'+reqHtml)+
+  panel(`<b>${tr('Nguyên liệu chính cần sơ chế','Main Ingredients')}</b>`+reqHtml)+
+  panel(`<b>📖 ${tr(`Các bước chế biến (${d.steps?.length||2} bước)`,`Cooking Steps (${d.steps?.length||2} steps)`)}</b><div class="stepsList">${stepsHtml}</div>`)+
   (owned
-   ? btn('🍽 Đưa lên quầy nấu ngay →',`cookCatalogDish('${d.key}')`,'cta')
-   : d.price?btn(`Mở khóa công thức · ${d.price} Cá`,`unlockCatalogDish('${d.key}')`,'cta'):link('Quay tại Máy bí kíp →','draw','cta'))+
-  btn('Đóng','closeSheet()','line'))
+   ? btn(tr('🍽 Đưa lên quầy nấu ngay →','🍽 Cook at Counter →'),`cookCatalogDish('${d.key}')`,'cta')
+   : d.price?btn(`${tr('Mở khóa công thức','Unlock Recipe')} · ${d.price} ${tr('Cá','Fish')}`,`unlockCatalogDish('${d.key}')`,'cta'):btn(tr('🔨 Đập Hộp Món Ăn →','🔨 Open Dish Forge →'),"closeSheet();drawTab='forge';go('draw')",'cta'))+
+  btn(tr('Đóng','Close'),'closeSheet()','line'))
 }
 
 function renderCatalogList(){
@@ -98,34 +110,61 @@ function renderCatalogList(){
  return cardsHtml+pager
 }
 
+let ingBookCat=''
+function renderIngredientBook(){
+ const unlocked=new Set(ensureUnlockedIngredients()),allIds=Object.keys(items)
+ const catsList=[...new Set(Object.values(items).map(x=>x.category))]
+ const list=allIds.filter(k=>!ingBookCat||items[k].category===ingBookCat)
+ const pct=Math.round(unlocked.size/allIds.length*100)
+ return `<section class="card bookProgress">
+  <div class="row"><b>🧺 ${tr('Tiến độ Bộ Sưu Tập Nguyên Liệu','Ingredient Collection Progress')}</b><b>${unlocked.size} / ${allIds.length} (${pct}%)</b></div>
+  <div class="capTrack"><div class="capFill" style="width:${pct}%"></div></div>
+  <small>${tr('Quay Nguyên liệu tại Máy Quay hoặc mở khóa ở Chợ để lấp đầy bộ sưu tập & làm phôi Đập Hộp!','Spin Ingredient Gacha or unlock items in the Market to complete your book & fuse dishes!')}</small>
+ </section>
+ <div class="filterChips">${btn(tr('Tất cả','All'),"ingBookCat='';render(true)",'chip'+(!ingBookCat?' on':''))}${catsList.map(c=>btn(c,`ingBookCat='${c}';render(true)`,'chip'+(ingBookCat===c?' on':''))).join('')}</div>
+ <div class="ingBookGrid">${list.slice(0,90).map(k=>{
+  const has=unlocked.has(k),it=items[k],p=ingredientUnlockPrice(k)
+  return `<button class="ingBookCard ${has?'has':'locked'}" onclick="${has?`go('market')`:`unlockMarketIng('${k}')`}">
+   <div class="ingBookPic">${ingSvg(k,46)}</div>
+   <b>${it.name}</b>
+   <small>${has?(grams(k)?weigh(grams(k)):tr('✓ Đã mở','✓ Owned')):`🔒 ${p} ${tr('Cá','Fish')}`}</small>
+  </button>`
+ }).join('')}</div>`
+}
 function recipes(){
- const ownedKeys=Object.keys(db.recipes).filter(k=>getDish(k))
+ const ownedKeys=Object.keys(db.recipes).filter(k=>getDish(k)).sort((a,b)=>(db.recipes[b]?.stars||1)-(db.recipes[a]?.stars||1))
  const lockedCore=Object.keys(book).filter(k=>!db.recipes[k])
+ const unlockedIngN=ensureUnlockedIngredients().length
  const tabs=`<div class="tabs recipeTabs">
-  ${btn(`Thực đơn quán (${ownedKeys.length})`,"recipeTab='owned';render(true)",recipeTab==='owned'?'on':'')}
-  ${btn(`Kho ${dishCatalog.length.toLocaleString('vi-VN')} món`,"recipeTab='catalog';render(true)",recipeTab==='catalog'?'on':'')}
+  ${btn(`📖 ${tr('Sách Công Thức','Recipe Book')} (${ownedKeys.length})`,"recipeTab='owned';render(true)",recipeTab==='owned'?'on':'')}
+  ${btn(`🧺 ${tr('Nguyên Liệu','Ingredients')} (${unlockedIngN}/${Object.keys(items).length})`,"recipeTab='ingredients';render(true)",recipeTab==='ingredients'?'on':'')}
+  ${btn(`📚 ${tr('Từ điển','Catalog')} (${dishCatalog.length})`,"recipeTab='catalog';render(true)",recipeTab==='catalog'?'on':'')}
  </div>`
+ if(recipeTab==='ingredients'){
+  return head(tr('Sách Bộ Sưu Tập','Collection Books'))+row(wallet(),btn(tr('Quay nguyên liệu','Spin ingredients'),"drawTab='ing';go('draw')",'chip'))+tabs+renderIngredientBook()
+ }
  if(recipeTab==='catalog'){
   const filters=[
-   ['all','Tất cả'],['gi','🟢 GI Thấp'],['lowna','💙 Ít muối'],['cool','🍃 Thanh mát'],
-   ['s5','⭐ 5★ Đặc sản'],['B','Miền Bắc'],['T','Miền Trung'],['N','Miền Nam']
+   ['all',tr('Tất cả','All')],['gi',tr('🟢 GI Thấp','🟢 Low GI')],['lowna',tr('💙 Ít muối','💙 Low Na')],['cool',tr('🍃 Thanh mát','🍃 Cooling')],
+   ['s5',tr('⭐ 5★ Đặc sản','⭐ 5★ Rare')],['B',tr('Miền Bắc','North')],['T',tr('Miền Trung','Central')],['N',tr('Miền Nam','South')]
   ]
-  return head('Sổ công thức')+row(wallet(),link('Máy quay','draw','chip'))+tabs+
-  `<div class="catSearch"><input type="search" id="recipeSearchInput" placeholder="Tìm trong ${dishCatalog.length.toLocaleString('vi-VN')} món Việt (phở, cá kho, canh chua…)" value="${esc(recipeQuery)}" oninput="recipeQuery=this.value;recipePage=0;$('catResults').innerHTML=renderCatalogList()"></div>`+
+  return head(tr('Sách Công Thức','Recipe Book'))+row(wallet(),btn(tr('🔨 Đập Hộp Món','🔨 Dish Forge'),"drawTab='forge';go('draw')",'chip'))+tabs+
+  `<div class="catSearch"><input type="search" id="recipeSearchInput" placeholder="${tr(`Tìm trong ${dishCatalog.length.toLocaleString('vi-VN')} món Việt (phở, cá kho, canh chua…)`,`Search ${dishCatalog.length.toLocaleString('en-US')} dishes…`)}" value="${esc(recipeQuery)}" oninput="recipeQuery=this.value;recipePage=0;$('catResults').innerHTML=renderCatalogList()"></div>`+
   `<div class="filterChips">${filters.map(([id,lbl])=>btn(lbl,`setRecipeFilter('${id}')`,'chip'+(recipeFilter===id?' on':''))).join('')}</div>`+
   `<div id="catResults">${renderCatalogList()}</div>`
  }
  const cardFor=k=>{
   const d=getDish(k),r=db.recipes[k],st=r?.stars||d.stars
   return `<section class="card ${rarityClass(st)}">
-   <div class="recRow" onclick="inspectDish('${k}')">${dishImg(k,60)}<div class="recMeta"><b>${d.name}</b><small>${d.base} Cá · ${'★'.repeat(st)}${d.kcal?' · '+d.kcal+' kcal':''}</small><div class="hTagRow">${dishHealthTags(d)}</div></div></div>
-   <div class="recActs">${r?(r.stars<5?btn('Nâng sao · '+r.shards+'/'+costs[r.stars-1]+' mảnh',`upgrade('${k}')`,'line'):'<span class="maxBadge">★ Đã tối đa</span>')+btn('Nấu ngay',`cookCatalogDish('${k}')`,'chip')
-   :d.price?btn('Mua · '+d.price+' Cá',`unlockCatalogDish('${k}')`,'chip'):academyMeals.has(k)?link('Thi chứng chỉ','doctor','chip'):link('Quay bí kíp','draw','chip')}</div>
+   <div class="recRow" onclick="inspectDish('${k}')">${dishImg(k,60)}<div class="recMeta"><b>${d.name}</b><small>${d.base} ${tr('Cá','Fish')} · ${'★'.repeat(st)}${d.steps?.length?` · ${d.steps.length} ${tr('bước','steps')}`:''}</small><div class="hTagRow">${dishHealthTags(d)}</div></div></div>
+   <div class="recActs">${r?(r.stars<5?btn(tr('Nâng sao','Star Up')+' · '+r.shards+'/'+costs[r.stars-1]+' '+tr('mảnh','shards'),`upgrade('${k}')`,'line'):`<span class="maxBadge">★ ${tr('Đã tối đa','MAX')}</span>`)+btn(tr('Nấu ngay','Cook Now'),`cookCatalogDish('${k}')`,'chip')
+   :d.price?btn(tr('Mua','Buy')+' · '+d.price+' '+tr('Cá','Fish'),`unlockCatalogDish('${k}')`,'chip'):academyMeals.has(k)?link(tr('Thi chứng chỉ','Cert Exam'),'doctor','chip'):btn(tr('🔨 Đập hộp','🔨 Forge'),"drawTab='forge';go('draw')",'chip')}</div>
   </section>`
  }
- return head('Sổ công thức')+row(wallet(),link('Máy quay','draw','chip'))+tabs+
+ return head(tr('Sách Công Thức','Recipe Book'))+row(wallet(),btn(tr('🔨 Đập Hộp Món','🔨 Dish Forge'),"drawTab='forge';go('draw')",'chip'))+tabs+
+ `<section class="card bookProgress"><div class="row"><b>📖 ${tr('Sách Công Thức Đã Lưu','Saved Recipes')}</b><b>${ownedKeys.length} / ${dishCatalog.length.toLocaleString('vi-VN')} ${tr('món','dishes')}</b></div><small>${tr('Chạm vào từng món để xem đầy đủ Các bước nấu (Cooking Steps). Đập Hộp Món Ăn để sưu tầm thêm!','Tap any dish to read full Cooking Steps. Use the Dish Forge Box to discover more!')}</small></section>`+
  ownedKeys.map(cardFor).join('')+
- (lockedCore.length?'<div class="gachaDivider"><span>Món cốt lõi chưa mở</span></div>'+lockedCore.map(cardFor).join(''):'')
+ (lockedCore.length?`<div class="gachaDivider"><span>${tr('Món cốt lõi chưa mở','Locked Core Dishes')}</span></div>`+lockedCore.map(cardFor).join(''):'')
 }
 function upgrade(k){
  let r=db.recipes[k],n=costs[r.stars-1]
@@ -278,7 +317,9 @@ function gachaMachineSvg(){
 }
 
 function stopGachaAnim(){
+ gachaSpin=null
  if(gachaRaf){cancelAnimationFrame(gachaRaf);gachaRaf=null}
+ if(typeof stopForgeAnim==='function')stopForgeAnim()
 }
 
 function stepGachaPhysics(dt,shuffling){
@@ -451,23 +492,368 @@ function buyFeatured(k,cost){
  if(pay(cost,'spice')){grant(k);render(true);toast('🎉 Đã đổi thành công '+book[k][0]+'!')}
 }
 
+let drawTab='ing',forgeSlots=[],forgeUseSpice=false,forgeRaf=null,forgeRun=null,forgeLastTs=0
+const ING_POOLS=(()=>{
+ const p3=[],p4=[],p5=[]
+ for(const [slug,it] of Object.entries(items)){
+  if(!it.price)continue
+  if(it.price>=100)p5.push(slug)
+  else if(it.price>=60)p4.push(slug)
+  else p3.push(slug)
+ }
+ return {3:p3.length?p3:['ca_tuoi'],4:p4.length?p4:['ca_tuoi'],5:p5.length?p5:['ca_tuoi']}
+})()
+function forgeBoxSvg(){
+ return `<svg id="forgeSvg" class="forgeSvg" viewBox="0 0 200 190" aria-hidden="true">
+  <defs>
+   <radialGradient id="fgAura" cx="50%" cy="54%" r="48%">
+    <stop id="fgAuraInner" offset="0%" stop-color="#ffe57f" stop-opacity=".95"/>
+    <stop id="fgAuraMid" offset="55%" stop-color="#ffaa33" stop-opacity=".45"/>
+    <stop offset="100%" stop-color="#ffaa33" stop-opacity="0"/>
+   </radialGradient>
+   <linearGradient id="fgWood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="var(--giftLight,#ff8c71)"/><stop offset="100%" stop-color="var(--giftDark,#c6344e)"/>
+   </linearGradient>
+   <linearGradient id="fgLid" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="var(--lidLight,#ffbd8a)"/><stop offset="100%" stop-color="var(--giftLight,#ff8c71)"/>
+   </linearGradient>
+   <linearGradient id="fgBrass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff0b0"/><stop offset="55%" stop-color="#e8b243"/><stop offset="100%" stop-color="#b4751c"/>
+   </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="166" rx="64" ry="12" fill="#5a2e0e2b"/>
+  <!-- Rarity Energy Aura & Rays (hidden until Crack/Burst) -->
+  <g id="forgeRays" opacity="0" transform="translate(100 105)">
+   <circle r="84" fill="url(#fgAura)"/>
+   <g id="forgeRaySpokes" fill="#fff6c4" opacity=".78">
+    <polygon points="0,-10 -12,-86 12,-86"/><polygon points="0,-10 -12,-86 12,-86" transform="rotate(45)"/>
+    <polygon points="0,-10 -12,-86 12,-86" transform="rotate(90)"/><polygon points="0,-10 -12,-86 12,-86" transform="rotate(135)"/>
+    <polygon points="0,-10 -12,-86 12,-86" transform="rotate(180)"/><polygon points="0,-10 -12,-86 12,-86" transform="rotate(225)"/>
+    <polygon points="0,-10 -12,-86 12,-86" transform="rotate(270)"/><polygon points="0,-10 -12,-86 12,-86" transform="rotate(315)"/>
+   </g>
+  </g>
+  <!-- Orbiting Catalyst Orbs (suck into crate during Charge) -->
+  <g id="forgeOrbs" opacity="0">
+   <circle id="fOrb0" cx="38" cy="52" r="9" fill="#ffcf70" stroke="#513221" stroke-width="2"/>
+   <circle id="fOrb1" cx="162" cy="52" r="9" fill="#8fd694" stroke="#513221" stroke-width="2"/>
+   <circle id="fOrb2" cx="100" cy="24" r="9" fill="#f79bb4" stroke="#513221" stroke-width="2"/>
+  </g>
+  <g id="forgeCrateRig" stroke="#582d36" stroke-width="3" stroke-linejoin="round">
+   <rect x="36" y="85" width="128" height="79" rx="13" fill="url(#fgWood)"/>
+   <path d="M40 95H160V109H40Z" fill="#461b34" opacity=".26" stroke="none"/>
+   <path d="M44 111V149Q44 156 53 156H149" fill="none" stroke="#ffefbd" opacity=".6"/>
+   <rect x="85" y="95" width="30" height="68" fill="url(#fgBrass)"/>
+   <path d="M97 103V159" stroke="#fffbba" stroke-width="5"/>
+   <g fill="#fff4b4" stroke="none">
+    <path d="M57 112l4 9 8 4-8 4-4 9-4-9-8-4 8-4ZM141 119l4 9 8 4-8 4-4 9-4-9-8-4 8-4Z"/>
+    <circle cx="72" cy="142" r="3"/><circle cx="129" cy="114" r="3"/>
+   </g>
+   <!-- Glowing Seam & Crack Lines -->
+   <g id="forgeCracks" opacity="0" stroke="#fff8c8" stroke-width="3.2" stroke-linecap="round" fill="none">
+    <path d="M52 94 L148 94"/>
+    <path d="M84 96 L74 118 L86 132 L78 154"/>
+    <path d="M118 96 L128 115 L114 134 L124 156"/>
+    <path d="M100 94 L96 122 L106 144"/>
+   </g>
+   <!-- Crate Lid (pops open on Win / tilts on Fail) -->
+   <g id="forgeLidRig">
+    <path d="M36 76L47 52H153L164 76Z" fill="url(#fgLid)"/>
+    <rect x="29" y="68" width="142" height="31" rx="9" fill="url(#fgLid)"/>
+    <path d="M38 78V76H160" stroke="#fff4cd" fill="none" opacity=".7"/>
+    <g fill="url(#fgBrass)">
+     <path d="M85 98V68L91 52H109L115 68V98Z"/>
+     <path d="M96 54Q67 42 50 74L66 72L68 85L102 60L132 85L134 72L150 74Q137 45 96 54Z"/>
+     <path d="M100 52C60-4 33 35 56 60Q71 71 100 58Q132 71 144 60C167 35 140-4 100 52Z"/>
+     <path d="M90 55Q57 29 59 51Q62 61 90 55ZM110 55Q143 29 141 51Q138 61 110 55Z" fill="#dc782f" stroke-width="2"/>
+     <rect x="88" y="43" width="24" height="22" rx="8"/>
+     <circle cx="100" cy="101" r="22"/>
+    </g>
+    <circle cx="100" cy="101" r="16" fill="#fff4bd" stroke="#ad592d" stroke-width="2"/>
+    <g fill="var(--seal,#b03b48)" stroke="none">
+     <path d="M90 106Q100 90 110 106Q114 114 100 111Q86 114 90 106"/>
+     <ellipse cx="91" cy="98" rx="3" ry="4"/><ellipse cx="100" cy="94" rx="3" ry="4"/><ellipse cx="109" cy="98" rx="3" ry="4"/>
+    </g>
+   </g>
+  </g>
+  <!-- Burst Sparks on Success -->
+  <g id="forgeBurst" opacity="0" fill="#fff3b0" stroke="#c97d18" stroke-width="1.2">
+   <circle cx="52" cy="54" r="5"/><circle cx="148" cy="50" r="6"/><circle cx="32" cy="96" r="4"/>
+   <circle cx="168" cy="94" r="4.5"/><circle cx="100" cy="28" r="6.5"/>
+   <path d="M72 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z"/>
+   <path d="M132 38 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z"/>
+  </g>
+  <!-- Comical Smoke Clouds on Fail -->
+  <g id="forgeSmoke" opacity="0" fill="#8b837d" stroke="#5a524c" stroke-width="2">
+   <circle cx="82" cy="74" r="16"/><circle cx="102" cy="64" r="20"/><circle cx="122" cy="76" r="15"/>
+   <circle cx="94" cy="46" r="13" opacity=".8"/><circle cx="114" cy="48" r="11" opacity=".75"/>
+  </g>
+ </svg>`
+}
+function playForgeSfx(kind){
+ if(!db.settings.sound||!window.AudioContext)return
+ try{
+  const ctx=new AudioContext(),now=ctx.currentTime
+  if(kind==='charge'){
+   const o=ctx.createOscillator(),g=ctx.createGain()
+   o.type='triangle';o.frequency.setValueAtTime(160,now);o.frequency.exponentialRampToValueAtTime(420,now+.45)
+   g.gain.setValueAtTime(.05,now);g.gain.exponentialRampToValueAtTime(.001,now+.48)
+   o.connect(g).connect(ctx.destination);o.start(now);o.stop(now+.5);o.onended=()=>ctx.close()
+  }else if(kind==='crack'){
+   [640,920,1280].forEach((f,i)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain()
+    o.type='sawtooth';o.frequency.setValueAtTime(f,now+i*.06)
+    g.gain.setValueAtTime(.045,now+i*.06);g.gain.exponentialRampToValueAtTime(.001,now+i*.06+.09)
+    o.connect(g).connect(ctx.destination);o.start(now+i*.06);o.stop(now+i*.06+.1)
+    if(i===2)o.onended=()=>ctx.close()
+   })
+  }else if(kind==='win'){
+   [523,659,784,1046,1318].forEach((f,i)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain()
+    o.type='triangle';o.frequency.setValueAtTime(f,now+i*.065)
+    g.gain.setValueAtTime(.09,now+i*.065);g.gain.exponentialRampToValueAtTime(.001,now+i*.065+.36)
+    o.connect(g).connect(ctx.destination);o.start(now+i*.065);o.stop(now+i*.065+.38)
+    if(i===4)o.onended=()=>ctx.close()
+   })
+  }else if(kind==='fail'){
+   [310,250,185].forEach((f,i)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain()
+    o.type='sawtooth';o.frequency.setValueAtTime(f,now+i*.12)
+    g.gain.setValueAtTime(.055,now+i*.12);g.gain.exponentialRampToValueAtTime(.001,now+i*.12+.18)
+    o.connect(g).connect(ctx.destination);o.start(now+i*.12);o.stop(now+i*.12+.2)
+    if(i===2)o.onended=()=>ctx.close()
+   })
+  }
+ }catch{}
+}
+function stopForgeAnim(){
+ forgeRun=null
+ if(forgeRaf){cancelAnimationFrame(forgeRaf);forgeRaf=null}
+}
+function skipForgeAnim(){
+ if(!forgeRun)return
+ const fn=forgeRun.finish
+ forgeRun=null;stopForgeAnim();fn()
+}
+function startForgeAnim(ok,stars,onDone){
+ stopForgeAnim()
+ if(!db.settings.motion||!$('forgeSvg')){onDone();return}
+ const col=stars>=5?['#fff3a1','#ffca3a']:stars>=4?['#e7d0ff','#a77df2']:['#cceeff','#5ec2eb']
+ const auraIn=$('fgAuraInner'),auraMid=$('fgAuraMid'),cracks=$('forgeCracks')
+ if(auraIn)auraIn.setAttribute('stop-color',col[0])
+ if(auraMid)auraMid.setAttribute('stop-color',col[1])
+ if(cracks)cracks.setAttribute('stroke',ok?col[0]:'#ff9b70')
+ const crate=$('forgeCrateRig'),lid=$('forgeLidRig'),rays=$('forgeRays'),spokes=$('forgeRaySpokes')
+ const orbs=$('forgeOrbs'),burst=$('forgeBurst'),smoke=$('forgeSmoke'),hint=$('forgeHint')
+ const catEl=document.querySelector('.forgeStage .gachaCat')
+ if(catEl)catEl.classList.add('cheering')
+ if(hint){hint.textContent=tr('🔨 Đang mở hộp… (chạm để bỏ qua)','🔨 Charging & cracking box... (tap to skip)');hint.hidden=false}
+ playForgeSfx('charge')
+ let cracked=false,ended=false
+ const finish=()=>{
+  if(crate)crate.setAttribute('transform','')
+  if(lid)lid.setAttribute('transform','')
+  if(rays)rays.setAttribute('opacity','0')
+  if(cracks)cracks.setAttribute('opacity','0')
+  if(orbs)orbs.setAttribute('opacity','0')
+  if(burst)burst.setAttribute('opacity','0')
+  if(smoke)smoke.setAttribute('opacity','0')
+  if(catEl)catEl.classList.remove('cheering')
+  if(hint)hint.hidden=true
+  onDone()
+ }
+ forgeRun={t:0,finish}
+ forgeLastTs=0
+ const loop=ts=>{
+  if(!forgeRun||route!=='draw'||!$('forgeSvg')){stopForgeAnim();forgeRun=null;return}
+  if(!forgeLastTs)forgeLastTs=ts
+  const dt=Math.min(.04,(ts-forgeLastTs)/1000)
+  forgeLastTs=ts;forgeRun.t+=dt
+  const t=forgeRun.t
+  // Phase 1 (0..0.60s): Orbs pull into crate + accelerating tremble
+  if(t<.60){
+   const u=t/.60
+   if(orbs)orbs.setAttribute('opacity',String((1-u*.75).toFixed(2)))
+   const pull=[[38,52],[162,52],[100,24]]
+   pull.forEach(([ox,oy],i)=>{
+    const el=$('fOrb'+i)
+    if(el){el.setAttribute('cx',(ox+(100-ox)*u).toFixed(1));el.setAttribute('cy',(oy+(98-oy)*u).toFixed(1))}
+   })
+   const amp=1.5+u*4.5
+   if(crate)crate.setAttribute('transform',`translate(${(Math.sin(t*52)*amp).toFixed(1)} ${(Math.cos(t*44)*amp*.6).toFixed(1)})`)
+  }
+  // Phase 2 (0.60..1.25s): High-tension shake + rarity cracks glowing!
+  else if(t<1.25){
+   if(!cracked){cracked=true;playForgeSfx('crack')}
+   const u=(t-.60)/.65
+   if(orbs)orbs.setAttribute('opacity','0')
+   if(cracks)cracks.setAttribute('opacity',String(Math.min(1,.35+u*.85).toFixed(2)))
+   if(rays)rays.setAttribute('opacity',String((ok?u*.75:u*.35).toFixed(2)))
+   if(spokes)spokes.setAttribute('transform',`rotate(${(t*95).toFixed(1)})`)
+   const amp=5.5+u*3.5
+   if(crate)crate.setAttribute('transform',`translate(${(Math.sin(t*78)*amp).toFixed(1)} ${(Math.cos(t*68)*amp*.5).toFixed(1)}) rotate(${(Math.sin(t*55)*3.2).toFixed(1)} 100 130)`)
+   if(lid)lid.setAttribute('transform',`translate(0 ${(-u*7).toFixed(1)})`)
+  }
+  // Phase 3 (1.25..1.85s): Rarity Burst (Win) or Puffed Smoke (Fail)
+  else{
+   if(!ended){ended=true;playForgeSfx(ok?'win':'fail')}
+   const u=Math.min(1,(t-1.25)/.60)
+   if(crate)crate.setAttribute('transform','')
+   if(ok){
+    if(lid)lid.setAttribute('transform',`translate(0 ${(-16-u*22).toFixed(1)}) rotate(${(-14-u*12).toFixed(1)} 52 78)`)
+    if(rays)rays.setAttribute('opacity','1')
+    if(spokes)spokes.setAttribute('transform',`rotate(${(t*135).toFixed(1)}) scale(${(1+u*.22).toFixed(2)})`)
+    if(burst){burst.setAttribute('opacity',String(Math.min(1,u*1.8).toFixed(2)));burst.setAttribute('transform',`translate(0 ${(-u*12).toFixed(1)})`)}
+   }else{
+    if(rays)rays.setAttribute('opacity','0')
+    if(cracks)cracks.setAttribute('opacity','0')
+    if(lid)lid.setAttribute('transform',`translate(4 -5) rotate(8 100 78)`)
+    if(smoke){smoke.setAttribute('opacity',String(Math.min(1,u*1.7).toFixed(2)));smoke.setAttribute('transform',`translate(0 ${(-u*18).toFixed(1)})`)}
+   }
+  }
+  if(t>=1.88){
+   const fn=forgeRun.finish
+   forgeRun=null;stopForgeAnim();fn();return
+  }
+  forgeRaf=requestAnimationFrame(loop)
+ }
+ forgeRaf=requestAnimationFrame(loop)
+}
+function toggleForgeSlot(id){
+ if(forgeRun)return
+ const idx=forgeSlots.indexOf(id)
+ if(idx>=0)forgeSlots.splice(idx,1)
+ else if(forgeSlots.length<3)forgeSlots.push(id)
+ else toast(tr('Tối đa 3 nguyên liệu phôi mỗi lần đập!','Max 3 catalyst ingredients per forge!'))
+ render(true)
+}
+function forgeCandidates(slots){
+ if(slots.length<2)return []
+ const exact=[],partial=[],anyHit=[]
+ for(const r of dishCatalog){
+  const all=r[17]||r[5].map(x=>x[0])
+  const hits=slots.filter(s=>all.includes(s)).length
+  if(hits===slots.length)exact.push({key:'d_'+r[0],name:r[1],stars:r[2],hits})
+  else if(hits>=2)partial.push({key:'d_'+r[0],name:r[1],stars:r[2],hits})
+  else if(hits===1)anyHit.push({key:'d_'+r[0],name:r[1],stars:r[2],hits})
+ }
+ return exact.length?exact:(partial.length?partial:anyHit)
+}
+function forgeSuccessRate(slots){
+ if(slots.length<2)return 0
+ const base=slots.length===3?86:68
+ const bonus=(db.forgePity||0)*10+(forgeUseSpice&&db.currencies.spice>=5?15:0)
+ return Math.min(100,base+bonus)
+}
+function doForgeDish(){
+ if(gachaSpin||forgeRun)return
+ if(forgeSlots.length<2)return toast(tr('Chọn ít nhất 2 nguyên liệu phôi để đập hộp!','Pick at least 2 ingredients to forge!'))
+ const cands=forgeCandidates(forgeSlots)
+ if(!cands.length)return toast(tr('Chưa có món ăn nào khớp tổ hợp phôi này, hãy đổi nguyên liệu khác!','No dishes match these ingredients — try another combo!'))
+ if(forgeUseSpice&&db.currencies.spice<5)return toast(tr('Chưa đủ 5 gia vị','You need 5 spice'))
+ if(!spendCurrency('fish',50,tr('Phí Đập Hộp Món Ăn','Dish Forge Fee')))return
+ if(forgeUseSpice){
+  if(!spendCurrency('spice',5,tr('Gia vị tăng tỷ lệ Đập Hộp','Forge Rate Boost Spice')))return
+ }
+ forgeSlots.forEach(sl=>{if(grams(sl)>=50)gain(sl,-50)})
+ const rate=forgeSuccessRate(forgeSlots)
+ const ok=Math.random()*100<rate
+ let picked=null,known=false,spiceGain=0
+ if(ok){
+  const fresh=cands.filter(c=>!db.recipes[c.key])
+  const pool=fresh.length?fresh:cands
+  picked=pickOne(pool)
+  known=!!db.recipes[picked.key]
+  if(known){
+   const r=db.recipes[picked.key]
+   const shards={1:5,2:8,3:10,4:20,5:40}[picked.stars]||10
+   if(r.stars<5)r.shards+=shards
+   else earnCurrency('spice',shards,tr('Đập trùng món 5★','Duplicate 5★ Dish'))
+   spiceGain=3;earnCurrency('spice',3,tr('Đập trùng món ăn','Duplicate Forge Dish'))
+  }else grant(picked.key)
+  db.forgePity=0
+ }else{
+  db.forgePity=(db.forgePity||0)+1
+  spiceGain=2;earnCurrency('spice',2,tr('An ủi Đập Hộp thất bại','Forge Fail Refund'))
+ }
+ save()
+ $('view').scrollTop=0
+ startForgeAnim(ok,picked?picked.stars:3,()=>{
+  render(true)
+  if(!ok){
+   show(tr('💥 Ôi! Đập Hộp thất bại!','💥 Oops! Forge Failed!'),
+    `<div class="forgeFailBox"><p>${tr('Lửa hơi quá tay nên món ăn chưa thành hình!','The heat was a bit too high — the dish fizzled!')}</p>
+     <small>${tr(`Hoàn lại <b>+2 Gia vị Vạn Năng</b> · Tích lũy may mắn lần sau: <b>+${(db.forgePity||0)*10}%</b>`,`Refunded <b>+2 Magic Spice</b> · Next Forge luck bonus: <b>+${(db.forgePity||0)*10}%</b>`)}</small></div>`+
+    btn(tr('Thử đập lại','Try Again'),'closeSheet()','cta'))
+   return
+  }
+  show(tr(`🎉 Đập Thành Công Món ${'★'.repeat(picked.stars)}!`,`🎉 Forged ${'★'.repeat(picked.stars)} Dish!`),
+   `<section class="card ${rarityClass(picked.stars)} pullItem" onclick="inspectDish('${picked.key}')">
+    ${dishImg(picked.key,64)}
+    <div><b>${picked.name}</b><small>${'★'.repeat(picked.stars)} · ${known?tr(`Đã có trong Sách (+Mảnh & +${spiceGain} Gia vị)`,`Already owned (+Shards & +${spiceGain} Spice)`):tr('✨ Đã lưu vào Sách Công Thức!','✨ Saved to your Recipe Book!')}</small></div>
+   </section>
+   <div class="forgeResBtns">${btn(tr('📖 Xem Các Bước Nấu','📖 View Cooking Steps'),`closeSheet();inspectDish('${picked.key}')`,'cta')}${btn(tr('Đóng','Close'),'closeSheet()','line')}</div>`)
+ })
+}
+function drawScenery(){
+ return uiSvg('draw_market','drawBackdrop')+uiSvg('draw_stand','catStand')+
+  `<div class="drawSparkles" aria-hidden="true">${[[12,56],[43,34],[50,57],[85,22],[94,68],[33,19]].map(([x,y],i)=>`<i style="left:${x}%;top:${y}%;animation-delay:-${i*.41}s"></i>`).join('')}</div>`
+}
+function switchDrawTab(tab){
+ if(gachaSpin||forgeRun||tab===drawTab)return
+ drawTab=tab
+ render()
+}
+function renderForgeBox(){
+ if(db.currencies.spice<5)forgeUseSpice=false
+ const unlocked=ensureUnlockedIngredients().filter(k=>items[k]?.price>0)
+ const cands=forgeCandidates(forgeSlots),rate=forgeSuccessRate(forgeSlots)
+ const rCounts=[1,2,3,4,5].map(st=>cands.filter(c=>c.stars===st).length)
+ return `<section class="gachaStage forgeStage charge${forgeSlots.length}" onclick="skipForgeAnim()">
+   ${drawScenery()}
+   <div class="forgeCrateWrap">${forgeBoxSvg()}</div>
+   <div class="gachaCat">${mascot('chef',106,{noShadow:true,expr:forgeSlots.length>=2?'joy':'happy'})}</div>
+   <div id="forgeHint" class="gachaHint" hidden></div>
+  </section>
+  <section class="card forgeBoxCard">
+   <div class="row"><b>${tr('Nguyên liệu','Ingredients')}</b><small>${tr('Chọn 2–3 loại','Pick 2–3 items')}</small></div>
+   <div class="forgeSlotRow">${[0,1,2].map(i=>{
+    const sl=forgeSlots[i]
+    return sl?`<button class="forgeSlot filled" onclick="toggleForgeSlot('${sl}')">${ingSvg(sl,38)}<small>${items[sl].name}</small><i>×</i></button>`
+             :`<button class="forgeSlot empty" onclick="document.querySelector('.forgeIngGrid').scrollIntoView({block:'start'})"><span>＋</span><small>${i===2?tr('Tùy chọn','Optional'):tr('Chọn','Pick')}</small></button>`
+   }).join('')}</div>
+   <div class="forgeStats">
+    <div class="row"><span>${tr('Món phù hợp:','Matching dishes:')} <b>${cands.length} ${tr('món','dishes')}</b></span><span>${tr('Thành công:','Success rate:')} <b class="${rate>=80?'okRate':''}">${rate}%</b></span></div>
+    ${cands.length?`<div class="rateLine">${rCounts.map((n,idx)=>n?`<span class="rBadge r${Math.max(3,idx+1)}">${idx+1}★: ${n}</span>`:'').join('')}</div>`:`<small>${tr('Chạm dấu + để chọn nguyên liệu bên dưới.','Pick at least 2 ingredients to preview dish rarity.')}</small>`}
+    <label class="forgeBuffChk"><input type="checkbox" ${forgeUseSpice?'checked':''} ${db.currencies.spice<5?'disabled':''} onchange="if(!forgeRun){forgeUseSpice=this.checked;render(true)}"> ${tr(`Dùng <b>5 ✨ Gia vị</b> (+15% thành công · đang có ${db.currencies.spice})`,`Use <b>5 ✨ Spice</b> (+15% success · own ${db.currencies.spice})`)}</label>
+   </div>
+   ${forgeSlots.length<2?btn(tr('Chọn nguyên liệu','Choose ingredients'),"document.querySelector('.forgeSlot.empty').click()",'cta'):btn(`${tr('Đập hộp','Forge dish')} · 50 🐟`,'doForgeDish()','cta')}
+  </section>
+  <div class="gachaDivider"><span>${tr(`Nguyên liệu đã mở (${unlocked.length})`,`Pick Catalysts from Unlocked Ingredients (${unlocked.length})`)}</span></div>
+  <div class="forgeIngGrid">${unlocked.map(k=>{
+   const on=forgeSlots.includes(k)
+   return `<button class="forgeIngBtn ${on?'on':''}" onclick="toggleForgeSlot('${k}')">${ingSvg(k,34)}<span>${items[k].name}</span><small>${grams(k)?grams(k)+'g':tr('Đã mở','Unlocked')}</small></button>`
+  }).join('')}</div>`
+}
 function draw(){
  const pity=db.draws%30
  const pct=Math.min(100,Math.round(pity/30*100))
- const featured=[['squid',30],['crab',60]]
- return `<section class="drawPage">
+ const tabs=`<div class="tabs drawTabs">${btn(tr('Quay nguyên liệu','Spin ingredients'),"switchDrawTab('ing')",drawTab==='ing'?'on':'')}${btn(tr('Đập hộp món ăn','Dish Forge'),"switchDrawTab('forge')",drawTab==='forge'?'on':'')}</div>`
+ return `<section class="drawPage ${drawTab==='forge'?'forgePage':''}">
   <header class="drawHead">
-   ${link('‹','home','round pawBack')}
-   <div class="ribbonTitle"><span>Máy quay bí kíp</span></div>
+   ${link('‹',history.state?.from==='orders'?'orders':'home','round pawBack')}
+   <div class="ribbonTitle"><span>${tr('Quầy bí kíp','Recipe Arcade')}</span></div>
    ${btn('☰','menu()','round')}
   </header>
   <div class="gachaWallet">
    <span>${ico('fish',15)} <b>${db.currencies.fish}</b></span>
    <span>${ico('bell',15)} <b>${db.currencies.bell}</b></span>
    <span>${ico('ticket',15)} <b>${db.currencies.ticket}</b></span>
-   <span>${ico('magic_spice',15)} <b>${db.currencies.spice}</b> gia vị</span>
+   <span>${ico('magic_spice',15)} <b>${db.currencies.spice}</b> ${tr('gia vị','spice')}</span>
   </div>
+  ${tabs}
+  ${drawTab==='forge'?renderForgeBox():`
   <section class="gachaStage" onclick="skipGachaSpin()">
+   ${drawScenery()}
    <div class="gachaMachineWrap">${gachaMachineSvg()}</div>
    <div class="gachaCat">${mascot('taster',122,{noShadow:true})}</div>
    <div id="gachaHint" class="gachaHint" hidden></div>
@@ -476,89 +862,78 @@ function draw(){
    <div class="scrollRoll top"></div>
    <div class="scrollBody">
     <div class="rateLine">
-     <span class="rBadge r3">★3: 75%</span>
-     <span class="rBadge r4">★4: 20%</span>
-     <span class="rBadge r5">★5: 5%</span>
+     <span class="rBadge r3">${tr('★3 · 75%','★3 Common: 75%')}</span>
+     <span class="rBadge r4">${tr('★4 · 20%','★4 Rare: 20%')}</span>
+     <span class="rBadge r5">${tr('★5 · 5%','★5 Royal: 5%')}</span>
     </div>
-    <p class="pityNote">Lượt thứ 10 đảm bảo ★4 trở lên · Lượt 30 đảm bảo ★5</p>
+    <p class="pityNote">${tr('Lượt 10 nhận ít nhất 4★ · Lượt 30 chắc chắn 5★','Spin for new Ingredients into your Collection & Fridge (10th: ★4+ · 30th: ★5)')}</p>
     <div class="pityRow">
      <div class="pityTrack">
       <div class="pityFill" style="width:${pct}%"></div>
       <span class="pityPaw" style="left:${Math.max(4,pct)}%">${ico('nav_customers',24)}</span>
      </div>
-     <span class="pityGift" aria-hidden="true">🎁</span>
+     ${uiSvg('draw_gift','pityGift')}
     </div>
-    <small class="pityCount">Đã quay: <b>${pity} / 30 lượt</b>${db.draws>=30?' (Tổng '+db.draws+' lượt)':''}</small>
+    <small class="pityCount">${tr('Đã quay:','Spins:')} <b>${pity} / 30</b>${db.draws>=30?` (${tr('Tổng','Total')} ${db.draws})`:''}</small>
    </div>
    <div class="scrollRoll bot"></div>
   </section>
-  <div class="gachaDivider"><span>Bí kíp nổi bật</span></div>
-  <div class="featuredGrid">
-   ${featured.map(([k,sp])=>{
-    const owned=!!db.recipes[k],d=getDish(k)
-    return `<button class="featCard ${owned?'owned':''}" onclick="buyFeatured('${k}',${sp})">
-     <div class="featPic">${dishImg(k,44)}</div>
-     <div class="featTxt"><b>${d.name}</b><small>${owned?'✓ Đã sở hữu':sp+' gia vị'}</small></div>
-    </button>`
-   }).join('')}
-  </div>
-  <div class="gachaDivider"><span>QUAY 1 LẦN</span></div>
-  ${(()=>{const gv=bestVoucher('draw');const p1=gv?Math.round(150*(1-gv.pct)):150,p10=gv?Math.round(1350*(1-gv.pct)):1350;return (gv?`<div class="vNotice">🎟 Đang áp ${esc(gv.label)} (-${Math.round(gv.pct*100)}%) cho lượt quay bằng Cá!</div>`:'')+`
+  <div class="gachaDivider"><span>${tr('QUAY 1 LẦN','SPIN ×1')}</span></div>
+  ${(()=>{const gv=bestVoucher('draw');const p1=gv?Math.round(150*(1-gv.pct)):150,p10=gv?Math.round(1350*(1-gv.pct)):1350;return (gv?`<div class="vNotice">🎟 ${tr(`Đang áp ${esc(gv.label)} (-${Math.round(gv.pct*100)}%) cho lượt quay bằng Cá!`,`Applying ${esc(gv.label)} (-${Math.round(gv.pct*100)}%) on Fish spins!`)}</div>`:'')+`
   <div class="rollRow1">
-   ${btn(`${ico('fish',16)} ${p1} Cá${gv?' 🎟':''}`,"roll('fish',150,1)",'gBtn gold')}
-   ${btn(`${ico('ticket',16)} 1 Vé`,"roll('ticket',1,1)",'gBtn mint')}
-   ${btn(`${ico('bell',16)} 5 Chuông`,"roll('bell',5,1)",'gBtn coral')}
+   ${btn(`${ico('fish',16)} ${p1} ${tr('Cá','Fish')}${gv?' 🎟':''}`,"roll('fish',150,1)",'gBtn gold')}
+   ${btn(`${ico('ticket',16)} 1 ${tr('Vé','Ticket')}`,"roll('ticket',1,1)",'gBtn mint')}
+   ${btn(`${ico('bell',16)} 5 ${tr('Chuông','Bells')}`,"roll('bell',5,1)",'gBtn coral')}
   </div>
-  <div class="gachaDivider"><span>QUAY 10 LẦN</span></div>
+  <div class="gachaDivider"><span>${tr('QUAY 10 LẦN','SPIN ×10')}</span></div>
   <div class="rollRow10">
-   ${btn(`<em class="tagSave">${gv?'-'+Math.round(gv.pct*100)+'%':'Tiết kiệm'}</em><span class="gBtnMain">${ico('fish',18)} ${p10} Cá</span><em class="tagSale">Giảm giá</em>`,"roll('fish',1350,10)",'gBtn gold big')}
-   ${btn(`<em class="tagSave">Tiết kiệm</em><span class="gBtnMain">${ico('bell',18)} 45 Chuông</span>`, "roll('bell',45,10)",'gBtn red big')}
-  </div>`})()}
+   ${btn(`<em class="tagSave">${gv?'-'+Math.round(gv.pct*100)+'%':'-10%'}</em><span class="gBtnMain">${ico('fish',18)} ${p10} ${tr('Cá','Fish')}</span>`,"roll('fish',1350,10)",'gBtn gold big')}
+   ${btn(`<em class="tagSave">-10%</em><span class="gBtnMain">${ico('bell',18)} 45 ${tr('Chuông','Bells')}</span>`, "roll('bell',45,10)",'gBtn red big')}
+  </div>`})()}`}
   ${ftueBanner('draw')}
-  ${next('Xem Sổ công thức','recipes')}
+  ${btn(tr('📖 Xem Sách Công Thức & Nguyên Liệu','📖 Open Recipe & Ingredient Books'),"go('recipes')",'cta')}
  </section>`
 }
 
-function pickGachaDish(tier){
- const pool=GACHA_POOLS[tier]||GACHA_POOLS[3]
- const fresh=pool.filter(k=>!db.recipes[k])
+function pickGachaIng(tier){
+ const pool=ING_POOLS[tier]||ING_POOLS[3]
+ const fresh=pool.filter(k=>!isIngUnlocked(k))
  return pickOne(fresh.length&&Math.random()<.78?fresh:pool)
 }
 function roll(c,n,t){
- if(gachaSpin)return
+ if(gachaSpin||forgeRun)return
  const gv=c==='fish'?bestVoucher('draw'):null
  const finalCost=gv?Math.max(1,Math.round(n*(1-gv.pct))):n
- if(!pay(finalCost,c))return
- if(gv){consumeVoucher(gv.id);toast(`🎟 Đã áp mã giảm ${Math.round(gv.pct*100)}% (còn ${finalCost} Cá)!`)}
+ if(!spendCurrency(c,finalCost,tr('Quay Nguyên Liệu x','Ingredient Gacha x')+t))return
+ if(gv){consumeVoucher(gv.id);toast(`🎟 ${tr(`Đã áp mã giảm ${Math.round(gv.pct*100)}% (còn ${finalCost} Cá)!`,`Applied -${Math.round(gv.pct*100)}% (${finalCost} Fish)!`)}`)}
  const pulls=[]
  let bestStars=3
  while(t--){
   const r=Math.random(),j=++db.draws
-  // Guaranteed 4★+ on the player's very first Gacha pull (FTUE T1.6)
   const tier=j===1?(r<.05?5:4):(j%30===0||r<.05?5:j%10===0||r<.25?4:3)
-  const id=pickGachaDish(tier)
-  const d=getDish(id)
-  const stars=d.stars
-  if(stars>bestStars)bestStars=stars
-  const known=db.recipes[d.key]
+  const sl=pickGachaIng(tier)
+  const it=items[sl]
+  if(tier>bestStars)bestStars=tier
+  const known=isIngUnlocked(sl)
   let spiceGain=0
   if(known){
-   const shards={1:5,2:8,3:10,4:20,5:40}[stars]||10
-   if(known.stars===5)db.currencies.spice+=shards
-   else known.shards+=shards
+   gain(sl,200)
    spiceGain=2+Math.floor(Math.random()*4)
-   db.currencies.spice+=spiceGain
-  }else grant(d.key)
-  pulls.push({id:d.key,name:d.name,stars,known:!!known,spiceGain})
+   earnCurrency('spice',spiceGain,tr('Quay trùng nguyên liệu ','Duplicate Ingredient ')+it.name)
+  }else{
+   ensureUnlockedIngredients().push(sl)
+   gain(sl,300)
+  }
+  pulls.push({id:sl,name:it.name,stars:tier,known,spiceGain})
  }
  save()
  const reveal=()=>{
   render(true)
-  const html=`<div class="pullGrid">${pulls.map(p=>`<section class="card ${rarityClass(p.stars)} pullItem" onclick="inspectDish('${p.id}')">
-   ${dishImg(p.id,48)}
-   <div><b>${p.name}</b><small>${'★'.repeat(p.stars)} · ${p.known?`Trùng (+${p.spiceGain} gia vị)`:'✨ Bí kíp mới!'}</small></div>
-  </section>`).join('')}</div>${btn('Tuyệt vời!','closeSheet()','cta')}`
-  show(pulls.length>1?`🎉 Kết quả quay ${pulls.length} lần`:'🎉 Bí kíp nhận được',html)
+  const html=`<div class="pullGrid">${pulls.map(p=>`<section class="card ${rarityClass(p.stars)} pullItem">
+   ${ingSvg(p.id,46)}
+   <div><b>${p.name}</b><small>${'★'.repeat(p.stars)} · ${p.known?tr(`+200g & +${p.spiceGain} gia vị`,`+200g & +${p.spiceGain} spice`):tr('✨ Mở khóa & +300g vào Tủ!','✨ Unlocked & +300g to Fridge!')}</small></div>
+  </section>`).join('')}</div>${btn(tr('🔨 Đem đi Đập Hộp Món Ăn →','🔨 Fuse in Dish Forge Box →'),"closeSheet();drawTab='forge';go('draw')",'cta')}${btn(tr('Đóng','Close'),'closeSheet()','line')}`
+  show(pulls.length>1?tr(`🎉 Kết quả quay ${pulls.length} Nguyên liệu`,`🎉 ${pulls.length} Ingredients Pulled`):tr('🎉 Nguyên liệu nhận được','🎉 Ingredient Pulled'),html)
  }
  startGachaSpin(bestStars,reveal)
 }
@@ -576,12 +951,12 @@ function checkin(){
  const d=db.dailyStreak
  if(d.date===dayNo())return
  d.count=d.date===dayNo()-1?d.count+1:1;d.date=dayNo();d.quiz=false;d.buff=Date.now()+86400000
- db.currencies.fish+=20
- if(d.count%7===0){db.currencies.bell+=5;db.currencies.ticket++}
+ earnCurrency('fish',20,'Điểm danh Bản tin ngày')
+ if(d.count%7===0){earnCurrency('bell',5,'Chuỗi 7 ngày');earnCurrency('ticket',1,'Chuỗi 7 ngày')}
  render()
 }
 function dailyWin(){
  const d=db.dailyStreak
  if(d.quiz||d.date!==dayNo())return
- d.quiz=true;db.currencies.fish+=20;db.currencies.ticket++;render();toast('+20 Cá · +1 Vé')
+ d.quiz=true;earnCurrency('fish',20,'Mini-Quiz Bản tin');earnCurrency('ticket',1,'Mini-Quiz Bản tin');render();toast('+20 Cá · +1 Vé')
 }

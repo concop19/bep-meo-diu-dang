@@ -26,25 +26,39 @@
    const count=c.titles.length
    fits('opened '+c.id+' '+n)
    check(!document.querySelector('.sampleCard'),'game on lesson')
-   if(n<count-2){
+   if(n<count-2||(n===count-2&&c.id!=='gout')){
+    check(!document.querySelector('[onclick="startStudyGame()"],.sliderBlock'),'unexpected comparison')
     for(let i=0;i<3;i++){
      document.querySelectorAll('.causeBox')[i].click()
      check(t.tab===i&&document.querySelector('.focusScene'),'focus')
+     check(document.querySelector('.teacherTitle h4').textContent.endsWith('?')&&document.querySelectorAll('.teacherNote p').length===2,'illustration explanation')
      fits(c.id+' '+n+' '+i)
     }
     check(!document.querySelector('.sampleAdjust'),'game appears before practice')
     finishStudy()
    }else if(n===count-2){
-    adjustExample(0,2);fits('example')
-    startStudyGame()
-    gameAdjust(0,1);fits('game')
-    const d=academyBoards[c.id].demo,correct=t.game.qty[0]*d.values[0]<d.values[1]?0:1
-    chooseSample(1-correct);check(!t.game.passed,'wrong accepted')
-    finishStudy();check(!t.done.includes(n),'skipped game')
-    chooseSample(correct);check(t.game.passed,'game answer')
+     for(let j=0;j<3;j++){studyTab(j);fits('market lesson')}
+     startStudyGame()
+     for(const correct of [1,0,1]){
+      document.querySelectorAll('.marketPick')[1-correct].click()
+      finishStudy();check(!t.done.includes(n)&&!t.game.solved,'wrong grocery choice')
+      document.querySelectorAll('.marketPick')[correct].click()
+      check(t.game.solved,'market choice');fits('market game')
+      marketNext()
+     }
+     check(t.game.passed,'market completion')
     finishStudy()
    }else{
-    for(let i=0;i<3;i++){studyTab(i);toggleMeal();fits('meal')}
+    for(let i=0;i<3;i++){
+     studyTab(i)
+     check(document.querySelectorAll('.teacherNote p').length===2,'meal explanation')
+     if(c.id==='gout'&&i===1){toggleMeal();check(document.querySelector('.teacherTitle').textContent.includes('trứng'),'egg explanation')}
+     fits('meal')
+     const dishes=[...document.querySelectorAll('.dishDrawing')]
+     check(dishes.length===3&&dishes.every(el=>el.offsetWidth>0&&Math.abs(el.offsetHeight-el.offsetWidth)<=1),'square meal pictures')
+     const labels=dishes.map(el=>el.nextElementSibling.offsetTop)
+     check(Math.max(...labels)-Math.min(...labels)<=1,'aligned meal labels')
+    }
     finishStudy()
    }
    check(t.done.includes(n),c.id+' '+n+' '+t.note)
@@ -71,7 +85,8 @@
   check(meals.every(k=>db.recipes[k]),'meals '+id)
   db.counter.queue=[null,null];db.shift=makeShift()
   go('hall');toggleRealShift()
-  check(queue()[1]?.guest===who&&meals.includes(queue()[1].recipe)&&queue()[1].place,'visit '+id)
+  check(queue()[1]?.guest===who&&meals.includes(queue()[1].recipe)&&!queue()[1].place,'visit '+id)
+  admit(queue()[1]);check(route==='home'&&queue()[1].place,'accepted '+id)
  }
  check(!db.welcome.length,'pending')
  check(JSON.stringify(db).length<50000,'save size')

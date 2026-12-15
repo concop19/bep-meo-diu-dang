@@ -4,8 +4,16 @@ const EXTRA_COURSES={
   "id": "gout",
   "title": "Gút",
   "art": "cert_gout",
-  "intro": "“Cùng một món, sao phần lớn lại có nhiều purin hơn? Cháu cùng ông thử chia lại giỏ nguyên liệu nhé!”",
+  "intro": "“Ông thích bò xào rau lắm. Bị gút rồi, ông có phải bỏ cả món này không cháu?”",
   "refs": [
+   [
+    "Mayo Clinic · Thịt đỏ, rau và bia",
+    "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/gout-diet/art-20048524"
+   ],
+   [
+    "West Suffolk NHS · Chọn nguồn đạm",
+    "https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/NutritionandDieteticService/6753-1-Gout-and-diet.pdf"
+   ],
    [
     "NIAMS về gút và tinh thể urat",
     "https://www.niams.nih.gov/health-topics/gout"
@@ -19,7 +27,7 @@ const EXTRA_COURSES={
    "Tinh thể trong khớp",
    "Cơn gút và biến chứng",
    "Purin và axit uric",
-   "Giỏ hàng theo khẩu phần",
+   "Bò xào rau",
    "Bữa ăn của ông An Khang"
   ],
   "qs": [
@@ -102,16 +110,16 @@ const EXTRA_COURSES={
     "Cơ thể vẫn chuyển hóa purin nội sinh."
    ],
    [
-    "Một suất có 80 mg purin. Nửa suất có bao nhiêu?",
-    "40 mg",
-    "80 mg",
-    "Chia đều cả món thì lượng cũng chia đôi."
+    "Băm nhỏ thịt bò rồi ăn hết, lượng purin có giảm?",
+    "Không",
+    "Giảm một nửa",
+    "Băm nhỏ không làm giảm lượng thịt thực ăn."
    ],
    [
-    "Hai suất, mỗi suất 45 mg, tổng cộng?",
-    "90 mg",
-    "45 mg",
-    "Tính cả hai phần ăn."
+    "Muốn bớt thịt đỏ trong món bò xào rau?",
+    "Bớt bò, giữ rau",
+    "Bớt rau, giữ bò",
+    "Thịt bò là phần thịt đỏ trong món này."
    ],
    [
     "So hai món theo 100 g, cần biết thêm gì?",
@@ -120,16 +128,16 @@ const EXTRA_COURSES={
     "Khẩu phần quyết định tổng lượng."
    ],
    [
-    "A có 60 mg mỗi phần, B có 40 mg. Một phần nào thấp hơn?",
-    "B",
-    "A",
-    "40 nhỏ hơn 60 ở cùng số phần."
+    "Nguồn đạm nào ít purin để thay bò?",
+    "Trứng gà",
+    "Bò băm",
+    "Trứng cung cấp đạm nhưng ít purin."
    ],
    [
-    "Hai phần B mỗi phần 40 mg so với một phần A 60 mg?",
-    "B nhiều hơn",
-    "A nhiều hơn",
-    "Hai phần B có tổng 80 mg."
+    "Có cần bỏ rau chỉ vì rau có purin?",
+    "Không",
+    "Bỏ hết rau",
+    "Có thể giữ rau trong bữa ăn cân đối."
    ],
    [
     "Purin mỗi phần có phải urat máu?",
@@ -150,10 +158,10 @@ const EXTRA_COURSES={
     "Lượng thực ăn mới thay đổi phép tính."
    ],
    [
-    "Một phần 120 mg chia đều ba người. Mỗi người nhận?",
-    "40 mg",
-    "60 mg",
-    "120 chia 3 bằng 40."
+    "Món nào bổ sung đạm thực vật cho bữa rau hầm?",
+    "Đậu phụ",
+    "Trứng gà",
+    "Đậu phụ làm từ đậu nành. Trứng là đạm động vật."
    ],
    [
     "Ông An xin thực đơn chữa khỏi gút. Chọn lời đáp?",
@@ -212,6 +220,10 @@ const EXTRA_COURSES={
   "intro": "“Bà muốn ăn nhạt hơn. Ngoài lọ muối, trong căn bếp còn nguồn natri nào nữa nhỉ?”",
   "refs": [
    [
+    "AHA về cách đọc huyết áp",
+    "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings"
+   ],
+   [
     "WHO về tăng huyết áp",
     "https://www.who.int/news-room/fact-sheets/detail/hypertension"
    ],
@@ -224,7 +236,7 @@ const EXTRA_COURSES={
    "Hai con số trên máy đo",
    "Tác động lâu dài",
    "Natri đến từ đâu",
-   "Thử thách nêm nếm",
+   "Nêm nhạt vẫn ngon",
    "Mâm cơm của bà Mai"
   ],
   "qs": [
@@ -301,7 +313,7 @@ const EXTRA_COURSES={
     "Natri có thể đã được thêm khi chế biến."
    ],
    [
-    "Khi so sánh hai chai xốt, tìm dòng nào?",
+    "Muốn biết nước mắm chứa bao nhiêu natri, xem dòng nào trên nhãn?",
     "Natri",
     "Năng lượng",
     "Hai thông tin này đo những đại lượng khác nhau."
@@ -325,16 +337,16 @@ const EXTRA_COURSES={
     "50 g bằng nửa lượng tham chiếu."
    ],
    [
-    "Xốt A 90 mg mỗi thìa, B 140 mg. Dùng một thìa nào ít hơn?",
-    "A",
-    "B",
-    "Cùng một thìa thì 90 nhỏ hơn 140."
+    "Bà Mai đã ướp cá với nước mắm. Trước khi thêm muối, nên làm gì?",
+    "Nếm cá sau khi nấu chín",
+    "Nêm thêm ngay",
+    "Nước mắm đã góp natri vào món cá."
    ],
    [
-    "Dùng hai thìa A 90 mg hay một thìa B 140 mg để có ít natri hơn?",
-    "Một thìa B",
-    "Hai thìa A",
-    "Hai thìa A có 180 mg."
+    "Nêm cả muối, hạt nêm và nước mắm. Natri đến từ đâu?",
+    "Cả ba gia vị",
+    "Chỉ từ muối",
+    "Nhiều gia vị cùng chứa natri dù hình dạng khác nhau."
    ],
    [
     "Một gói 3 phần, 100 mg mỗi phần. Cả gói?",
@@ -343,16 +355,16 @@ const EXTRA_COURSES={
     "Tổng cả gói bằng ba lần mỗi phần."
    ],
    [
-    "Hai thìa xốt có 260 mg. Một thìa cùng cỡ?",
-    "130 mg",
-    "520 mg",
-    "Chia lượng của hai thìa cho hai."
+    "Canh đã vừa miệng. Làm sao tránh thêm natri khi ăn?",
+    "Nếm trước khi chấm",
+    "Chấm mọi miếng rau",
+    "Nước chấm dùng thêm cũng góp natri."
    ],
    [
-    "Giảm 300 mg xuống 180 mg là bớt bao nhiêu?",
-    "120 mg",
-    "180 mg",
-    "Lấy lượng ban đầu trừ lượng mới."
+    "Vì sao nên giảm ăn mặn khi bị tăng huyết áp?",
+    "Ăn nhiều natri có thể làm tăng huyết áp",
+    "Vì muối làm mất chất xơ",
+    "Giảm natri có thể giúp kiểm soát huyết áp."
    ],
    [
     "Muốn giảm nước mắm mà giữ mùi thơm?",
@@ -361,22 +373,22 @@ const EXTRA_COURSES={
     "Rau thơm tạo mùi mà không cần nêm thêm xốt."
    ],
    [
-    "Nhãn ghi 500 mg mỗi 100 g. Dùng 20 g?",
-    "100 mg",
-    "250 mg",
-    "20 g bằng một phần năm của 100 g."
+    "Khi muốn nêm nhạt dần, dùng thìa để làm gì?",
+    "Theo dõi lượng nước mắm",
+    "Đo huyết áp",
+    "Đong gia vị giúp biết mình đã dùng bao nhiêu."
    ],
    [
-    "Canh 250 mg và món xào 300 mg. Tổng?",
-    "550 mg",
-    "300 mg",
-    "Tổng gồm cả hai món."
+    "Muốn canh thơm hơn mà ít thêm natri, nên dùng gì?",
+    "Gừng tươi",
+    "Hạt nêm",
+    "Gừng tạo hương thơm mà không cần nêm thêm muối."
    ],
    [
-    "Nước chấm thêm 80 mg vào bữa 500 mg. Tổng mới?",
-    "580 mg",
-    "420 mg",
-    "Nước chấm dùng thêm cũng cần tính."
+    "Pha loãng nước mắm rồi dùng hết, natri có giảm?",
+    "Không",
+    "Có",
+    "Thêm nước làm nhạt vị nhưng vẫn giữ tổng lượng natri ban đầu."
    ],
    [
     "Nhãn đã tính gói nêm. Cần cộng lại chính gói đó?",
@@ -385,10 +397,10 @@ const EXTRA_COURSES={
     "Mỗi thành phần chỉ tính một lần."
    ],
    [
-    "Nồi canh 800 mg chia đều bốn phần. Một phần?",
-    "200 mg",
-    "400 mg",
-    "800 chia bốn bằng 200."
+    "Khi ăn mì gói, có thể giảm natri bằng cách nào?",
+    "Dùng bớt gói nêm",
+    "Thêm nước rồi uống hết",
+    "Bớt gói nêm giúp giảm phần natri từ gia vị."
    ],
    [
     "Giảm xốt nhưng tăng đồ chế biến sẵn. Tổng chắc chắn giảm?",
@@ -414,8 +426,12 @@ const EXTRA_COURSES={
   "id": "tim_mach",
   "title": "Tim mạch",
   "art": "cert_cardio",
-  "intro": "“Bà thích món rau xào bơ. Mình thử đổi cách nấu rồi so sánh hai phần rau nhé!”",
+  "intro": "“Bà thích món rau xào bơ. Bà có thể nấu thế nào để bớt chất béo bão hòa mà rau vẫn ngon?”",
   "refs": [
+   [
+    "NHLBI về đường đi của máu",
+    "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+   ],
    [
     "NHLBI về xơ vữa",
     "https://www.nhlbi.nih.gov/health/atherosclerosis"
@@ -547,28 +563,28 @@ const EXTRA_COURSES={
     "Dầu vẫn là nguồn chất béo."
    ],
    [
-    "So hai cách nấu nên giữ gì giống nhau?",
-    "Số suất và lượng nguyên liệu nền",
-    "Màu bát",
-    "Giữ điều kiện giống nhau giúp so sánh."
+    "Rau hấp rưới bơ có chất béo bão hòa từ đâu?",
+    "Bơ rưới sau khi hấp",
+    "Hơi nước",
+    "Cần nhìn cả phần gia vị thêm sau khi nấu."
    ],
    [
-    "Hai phần mỗi phần 2 g bão hòa. Tổng?",
-    "4 g",
-    "2 g",
-    "Nhân lượng mỗi phần với hai."
+    "Ăn nhiều chất béo bão hòa thường xuyên có thể ảnh hưởng gì?",
+    "Làm tăng LDL",
+    "Làm tan mảng xơ vữa",
+    "LDL cao góp phần hình thành mảng xơ vữa."
    ],
    [
-    "Giảm từ 6 g xuống 2 g bão hòa. Chênh lệch?",
-    "4 g",
-    "8 g",
-    "Lấy sáu trừ hai."
+    "Đã xào rau với bơ, thêm dầu ô liu có làm mất phần bơ?",
+    "Không",
+    "Có",
+    "Muốn giảm bơ, hãy thay bớt bơ ngay khi nấu."
    ],
    [
-    "Xốt có 5 g bão hòa chia đều hai suất. Mỗi suất?",
-    "2,5 g",
-    "5 g",
-    "Chia lượng xốt cho hai."
+    "Rau hấp và rau xào đều có thể cung cấp gì?",
+    "Chất xơ",
+    "Chỉ chất béo",
+    "Rau là nguồn chất xơ trong cả hai cách nấu."
    ],
    [
     "Chưa biết lượng dầu dùng. Có tính chính xác lượng béo thêm?",
@@ -583,10 +599,10 @@ const EXTRA_COURSES={
     "Hấp không cần thêm bơ."
    ],
    [
-    "Cùng số suất, A 3 g và B 6 g bão hòa. Chọn món ít hơn?",
-    "A",
-    "B",
-    "Ba nhỏ hơn sáu."
+    "Thói quen nào giúp giảm chất béo bão hòa trong món rau?",
+    "Dùng dầu ô liu thay bớt bơ",
+    "Thêm bơ sau khi xào",
+    "Dầu ô liu giàu chất béo không bão hòa."
    ],
    [
     "Bổ sung chất xơ bằng món nào?",
@@ -595,10 +611,10 @@ const EXTRA_COURSES={
     "Rau và đậu cung cấp chất xơ."
    ],
    [
-    "Món chính 4 g và món kèm 1 g bão hòa. Cả bữa?",
-    "5 g",
-    "4 g",
-    "Tính cả phần ăn kèm."
+    "Muốn biết LDL có thay đổi sau một thời gian ăn uống, cần gì?",
+    "Xét nghiệm máu",
+    "Đếm số món hấp",
+    "Nhãn món ăn không cho biết LDL trong máu."
    ],
    [
     "Bữa có ít chất béo bão hòa hơn cho biết LDL giảm bao nhiêu?",
@@ -622,61 +638,131 @@ const EXTRA_COURSES={
  }
 }
 
-// Cards are revealed individually. Tasks use the displayed quantities, not medical cutoffs.
+// Each illustration has a short tab label, a question and two reading paragraphs.
 const studyCards={
  gout:[
- ['Urat|Khi cơ thể phân giải purin, axit uric được tạo thành. Trong máu, chất này chủ yếu ở dạng urat.','Tinh thể|Urat cao kéo dài có thể tạo tinh thể hình kim trong khớp. Có người urat cao mà chưa có triệu chứng.','Viêm|Hệ miễn dịch phản ứng với tinh thể, khiến khớp có thể sưng và đau.'],
- ['Lên cơn|Khớp có thể đột ngột đau, nóng và sưng. Ngón chân cái là vị trí thường gặp.','Giữa hai cơn|Cơn đau có thể dịu dù tinh thể vẫn còn. Không tự ngừng điều trị khi hết đau.','Hạt tophi|Urat tích tụ lâu ngày có thể tạo nốt dưới da và làm tổn thương khớp.'],
- ['Nguồn purin|Cơ thể đổi mới tế bào mỗi ngày. Purin đến từ cả tế bào và thực phẩm.','Tạo urat|Purin được phân giải thành axit uric. Lượng purin trong món không phải kết quả xét nghiệm máu.','Đào thải|Thận giúp thải urat qua nước tiểu. Nếu đào thải giảm, urat có thể tích tụ.'],
- ['Đọc theo suất|80 mg purin mỗi suất nghĩa là ăn nửa suất đồng nhất sẽ nhận khoảng 40 mg.','So hai giỏ|Nhân lượng mỗi phần với số phần thực ăn. Đổi cỡ phần có thể đảo ngược kết quả so sánh.','Kiểm tra dữ liệu|Khi thiếu số liệu, đừng tự điền 0. Điểm món trong game không dự đoán cơn gút.'],
- ['Cân đối|Xem cả món chính, rau, món kèm và đồ uống. Không loại cả nhóm thực phẩm chỉ dựa vào một con số.','Đồ uống|Uống nhiều rượu bia có thể làm nặng triệu chứng. Có thể gợi ý nước lọc thay cho bia.','Giới hạn|Chưa đủ bằng chứng cho thấy một chế độ ăn cụ thể ngăn được cơn gút. Ăn uống không thay thuốc.']
+  [
+   ["Urat","Urat trong máu từ đâu mà có?","Mỗi ngày, cơ thể phân giải purin có trong tế bào và thức ăn. Quá trình này tạo ra axit uric. Trong máu, chất này chủ yếu tồn tại dưới dạng gọi là urat.","Bình thường, urat hòa tan trong máu. Vậy điều gì xảy ra khi lượng urat tích lại quá nhiều?"],
+   ["Tinh thể","Vì sao trong khớp lại có tinh thể hình kim?","Khi urat trong máu cao kéo dài, một phần urat có thể kết thành những tinh thể nhỏ hình kim ở khớp. Bạn thử nhìn những vệt xanh trong vòng tròn trên hình nhé. Đó là nơi các tinh thể tích lại.","Quá trình này có thể diễn ra âm thầm. Vì vậy, có người có urat cao mà chưa từng thấy đau khớp."],
+   ["Viêm","Vì sao khớp có thể đau dữ dội chỉ sau một đêm?","Khi hệ miễn dịch phản ứng với các tinh thể urat, tế bào bảo vệ cơ thể tập trung tới khớp và gây ra phản ứng viêm. Bạn hãy nhìn vùng sưng đỏ quanh khớp trong hình.","Chính phản ứng viêm này khiến khớp nóng, sưng và rất nhạy cảm. Đôi khi chỉ cần chăn chạm nhẹ vào ngón chân cũng thấy đau."]
+  ],
+  [
+   ["Lên cơn","Một cơn gút thường bắt đầu thế nào?","Hãy nhìn chỗ nối giữa ngón chân cái và bàn chân. Đây là vị trí cơn gút thường xuất hiện. Khớp có thể đau đột ngột, nóng và sưng lên trong vài giờ.","Gút cũng có thể xảy ra ở cổ chân hoặc đầu gối. Chỉ nhìn vị trí đau thì chưa thể biết chắc nguyên nhân."],
+   ["Giữa hai cơn","Hết đau rồi, tinh thể có còn trong khớp không?","Có thể vẫn còn. Khi phản ứng viêm lắng xuống, ông An Khang lại đi đứng dễ chịu dù tinh thể urat có thể vẫn nằm trong khớp.","Đó là lý do cơn đau có thể quay lại. Nếu đang dùng thuốc theo đơn, ông nên trao đổi với bác sĩ trước khi thay đổi cách dùng."],
+   ["Hạt tophi","Cục nổi dưới da trong hình là gì?","Khi nhiều tinh thể urat tích tụ lâu ngày, chúng có thể tạo thành một cục chắc dưới da, gọi là hạt tophi. Bạn có thể gặp hạt này quanh ngón tay, ngón chân hoặc khuỷu tay.","Hạt có thể ít đau nhưng vẫn cản trở vận động và làm tổn thương khớp. Bác sĩ có thể khám để xác định đó có phải hạt tophi hay không."]
+  ],
+  [
+   ["Nguồn purin","Vì sao ăn ít thịt mà cơ thể vẫn có purin?","Purin là thành phần tự nhiên của tế bào. Khi cơ thể thay thế tế bào cũ, purin được giải phóng và phân giải. Thức ăn như thịt, cá cũng cung cấp thêm purin.","Vì vậy, thay đổi bữa ăn chỉ tác động được một phần lượng purin mà cơ thể xử lý mỗi ngày."],
+   ["Tạo urat","Nhìn món ăn có đoán được chỉ số axit uric không?","Khi phân giải purin, cơ thể tạo ra axit uric. Lượng còn lại trong máu tùy vào cả lượng cơ thể tạo ra lẫn lượng thải đi.","Hai người ăn cùng một món vẫn có thể có kết quả khác nhau. Muốn biết chỉ số của mình, cần xét nghiệm máu."],
+   ["Đào thải","Thận giúp đưa urat ra ngoài như thế nào?","Máu đi qua những bộ lọc nhỏ trong thận. Thận đưa một phần urat trở lại máu và thải một phần theo nước tiểu.","Nếu lượng thải ra ít hơn lượng cơ thể tạo ra trong thời gian dài, urat sẽ tích lại. Điều đó giúp giải thích vì sao người ăn ít thịt vẫn có thể bị gút."]
+  ],
+  [
+   ["Thịt bò","Ông An Khang còn ăn bò xào được không?","Ông có thể bắt đầu bằng việc giảm phần thịt đỏ. Chẳng hạn, chia phần bò thường dùng làm đôi và để dành một nửa cho bữa khác.","Như vậy, lượng purin từ thịt bò trong bữa này giảm một nửa. Chỉ thái thịt nhỏ hơn rồi ăn hết thì lượng thịt vẫn như cũ."],
+   ["Rau cải","Rau cũng có purin, sao mình vẫn giữ rau?","Một số loại rau có chứa purin. Tuy vậy, các nghiên cứu chưa cho thấy ăn rau giàu purin làm tăng nguy cơ mắc gút.","Với món bò xào, ông có thể giữ phần rau cải khi bớt thịt. Rau giúp món ăn có thêm chất xơ và vẫn đầy đặn."],
+   ["Trứng","Bớt thịt rồi, mình lấy đạm từ đâu?","Trứng là một ví dụ dễ nhớ. Trứng cung cấp chất đạm nhưng chứa ít purin. Vì vậy, một món giàu đạm chưa chắc đã có nhiều purin.","Hôm muốn đổi vị, ông có thể xào rau với trứng. Nếu thích đạm thực vật, ông có thể dùng đậu phụ."]
+  ],
+  [
+   ["Rau củ hầm","Chỉ ăn rau để tránh cơn gút có được không?","Rau củ giúp bữa ăn có thêm chất xơ và nhiều hương vị. Nếu chỉ ăn rau vì sợ purin, ông có thể bỏ lỡ những nguồn đạm phù hợp.","Mình thử ghép bát rau hầm với đậu phụ hoặc trứng nhé. Như vậy ông vẫn có món đạm mà không cần thêm thịt đỏ."],
+   ["Đậu phụ","Vì sao lại chọn đậu phụ cho bữa này?","Đậu phụ làm từ đậu nành, cung cấp đạm thực vật. Dùng đậu phụ thay một phần thịt giúp ông có thêm lựa chọn khi muốn ăn ít thịt đỏ.","Ông có thể cho đậu vào nồi rau củ gần cuối để đậu nóng đều mà vẫn mềm. Chạm nút bên dưới để xem cách đổi món với trứng."],
+   ["Nước lọc","Vì sao ông nên cân nhắc đổi bia lấy nước lọc?","Uống bia có thể làm tăng nguy cơ xuất hiện cơn gút. Nếu ông thường uống bia trong bữa tối, thay bằng nước lọc là một thay đổi dễ bắt đầu.","Nước lọc giúp ông giải khát mà không uống thêm cồn. Riêng việc đổi đồ uống chưa thể bảo đảm cơn gút sẽ không quay lại."]
+  ]
  ],
  huyet_ap:[
- ['Tim co|Máu được đẩy vào động mạch. Áp lực khi tim co gọi là huyết áp tâm thu, ghi ở trên.','Tim giãn|Áp lực giữa hai nhịp là huyết áp tâm trương, ghi ở dưới.','Đọc số|Ví dụ 128/78 mmHg có tâm thu 128 và tâm trương 78. Một ví dụ không dùng để chẩn đoán.'],
- ['Tim|Áp lực cao kéo dài khiến tim phải làm việc nhiều hơn. Không tự ngừng thuốc khi thấy khỏe.','Não|Tổn thương mạch máu não làm tăng nguy cơ đột quỵ.','Thận|Mạch máu nhỏ ở thận cũng có thể bị tổn thương. Tăng huyết áp thường âm thầm nên cần đo đúng cách.'],
- ['Muối hạt|Muối ăn chứa natri và clorua. Một gam muối không tương đương một gam natri.','Nước chấm|Nước mắm và xốt có thể góp natri dù không thấy hạt muối. Tìm dòng natri trên nhãn.','Đồ đóng gói|Kiểm tra vắt mì và gói nêm. Nếu nhãn tính trọn gói thì không cộng bột nêm lần nữa.'],
- ['Theo phần|Hai thìa xốt có 90 mg natri mỗi thìa sẽ góp 180 mg. Đọc cả cỡ thìa.','Theo 100 g|Lấy mg trên 100 g nhân số gam sử dụng rồi chia 100. Ví dụ 400 mg × 50 / 100 = 200 mg.','Nêm thơm|Thử giảm lượng xốt, thêm gừng hoặc rau thơm tươi để giữ hương vị.'],
- ['Cả mâm|Cộng lượng natri từ các món và nước chấm dùng thêm. Chỉ tính một lần cho mỗi thành phần.','Theo người|Nồi canh 800 mg chia đều bốn người là 200 mg mỗi người.','Đổi món|So sánh trên cùng số suất. Thêm đồ chế biến sẵn có thể làm tăng tổng natri dù đã bớt xốt.']
+  [
+   ["Tim co","Số trên của máy đo cho mình biết điều gì?","Hãy nhìn mũi tên đi ra khỏi tim. Khi tim co, máu được đẩy vào động mạch và tạo áp lực lên thành mạch. Áp lực cao nhất trong nhịp này gọi là huyết áp tâm thu.","Trên máy đo trong hình, số 128 ở trên là huyết áp tâm thu. Bạn có thể nhớ đơn giản là “tim co, nhìn số trên”."],
+   ["Tim giãn","Khi tim giãn, vì sao máu vẫn chảy?","Khi tim giãn để nhận thêm máu, thành động mạch đã căng ra ở nhịp trước sẽ đàn hồi trở lại. Nhờ vậy máu vẫn tiếp tục chảy khi tim đang nghỉ giữa hai lần co.","Áp lực thấp nhất lúc này gọi là huyết áp tâm trương. Trong hình, đó là số 78 ở dưới."],
+   ["Đọc số","Đọc kết quả 128/78 thế nào cho đúng?","Mình đọc là “128 trên 78”. Số đầu là áp lực lúc tim co, số sau là áp lực khi tim giãn. Ký hiệu mmHg là đơn vị đo áp lực, đọc là milimét thủy ngân.","Huyết áp có thể thay đổi khi vừa vận động hoặc đang căng thẳng. Một lần đo trong ví dụ này chưa đủ để kết luận ai đó bị tăng huyết áp."]
+  ],
+  [
+   ["Tim","Vì sao huyết áp cao khiến tim dễ quá sức?","Để đưa máu vào động mạch, tim phải tạo đủ lực thắng áp lực đang có trong mạch. Khi áp lực này thường xuyên cao, tim phải gắng sức hơn trong từng nhịp.","Lâu ngày, cơ tim có thể dày lên và bơm máu kém hiệu quả. Bà Mai vẫn cần theo dõi huyết áp ngay cả những hôm thấy khỏe."],
+   ["Não","Huyết áp liên quan gì đến đột quỵ?","Não cần máu mang oxy đến liên tục. Áp lực cao kéo dài có thể làm tổn thương các mạch máu nuôi não, khiến chúng dễ bị hẹp, tắc hoặc vỡ.","Khi dòng máu bị gián đoạn hay máu chảy vào mô não, đột quỵ có thể xảy ra. Kiểm soát huyết áp giúp giảm nguy cơ này."],
+   ["Thận","Vì sao thận cũng chịu ảnh hưởng?","Bên trong thận có rất nhiều cụm mạch máu nhỏ giúp lọc chất thải và nước dư khỏi máu. Huyết áp cao kéo dài có thể làm hỏng các mạch nhỏ ấy.","Khi thận lọc kém, cơ thể có thể giữ lại thêm muối và nước. Điều này lại khiến huyết áp khó kiểm soát hơn."]
+  ],
+  [
+   ["Muối hạt","Muối và natri khác nhau ở điểm nào?","Hạt muối ăn gồm natri và clorua. Trong 1 gam muối có khoảng 400 miligam natri. Vì vậy, con số ghi cho natri trên nhãn chỉ nói đến một phần của muối.","Ăn nhiều natri có thể làm tăng huyết áp. Khi mua thực phẩm, bạn hãy tìm dòng “Natri” hoặc “Sodium” trên nhãn."],
+   ["Nước chấm","Không rắc muối thì món ăn đã ít natri chưa?","Muối đã hòa tan trong nước mắm nên mình không nhìn thấy hạt muối. Khi ướp cá rồi lại chấm thêm lúc ăn, cả hai lần đều đưa natri vào bữa cơm.","Khi đọc nhãn chai, hãy xem lượng natri đó tính cho một thìa hay cho 100 ml. Mỗi loại nước chấm có thể ghi theo một lượng khác nhau."],
+   ["Mì gói","Bỏ gói nêm có loại hết natri trong mì không?","Ngay trong vắt mì đã có thể có natri. Dùng bớt gói nêm giúp giảm phần natri từ gia vị, nhưng vẫn còn phần có sẵn trong mì.","Hãy xem nhãn tính cho một phần hay cả gói, và có tính kèm gia vị chưa. Nếu đã tính cả gói nêm thì mình không cộng thêm lần nữa."]
+  ],
+  [
+   ["Đong gia vị","Vì sao bà Mai nên rót nước mắm ra thìa?","Khi rót thẳng từ chai vào nồi, bà khó biết mình vừa dùng bao nhiêu. Nếu sau đó còn thêm muối và hạt nêm, natri từ các gia vị này sẽ cộng lại.","Bà có thể đong ra thìa, cho vào từng ít một rồi nếm khi món đã chín. Lần sau, bà sẽ dễ giảm dần lượng nước mắm hơn."],
+   ["Ướp cá","Bớt nước mắm thì làm sao để cá vẫn thơm?","Nước mắm dùng lúc ướp đã tạo vị mặn cho cá. Gừng thái sợi và hành lá đặt lên cá khi hấp sẽ giúp món ăn thơm hơn mà không cần thêm muối.","Khi cá chín, thử một miếng cùng gừng và hành. Nếu thấy vừa miệng, bà có thể dọn món ngay mà không cần rưới thêm nước mắm."],
+   ["Nếm canh","Pha loãng nước chấm có giúp ăn bớt mặn không?","Thêm nước làm mỗi thìa nước chấm nhạt đi. Nhưng nếu dùng hết cả bát, bà vẫn ăn hết lượng natri có trong phần nước mắm ban đầu.","Với rau đã nấu trong canh, hãy nếm một miếng trước. Nếu rau đã vừa vị, bà có thể ăn ngay hoặc chỉ chấm nhẹ."]
+  ],
+  [
+   ["Cá hấp","Cá đã ướp rồi, có cần thêm nước chấm?","Bà Mai đã dùng nước mắm lúc ướp cá. Khi hấp, gừng và hành giúp cá thơm hơn. Mình thử phần thịt cá cùng một chút gừng trước nhé.","Nếu cá đã vừa miệng, có thể để riêng bát nước chấm. Cách này giúp bà tránh thêm một lượt gia vị mặn vào món đã nêm."],
+   ["Canh cải","Canh có vị thanh thì chắc là ít natri nhỉ?","Vị ngọt của rau có thể làm bát canh dễ ăn, nhưng muối, nước mắm và hạt nêm đã cho vào nồi vẫn còn trong nước canh.","Khi nấu, bà có thể dùng một loại gia vị mặn làm chính và nếm lại trước khi thêm loại khác. Khi ăn, nhớ tính cả phần nước canh mình uống."],
+   ["Nước chấm","Làm sao để cả nhà cùng ăn mà bà vẫn ăn nhạt?","Nếu rưới nước mắm lên cả đĩa cá, ai ăn cũng nhận thêm phần gia vị đó. Để bát chấm riêng giúp mỗi người tự điều chỉnh theo món.","Bà có thể lấy một ít ra chén nhỏ, nếm cá và rau trước rồi mới quyết định có cần chấm thêm hay không."]
+  ]
  ],
  tim_mach:[
- ['Tim|Mỗi nhịp co bóp đẩy máu đi. Máu mang oxy và chất dinh dưỡng đến mô.','Động mạch|Đường đi từ tim ra các cơ quan. Động mạch vành cung cấp máu cho chính cơ tim.','Tĩnh mạch|Máu từ các mô trở về tim qua tĩnh mạch.'],
- ['Thành mạch|Cholesterol và nhiều thành phần khác có thể tích tụ trong thành động mạch.','Mảng lớn dần|Lòng mạch có thể hẹp lại theo thời gian. Dầu ăn không bám trực tiếp thành một lớp trong mạch.','Biến chứng|Dòng máu bị cản trở làm giảm oxy đến mô. Tắc mạch nuôi tim có thể gây nhồi máu cơ tim.'],
- ['LDL|Lipoprotein tỷ trọng thấp vận chuyển cholesterol tới mô. LDL cao góp phần hình thành mảng xơ vữa.','HDL|Lipoprotein tỷ trọng cao mang một phần cholesterol về gan. HDL cao không xóa hết nguy cơ từ LDL cao.','Xét nghiệm|Cần xem nhiều yếu tố để đánh giá nguy cơ. Không suy ra LDL máu từ nhãn thực phẩm.'],
- ['Bão hòa|Bơ động vật và dầu dừa giàu chất béo bão hòa. Đây là một phần của tổng chất béo trên nhãn.','Không bão hòa|Dầu ô liu giàu chất béo không bão hòa. Có thể dùng để thay một phần bơ.','Thay thế|Đổi nguồn chất béo thay vì loại bỏ tất cả. So sánh trên cùng lượng dùng.'],
- ['Cùng số suất|Giữ lượng rau và số suất như nhau khi so hai cách nấu.','Lượng thêm|Cần biết loại và lượng dầu. Một phần có 3 g chất béo bão hòa thì hai phần có 6 g.','Cách nấu|Hấp rau với rau thơm là một cách giảm lượng bơ thêm vào. Tính cả phần xốt sau nấu.'],
- ['Món chính|Xem chất béo bão hòa mỗi phần thay vì chỉ nhìn tên món.','Món kèm|Rau và đậu cung cấp chất xơ. Cộng cả chất béo bão hòa của món kèm khi tính tổng bữa.','Thói quen|Một bữa không dự báo được mức thay đổi LDL. Hướng tới những thay đổi có thể duy trì lâu dài.']
+  [
+   ["Tim","Máu đi đâu sau mỗi lần tim co?","Bạn thử đặt tay lên ngực và cảm nhận một nhịp tim. Nửa phải của tim bơm máu lên phổi để nhận oxy. Máu giàu oxy trở về nửa trái rồi được bơm đi khắp cơ thể.","Nhờ vòng tuần hoàn này, các cơ quan liên tục nhận được oxy để hoạt động."],
+   ["Động mạch","Chính trái tim nhận oxy từ đâu?","Động mạch là những mạch đưa máu rời tim. Từ động mạch chủ, máu đi theo nhiều nhánh đến các cơ quan. Có những nhánh nhỏ vòng quanh chính trái tim, gọi là động mạch vành.","Cơ tim cần oxy từ các nhánh này để co bóp. Nếu một nhánh bị tắc, vùng cơ tim mà nó nuôi sẽ thiếu oxy."],
+   ["Tĩnh mạch","Sau khi giao oxy cho các cơ quan, máu đi đâu?","Máu đi qua những mạch rất nhỏ gọi là mao mạch, nơi oxy được chuyển cho các mô. Sau đó máu theo tĩnh mạch trở về tim.","Từ tim, máu lại được đưa lên phổi để nhận oxy. Bạn thử lần theo đường đi trên hình để thấy một vòng tuần hoàn khép kín nhé."]
+  ],
+  [
+   ["Thành mạch","Khoảng trống ở giữa hình là gì?","Bạn đang nhìn mặt cắt ngang của một động mạch. Vòng ngoài là thành mạch, còn khoảng ở giữa gọi là lòng mạch. Máu chảy qua khoảng này.","Ở hình đầu, lòng mạch còn rộng. Khi chuyển sang hình tiếp theo, bạn hãy để ý vùng màu vàng xuất hiện ở đâu."],
+   ["Mảng xơ vữa","Vùng màu vàng trong thành mạch hình thành thế nào?","Theo thời gian, cholesterol, tế bào viêm và nhiều chất khác có thể tích tụ trong thành động mạch, tạo thành mảng xơ vữa. Khi mảng lớn dần, khoảng trống cho máu đi qua có thể hẹp lại.","Quá trình này diễn ra dần trong thành mạch. Dầu trong một bữa ăn không chảy thẳng vào mạch rồi bám lên thành."],
+   ["Hẹp mạch","Vì sao mạch hẹp lại có thể gây nguy hiểm?","Khi lòng mạch hẹp, máu có thể không mang đủ oxy đến cơ quan, nhất là khi cơ quan ấy cần làm việc nhiều hơn. Ví dụ, tim cần thêm oxy lúc bạn leo cầu thang.","Nếu bề mặt mảng xơ vữa nứt vỡ, cục máu đông có thể hình thành và chặn dòng máu. Tắc động mạch nuôi tim có thể gây nhồi máu cơ tim."]
+  ],
+  [
+   ["LDL","Vì sao bác sĩ thường để ý chỉ số LDL?","Cholesterol giúp cơ thể tạo màng tế bào. Để đi trong máu, cholesterol được vận chuyển trong những hạt nhỏ, trong đó có LDL. Các hạt LDL đưa cholesterol tới các mô.","Khi lượng LDL cao, nhiều hạt có thể bị giữ lại trong thành động mạch. Cholesterol tích tụ ở đó góp phần hình thành mảng xơ vữa."],
+   ["HDL","HDL cao có bù được LDL cao không?","HDL giúp đưa một phần cholesterol dư từ các mô trở về gan để xử lý. Vì có vai trò này, HDL thường được gọi là cholesterol “tốt”.","HDL chỉ vận chuyển được một phần cholesterol. Vì thế, dù HDL cao, mình vẫn cần quan tâm đến LDL và các yếu tố khác như huyết áp."],
+   ["Xét nghiệm","Gan trong hình liên quan gì đến kết quả mỡ máu?","Gan vừa tạo cholesterol vừa giúp loại bớt cholesterol khỏi máu. Vì vậy, chỉ nhìn lượng chất béo trên nhãn món ăn thì chưa thể biết LDL của người ăn.","Xét nghiệm mỡ máu cho biết nhiều chỉ số, gồm LDL, HDL và triglycerid, một loại chất béo khác trong máu. Bác sĩ sẽ xem chúng cùng các yếu tố nguy cơ của từng người."]
+  ],
+  [
+   ["Bão hòa","Vì sao cần nhìn kỹ dòng chất béo bão hòa?","Trong miếng bơ có nhiều loại chất béo. Một phần là chất béo bão hòa. Ăn nhiều loại này thường xuyên có thể làm tăng LDL trong máu.","Trên nhãn, lượng chất béo bão hòa đã nằm trong tổng chất béo. Mình chỉ cần đọc riêng dòng đó, không cộng nó vào tổng lần nữa."],
+   ["Không bão hòa","Dầu ô liu khác bơ ở điểm nào?","Cả hai đều cung cấp chất béo, nhưng dầu ô liu có nhiều chất béo không bão hòa. Dùng loại chất béo này thay bớt chất béo bão hòa có thể giúp giảm LDL.","Nguồn gốc thực vật chưa nói hết thành phần của dầu. Chẳng hạn, dầu dừa vẫn chứa nhiều chất béo bão hòa."],
+   ["Thay thế","Thêm dầu ô liu vào món có bơ đã đủ chưa?","Giả sử bà Dịu Dàng vẫn dùng nguyên miếng bơ như mọi lần rồi rót thêm dầu ô liu. Phần chất béo bão hòa từ bơ vẫn còn nguyên trong chảo.","Để thay đổi món ăn, bà có thể bớt một phần bơ trước, rồi dùng một ít dầu ô liu thay cho phần vừa bớt."]
+  ],
+  [
+   ["Xào bơ","Chất béo bão hòa trong đĩa rau đến từ đâu?","Bạn thấy miếng bơ nhỏ đang tan trên bông cải không? Bơ phủ lên rau, làm món ăn thơm hơn và cũng đưa thêm chất béo bão hòa vào đĩa.","Nếu món này xuất hiện thường xuyên trong bữa cơm, bà có thể bắt đầu bằng việc dùng ít bơ hơn mà vẫn giữ món rau mình thích."],
+   ["Hấp rau","Hấp rau rồi rưới bơ có gì khác?","Khi hấp, hơi nước làm rau chín mà không cần cho bơ vào nồi. Nhưng nếu rưới bơ lên rau lúc dọn món, phần bơ đó vẫn được ăn cùng rau.","Thử hấp rau vừa chín rồi thêm rau thơm hoặc vài giọt chanh. Món rau có thêm hương vị mà vẫn giữ được vị ngọt tự nhiên."],
+   ["Đổi dầu","Nếu cả nhà vẫn thích ăn rau xào thì sao?","Bà có thể làm nóng chảo với một ít dầu ô liu rồi cho rau vào xào. Nếu vẫn thích mùi bơ, bà có thể giữ một lượng nhỏ bơ để tạo hương.","Điều quan trọng là lượng bơ thực sự dùng ít đi. Đây là cách đổi nguồn chất béo mà cả nhà vẫn được ăn món xào quen thuộc."]
+  ],
+  [
+   ["Cá hấp","Vì sao bà chọn cá hấp làm món chính?","Cá cung cấp chất đạm. Hấp cá với gừng và rau thơm giúp cá chín mà không cần thêm bơ vào chảo.","Khi dọn món, bà có thể dùng chanh và rau thơm để tạo vị. Nếu thêm xốt kem bơ thì phần xốt cũng góp chất béo bão hòa vào bữa ăn."],
+   ["Đậu om cà","Đậu phụ giúp mình đổi món ra sao?","Đậu phụ là nguồn đạm thực vật. Một hôm muốn đổi vị, bà có thể dùng đậu om cà thay cho một món thịt nhiều mỡ.","Đậu đã chiên hay đậu om trực tiếp sẽ có lượng dầu khác nhau. Hãy nhìn cả cách chế biến khi chọn món cho gia đình."],
+   ["Rau hấp","Mâm cơm đã có cá và đậu, vì sao cần thêm rau?","Cá và đậu giúp bữa ăn có đạm. Đĩa rau bổ sung chất xơ, đồng thời đem lại màu sắc và độ giòn cho bữa cơm.","Bà có thể đổi các loại rau theo mùa để dễ duy trì thói quen này. Muốn biết LDL thay đổi ra sao theo thời gian, cần dựa vào xét nghiệm máu."]
+  ]
  ]
 }
-// The first screens are exploratory. Only the penultimate stage contains a game.
+// Only courses with rounds include a separate game.
 const academyBoards={
  gout:{
-  intro:['Từ urat đến tinh thể','Khi khớp đau rồi dịu lại','Thử chia một bữa ăn'],
-  art:[['gout_urate','gout_crystals','gout_inflammation'],['flare','gout_foot','gout_tophi'],['gout_cells','gout_urate','medical_kidney'],['portion_plate','gout_soft_tofu','map_c3'],['gout_veg_stew','water','gout_soft_tofu']],
-  topic:['Vì sao khớp có thể sưng đau?','Điều gì thay đổi giữa hai cơn?','Từ purin đến quá trình đào thải','Một món, hai cỡ phần','Cùng ông chọn bữa ăn'],
-  tags:[['Urat hòa tan','Tinh thể hình kim','Mô quanh khớp viêm'],['Gốc ngón chân cái','Cơn đau đã dịu','Nốt dưới da'],['Tế bào và thức ăn','Purin → axit uric','Thận giúp đào thải']],
+  intro:['Từ urat đến tinh thể','Khi khớp đau rồi dịu lại','Đi chợ cùng ông'],
+  art:[['gout_urate','gout_crystals','gout_inflammation'],['flare','gout_foot','gout_tophi'],['gout_cells','gout_urate','medical_kidney'],['thit_bo','rau_cai','trung_ga'],['gout_veg_stew','water','gout_soft_tofu']],
+  topic:['Vì sao khớp có thể sưng đau?','Điều gì thay đổi giữa hai cơn?','Từ purin đến quá trình đào thải','Bò xào rau, nên bớt gì?','Bữa tối của ông An Khang có gì?'],
+  tags:[['Urat hòa tan','Tinh thể hình kim','Mô quanh khớp viêm'],['Gốc ngón chân cái','Cơn đau đã dịu','Nốt dưới da'],['Tế bào và thức ăn','Purin → axit uric','Thận giúp đào thải'],['Thịt bò · Giảm phần thịt đỏ','Rau cải · Giữ lại trong món xào','Trứng · Một cách đổi món']],
   flow:[true,false,true],
-  summary:['Quan sát tinh thể và phản ứng viêm.','Tìm hiểu cách cơ thể tạo và thải urat.','Chia khẩu phần rồi thử so hai giỏ hàng.'],
-  demo:{name:'Purin',unit:'mg',step:.5,max:2,per:'suất',values:[80,55],labels:['Giỏ A','Giỏ B'],images:['gout_soft_tofu','gout_veg_stew'],hint:'Kéo về nửa suất để xem 80 mg còn bao nhiêu.',tip:'Khi chia đều cùng một món, nửa suất có một nửa lượng purin.',game:'Đi chợ cùng ông An Khang',ask:'Chọn giỏ có tổng lượng purin thấp hơn.'},
-  meal:[['gout_veg_stew','Rau củ hầm','Thêm món rau để bữa ăn đa dạng.'],['gout_soft_tofu','Đậu mềm','Cân nhắc lượng ăn của cả bữa.'],['water','Nước lọc','Ông có thể chọn nước lọc thay bia.']]
+  summary:['Quan sát tinh thể và phản ứng viêm.','Tìm hiểu cách cơ thể tạo và thải urat.','Chọn phần thịt, giữ rau và thử đổi món đạm.'],
+  demo:{game:'Đi chợ cùng ông An Khang'},
+  rounds:[
+   {ask:'Ông thích cả hai đĩa bò xào. Để giảm purin từ thịt mà vẫn có rau, ông nên chọn đĩa nào?',choices:[['moreBeef','2 phần bò · 1 phần rau'],['moreGreens','1 phần bò · 2 phần rau']],answer:1,why:'Đĩa thứ hai có một nửa lượng bò so với đĩa đầu. Purin từ bò cũng giảm một nửa, còn rau giúp bổ sung chất xơ.',retry:'Đĩa này có hai phần bò. Mỗi phần bò lớn như nhau, nên hãy thử tìm đĩa có ít bò hơn.'},
+   {ask:'Mai ông muốn đổi món. Xào rau với gì để vẫn có đạm mà ít purin hơn thịt bò?',choices:[['trung_ga','Trứng gà'],['thit_bo','Thịt bò băm']],answer:0,why:'Trứng cung cấp đạm và ít purin. Ông có thể đổi món mà vẫn giữ nguồn đạm.',retry:'Băm nhỏ chỉ đổi hình dạng. Nếu ăn hết cùng lượng bò, ông vẫn nhận từng ấy purin.'},
+   {ask:'Hôm nay nhà hết trứng. Ông muốn ăn một bữa có cả rau và đạm thực vật. Mua thêm gì đây?',choices:[['rau_cai','Thêm rau cải'],['dau_phu','Thêm đậu phụ']],answer:1,why:'Đậu phụ là nguồn đạm thực vật. Ông có thể dùng đậu phụ cùng rau củ hầm cho bữa tối.',retry:'Rau cải có chất xơ. Giỏ đã có rau rồi, hãy tìm thêm món làm từ hạt đậu.'}
+  ],
+  meal:[["gout_veg_stew","Rau củ hầm"],["gout_soft_tofu","Đậu phụ"],["water","Nước lọc"]],
+  notes:[["Giữ bữa ăn đa dạng","Khi bớt thịt đỏ, hãy chọn thêm trứng hoặc đậu phụ để bữa ăn vẫn có đạm."],["Điều ông cần nhớ","Ăn uống có thể hỗ trợ kiểm soát gút. Ông vẫn cần theo dõi và dùng thuốc theo hướng dẫn của bác sĩ."]]
  },
  huyet_ap:{
-  intro:['Hai số trên máy đo','Natri trong căn bếp','Một thìa hay hai thìa?'],
-  art:[['systole','bp_relax','meter'],['bp_contract','medical_brain','medical_kidney'],['salt','fish_sauce','bp_noodle_pack'],['bp_spoon','fish_sauce','map_c3'],['bp_herb_fish','bp_greens_soup','fish_sauce']],
-  topic:['Đọc huyết áp theo nhịp tim','Những cơ quan cần được bảo vệ','Không chỉ lọ muối mới chứa natri','Đong nước chấm theo thìa','Bữa cơm của bà Mai'],
-  tags:[['Tâm thu · số trên','Tâm trương · số dưới','Đơn vị mmHg'],['Tim','Não','Thận'],['Muối ăn','Nước chấm','Thực phẩm đóng gói']],
+  intro:['Hai số trên máy đo','Natri trong căn bếp','Bí quyết nêm nhạt'],
+  art:[['systole','bp_relax','meter'],['bp_contract','medical_brain','medical_kidney'],['salt','fish_sauce','bp_noodle_pack'],['bp_spoon','bp_herb_fish','bp_greens_soup'],['bp_herb_fish','bp_greens_soup','fish_sauce']],
+  topic:['Đọc huyết áp theo nhịp tim','Huyết áp cao lâu ngày ảnh hưởng đến đâu?','Không chỉ lọ muối mới chứa natri','Làm sao bớt mặn mà vẫn ngon?','Bà Mai có thể bớt mặn ở đâu trong bữa cơm?'],
+  tags:[['Tâm thu · số trên','Tâm trương · số dưới','Đơn vị mmHg'],['Tim','Não','Thận'],['Muối ăn','Nước chấm','Thực phẩm đóng gói'],['Đong trước khi nêm','Cá hấp thơm mùi gừng','Canh cải · Nếm trước khi chấm']],
   flow:[false,false,false],
-  summary:['Phân biệt số trên và số dưới của máy đo.','Tìm dòng natri và cỡ phần trên nhãn.','Thử nêm xốt cho bữa cơm của bà Mai.'],
-  demo:{name:'Natri',unit:'mg',step:1,max:3,per:'thìa',values:[90,140],labels:['Xốt A','Xốt B'],images:['fish_sauce','fish_sauce'],hint:'Tăng xốt A từ một lên hai thìa. So với một thìa xốt B nhé!',tip:'Hai thìa A có 180 mg, nhiều hơn một thìa B có 140 mg.',game:'Bếp nêm của bà Mai',ask:'Nêm thử rồi chọn bên có tổng lượng natri thấp hơn.'},
-  meal:[['bp_herb_fish','Cá thảo mộc','Món chính cũng góp natri.'],['bp_greens_soup','Canh cải','Tính phần canh của một người.'],['fish_sauce','Nước chấm','Chỉ cộng phần nước chấm dùng thêm.']]
+  summary:['Phân biệt số trên và số dưới của máy đo.','Tìm dòng natri và cỡ phần trên nhãn.','Dùng gừng và rau thơm để món ăn vẫn đậm hương.'],
+  meal:[["bp_herb_fish","Cá thảo mộc"],["bp_greens_soup","Canh cải"],["fish_sauce","Nước chấm"]],
+  notes:[["Khi đi chợ","Xem dòng natri và cỡ phần trên nhãn. Một gói có thể chứa nhiều hơn một phần ăn."],["Khi về nhà","Bà Mai có thể bắt đầu bằng việc nếm món trước khi chấm. Dù thấy khỏe, bà vẫn nên đo huyết áp đều đặn."]]
  },
  tim_mach:{
   intro:['Dòng máu đi nuôi cơ thể','Bên trong thành động mạch','Thay đổi cách nấu'],
-  art:[['cardio_loop','cardio_loop','cardio_loop'],['artery_clear','artery_plaque','artery_narrow'],['lipid_ldl','lipid_hdl','medical_liver'],['cardio_butter','cardio_olive','swap'],['veg_steamed','veg_butter','cardio_butter'],['cardio_fish','cardio_tofu','veg_steamed']],
-  topic:['Theo dấu một vòng tuần hoàn','Từ thành mạch đến lòng mạch','Cholesterol đi đâu?','Đọc thành phần chất béo','Cùng rau củ, khác cách nấu','Bữa ăn của bà Dịu Dàng'],
-  tags:[['Tim bơm máu','Đi tới mô','Trở về tim'],['Lòng mạch rộng','Mảng trong thành mạch','Khoảng cho máu đi qua hẹp hơn'],['Hạt LDL','Hạt HDL','Gan'],['Bơ động vật','Dầu ô liu','Thay một phần bơ']],
+  art:[['cardio_loop','cardio_loop','cardio_loop'],['artery_clear','artery_plaque','artery_narrow'],['lipid_ldl','lipid_hdl','medical_liver'],['cardio_butter','cardio_olive','swap'],['veg_butter','veg_steamed','cardio_olive'],['cardio_fish','cardio_tofu','veg_steamed']],
+  topic:['Theo dấu một vòng tuần hoàn','Từ thành mạch đến lòng mạch','Cholesterol đi đâu?','Đọc thành phần chất béo','Vì sao rau xào bơ có chất béo bão hòa?','Bà Dịu Dàng phối hợp các món thế nào?'],
+  tags:[['Tim bơm máu','Đi tới mô','Trở về tim'],['Lòng mạch rộng','Mảng trong thành mạch','Khoảng cho máu đi qua hẹp hơn'],['Hạt LDL','Hạt HDL','Gan'],['Bơ động vật','Dầu ô liu','Thay một phần bơ'],['Bơ thêm vào món rau','Hấp rau với nước','Xào với dầu ô liu']],
   flow:[true,true,false,false],
-  summary:['Theo dòng máu từ tim đến mô và trở về.','So sánh ba lát cắt động mạch, tìm hiểu LDL và HDL.','Đổi cách chế biến món rau rồi so sánh hai phần ăn.'],
-  demo:{name:'Chất béo bão hòa',unit:'g',step:1,max:4,per:'suất',values:[2,5],labels:['A · Hấp kèm xốt','B · Xào bơ'],images:['veg_steamed','veg_butter'],hint:'Giữ cùng số suất và so sánh hai cách chế biến.',tip:'Số liệu tính cả phần xốt hoặc bơ. Khi đổi số suất, hãy so lại tổng lượng.',game:'Bếp thử của bà Dịu Dàng',ask:'Chọn phần có tổng chất béo bão hòa thấp hơn.'},
-  meal:[['cardio_fish','Cá hấp','Xem cả chất béo bão hòa trong phần ăn.'],['cardio_tofu','Đậu om cà','Đậu góp thêm chất xơ.'],['veg_steamed','Rau hấp','Thêm rau để bữa ăn đa dạng.']]
+  summary:['Theo dòng máu từ tim đến mô và trở về.','So sánh ba lát cắt động mạch, tìm hiểu LDL và HDL.','Tìm hiểu chất béo đến từ đâu trong món rau.'],
+  meal:[["cardio_fish","Cá hấp"],["cardio_tofu","Đậu om cà"],["veg_steamed","Rau hấp"]],
+  notes:[["Nhìn cả bữa ăn","Hãy để ý cả cách nấu và phần xốt đi kèm. Món hấp vẫn có thể chứa nhiều bơ nếu mình rưới thêm lúc ăn."],["Bắt đầu từ món quen","Chọn một thay đổi có thể lặp lại mỗi tuần, chẳng hạn dùng dầu ô liu thay bớt bơ khi xào rau."]]
  }
 }

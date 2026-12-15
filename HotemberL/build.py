@@ -68,8 +68,9 @@ def compile_real_data():
             price = 0
         else:
             pkg = x.get('price_per_kg') or 60000
-            price = max(15, min(160, int(round((pkg / 2000.0) / 5.0)) * 5))
+            price = max(15, min(150, int(round((pkg / 2000.0) / 5.0)) * 5))
 
+        pack_g = 200 if cat in ('Gia vị', 'Dầu & Mỡ') else (250 if cat in ('Đậu & Hạt', 'Đồ uống') else 500)
         old_match = old_ings.get(slug, {})
         icon = old_match.get('icon') or cat_icons.get(cat, '🥗')
         entry = {
@@ -78,6 +79,7 @@ def compile_real_data():
             'category': cat,
             'icon': icon,
             'price': price,
+            'pack': pack_g,
             'gi': round(x.get('glycemic_index') or 0),
             'kcal': round(x.get('energy_density') or 0)
         }
@@ -90,8 +92,20 @@ def compile_real_data():
     for row in raw_di:
         by_dish.setdefault(str(row['recipe_id']), []).append(row)
 
+    raw_steps_path = data_dir / 'dish_cooking_steps.json'
+    steps_by_dish = {}
+    if raw_steps_path.exists():
+        raw_steps = json.loads(raw_steps_path.read_text(encoding='utf-8-sig'))['data']
+        for st in raw_steps:
+            did_st = str(st.get('dish_id') or '')
+            if did_st:
+                steps_by_dish.setdefault(did_st, []).append((int(st.get('step_no') or 0), st.get('instruction') or '', st.get('actionType') or ''))
+        for did_st, arr in steps_by_dish.items():
+            arr.sort(key=lambda z: z[0])
+            steps_by_dish[did_st] = [[ins, act] for _, ins, act in arr if ins]
+
     # Compact 2,347 dishes tuple:
-    # [id, title, stars, baseFish, [salty,sweet,sour,spicy], [[slug,qtyG],...], glSafe, naSafe, coolScore, kcal, famCode, regionCode, cookMin]
+    # [id, title, stars, baseFish, [salty,sweet,sour,spicy], [[slug,qtyG],...], glSafe, naSafe, coolScore, kcal, famCode, regionCode, cookMin, purine, sodium, satFat, fiber, allSlugs]
     dishes_out = []
     for x in raw_dishes:
         did = str(x['id'])
@@ -109,7 +123,8 @@ def compile_real_data():
         else:
             stars = 1
 
-        base_fish = {1: 58, 2: 78, 3: 105, 4: 132, 5: 175}[stars] + (cost_lv * 6)
+        # Cost-Plus Pricing: BaseFish = max(floor, round(COGS * markup + labor))
+        markup_cfg = {1: (2.2, 15, 45), 2: (2.4, 20, 60), 3: (2.7, 25, 80), 4: (3.1, 45, 130), 5: (3.5, 55, 165)}
         tp_raw = x.get('taste_profile')
         try:
             tp = json.loads(tp_raw) if isinstance(tp_raw, str) else (tp_raw or {})
@@ -142,9 +157,24 @@ def compile_real_data():
         if not req_pairs:
             req_pairs = [['rau_cu', 150]]
 
+        cogs_val = sum((items_out[sl]['price'] * (qty / 500.0)) for sl, qty in req_pairs if sl in items_out)
+        mul, labor, floor_p = markup_cfg[stars]
+        base_fish = max(floor_p, int(round(cogs_val * mul + labor)))
+        cogs_int = max(1, int(round(cogs_val)))
+
         reg_map = {'northern': 'B', 'central': 'T', 'southern': 'N', 'northwestern': 'TB', 'highland': 'TN'}
         reg_code = reg_map.get(x.get('cuisine_region') or '', 'Q')
         fam_code = 'R' if fam == 'regional_delicacy' else ('P' if fam == 'popular_specialty' else 'D')
+
+        all_slugs = []
+        seen_all = set()
+        for r in rows:
+            sl = id_to_slug[r['ingredient_id']]
+            if sl not in seen_all:
+                seen_all.add(sl)
+                all_slugs.append(sl)
+        if not all_slugs:
+            all_slugs = [p[0] for p in req_pairs]
 
         dishes_out.append([
             did,
@@ -161,9 +191,11 @@ def compile_real_data():
             reg_code,
             int(x.get('cook_time_minutes') or 20),
             *[x.get(k + '_per_serving') for k in ('purine','sodium','saturated_fat','fiber')],
+            all_slugs,
+            cogs_int,
         ])
 
-    return items_out, dishes_out, id_to_slug
+    return items_out, dishes_out, id_to_slug, steps_by_dish
 
 cats = {p.stem: json.loads(p.read_text(encoding='utf-8-sig')) for p in sorted((root.parent / 'customer').glob('*.json'))}
 cats_back = {p.stem: json.loads(p.read_text(encoding='utf-8-sig')) for p in sorted((root.parent / 'customer/back').glob('*.json'))}
@@ -182,11 +214,10 @@ body,body>div.studio-shell,#phoneFrame{display:block!important;width:100%!import
 .controls-card,nav,.top-hud{display:none!important} #phoneFrame{position:relative!important;top:0!important}
 </style></head>''').replace('</body>', '<script>const weatherSkies=' + js(weathers) + ';</script><script>' + read('assets/lottie.min.js') + '</script><script>' + read('kitchen.js') + '</script></body>')
 
-items, dish_catalog, id_to_slug = compile_real_data()
+items, dish_catalog, id_to_slug, dish_steps = compile_real_data()
 
 css = read('app.css').replace('assets/food.png', 'data:image/png;base64,' + base64.b64encode((root / 'assets/food.png').read_bytes()).decode())
 css = css.replace('assets/fridge.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/fridge/shell.jpg').read_bytes()).decode())
-css = css.replace('assets/gacha_bg.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/ui/gacha_bg.jpg').read_bytes()).decode())
 css = css.replace('assets/cook_bench_bg.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/seasoning/cook_bench_bg.jpg').read_bytes()).decode())
 if (root / 'assets/market/market_bg.jpg').exists():
     css = css.replace('assets/market_bg.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/market/market_bg.jpg').read_bytes()).decode())
@@ -198,7 +229,7 @@ html = read('shell.html').replace('/*CSS*/', css)
 scripts = [
     read('assets/lottie.min.js'),
     'const diningRoom=' + js(read('counter.svg')) + ', cats=' + js(cats) + ', catsBack=' + js(cats_back) +
-    ', kitchen=' + js(kitchen) + ', items=' + js(items) + ', dishCatalog=' + js(dish_catalog)
+    ', kitchen=' + js(kitchen) + ', items=' + js(items) + ', dishCatalog=' + js(dish_catalog) + ', dishSteps=' + js(dish_steps)
 ]
 studio = '../files/studio/'
 art = read(studio + 'cat/cat.svg')
@@ -251,7 +282,7 @@ if mkt_dir.exists():
         market_art[p.stem] = 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
 scripts.append('const marketArt=' + js(market_art))
 
-scripts += [read(p + '.js') for p in ('model', 'app', 'visuals', 'extras', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'start')]
+scripts += [read(p + '.js') for p in ('model', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('HotemberL/index.html', len(cats), 'characters', len(items), 'ingredients', len(dish_catalog), 'dishes')

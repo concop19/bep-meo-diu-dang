@@ -112,6 +112,9 @@ function drawCut(e,i){
    ;(prep.lines??=[])[i]=line
    prep.cut[i]=n
    save()
+   if(typeof updatePotBtnState==='function')updatePotBtnState()
+   const reqs=required(current())
+   if(reqs.every((_,idx)=>prep.cut[idx]>0))toast(tr('✂ Đã cắt xong! Bấm "Cho vào nồi nấu →" để nêm gia vị nhé!','✂ Slicing done! Tap "Put Into Pot →" to season!'))
  }
 }
 function practice(){
