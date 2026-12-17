@@ -96,6 +96,32 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 print('X5',w,h,motion,reduced,gain,flush=True)
             sys.exit(0)
         fixture="window.fishFixture=()=>{db=newGame();db.starterSpun=true;db.introSeen=true;db.fridgeGrams={ca_tuoi:500};grant('fish');db.menu=['fish'];db.unlockedIngredients.push('rau_cu','ca_rot','tao','xoai');seatIndex=0;db.shift=plannedShift(1);db.shift.regular=[];queue()[0]={guest:guests[0].id,recipe:'fish',arrival:1,strikes:0,patienceLeft:75,patienceMax:75};db.shift.shown=1};fishFixture();go('orders')"
+        if '--fur' in sys.argv:
+            size(360,800)
+            run("finishIntro();closeSheet();clearInterval(patienceInterval);"+fixture)
+            assert run('''(()=>{
+              const original=JSON.stringify([cats,catsBack])
+              for(const {id} of guests)for(const back of [false,true]){
+                const variants=new Set()
+                for(let i=0;i<6;i++)variants.add(JSON.stringify(guestAnimation(id,i,back)))
+                if(variants.size!==6)throw Error(id+' '+back)
+              }
+              return original===JSON.stringify([cats,catsBack])
+            })()''')
+            assert run("assignOrder(0,guests[0])&&Number.isInteger(current().fur)")
+            assert run("current().fur=5;go('orders');!!document.querySelector('.speaker [data-fur] svg')")
+            run("save();window.beforeFurReload=true;location.reload()")
+            wait_for("!window.beforeFurReload && "+ready)
+            assert run("clearInterval(patienceInterval);current().fur===5&&counterDiners()[0].animation.nm===cats[current().guest].nm")
+            assert run("admit(current());go('hall');!!document.querySelector('.hallGuest [data-fur] svg')")
+            assert run("go('customers');!document.querySelector('#view [data-fur]')")
+            size(720,720)
+            run('''db.settings.motion=false;document.body.innerHTML='<main id="samples" style="display:grid;grid-template-columns:repeat(6,120px);background:#fff9ee"></main>';
+                $('samples').innerHTML=guests.slice(0,6).map(g=>guestFurPalettes.map((_,i)=>icon(g.id,120,false,i)).join('')).join('')
+                pets($('samples'))''')
+            shot('guest-fur')
+            print('18 guests x 6 coats x 2 views, reload and guest book passed')
+            sys.exit(0)
         def swipe(i,a,b,preview=False,cancel=False):
             x,y,w,h=run(f"(()=>{{const el=$('block{i}').querySelector('svg');el.scrollIntoView({{block:'center'}});const r=el.getBoundingClientRect();return [r.left,r.top,r.width,r.height]}})()")
             def touch(kind,pt=None):

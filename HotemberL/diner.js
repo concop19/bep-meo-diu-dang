@@ -69,7 +69,7 @@ function refreshCounter(){
  scheduleHallArrival()
 }
 function counterDiners(){
- return counterGuests().map(o=>({id:o.guest,seat:queue().indexOf(o),name:guest(o.guest).name,dish:getDish(o.recipe).name,animation:cats[o.guest]}))
+ return counterGuests().map(o=>({id:o.guest,visitKey:[o.guest,o.arrival,o.fur].join("-"),seat:queue().indexOf(o),name:guest(o.guest).name,dish:getDish(o.recipe).name,animation:guestAnimation(o.guest,o.fur)}))
 }
 function reviewRequest(i){
  $('toast').hidden=true
@@ -208,7 +208,7 @@ function orders(){
  return head(tr('Đơn hàng','Orders'),link(tr('Sảnh quán','Hall'),'hall','chip'))+ftueBanner('orders')+
  `<section id="orderScene">${counterRoom}
  ${!vip?vipSeat():''}
- <div class="speaker">${icon(g.id,240)}</div>
+ <div class="speaker">${icon(g.id,240,false,o.fur)}</div>
  <div class="request">${esc(guestDialogue(g,o.strikes?'strike1':'order',{dish:d}))}</div>
  ${many?'<button class="round prev" aria-label="Khách trước" onclick="shiftGuest(-1)">‹</button><button class="round after" aria-label="Khách tiếp theo" onclick="shiftGuest(1)">›</button>':''}
  <div class="counterEdge"><strong>${g.vip?ico('crown_vip',18)+' ':''}${g.name}</strong> <span class="hearts">${o.strikes?ico('heart_full',16)+ico('heart_empty',16):ico('heart_full',16)+ico('heart_full',16)}</span>${patienceRingHtml(o,queue().indexOf(o))}${many?'　'+(waiting.indexOf(o)+1)+' / '+waiting.length:''}</div>

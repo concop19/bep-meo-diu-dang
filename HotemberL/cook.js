@@ -545,7 +545,7 @@ function serve(auto=false){
   ? `<b>+${h.baseFish||h.fish} ${tr('Cá','Fish')}</b>${h.tipFish?` + <b class="tipTag">+${h.tipFish} ${tr('Cá Tip ✨','Tip ✨')}</b>`:''}　+${10*grade} EXP　+${grade} ♥${h.bell?`　+${h.bell} 🔔`:''}${h.ticket?`　+${h.ticket} 🎟`:''}`
   : (h.left?tr('Khách đã rời quầy.','Guest left the counter.'):tr('Còn một cơ hội. Hãy cắt chuẩn gram & nêm đúng vị hơn nhé!','One more try — slice closer to target & season accurately!'))
  show(['Chưa đạt','Đạt chuẩn','Hoàn hảo'][grade]+` · ${ev.totalScore}đ`,
-  `<div class="serveHero">${icon(g.id,96)}${dishImg(o.recipe,76,'serveDish')}</div>
+  `<div class="serveHero">${icon(g.id,96,false,o.fur)}${dishImg(o.recipe,76,'serveDish')}</div>
    <div class="serveMetaRow"><span class="stationBadge st-${sm.id}">${sm.icon} ${tr(sm.nameVi,sm.nameEn)}</span>${p.acted?`<small>✨ ${tr('Kỹ thuật chuẩn (+5đ)','Pro technique (+5pts)')}</small>`:''}</div>
    ${scoreCard}
    <div class="serveSpeech">“${esc(dLine)}”</div>`+tasteChart(g.taste.slice(0,flavorCount(o)),p.taste,tol)+panel(payBreakdown+(sh.active&&sh.rush?' · ✨ +20% Giờ Đông Khách':''))+(shiftDone?btn('Xem Tổng kết Ca','endRealShift()','cta'):btn('Về quầy','closeSheet()','cta')))

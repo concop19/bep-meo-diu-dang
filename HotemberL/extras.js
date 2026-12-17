@@ -341,7 +341,7 @@ function journal(){
   const cmt=comments[h.grade][idx%2]
   return `<article class="card jRow ${tagCls}">
    <div class="jTop">
-    <div class="jWho">${g?icon(g.id,42):''}<div><b>${g?g.name:h.guest}</b><small>${d?d.name:h.recipe} · ${fmtTime(h.at)}</small></div></div>
+    <div class="jWho">${g?icon(g.id,42,false,h.fur):''}<div><b>${g?g.name:h.guest}</b><small>${d?d.name:h.recipe} · ${fmtTime(h.at)}</small></div></div>
     ${dishImg(h.recipe,44)}
    </div>
    <div class="jMeta">

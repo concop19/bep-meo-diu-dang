@@ -366,11 +366,11 @@ function hallTable(t,i,list){
    const o=list[idx],front=j===3
    const position=`left:${50+dx}%;top:${50+dy}%;--walkX:${50-x-dx*.42}cqw;--walkY:${(94-y)*1.33-dy*.266}cqw`
    const seated=!demo&&ensureShift().eating?.find(x=>x.place[0]===i&&x.place[1]===j)
-   if(seated)return `<div class="hallGuest seat${j}" style="${position}">${icon(seated.guest,72,front)}<span>🥢</span></div>`
+   if(seated)return `<div class="hallGuest seat${j}" style="${position}">${icon(seated.guest,72,front,seated.fur)}<span>🥢</span></div>`
    if(!o)return `<i class="hallChair" style="${position}"></i>`
    const g=guest(o.guest),dish=getDish(o.recipe),qSlot=queue().indexOf(o)
    return `<button aria-label="${g.name} · ${dish.name}" onclick="pickSeat(${idx})" class="hallGuest seat${j} ${front?'near':''} ${o===focusedDiner?'picked':''} ${o===arriving?'entering':''}" style="${position}">
-    ${patienceRingHtml(o,qSlot)}${icon(o.guest,72,front)}<span>${o.reaction==null?dishImg(o.recipe,28,'miniDish'):o.reaction?'♥':'…'}</span></button>`
+    ${patienceRingHtml(o,qSlot)}${icon(o.guest,72,front,o.fur)}<span>${o.reaction==null?dishImg(o.recipe,28,'miniDish'):o.reaction?'♥':'…'}</span></button>`
  })
  return `<div class="hallTable tier${t} ${vip?'goldRug':''}" style="${style}">
  ${diners.join('')}

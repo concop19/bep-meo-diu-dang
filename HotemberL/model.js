@@ -314,7 +314,7 @@ function declineOrder(slotIdx,reason='decline'){
  if(o.group&&reason==='decline')return null
  const repLoss=wasSeated?-8:o.outside?-2:-3
  adjustReputation(repLoss,reason)
- const entry={guest:g.id,recipe:o.recipe,grade:0,fish:0,baseFish:0,tipFish:0,bell:0,ticket:0,at:Date.now(),left:true,reason}
+ const entry={guest:g.id,fur:o.fur,recipe:o.recipe,grade:0,fish:0,baseFish:0,tipFish:0,bell:0,ticket:0,at:Date.now(),left:true,reason}
  db.history.unshift(entry);db.history.length=Math.min(80,db.history.length)
  const sh=ensureShift()
  if(sh.active){
@@ -385,7 +385,7 @@ function resolveOrder(i,grade,ev=null){
   if(o.strikes>=2)adjustReputation(-8,'Khách rời quầy '+d.name)
  }
  logDishResult(o,grade)
- const entry={guest:g.id,recipe:id,grade,score,returnPct,fish,baseFish,tipFish,bell,ticket,at:Date.now(),left:!grade&&o.strikes>=2}
+ const entry={guest:g.id,fur:o.fur,recipe:id,grade,score,returnPct,fish,baseFish,tipFish,bell,ticket,at:Date.now(),left:!grade&&o.strikes>=2}
  db.history.unshift(entry);db.history.length=Math.min(80,db.history.length)
  if(grade||entry.left){
   queue()[i]=null

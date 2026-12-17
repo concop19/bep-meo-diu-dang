@@ -3,7 +3,7 @@ let demo=null,serviceSerial=0
 const trialMenu=['shrimp','squid','salad','tofu','crab','fish','pork','soup']
 function startService(count=2){
  demo={tables:[3,1,2,1,0,0],seated:[],open:true,capacity:count,index:0,line:trialMenu.map((recipe,i)=>({
-   guest:guests[[0,2,5,8,13,11,15,9][i]].id,recipe,accepted:false,reaction:null
+   fur:rollGuestFur(),guest:guests[[0,2,5,8,13,11,15,9][i]].id,recipe,accepted:false,reaction:null
  })),happy:0,sad:0}
  animateService()
 }
@@ -11,7 +11,7 @@ function atCounter(){
  return demo.open?demo.line.slice(0,demo.capacity):[]
 }
 function demoDiners(){
- return atCounter().map(({guest:id,recipe},seat)=>({id:'demo-'+id,seat,name:guest(id).name,dish:getDish(recipe).name,animation:cats[id]}))
+ return atCounter().map(({guest:id,recipe,fur},seat)=>({id:'demo-'+id,seat,name:guest(id).name,dish:getDish(recipe).name,animation:guestAnimation(id,fur)}))
 }
 function animateService(){
  const frame=$('kitchen')
@@ -82,7 +82,7 @@ function paintService(){
    return
  }
  const list=atCounter(),o=list[demo.index],waiting=demo.line.length-list.length
- const switcher=list.map((a,i)=>demo.busy?'':btn(icon(a.guest,40)+guest(a.guest).name,'selectDiner('+i+')','guestPick '+(i===demo.index?'chosenGuest':''))).join('')
+ const switcher=list.map((a,i)=>demo.busy?'':btn(icon(a.guest,40,false,a.fur)+guest(a.guest).name,'selectDiner('+i+')','guestPick '+(i===demo.index?'chosenGuest':''))).join('')
  let actions
  if(demo.busy)actions='<span class="moving">'+(demo.open?'Đang chuyển lượt…':'Đang đóng cửa…')+'</span>'
  else if(!demo.open)actions=btn('Mở cửa','toggleOpen()','on')

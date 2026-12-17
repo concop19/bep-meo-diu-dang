@@ -201,7 +201,7 @@ function assignOrder(i,g,group=false){
   const deficit=n-availableGrams(id)
   if(deficit>0)short[id]=deficit
  }
- queue()[i]={guest:g.id,recipe,strikes:0,arrival:++sh.shown,patienceMax:pMax,patienceLeft:pMax,group,outside:group,short}
+ queue()[i]={guest:g.id,fur:rollGuestFur(),recipe,strikes:0,arrival:++sh.shown,patienceMax:pMax,patienceLeft:pMax,group,outside:group,short}
  if(offer){
   queue()[i].delivery=short
   queue()[i].short={}
@@ -323,7 +323,7 @@ function advanceShift(seconds){
 function recordShiftService(o,grade){
  const sh=ensureShift()
  if(!sh.active||!sh.regular)return
- if(o.place&&grade)sh.eating.push({place:o.place,guest:o.guest,until:sh.elapsed+BALANCE.eating})
+ if(o.place&&grade)sh.eating.push({place:o.place,guest:o.guest,fur:o.fur,until:sh.elapsed+BALANCE.eating})
  if(o.group&&grade&&++sh.partyServed===sh.partySize&&sh.elapsed-sh.partyAt<=Math.max(90,23*sh.partySize)+(sh.help?20:0)){
   sh.bonus=BALANCE.partyBonus
   earnCurrency('fish',sh.bonus,tr('Phục vụ trọn đoàn','Party bonus'))

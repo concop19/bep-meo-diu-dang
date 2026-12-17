@@ -194,7 +194,7 @@ function placeGuests(diners,motion){
   layer.replaceChildren()
   diners.forEach((diner,index)=>mountGuest(diner,guestPositions[diners.length][index],motion))
 }
-function mountGuest({id,seat,name,dish,animation},[cx,width],motion){
+function mountGuest({id,visitKey=id,seat,name,dish,animation},[cx,width],motion){
     const layer=$('waitingGuests')
     const y=476-width*.68
     const group=document.createElementNS(layer.namespaceURI,'g')
@@ -225,7 +225,7 @@ function mountGuest({id,seat,name,dish,animation},[cx,width],motion){
     group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
     group.dataset.seat=seat
     const player=lottie.loadAnimation({container:wrap,renderer:'svg',animationData:animation,loop:true,autoplay:motion})
-    const actor={id,group,player,cx,width,size:width}
+    const actor={id,visitKey,group,player,cx,width,size:width}
     guestPlayers.push(actor)
     return actor
 }
@@ -243,13 +243,14 @@ function changeGuests({diners,motion,serviceChange}){
   const duration=motion&&distance>1?Math.min(1420,220+distance*3.1):0
   moves.push({actor,from:actor.cx,startSize:actor.size,to,size,delay:duration?delay:0,duration,exit,steps:Math.max(1,Math.round(distance/46))})
  }
- const remaining=new Map(guestPlayers.map(a=>[a.id,a]))
+ const remaining=new Map(guestPlayers.map(a=>[a.visitKey,a]))
  let arrivals=0
  diners.forEach((d,i)=>{
   const [x,width]=guestPositions[diners.length][i]
-  let actor=remaining.get(d.id)
+  const key=d.visitKey??d.id
+  let actor=remaining.get(key)
   if(actor){
-   remaining.delete(d.id)
+   remaining.delete(key)
    actor.group.dataset.seat=d.seat
    plan(actor,x,width,i*65)
   }else{
