@@ -129,7 +129,7 @@ function computeBearTarget(anim,t){
   tg.headY=-hop*3
   tg.earL=-6-hop*5
   tg.earR=6+hop*5
-  tg.armR=-112+Math.sin(t*14)*22
+  tg.armR=-105+Math.sin(t*11)*29
   tg.armL=10+hop*8
  }else if(anim==='pack'){
   const p=Math.sin(t*9.5)
@@ -181,7 +181,7 @@ function paintMarketFrame(ts){
  const dt=Math.min(0.05,(ts-bearLastTs)/1000)
  bearLastTs=ts
 
- const moving=db.settings.motion!==false
+ const moving=db.settings.motion!==false&&!bearReduced.matches
  if(moving){
   bearTime+=dt
   bearBlinkT+=dt
@@ -272,15 +272,33 @@ function paintMarketFrame(ts){
  bearRaf=requestAnimationFrame(paintMarketFrame)
 }
 
+const bearReduced=matchMedia('(prefers-reduced-motion: reduce)')
+let marketTicker=0
 function mountMarketStage(){
+ const entering=!bearRaf
  stopMarketStage()
  if(route!=='market'||!$('bearRig'))return
  bearLastTs=0;bearFaceKey='';catFaceKey=''
- const hasDisc=activeVouchers('market').length>0
- setBearAnim(hasDisc?'deal':'wave')
+ if(entering){
+  bearTime=0;bearBlinkT=0
+  $('bearRig').classList.add('welcomeBear')
+  setBearAnim('wave',hasMarketPass()?tr('Chào cháu! Hôm nay nấu món gì nào?','Welcome! What’s cooking today?'):tr('Qua sông để mua hàng nhé cháu!','Cross the river to start shopping!'))
+  AudioEngine.play('sfx_bear_shopkeeper_greet',{volume:.65})
+ }
  bearRaf=requestAnimationFrame(paintMarketFrame)
+ let open=hasMarketPass()
+ marketTicker=setInterval(()=>{
+  if(!$('marketClock'))return
+  $('marketClock').textContent=marketTime()
+  if(open!==hasMarketPass()){
+   open=hasMarketPass()
+   refreshMarketCart()
+   if(!open)setBearAnim('worry',tr('Hết giờ rồi! Qua sông để mua tiếp nhé.','Time’s up! Cross again to keep shopping.'))
+  }
+ },1000)
 }
 
 function stopMarketStage(){
+ clearInterval(marketTicker)
  if(bearRaf){cancelAnimationFrame(bearRaf);bearRaf=0}
 }

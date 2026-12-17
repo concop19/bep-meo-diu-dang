@@ -72,32 +72,87 @@ const RecipeInventoryEngine=(()=>{
 
 function openStarterBox(){
  if(db.starterSpun)return
- show(tr('Hộp khởi nghiệp','Starter box'),
-  panel(mascot('chef',108)+'<h3>'+tr('4 nguyên liệu · 7 món đầu tay','4 ingredients · 7 first dishes')+'</h3>'+
-  tr('Trong hộp có đủ đồ để nấu mỗi món một lần.','Enough stock for one of each dish.'))+
-  btn(tr('Quay hộp miễn phí','Free spin'),'revealStarterBox()','cta spinStarter'))
+ const kit=starterContents(db.starterIndex)
+ const balls=kit.unlockedIngredients.map((id,i)=>`
+  <div class="luckyBall" style="--paint:${['#fc7552','#57c8b5','#ffbd31','#af8aef'][i]};--i:${i}">
+   <div class="luckyPrize">${art(id,58)}<b>${esc(items[id].name)}</b></div>
+   <div class="luckyLid"></div><div class="luckyCup"></div>
+   <svg class="luckyLock" viewBox="0 0 44 44" fill="#78442c" aria-hidden="true">
+    <circle cx="22" cy="22" r="20" fill="#ffe591" stroke="#713720" stroke-width="3"/>
+    <circle cx="13" cy="18" r="3"/><circle cx="22" cy="13" r="3.5"/><circle cx="31" cy="18" r="3"/>
+    <path d="M13 29Q12 25 19 21Q22 19 25 21Q32 25 31 29Q30 33 22 31Q14 33 13 29"/>
+   </svg>
+  </div>`).join('')
+ show(tr('Quà khai trương','Opening gift'),`
+  <div id="luckyDraw">
+   <div class="luckyHeading"><small>✦　${tr('BẾP MÈO','CAT KITCHEN')}　✦</small>
+    <h1>${tr('Vòng quay may mắn','Lucky draw')}</h1>
+    <p>${tr('4 nguyên liệu　•　7 món đầu tay','4 ingredients　•　7 starter dishes')}</p>
+   </div>
+   <div class="luckyMachine">
+    <div class="luckyDrum"><div class="luckyOrbit">${balls}</div>
+     <div class="dishBloom" aria-hidden="true">${Object.keys(kit.recipes).map((key,i)=>
+      `<div style="--angle:${i*60}deg;--reach:${i?126:0}%;--i:${i}">${dishImg(key,72)}</div>`).join('')}</div>
+    </div>
+    <div class="luckyBase"><i>★</i><strong>✦  4 / 4  ✦</strong><i>★</i></div>
+   </div>
+   <div class="luckyControls">
+    <p role="status">${tr('Quay một lần, đủ nấu mỗi món một phần!','One spin stocks one serving of every dish!')}</p>
+    ${btn(tr('Quay miễn phí','Free spin'),'spinStarterDraw()','cta spinStarter')}
+   </div>
+  </div>`)
+}
+function spinStarterDraw(){
+ const draw=$('luckyDraw')
+ if(!draw||db.starterSpun)return
+ if(draw.classList.contains('rolling')||!db.settings.motion||matchMedia('(prefers-reduced-motion: reduce)').matches)return revealStarterBox()
+ draw.classList.add('rolling')
+ const status=draw.querySelector('[role=status]')
+ status.textContent=tr('Đang trộn 4 quả cầu…','Mixing the capsules…')
+ draw.querySelector('button').textContent=tr('Xem ngay','Show results')
+ AudioEngine.play('sfx_gacha_balls_shuffle')
+ // A closed or replaced sheet must never reopen itself.
+ setTimeout(()=>{
+  if(!draw.isConnected)return
+  draw.classList.add('cracked')
+  AudioEngine.play('sfx_gacha_capsule_drop')
+  status.textContent=tr('Đủ nguyên liệu rồi! Mở công thức nào…','Ingredients ready! Unwrapping recipes…')
+ },1600)
+ setTimeout(()=>{
+  if(!draw.isConnected)return
+  draw.classList.add('bloom')
+  status.textContent=tr('Bùm! 7 món đầu tay của bạn!','Pop! Your first 7 dishes!')
+  AudioEngine.play('sfx_gacha_reveal_4star')
+ },3200)
+ setTimeout(()=>{if(draw.isConnected)revealStarterBox()},4900)
 }
 function revealStarterBox(){
- if(db.starterSpun)return
+ if(db.starterSpun||!$('luckyDraw'))return
  const kit=starterContents(db.starterIndex)
  const res={ingredients:kit.unlockedIngredients,gramsMap:kit.fridgeGrams,dishes:Object.keys(kit.recipes).map(getDish),totalGrams:Object.values(kit.fridgeGrams).reduce((s,g)=>s+g,0)}
- AudioEngine.play('sfx_gacha_capsule_drop')
+ if(!$('luckyDraw').classList.contains('bloom'))AudioEngine.play('sfx_gacha_reveal_4star')
  const ingGrid=`<div class="starterIngGrid">${res.ingredients.map(sl=>`<div class="starterIngChip">
   ${art(sl,36)}<div><b>${items[sl]?.name||sl}</b><small>${res.gramsMap[sl]} g</small></div>
  </div>`).join('')}</div>`
- const dishList=`<div class="starterDishList">${res.dishes.map(d=>{
+ const dishList=`<div class="starterDishList">${res.dishes.map((d,i)=>{
   const sm=stationOf(d)
   const reqTxt=Object.entries(d.req).map(([sl,g])=>`${items[sl]?.name||sl} ${g}g`).join(' + ')
-  return `<div class="starterDishRow">
+  return `<div class="starterDishRow" style="--i:${i}">
    ${dishImg(d.key,40)}
    <div><b>${d.name}</b><small>${sm.icon} ${tr(sm.nameVi,sm.nameEn)} · ${reqTxt}</small></div>
   </div>`
  }).join('')}</div>`
- show(tr('🎉 4 nguyên liệu · 7 món','🎉 4 ingredients · 7 dishes'),
-  `<div class="starterSummary"><span>🧺 <b>4</b> ${tr('nguyên liệu','ingredients')} · <b>${res.totalGrams} g</b></span><span>📖 <b>${res.dishes.length}</b> ${tr('món khớp 100%','matched dishes')}</span></div>
-   <h4>🥬 ${tr('4 nguyên liệu trong tủ','4 ingredients in the fridge')}</h4>${ingGrid}
-   <h4>🍲 ${tr('7 món đầu tay','7 starter recipes')}</h4>${dishList}
-   ${btn(tr('Nhận quà và chọn thực đơn','Claim and choose menu'),'claimStarterBox()','cta claimStarter')}`)
+ show(tr('Bộ món đầu tay','Starter dishes'),`
+  <div id="luckyResults">
+   <div class="luckyHeading"><small>✦　${tr('QUÀ KHAI TRƯƠNG','OPENING GIFT')}　✦</small>
+    <h1>${tr('Mở khóa 7 món!','7 dishes unlocked!')}</h1>
+    <p>${tr('4 nguyên liệu','4 ingredients')} · ${res.totalGrams} g</p>
+   </div>
+   ${ingGrid}
+   <div class="recipePrizes">${dishList}</div>
+   ${btn(tr('Nhận quà và chọn thực đơn','Claim and choose menu'),'claimStarterBox()','cta claimStarter')}
+   <div class="prizeBurst" aria-hidden="true">${Array.from({length:24},(_,i)=>`<i style="--a:${15*i}deg;--r:${105+i%5*30}px"></i>`).join('')}</div>
+  </div>`)
 }
 function claimStarterBox(){
  if(db.starterSpun)return

@@ -263,6 +263,9 @@ kitchen = re.sub(
 kitchen = kitchen.replace('</head>', '''<style>
 body,body>div.studio-shell,#phoneFrame{display:block!important;width:100%!important;height:100%!important;max-height:none!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important}
 .controls-card,nav,.top-hud{display:none!important} #phoneFrame{position:relative!important;top:0!important}
+#chefQuip{position:absolute;z-index:5;pointer-events:none;translate:-50% 0;transform-origin:50% 100%;width:max-content;max-width:86%;border-radius:20px;background:#fff9e9;color:#643215;border:2px solid #ad632e;box-shadow:0 4px #82452144;padding:9px 14px;font:800 14px/1.3 "Segoe UI",sans-serif;text-align:center}
+#chefQuip:empty{display:none}
+#chefQuip:after{content:'';position:absolute;bottom:-8px;left:calc(50% - 6px);width:12px;height:12px;border:solid #ad632e;border-width:0 2px 2px 0;background:#fff9e9;transform:rotate(45deg)}
 </style></head>''').replace('</body>', '<script>const weatherSkies=' + js(weathers) + ';</script><script>' + read('assets/lottie.min.js') + '</script><script>' + read('kitchen.js') + '</script></body>')
 
 items, dish_catalog, id_to_slug, dish_steps = compile_real_data()
@@ -339,6 +342,8 @@ if mkt_dir.exists():
         market_art[p.stem] = 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
 scripts.append('const marketArt=' + js(market_art))
 
+comic_frames = ['data:image/webp;base64,' + base64.b64encode((root / 'assets/intro-comic' / f'{i}.webp').read_bytes()).decode() for i in range(1, 19)]
+scripts.append('const comicFrames=' + js(comic_frames))
 scripts.append('const munArt=' + js(read(studio+'characters/dai-ca-mun.svg')))
 scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'audio', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'shift', 'playtest', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))

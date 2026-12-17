@@ -2,19 +2,22 @@
 // Bếp Mèo Dịu Dàng — Production PWA Service Worker (Sprint 5)
 // Strategies:
 //   - Network-Only: /api/* and third-party payment endpoints (never cache auth/save/payments)
-//   - Stale-While-Revalidate: index.html, manifest.json, daily_feed.json, market3d.html, JSON data
+//   - Stale-While-Revalidate: index.html, manifest.json, daily_feed.json, assets/market3d/play.html, JSON data
 //   - Cache-First: static images, SVGs, CSS, JS, fonts under ./assets/
 // =============================================================================
 
-const CACHE_VERSION = 'v2-diner-s';
+const CACHE_VERSION = 'v4-market-x5';
 const SHELL_CACHE = `bep-meo-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `bep-meo-runtime-${CACHE_VERSION}`;
 
+const MARKET_SCRIPTS = ['engine','catalog','mobile','viewer','lanes','weather','play']
+  .map(name => './assets/market3d/' + name + '.js');
 const CORE_PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
-  './market3d.html',
+  './assets/market3d/play.html',
+  ...MARKET_SCRIPTS,
   './assets/ui/pwa_icon.svg',
 ];
 
@@ -28,7 +31,7 @@ const SWR_PATHS = new Set([
   '/index.html',
   '/manifest.json',
   '/daily_feed.json',
-  '/market3d.html',
+  '/assets/market3d/play.html',
 ]);
 
 const STATIC_ASSET_RE = /\.(?:svg|png|jpe?g|webp|gif|ico|woff2?|ttf|css|js|mp3|ogg|wav)$/i;
@@ -51,7 +54,7 @@ function isSwrTarget(request, url) {
   if (request.mode === 'navigate') return true;
   if (SWR_PATHS.has(url.pathname)) return true;
   // Handle subpath deployments (e.g., /HotemberL/index.html or /game/daily_feed.json)
-  if (/(?:^|\/)(?:index\.html|manifest\.json|daily_feed\.json|market3d\.html)$/.test(url.pathname)) {
+  if (/(?:^|\/)(?:index\.html|manifest\.json|daily_feed\.json|play\.html)$/.test(url.pathname)) {
     return true;
   }
   if (url.pathname.endsWith('.json')) return true;
@@ -180,6 +183,11 @@ self.addEventListener('fetch', (event) => {
   if (isSwrTarget(request, url)) {
     const ignoreSearch = /(?:^|\/)daily_feed\.json$/i.test(url.pathname) || request.mode === 'navigate';
     event.respondWith(staleWhileRevalidate(request, SHELL_CACHE, ignoreSearch));
+    return;
+  }
+
+  if (MARKET_SCRIPTS.some(path => url.pathname.endsWith(path.slice(1)))) {
+    event.respondWith(cacheFirst(request, SHELL_CACHE));
     return;
   }
 

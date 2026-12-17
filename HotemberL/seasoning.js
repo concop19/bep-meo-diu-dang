@@ -112,7 +112,7 @@ function potStage(o,g,d){
  const p=o.prep,waterLeft=2-(p.waterUsed||0),tol=perfectTol(o)
  if(!p.dropped)selectedJar=null
  const dishObj=d||getDish(o.recipe)
- const dishName=dishObj.name,sm=stationOf(dishObj)
+ const sm=stationOf(dishObj)
  const allOk=g.taste.slice(0,flavorCount(o)).every((target,idx)=>flavorStatus(p.taste[idx],target)==='ok')
 
  const bubbles=flavors.slice(0,flavorCount(o)).map((name,i)=>{
@@ -142,31 +142,14 @@ function potStage(o,g,d){
   ? `<span class="pourArt">${seasonImg(activeM.key)}</span>`
   : ''
  const vesselSvg=seasonArt[sm.id]||seasonArt.pot
- const cookStepHint=dishObj.steps?.find(s=>/FRY|BOIL|SIMMER|STEAM|GRILL|BAKE|MIX|BRAISE|SEASON/.test(s[0]||''))?.[1]||dishObj.steps?.[0]?.[1]||''
 
  return `<section class="cookBench station-${sm.id}">
-  <header class="benchHead">
-   ${link('‹','orders','round')}
-   <div class="woodSign"><span>${sm.icon} ${dishName}</span></div>
-   ${btn('☰','menu()','round')}
-  </header>
-  ${cookStepper(o,2)}
-
-  <div class="orderWire">
-   <div class="orderSlip">
-    <i class="pin l"></i><i class="pin r"></i>
-    ${icon(g.id,46)}
-    <div><b>${g.name}:</b><small>${tastes(g)}</small></div>
-   </div>
+  ${cookingTicket(o,g,dishObj)}
+  <div class="cookTaste">${tastes(g)}
+   ${btn(sm.icon+' '+tr('Công thức','Recipe'),`openCookStepsModal('${dishObj.key}')`,'chip')}
   </div>
-
-  <button type="button" class="benchStepPill st-${sm.id}" onclick="openCookStepsModal('${dishObj.key}')">
-   <b>${sm.icon} ${tr(sm.nameVi,sm.nameEn)}</b>
-   <span>${cookStepHint?esc(cookStepHint):tr('Xem công thức & bước nấu thật ›','View real cooking steps ›')}</span>
-  </button>
-
   <div class="benchStatusRow">
-   <span class="potBadge ${allOk?'ready':''}" id="potStatus">${allOk?tr('✨ Chuẩn vị hoàn hảo!','✨ Perfect Seasoning!'):`${tr(sm.verbVi,sm.verbEn)} ${dishName.toLowerCase()}…`}</span>
+   <span class="potBadge ${allOk?'ready':''}" id="potStatus">${allOk?tr('✨ Chuẩn vị hoàn hảo!','✨ Perfect Seasoning!'):`${tr(sm.verbVi,sm.verbEn)}…`}</span>
    <button type="button" class="stationActionBtn ${p.acted?'done':''}" id="btnStationAct" onclick="doStationAction()">${p.acted?tr(sm.actDoneVi,sm.actDoneEn):tr(sm.actVi,sm.actEn)}</button>
   </div>
 

@@ -28,7 +28,12 @@ function render(keep=false){
  if(route==='hall'||route==='home'||route==='orders')scheduleHallArrival()
  else stopHallTimer()
  if(route==='orders')bindGuestSwipe()
- if(route==='cook')mountPot()
+ if(route==='cook'){
+  mountPot()
+  paintDishWait(current())
+  const tab=$('view').querySelector('.prepTab[aria-pressed=true]')
+  if(tab)tab.parentElement.scrollLeft=tab.offsetLeft-tab.parentElement.offsetLeft-(tab.parentElement.clientWidth-tab.clientWidth)/2
+ }
  if(route==='shop')paintShop()
  if(route==='draw')mountGacha()
  else stopGachaAnim()
@@ -40,7 +45,13 @@ function render(keep=false){
  AudioEngine?.syncScene?.()
  if(munPending())munOpen()
 }
-addEventListener('popstate',()=>go(location.hash.slice(1)))
+addEventListener('popstate',()=>{
+ const dest=location.hash.slice(1)
+ if(route==='cook'&&['orders','hall'].includes(dest)){
+  history.replaceState({},'','#home')
+  go('home')
+ }else go(dest)
+})
 migrateDiner()
 startPatienceTicker()
 GameApiService.init()

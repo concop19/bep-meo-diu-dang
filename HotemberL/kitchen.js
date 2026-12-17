@@ -48,11 +48,96 @@ function applyKitchenWeather(wId){
  if(windowOpen&&skyMode==='snowy')parent.postMessage({sfx:'sfx_cat_chef_shiver'},'*')
 }
 
+// Kitchen-only play. Timers and tap streaks belong to this frame, never to the save.
+const chefMoves=['paw','groom','jump','spin','wave']
+const chefReplies=[
+ ['Meo? Gọi mình hả?','Meow? Need me?'],
+ ['Hì hì, được rồi mà!','Hehe, okay, okay!'],
+ ['Đừng chọc mình nữa nha!','Stop poking me, please!'],
+ ['Nhột quá, rơi muỗng bây giờ!','That tickles! I’ll drop my spoon!'],
+ ['Ê, lo làm việc đi!','Hey, back to work!']
+]
+const chefReduced=matchMedia('(prefers-reduced-motion: reduce)')
+let chefHome=false,chefMotion=false,chefEnglish=false,chefLastMove='',chefTaps=0,chefLastTap=-Infinity
+let chefIdleTimer,chefPoseTimer,chefBubbleTimer,chefDragStart=null,chefDragged=false
+function chefAct(move){
+ clearTimeout(chefPoseTimer)
+ chefLastMove=move
+ setAnimation(move)
+ // Unlike the one-shot studio scenes, waving loops until explicitly stopped.
+ if(move==='wave')chefPoseTimer=setTimeout(()=>{
+  if(state.animation==='wave'&&!dragging)setAnimation('idle')
+ },2200)
+}
+function randomChefMove(){
+ // Keep hand and face gestures in reduced motion, without jumping or spinning.
+ const pool=chefMoves.filter(m=>m!==chefLastMove&&(!chefReduced.matches||!['jump','spin'].includes(m)))
+ chefAct(pool[Math.floor(Math.random()*pool.length)])
+}
+function scheduleChefIdle(){
+ clearTimeout(chefIdleTimer)
+ if(chefHome&&chefMotion)chefIdleTimer=setTimeout(chefIdle,12000+Math.random()*12000)
+}
+function chefIdle(){
+ if(chefHome&&chefMotion&&!document.hidden&&!dragging&&state.animation==='idle'&&
+    !guestPlayers.length&&parent.document.getElementById('shade')?.hidden&&
+    parent.document.getElementById('introLayer')?.hidden&&!parent.document.querySelector('#munDialog[open]')){
+  randomChefMove()
+ }
+ scheduleChefIdle()
+}
+function pokeChef(){
+ if(!chefHome||chefDragged)return
+ const now=performance.now()
+ chefTaps=now-chefLastTap>4500?1:chefTaps+1
+ chefLastTap=now
+ const line=chefTaps<=5?chefReplies[chefTaps-1]:
+  chefTaps%2?['Mình méc Bác Gấu đó nha!','I’m telling Uncle Bear!']:['Để mình nấu ăn với chứ!','Let me cook!']
+ if(chefMotion)randomChefMove()
+ const bubble=$('chefQuip')
+ const anchor=new DOMPoint(0,-194).matrixTransform($('catPlacement').getScreenCTM())
+ bubble.textContent=line[chefEnglish?1:0]
+ bubble.style.top=Math.max(8,anchor.y-bubble.offsetHeight-6)+'px'
+ bubble.style.left=Math.min(innerWidth-bubble.offsetWidth/2-8,Math.max(bubble.offsetWidth/2+8,anchor.x))+'px'
+ if(chefMotion&&!chefReduced.matches)bubble.animate([{scale:.8,opacity:.2},{scale:1.05},{scale:1,opacity:1}],{duration:240})
+ clearTimeout(chefBubbleTimer)
+ chefBubbleTimer=setTimeout(()=>bubble.textContent='',2600)
+ parent.postMessage({sfx:'sfx_cat_chef_meow_happy'},'*')
+ scheduleChefIdle()
+}
+
 addEventListener('load',()=>{
   drawWeather=()=>applyKitchenWeather(skyMode)
   applyKitchenWeather(skyMode)
-  $('catPlacement').addEventListener('click',()=>parent.postMessage({sfx:'sfx_cat_chef_meow_happy'},'*'))
-  $('catPlacement').addEventListener('dblclick',()=>send('chef'))
+  const chef=$('catPlacement')
+  $('phoneFrame').insertAdjacentHTML('beforeend','<output id="chefQuip" aria-live="polite"></output>')
+  chef.style.touchAction='manipulation'
+  // Keep a steady tap target behind the moving head, even mid-spin.
+  const hit=document.createElementNS('http://www.w3.org/2000/svg','rect')
+  for(const [name,value] of Object.entries({x:-42,y:-128,width:84,height:122,fill:'transparent'}))hit.setAttribute(name,value)
+  chef.prepend(hit)
+  const studioClick=chef.onclick
+  let tapPointer=null
+  chef.addEventListener('pointerdown',e=>{
+   if(!chefHome||!e.isPrimary||e.button!==0)return
+   tapPointer=e.pointerId
+   chefDragged=false
+   if(e.target!==$('cheekHit'))chef.setPointerCapture(e.pointerId)
+   chefDragStart=e.target===$('cheekHit')?e.clientX:null
+  },true)
+  chef.addEventListener('pointermove',e=>{
+   if(dragging&&chefDragStart!==null&&Math.abs(e.clientX-chefDragStart)>6)chefDragged=true
+  })
+  chef.onclick=e=>{
+   if(!chefHome)return studioClick?.call(chef,e)
+   if(!e.detail)pokeChef()
+  }
+  chef.addEventListener('pointercancel',()=>{tapPointer=null})
+  chef.addEventListener('pointerup',e=>{
+   if(e.pointerId!==tapPointer)return
+   tapPointer=null
+   pokeChef()
+  })
   const send=route=>parent.postMessage({route},'*')
   for(const [id,key] of Object.entries({fridgeHotspot:'fridge',medicineSlot:'doctor',potHotspot:'orders'})){
     $(id).addEventListener('click',()=>setTimeout(()=>send(key),450))
@@ -75,7 +160,11 @@ addEventListener('load',()=>{
     }
     $('potHotspot').style.filter=pot==='blue'?'hue-rotate(175deg)':pot==='steel'?'grayscale(1)':''
     placeGuests(e.data.diners,motion)
-    setAnimation(motion?'wave':'idle')
+    chefHome=e.data.home===true
+    chefEnglish=e.data.english===true
+    chefMotion=motion
+    chefAct(motion?'wave':'idle')
+    scheduleChefIdle()
     if(e.data.items){
       const thumbs=e.data.items.map(([key,id])=>{
         if(key==='prop')return '<svg viewBox="25 110 125 150">'+getPropSVG(id)+'</svg>'

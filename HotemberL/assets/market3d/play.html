@@ -20,6 +20,9 @@ button,a,select{font:inherit;color:inherit;cursor:pointer;outline-offset:2px;tou
 @media(max-width:340px){.panel{padding:12px}#stamp{padding:6px;font-size:12px}#pause{font-size:14px}}
 h1,h2{font-family:"Segoe UI",Arial,sans-serif;font-size:26px}
 @media(max-height:680px){.panel{padding:11px}.options{gap:6px;margin:10px 0}#about{margin:9px 0}h1{font-size:22px}}
+.diner #menu a,.diner label:has(#debug){display:none}
+.diner header{left:calc(60px + env(safe-area-inset-left))}
+.diner .screen{padding-block:calc(58px + env(safe-area-inset-top)) 16px}
 </style>
 <main><canvas id="road" aria-label="Đường tới chợ"></canvas>
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="bounds" hidden style="position:absolute;inset:0;pointer-events:none"></canvas><header><div id="wallet" class="chip"><div class="readout"><span id="stage"></span><time id="clock">00:00</time><button id="pause" aria-label="Tạm dừng và chọn tuyến">Ⅱ Nghỉ</button></div><div class="line"><span id="distance">0 / 16</span><span id="fish">0 Cá</span><span id="discount">Vé 0%</span></div><div class="rail"><div id="bar"></div></div></div></header>

@@ -1,7 +1,14 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff9ee">
-<link rel="manifest" href="./manifest.json">
+<script>
+if(location.protocol==='https:'||location.protocol==='http:'){
+ const manifest=document.createElement('link')
+ manifest.rel='manifest'
+ manifest.href='./manifest.json'
+ document.head.append(manifest)
+}
+</script>
 <title>Bếp Mèo Dịu Dàng</title><style>/*CSS*/</style></head>
 <body><aside id="rail"></aside>
 <section id="device"><div id="shiftHud" hidden><button onclick="shiftPanel()"></button><button onclick="showQuick()">🛒 ⚡</button><button onclick="ringBell()"></button></div><main id="view"></main><nav id="bottom"></nav>

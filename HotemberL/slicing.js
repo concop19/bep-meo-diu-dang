@@ -78,6 +78,7 @@ function measureCutSmart(id,line,total,target){
 }
 function portionLabel(n,total,target,side=-1){
  const sc=sliceIngScore(n,target)
+ if(route==='cook')return `<span>${tr('Phần nấu','Cook')} <b>${n} g</b></span><span>${tr('Cất lại','Keep')} <b>${total-n} g</b></span>`
  const col=sc.tier==='ok'?'#3b6e2f':sc.tier==='warn'?'#b5691a':'#b83a24'
  const diff=n-target
  const diffTxt=diff===0?'0%':`${diff>0?'+':''}${Math.round(diff/Math.max(1,target)*100)}%`
@@ -107,7 +108,28 @@ function sliceBoard(id,i,amount,total,target){
  <use class="whole" href="#raw${i}"/>
  <g class="marker" stroke-linecap="round"><path stroke="#623b22" stroke-width="5"/><path stroke="#fffceb" stroke-width="2.5" stroke-dasharray="6 4"/></g>
  </svg></div>
- <div class="portionText">${line?portionLabel(amount,total,target,side):`<span class="sliceCue">${seasonArt.knife||''} ${tr(`Kéo dao cắt <b>${items[id].name}</b> (tự chọn miếng gần ${target} g nhất).`,`Swipe to cut <b>${items[id].name}</b> (auto-picks piece closest to ${target} g).`)}</span>`}</div></div>`
+ <div class="portionText">${line?portionLabel(amount,total,target,side):route==='cook'?'':`<span class="sliceCue">${seasonArt.knife||''} <span>${tr(`Kéo qua hai mép để cắt <b>${target} g</b>`,`Swipe edge to edge for <b>${target} g</b>`)}</span></span>`}</div></div>`
+}
+function cutVerdict(grams,target,i){
+ const {score,tier}=sliceIngScore(grams,target)
+ const tone=score===100?'perfect':tier
+ const label=score===100?tr('Hoàn hảo!','Perfect!'):tier==='ok'?tr('Rất tốt!','Great!'):tier==='warn'?tr('Gần đúng!','Almost!'):tr('Lệch rồi!','Off target!')
+ const diff=grams-target
+ const delta=score===100?tr('Chuẩn lượng','On target'):diff>0?tr(`Dư ${diff} g`,`${diff} g over`):tr(`Thiếu ${-diff} g`,`${-diff} g short`)
+ return `<div class="cutResult ${tone}">
+  ${mascot('chef',58,{expr:tier==='ok'?'joy':'wow',noShadow:true})}
+  <div><b>${label}</b><small>${delta}</small></div>
+  <strong>${score}<small>/100</small></strong>
+  ${score<100&&route==='cook'?btn(tr('↻ Cắt lại','↻ Retry'),`retryCut(${i})`,'cutRetry'):''}
+ </div>`
+}
+function retryCut(i){
+ const p=current()?.prep
+ if(!p||!$('block'+i)||!$('cutFeedback'))return
+ p.cut[i]=0
+ p.lines[i]=null
+ p.sides[i]=null
+ selectPrep(i)
 }
 function drawCut(e,i){
  const board=e.currentTarget,block=board.parentElement
@@ -115,6 +137,7 @@ function drawCut(e,i){
  const point=()=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
  if(e.type==='pointerdown'){
    if(board.stroke||e.button!==0)return
+   if(route==='practice')block.querySelector('.cutResult')?.remove()
    svg.style.animationPlayState='paused'
    board.setPointerCapture(e.pointerId)
    board.stroke={id:e.pointerId,from:point()}
@@ -135,7 +158,7 @@ function drawCut(e,i){
  const {item,total,target}=board.dataset
  const cutRes=measureCutSmart(item,line,+total,+target)
  if(!cutRes){AudioEngine?.play('sfx_not_enough_coin',{volume:0.45,rate:1.15});return toast('Kéo từ mép này qua hết mép bên kia nhé!')}
- AudioEngine?.playSlice(item,cutRes.tier==='ok')
+ AudioEngine?.playSlice(item,cutRes.score===100)
  const n=cutRes.grams,cookSide=cutRes.side,keepSide=-cutRes.side
  const g=sliceGeometry(line)
  $('left'+i).firstElementChild.setAttribute('points',g.polygon(cookSide))
@@ -143,7 +166,7 @@ function drawCut(e,i){
  for(const [selector,mult] of [['.portion',9*cookSide],['.reserve',9*keepSide]]){
    const piece=svg.querySelector(selector)
    piece.style.transform='translate('+mult*g.nx+'px,'+mult*g.ny+'px)'
-   piece.animate([{transform:'translate(0,0)'},{transform:piece.style.transform}],{duration:330,easing:'ease-out'})
+   if(db.settings.motion)piece.animate([{transform:'translate(0,0)'},{transform:piece.style.transform}],{duration:330,easing:'ease-out'})
  }
  block.classList.add('separated')
  block.querySelector('.portionText').innerHTML=portionLabel(n,+total,+target,cookSide)
@@ -152,13 +175,12 @@ function drawCut(e,i){
    ;(prep.lines??=[])[i]=line
    ;(prep.sides??=[])[i]=cookSide
    prep.cut[i]=n
-   save()
-   if(typeof updatePotBtnState==='function')updatePotBtnState()
-   const reqs=required(current())
-   if(reqs.every(([k],idx)=>prep.cut[idx]>0)){
-    const sm=stationOf(getDish(current().recipe))
-    toast(tr(`${sm.icon} Đã sơ chế xong! Bấm chuyển sang ${sm.nameVi.split('/')[0].trim()} nhé!`,`${sm.icon} Prep complete! Tap to continue!`))
-   }
+   finishIngredient(current(),i,cutRes)
+ }else{
+   block.insertAdjacentHTML('beforeend',cutVerdict(n,+target,i))
+   const badge=block.lastElementChild
+   badge.classList.add('justCut')
+   setTimeout(()=>badge.remove(),1550)
  }
 }
 function practice(){

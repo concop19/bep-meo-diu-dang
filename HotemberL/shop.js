@@ -207,7 +207,7 @@ function sendLook(){
  const [,,k,id]=goods[trial]
  const diners=route!=='home'||$('kitchen').dataset.walking?[]:demo?demoDiners():counterDiners()
  const safeLook={...initialLook,...db.look,...(route==='shop'&&!k.startsWith('hall_')?{[k]:id}:{}),motion:db.settings.motion,weather:db.weather||'sunny'}
- $('kitchen').contentWindow.postMessage({diners,look:safeLook,items:route==='shop'&&!thumbs.length?goods.map(g=>g.slice(2,4)):null},'*')
+ $('kitchen').contentWindow.postMessage({diners,home:route==='home',english:isEn(),look:safeLook,items:route==='shop'&&!thumbs.length?goods.map(g=>g.slice(2,4)):null},'*')
 }
 function equip(){
  const [,,k,id,cost,coin='fish']=goods[trial]

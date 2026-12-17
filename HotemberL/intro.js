@@ -1,64 +1,13 @@
-// =========================================================================
-// Opening Story Cutscene: Thought-Bubble Pop ("BÙM!") -> 9:16 4-Scene Video
-// -> Seamless Drop-in to Kitchen (#home)
-// =========================================================================
-
-const INTRO_SCENES=[
- {
-  id:1,start:0.00,end:15.10,
-  shortVi:'Bị Sa Thải',shortEn:'Laid Off',
-  titleVi:'Cảnh 1 · Bị Sa Thải & Chán Đời',
-  titleEn:'Scene 1 · Laid Off & Lost',
-  capVi:'Rời Tech Corp với chiếc thùng giấy, bầu trời cũng đổ mưa theo tâm trạng…',
-  capEn:'Laid off from Tech Corp with a cardboard box and a raincloud overhead…',
-  img:'./assets/onboardVideo/scene_1.jpg'
- },
- {
-  id:2,start:15.10,end:35.24,
-  shortVi:'Cháo Nghêu',shortEn:'Porridge Spark',
-  titleVi:'Cảnh 2 · Cú Sốc Tiệm Cháo Nghêu',
-  titleEn:'Scene 2 · The Clam Porridge Spark',
-  capVi:'Một tô cháo nghêu nóng hổi bên vệ đường đánh thức giấc mơ mở bếp!',
-  capEn:'A steaming bowl of street-side clam porridge sparks a brand-new dream!',
-  img:'./assets/onboardVideo/scene_2.jpg'
- },
- {
-  id:3,start:35.24,end:45.31,
-  shortVi:'Vay Mở Quán',shortEn:'The Loan',
-  titleVi:'Cảnh 3 · Vay Nặng Lãi & Khai Trương',
-  titleEn:'Scene 3 · The Loan & Grand Opening',
-  capVi:'Lăn dấu chân đỏ ký giấy vay Đại Ca Mèo Xám để dựng nên Bếp Mèo!',
-  capEn:'A red pawprint on Boss Grey Cat’s loan contract to open the diner!',
-  img:'./assets/onboardVideo/scene_3.jpg'
- },
- {
-  id:4,start:45.31,end:65.50,
-  shortVi:'Đòi Nợ & Luật Chơi',shortEn:'Pay Up!',
-  titleVi:'Cảnh 4 · Giang Hồ Đòi Nợ & Luật Chơi',
-  titleEn:'Scene 4 · Pay Up! & The Rules',
-  capVi:'Nấu ăn chuẩn vị kiếm Cá trả nợ đúng hạn — quyết giữ trọn căn bếp ước mơ!',
-  capEn:'Cook delicious meals, earn Fish, and pay off the debt to keep the kitchen!',
-  img:'./assets/onboardVideo/scene_4.jpg'
- }
+// Each page uses three consecutive frames. Positions keep faces visible in the wide panel.
+const comicPages=[
+ ['Chiếc thùng giấy','A cardboard box','Sếp bảo mình thu dọn đồ. Cả sự nghiệp lập trình vừa khít một thùng giấy.','The boss told me to pack up. My whole coding career fit in one box.',0,[59,58,79],'RẦM!','SLAM!'],
+ ['Chiều tan sở','After work','Lần đầu tiên mình tan sở sớm đến thế. Giờ đi đâu nhỉ?','I’d never left work this early. Where do I go now?',2,[76,55,53],'Phù…','Sigh…'],
+ ['Một tô cháo nghêu','Clam porridge','Mùi gừng thơm quá… “Cô ơi, cho cháu một tô!”','That ginger smells so good… “One bowl, please!”',0,[63,63,60],'Xì xụp','Slurp!'],
+ ['Nảy ra ý tưởng','A bright idea','“Cô bán được cả triệu đồng mỗi ngày á?” Khoan… hay là mình mở quán?','“A million đồng a day?” Wait… what if I opened my own diner?',2,[45,58,70],'TING!','DING!'],
+ ['Bếp Mèo mở cửa','Opening day','Một dấu chân, một khoản vay của Đại Ca Mun… và mình có căn bếp đầu tiên!','One pawprint, a loan from Boss Mun… and my very own kitchen!',2,[58,68,68],'Cộp!','Stamp!'],
+ ['Đến hạn rồi!','Payday!','“Cá của ta đâu?” Chết rồi! Phải nấu thật ngon, kiếm đủ Cá trả nợ để giữ quán thôi.','“Where’s my Fish?” Oh no! Time to cook, earn Fish and pay off the loan to keep my diner.',2,[64,65,64],'Rầm!','Bam!']
 ]
-
-const INTRO_VIDEO_SOURCES=[
- './assets/onboardVideo/intro_web.mp4',
- './assets/onboardVideo/cat-dev-to-chef-origin_9x16_master.mp4'
-]
-const INTRO_POSTER='./assets/onboardVideo/intro_poster.jpg'
-const INTRO_TOTAL_SEC=65.50
-
-let introState={
- open:false,
- stage:'bubble', // 'bubble' | 'video' | 'storyboard' | 'ended'
- srcIdx:0,
- sceneIdx:0,
- muted:false,
- paused:false,
- sbTimer:null,
- burstTimer:null
-}
+const introState={open:false,stage:'bubble',page:0,burstTimer:null}
 
 function playIntroPopSfx(){
  if(!db?.settings?.sound)return
@@ -92,18 +41,6 @@ function playIntroPopSfx(){
  }catch{}
 }
 
-function introFmtTime(sec){
- const s=Math.max(0,Math.floor(sec||0))
- return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
-}
-
-function introSceneForTime(t){
- for(let i=INTRO_SCENES.length-1;i>=0;i--){
-  if(t>=INTRO_SCENES[i].start-0.05)return i
- }
- return 0
-}
-
 function maybeStartIntro(){
  if(db.introSeen||introState.open)return false
  if(route!=='home')return false
@@ -119,21 +56,7 @@ function replayIntro(){
 function openIntroCutscene(){
  const layer=$('introLayer')
  if(!layer)return
- clearTimeout(introState.sbTimer)
- clearTimeout(introState.burstTimer)
- introState={
-  open:true,
-  stage:'bubble',
-  srcIdx:0,
-  sceneIdx:0,
-  muted:!db.settings.sound,
-  paused:false,
-  sbTimer:null,
-  burstTimer:null
- }
- const segs=INTRO_SCENES.map((sc,i)=>
-  `<button type="button" class="introSeg" onclick="seekIntroScene(${i})" aria-label="${esc(tr(sc.titleVi,sc.titleEn))}"><i class="introSegFill" id="introSegFill${i}"></i></button>`
- ).join('')
+ Object.assign(introState,{open:true,stage:'bubble',page:0})
  const sparkles=Array.from({length:8},(_,i)=>`<i class="introSpark" style="--a:${i*45}deg"></i>`).join('')
  const catSvg=typeof mascot==='function'?mascot('chef',156,{outfit:'fish_apron',headwear:'chef_hat',expr:'wow',noShadow:false}):''
 
@@ -147,12 +70,12 @@ function openIntroCutscene(){
    </div>
    <div class="introBubbleCenter">
     <button type="button" class="memoryBubble" id="memoryBubble" onclick="popIntroBubble()" aria-label="${tr('Chạm để nổ bong bóng ký ức và xem câu chuyện mở đầu','Tap to pop memory bubble and watch intro story')}">
-     <span class="memoryThumb"><img src="${INTRO_POSTER}" alt="" draggable="false" onerror="this.style.display='none'"></span>
+     <span class="memoryThumb"><img src="${comicFrames[0]}" alt="" draggable="false" onerror="this.style.display='none'"></span>
      <span class="memoryVeil"></span>
      <span class="memoryText">
       <span class="memoryQuote">💭 ${tr('Khoan đã… sao mình lại đứng trong căn bếp này nhỉ?','Wait… how did I end up in this kitchen?')}</span>
       <span class="memoryCta">💥 ${tr('Chạm để nhớ lại!','Tap to Remember!')}</span>
-      <small>🔊 ${tr('4 cảnh cốt truyện · 1 phút','4 story scenes · 1 min')}</small>
+      <small>${tr('Truyện tranh · 6 trang','Comic · 6 pages')}</small>
      </span>
     </button>
     <div class="thoughtDots" aria-hidden="true"><i class="td3"></i><i class="td2"></i><i class="td1"></i></div>
@@ -165,269 +88,78 @@ function openIntroCutscene(){
    <span class="introBoomBadge">${tr('BÙM!','BOOM!')}</span>
    ${sparkles}
   </div>
-
-  <div class="introVideoStage" id="introVideoStage" aria-hidden="true">
-   <video id="introVideo" class="introVideo" playsinline webkit-playsinline preload="metadata" poster="${INTRO_POSTER}" src="${INTRO_VIDEO_SOURCES[0]}"></video>
-   <div class="introStoryboard" id="introStoryboard" hidden>
-    <img id="introSbImg" src="${INTRO_SCENES[0].img}" alt="" draggable="false">
-   </div>
-   <div class="introTapArea" onclick="toggleIntroPause()" aria-label="${tr('Tạm dừng hoặc phát tiếp','Pause or resume')}">
-    <span class="introPauseIcon" id="introPauseIcon" hidden>▶</span>
-   </div>
-   <div class="introTopBar">
-    <div class="introSegs" role="tablist" aria-label="${tr('4 cảnh cốt truyện','4 story scenes')}">${segs}</div>
-    <div class="introMetaRow">
-     <span class="introTimePill" id="introTimePill">00:00 / ${introFmtTime(INTRO_TOTAL_SEC)}</span>
-     <div class="introCtrlGroup">
-      <button type="button" class="introCtrlBtn" id="introMuteBtn" onclick="toggleIntroMute()" aria-label="${tr('Bật hoặc tắt tiếng','Mute or unmute')}">${introState.muted?'🔇':'🔊'}</button>
-      <button type="button" class="introCtrlBtn" id="introPauseBtn" onclick="toggleIntroPause()" aria-label="${tr('Tạm dừng','Pause')}">⏸</button>
-      <button type="button" class="introSkipBtn" onclick="skipIntro()">${tr('Bỏ qua ⏭','Skip ⏭')}</button>
-     </div>
-    </div>
-   </div>
-   <div class="introCapBar" id="introCapBar">
-    <div class="introCapHead">
-     <span class="introSceneBadge" id="introSceneBadge">${esc(tr(INTRO_SCENES[0].titleVi,INTRO_SCENES[0].titleEn))}</span>
-     <div class="introJumpBtns">
-      <button type="button" class="introJumpBtn" onclick="stepIntroScene(-1)" aria-label="${tr('Cảnh trước','Previous scene')}">‹</button>
-      <button type="button" class="introJumpBtn" onclick="stepIntroScene(1)" aria-label="${tr('Cảnh tiếp theo','Next scene')}">›</button>
-     </div>
-    </div>
-    <p class="introCapText" id="introCapText">${esc(tr(INTRO_SCENES[0].capVi,INTRO_SCENES[0].capEn))}</p>
-   </div>
-   <div class="introEndOverlay" id="introEndOverlay" hidden>
-    <div class="introEndCard">
-     <span class="introEndBadge">🔥 ${tr('LUẬT CHƠI ĐÃ RÕ!','THE RULES ARE SET!')}</span>
-     <h2>${tr('Mở Bếp Nấu Ngon — Trả Nợ Đại Ca!','Cook Deliciously — Pay Off the Debt!')}</h2>
-     <p>${tr('Từ chàng mèo Dev thất nghiệp đến bếp trưởng đầy quyết tâm. Nấu thật chuẩn vị, kiếm Cá trả nợ đúng hạn và giữ trọn căn bếp ước mơ nhé!','From laid-off Dev Cat to determined Head Chef. Cook to perfection, earn Fish, and protect your dream kitchen!')}</p>
-     ${btn(tr('🍳 Bắt đầu mở Bếp ngay! →','🍳 Open the Kitchen Now! →'),'finishIntro()','cta introStartBtn')}
-     ${btn(tr('↺ Xem lại từ đầu','↺ Watch Again'),'restartIntroVideo()','line introReplayLink')}
-    </div>
-   </div>
-  </div>
  `
-
- const vid=$('introVideo')
- if(vid){
-  vid.muted=introState.muted
-  vid.addEventListener('timeupdate',syncIntroProgress)
-  vid.addEventListener('ended',onIntroEnded)
-  vid.addEventListener('error',onIntroVideoError)
-  vid.addEventListener('play',()=>updateIntroPauseUi(false))
-  vid.addEventListener('pause',()=>{if(introState.stage==='video')updateIntroPauseUi(true)})
- }
+ $('memoryBubble').focus()
 }
 
 function popIntroBubble(){
  if(!introState.open||introState.stage!=='bubble')return
- const layer=$('introLayer'),vid=$('introVideo')
- if(!layer)return
+ const layer=$('introLayer')
  playIntroPopSfx()
- introState.stage='video'
- introState.paused=false
+ introState.stage='burst'
  layer.classList.add('bursting')
-
- // Start video synchronously inside the user tap gesture so mobile iOS/Chrome unlocks audio 100%
- if(vid){
-  vid.muted=introState.muted
-  try{vid.currentTime=0}catch{}
-  const playPromise=vid.play()
-  if(playPromise&&typeof playPromise.catch==='function'){
-   playPromise.catch(()=>{
-    if(!introState.open||introState.stage!=='video')return
-    // Fallback to muted playback if browser still blocks audio
-    vid.muted=true
-    introState.muted=true
-    updateIntroMuteUi()
-    vid.play().catch(()=>enterIntroStoryboard())
-   })
-  }
- }else{
-  enterIntroStoryboard()
- }
-
- const burstDelay=db?.settings?.motion?360:60
  introState.burstTimer=setTimeout(()=>{
-  if(!introState.open)return
-  layer.classList.remove('stage-bubble','bursting')
-  layer.classList.add(introState.stage==='storyboard'?'stage-storyboard':'stage-video')
-  const vs=$('introVideoStage')
-  if(vs)vs.setAttribute('aria-hidden','false')
-  syncIntroProgress()
- },burstDelay)
-}
-
-function onIntroVideoError(){
- if(!introState.open)return
- const vid=$('introVideo')
- if(introState.srcIdx+1<INTRO_VIDEO_SOURCES.length&&vid){
-  introState.srcIdx++
-  vid.src=INTRO_VIDEO_SOURCES[introState.srcIdx]
-  if(introState.stage==='video'){
-   vid.play().catch(()=>enterIntroStoryboard())
-  }
-  return
- }
- if(introState.stage==='video')enterIntroStoryboard()
-}
-
-function enterIntroStoryboard(){
- if(!introState.open)return
- introState.stage='storyboard'
- AudioEngine?.syncScene?.()
- const layer=$('introLayer'),sb=$('introStoryboard'),vid=$('introVideo')
- if(vid){try{vid.pause()}catch{};vid.hidden=true}
- if(sb)sb.hidden=false
- if(layer){
-  layer.classList.remove('stage-bubble','bursting','stage-video')
-  layer.classList.add('stage-storyboard')
- }
- renderStoryboardScene(introState.sceneIdx||0)
-}
-
-function renderStoryboardScene(idx){
- clearTimeout(introState.sbTimer)
- const clamped=Math.max(0,Math.min(INTRO_SCENES.length-1,idx))
- introState.sceneIdx=clamped
- const sc=INTRO_SCENES[clamped],img=$('introSbImg')
- if(img)img.src=sc.img
- updateIntroSceneUi(clamped,sc.start,INTRO_TOTAL_SEC)
- INTRO_SCENES.forEach((_,i)=>{
-  const fill=$('introSegFill'+i)
-  if(fill)fill.style.width=(i<clamped?100:i===clamped?100:0)+'%'
- })
- if(!introState.paused){
-  introState.sbTimer=setTimeout(()=>{
-   if(!introState.open||introState.stage!=='storyboard')return
-   if(clamped+1<INTRO_SCENES.length)renderStoryboardScene(clamped+1)
-   else onIntroEnded()
-  },4200)
- }
-}
-
-function syncIntroProgress(){
- if(!introState.open||introState.stage!=='video')return
- const vid=$('introVideo')
- if(!vid)return
- const dur=Number.isFinite(vid.duration)&&vid.duration>1?vid.duration:INTRO_TOTAL_SEC
- const t=Math.min(dur,Math.max(0,vid.currentTime||0))
- const activeIdx=introSceneForTime(t)
- introState.sceneIdx=activeIdx
-
- INTRO_SCENES.forEach((sc,i)=>{
-  const fill=$('introSegFill'+i)
-  if(!fill)return
-  const segEnd=i===INTRO_SCENES.length-1?Math.max(sc.end,dur):sc.end
-  let pct=0
-  if(t>=segEnd)pct=100
-  else if(t>sc.start)pct=Math.max(0,Math.min(100,((t-sc.start)/(segEnd-sc.start))*100))
-  fill.style.width=pct.toFixed(1)+'%'
- })
- updateIntroSceneUi(activeIdx,t,dur)
-}
-
-function updateIntroSceneUi(idx,t,dur){
- const sc=INTRO_SCENES[idx]||INTRO_SCENES[0]
- const badge=$('introSceneBadge'),cap=$('introCapText'),tp=$('introTimePill')
- if(badge)badge.textContent=tr(sc.titleVi,sc.titleEn)
- if(cap)cap.textContent=tr(sc.capVi,sc.capEn)
- if(tp)tp.textContent=`${introFmtTime(t)} / ${introFmtTime(dur)}`
- document.querySelectorAll('.introSeg').forEach((el,i)=>el.classList.toggle('active',i===idx))
-}
-
-function seekIntroScene(idx){
- const i=Math.max(0,Math.min(INTRO_SCENES.length-1,idx))
- const endOv=$('introEndOverlay')
- if(endOv)endOv.hidden=true
- if(introState.stage==='storyboard'){
-  renderStoryboardScene(i)
-  return
- }
- const vid=$('introVideo')
- if(!vid)return
- introState.stage='video'
- introState.sceneIdx=i
- try{vid.currentTime=INTRO_SCENES[i].start}catch{}
- vid.play().catch(()=>{})
- syncIntroProgress()
-}
-
-function stepIntroScene(delta){
- const next=introState.sceneIdx+delta
- if(next<0)seekIntroScene(0)
- else if(next>=INTRO_SCENES.length)onIntroEnded()
- else seekIntroScene(next)
-}
-
-function toggleIntroMute(){
- introState.muted=!introState.muted
- const vid=$('introVideo')
- if(vid)vid.muted=introState.muted
- updateIntroMuteUi()
-}
-
-function updateIntroMuteUi(){
- const b=$('introMuteBtn')
- if(b)b.textContent=introState.muted?'🔇':'🔊'
-}
-
-function toggleIntroPause(){
- if(introState.stage==='ended')return
- if(introState.stage==='storyboard'){
-  introState.paused=!introState.paused
-  updateIntroPauseUi(introState.paused)
-  if(!introState.paused)renderStoryboardScene(introState.sceneIdx)
-  else clearTimeout(introState.sbTimer)
-  return
- }
- const vid=$('introVideo')
- if(!vid)return
- if(vid.paused){vid.play().catch(()=>{})}
- else vid.pause()
-}
-
-function updateIntroPauseUi(isPaused){
- introState.paused=isPaused
- const pb=$('introPauseBtn'),pi=$('introPauseIcon')
- if(pb)pb.textContent=isPaused?'▶':'⏸'
- if(pi)pi.hidden=!isPaused
-}
-
-function onIntroEnded(){
- if(!introState.open)return
- clearTimeout(introState.sbTimer)
- introState.stage='ended'
- INTRO_SCENES.forEach((_,i)=>{
-  const fill=$('introSegFill'+i)
-  if(fill)fill.style.width='100%'
- })
- updateIntroSceneUi(INTRO_SCENES.length-1,INTRO_TOTAL_SEC,INTRO_TOTAL_SEC)
- const endOv=$('introEndOverlay')
- if(endOv)endOv.hidden=false
-}
-
-function restartIntroVideo(){
- const endOv=$('introEndOverlay')
- if(endOv)endOv.hidden=true
- if($('introVideo')&&!$('introVideo').hidden){
-  introState.stage='video'
-  seekIntroScene(0)
- }else{
   introState.stage='storyboard'
-  renderStoryboardScene(0)
- }
+  layer.className='introLayer'
+  layer.innerHTML=`<section class="comic">
+   <header><strong id="comicTitle"></strong><button class="introSkipBtn" onclick="skipIntro()">${tr('Bỏ qua','Skip')}</button></header>
+   <div id="comicArt" aria-hidden="true"></div>
+   <p id="comicLine" aria-live="polite"></p>
+   <footer><button id="comicBack" aria-label="${tr('Trang trước','Previous page')}" onclick="turnComic(-1)">←</button>
+   <span id="comicCount"></span><button id="comicNext"></button></footer>
+  </section>`
+  const art=$('comicArt')
+  let start
+  art.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   start=e
+   art.setPointerCapture(e.pointerId)
+  }
+  art.onpointercancel=()=>{start=null}
+  art.onpointerup=e=>{
+   if(start?.pointerId!==e.pointerId)return
+   const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY
+   start=null
+   if(Math.abs(dx)>Math.max(32,Math.abs(dy)))turnComic(dx<0?1:-1)
+  }
+  layer.onkeydown=e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault()
+    turnComic(e.key==='ArrowRight'?1:-1)
+   }
+  }
+  turnComic(0)
+  $('comicNext').focus({preventScroll:true})
+  AudioEngine.syncScene()
+ },db.settings.motion?380:0)
 }
 
-function skipIntro(){
- finishIntro()
+function turnComic(step){
+ const i=introState.page+step
+ if(!comicPages[i]||introState.stage!=='storyboard')return
+ introState.page=i
+ const [vi,en,line,translation,wide,positions,sfx,sfxEn]=comicPages[i]
+ const last=i===comicPages.length-1
+ $('comicTitle').textContent=tr(vi,en)
+ const art=$('comicArt')
+ art.className=wide===0?'wideFirst':'wideLast'
+ art.style.setProperty('--slide',step<0?'-24px':'24px')
+ art.innerHTML=positions.map((y,j)=>`<div style="--j:${j}"><img draggable="false" src="${comicFrames[i*3+j]}" style="object-position:50% ${y}%">${j===(i===5||wide===0?0:1)?`<b>${tr(sfx,sfxEn)}</b>`:''}</div>`).join('')
+ $('comicLine').textContent=tr(line,translation)
+ $('comicCount').textContent=`${i+1} / ${comicPages.length}`
+ $('comicBack').disabled=i===0
+ const next=$('comicNext')
+ next.textContent=last?tr('Mở quán thôi!','Open diner!'):tr('Vuốt tiếp →','Next →')
+ next.onclick=()=>last?finishIntro():turnComic(1)
+ if(step)AudioEngine.play(i===4?'sfx_cat_chef_meow_happy':'sfx_ui_sheet_open',{volume:.45})
 }
+
+function skipIntro(){finishIntro()}
 
 function finishIntro(keepRoute=false){
  const wasFirstTime=!db.introSeen
- clearTimeout(introState.sbTimer)
  clearTimeout(introState.burstTimer)
- const vid=$('introVideo')
- if(vid){try{vid.pause()}catch{}}
+ $('introLayer').onkeydown=null
  introState.open=false
  db.introSeen=true
  save()

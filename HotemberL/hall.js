@@ -165,6 +165,7 @@ function tickPatience(){
   const speed=(i===activeCookIdx&&o.place&&o.prep)?0.5:1.0
   o.patienceLeft=Math.max(0,o.patienceLeft-speed)
   if(o.patienceLeft<=0){expired.push(i);continue}
+  if(i===activeCookIdx)paintDishWait(o)
   const countdown=$('shiftCards')?.querySelector('[data-wait="'+i+'"]')
   if(countdown)countdown.textContent=Math.ceil(o.patienceLeft)
   const el=document.querySelector(`[data-pat-slot="${i}"]`)

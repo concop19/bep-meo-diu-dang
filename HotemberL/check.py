@@ -6,6 +6,8 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8')
 root=Path(__file__).resolve().parent
 chrome=Path(os.environ['PROGRAMFILES'])/'Google/Chrome/Application/chrome.exe'
+if '--edge' in sys.argv:
+    chrome=Path(os.environ['PROGRAMFILES(X86)'])/'Microsoft/Edge/Application/msedge.exe'
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
     p=subprocess.Popen([str(chrome),'--headless','--disable-gpu','--disable-background-networking','--no-first-run','--user-data-dir='+d,'--remote-debugging-port=0','about:blank'],stderr=subprocess.DEVNULL)
     try:
@@ -16,16 +18,20 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         port=portfile.read_text().splitlines()[0]
         tabs=json.load(urllib.request.urlopen('http://127.0.0.1:'+port+'/json'))
         ws=websocket.create_connection(next(t['webSocketDebuggerUrl'] for t in tabs if t['type']=='page'),suppress_origin=True,timeout=15)
+        contexts={}
         def call(method,**args):
             ws.send(json.dumps(dict(method=method,id=1,params=args)))
             while True:
                 res=json.loads(ws.recv())
+                if res.get('method')=='Runtime.executionContextCreated':
+                    ctx=res['params']['context']
+                    if ctx['auxData']['isDefault']:contexts[ctx['auxData']['frameId']]=ctx['id']
                 if res.get('method')=='Runtime.exceptionThrown':
                     detail=res['params']['exceptionDetails']
                     raise RuntimeError(detail.get('exception',{}).get('description',str(detail)[:600]))
                 if res.get('id')==1:return res['result']
-        def run(js):
-            out=call('Runtime.evaluate',expression=js,returnByValue=True)
+        def run(js,**options):
+            out=call('Runtime.evaluate',expression=js,returnByValue=True,**options)
             if 'exceptionDetails' in out:raise RuntimeError(out['result']['description'])
             return out['result'].get('value')
         def wait_for(expression, timeout=15):
@@ -48,22 +54,197 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         wait_for(ready)
 
         if '--river' in sys.argv:
-            size(360,800)
-            for motion,reduced in [(1,False),(0,False),(1,True)]:
+            scripts=json.loads(subprocess.check_output(['node',str(root/'assets/market3d/test_routes.js'),'--json']))
+            inputs=next(t['inputs'] for t in scripts if t['long'] and t['prizes'] and not t['index'] and not t['delay'])
+            run("finishIntro();closeSheet();db.starterSpun=true;go('fridge')")
+            for w,h,motion,reduced in [(320,640,0,False),(360,800,1,True),(360,800,1,False)]:
+                size(w,h)
                 call('Emulation.setEmulatedMedia',features=[{'name':'prefers-reduced-motion','value':'reduce' if reduced else 'no-preference'}])
-                call('Page.navigate',url=(root/'market3d.html').as_uri()+'?motion='+str(motion))
-                wait_for("window.__marketGame?.metrics().frames>8",30)
-                assert run("__marketGame.motion") == (bool(motion) and not reduced)
-                
-                before=run("__marketGame.scene.player.mesh.position.x")
-                call('Input.dispatchKeyEvent',type='keyDown',key='ArrowUp',code='ArrowUp',windowsVirtualKeyCode=38)
-                time.sleep(.1)
-                call('Input.dispatchKeyEvent',type='keyUp',key='ArrowUp',code='ArrowUp',windowsVirtualKeyCode=38)
-                wait_for("!!__marketGame.scene.player.landTime",20)
-                assert run("Number.isFinite(__marketGame.scene.followTarget.x)")
-                after=run("__marketGame.scene.player.mesh.position.x+0")
-                assert after is not None and after>before
-                print('river',motion,reduced,before,after,run("__marketGame.metrics()"))
+                before=run("db.settings.motion="+str(motion)+";db.marketPassUntil=0;openMarket3D();db.currencies.fish")
+                for _ in range(150):
+                    frames=call('Page.getFrameTree')['frameTree'].get('childFrames',[])
+                    if frames and 'play.html' in frames[0]['frame']['url']:
+                        context=contexts.get(frames[0]['frame']['id'])
+                        if context:
+                            def game(js):return run(js,contextId=context)
+                            if game('window.ready'):break
+                    time.sleep(.2)
+                else:raise AssertionError(frames)
+                assert game("diner&&$('length').value==='long'&&route.goal===80&&$('routes').length===18")
+                assert game('opt.motion') == (bool(motion) and not reduced)
+                shot('x5-menu-'+str(w))
+                if not motion:
+                    game("$('start').click();move('ArrowUp');step(.24)")
+                    shot('x5-walk')
+                    game("pause();$('skip').click()")
+                elif reduced:
+                    game("start();player.fish=10;finish('car');$('alt').click()")
+                else:
+                    result=game('''(()=>{ $('start').click()
+                     for(const [key,secs] of '''+json.dumps(inputs)+'''){
+                      if(key!=='wait')move(key)
+                      for(let i=0,n=Math.ceil(60*secs);i<n&&mode==='play';i++)step(secs/n)
+                     }
+                     return [mode,player.z,player.fish,player.discount]})()''')
+                    assert result[:2]==['end',80] and result[2]>0 and result[3]==10,result
+                    shot('x5-win')
+                    game("$('again').click();$('again').click()")
+                wait_for("route==='market'&&hasMarketPass()")
+                gain=run('db.currencies.fish')-before
+                assert gain==(result[2] if motion and not reduced else 0),gain
+                assert run("db.vouchers.some(v=>v.code==='BRIDGE10'&&v.pct===.1)")==bool(gain)
+                print('X5',w,h,motion,reduced,gain,flush=True)
+            sys.exit(0)
+        fixture="window.fishFixture=()=>{db=newGame();db.starterSpun=true;db.introSeen=true;db.fridgeGrams={ca_tuoi:500};grant('fish');db.menu=['fish'];db.unlockedIngredients.push('rau_cu','ca_rot','tao','xoai');seatIndex=0;db.shift=plannedShift(1);db.shift.regular=[];queue()[0]={guest:guests[0].id,recipe:'fish',arrival:1,strikes:0,patienceLeft:75,patienceMax:75};db.shift.shown=1};fishFixture();go('orders')"
+        def swipe(i,a,b,preview=False,cancel=False):
+            x,y,w,h=run(f"(()=>{{const el=$('block{i}').querySelector('svg');el.scrollIntoView({{block:'center'}});const r=el.getBoundingClientRect();return [r.left,r.top,r.width,r.height]}})()")
+            def touch(kind,pt=None):
+                call('Input.dispatchTouchEvent',type='touch'+kind,touchPoints=[] if not pt else [dict(x=x+w*pt[0]/320,y=y+h*pt[1]/144)])
+            touch('Start',a)
+            touch('Move',b)
+            time.sleep(.1)
+            assert run(f"$('block{i}').classList.contains('drawing')")
+            if preview:
+                assert run("!$('block0').classList.contains('separated')")
+                shot('slice-drag')
+            touch('Cancel' if cancel else 'End')
+            time.sleep(.1)
+        if '--chef' in sys.argv:
+            run("finishIntro();closeSheet();db.starterSpun=true;go('home')")
+            wait_for("$('kitchen').dataset.ready&&$('kitchen').contentWindow.eval('chefHome')")
+            print('native',run("$('kitchen').contentWindow.eval(`[chefMotion,chefReduced.matches,state.animation]`)"))
+            for w,h,mode in [(1300,870,None),(320,640,'reduce'),(360,800,'no-preference')]:
+                if mode:call('Emulation.setEmulatedMedia',features=[{'name':'prefers-reduced-motion','value':mode}])
+                size(w,h)
+                run("go('home')")
+                wait_for("$('kitchen').dataset.ready&&$('kitchen').contentWindow.eval('chefHome')")
+                run("window.chefFrame=$('kitchen').contentWindow;window.catTest=code=>chefFrame.eval(code)")
+                wait_for("catTest(`state.animation==='idle'`)")
+                shot('chef-ready-'+str(w))
+                run("window.chefPose=()=>catTest(`['rig-root','rig-head','rig-arm-r','rig-arm-l'].flatMap(id=>{const m=$(id).getScreenCTM();return [m.a,m.b,m.c,m.d,m.e,m.f]})`)")
+                seen=[]
+                for i in range(1,6):
+                    run("window.prevMove=catTest('chefLastMove');window.beforeChef=chefPose()")
+                    x,y=run("(()=>{const f=$('kitchen').getBoundingClientRect(),pt=new DOMPoint(0,-76).matrixTransform(chefFrame.document.getElementById('catPlacement').getScreenCTM());return [f.x+pt.x,f.y+pt.y]})()")
+                    if w==360:
+                        call('Input.dispatchTouchEvent',type='touchStart',touchPoints=[dict(x=x,y=y)])
+                        call('Input.dispatchTouchEvent',type='touchEnd',touchPoints=[])
+                        time.sleep(.08)
+                    else:
+                        for event in ['mousePressed','mouseReleased']:
+                            call('Input.dispatchMouseEvent',type=event,x=x,y=y,button='left',clickCount=i)
+                    assert run(f"route==='home'&&catTest('chefTaps')==={i}&&catTest('chefLastMove')!==prevMove"),(i,run("catTest('[chefTaps,chefLastMove,chefDragged]')"))
+                    wait_for("chefPose().some((v,j)=>Math.abs(v-beforeChef[j])>6)",1)
+                    seen.append(run("catTest('state.animation')"))
+                    if run("catTest('chefReduced.matches')"):assert seen[-1] in ('paw','wave','groom')
+                    if i in (3,5):
+                        shot('chef-tap-'+str(i)+'-'+str(w))
+                        assert run("catTest(`$('chefQuip').getBoundingClientRect().bottom<new DOMPoint(0,-155).matrixTransform($('catPlacement').getScreenCTM()).y`)")
+                print('chef gestures',w,seen)
+                assert run("catTest(`chefLastTap>0&&chefTaps===5`)")
+                assert run("chefFrame.document.getElementById('chefQuip').textContent.includes('lo làm việc')")
+                assert run("catTest(`chefLastTap=-Infinity;pokeChef();chefTaps===1`)")
+                assert run("catTest(`setAnimation('idle');chefIdle();state.animation!=='idle'`)")
+                assert run("catTest(`chefMotion=false;setAnimation('idle');pokeChef();state.animation==='idle'`)")
+            run("go('home')")
+            wait_for("$('kitchen').dataset.ready&&$('kitchen').contentWindow.eval('chefHome')")
+            wait_for("$('kitchen').contentWindow.eval(`chefLastMove!=='wave'&&state.animation!=='idle'`)",27)
+            sys.exit(0)
+        if '--stall' in sys.argv:
+            run("finishIntro();closeSheet();clearInterval(patienceInterval)")
+            call('Emulation.setEmulatedMedia',features=[{'name':'prefers-reduced-motion','value':'no-preference'}])
+            for w,h in [(320,640),(360,800),(1300,870)]:
+                size(w,h)
+                run("go('home');db=newGame();db.starterSpun=db.introSeen=true;db.currencies.fish=500;db.fridgeGrams={};marketCart={};marketTab='owned';query=catFilter='';go('market')")
+                assert run("!!$('bearRig')&&!hasMarketPass()&&!document.querySelector('link[rel=manifest]')")
+                shot('stall-locked-'+str(w))
+                run("go('home');handleMarketBridge({type:'market_arrived',collectedFish:30,marketDiscount:.1})")
+                wait_for("bearAnim==='wave'&&bearPose.armR< -65")
+                shot('stall-welcome-'+str(w))
+                assert run("$('view').scrollWidth<=$('view').clientWidth+1&&document.querySelector('.stallStock').scrollWidth<=document.querySelector('.stallStock').clientWidth+1")
+                assert run("document.querySelector('.stepBtn.plus').click();cartTotals().gramsSum>0&&bearAnim==='pack'")
+                shot('stall-cart-'+str(w))
+                run("openMarketReceipt()")
+                assert run("!!$('marketReceipt')&&cartTotals().pct===.1")
+                assert run("window.order=cartTotals();checkoutCart();fridgeUsed()===order.gramsSum&&db.currencies.fish===530-order.finalCost&&!cartTotals().entries.length&&$('shade').hidden")
+                run("document.querySelector('.stallTabs button:last-child').click()")
+                run("$('toast').hidden=true")
+                shot('stall-unlock-'+str(w))
+                assert run("!!document.querySelector('.lockedIng')&&$('view').scrollWidth<=$('view').clientWidth+1")
+                run("marketTab='owned';db.menu=Object.keys(db.recipes);db.shift=plannedShift(1);queue()[0]={recipe:db.menu[0],guest:guests[0].id,patienceLeft:46,patienceMax:90,short:{ca_tuoi:100}};go('market')")
+                assert run("!!document.querySelector('.quickStock')&&!!$('raceSec')&&$('view').scrollWidth<=$('view').clientWidth+1")
+                shot('stall-busy-'+str(w))
+                run("db.marketPassUntil=Date.now()+150")
+                wait_for("document.querySelector('.mktPayBtn').getAttribute('onclick')==='openMarket3D()'")
+            sys.exit(0)
+        if '--menu' in sys.argv:
+            run("finishIntro();claimStarterBox();clearInterval(patienceInterval)")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                run("db=newGame();db.starterSpun=db.introSeen=true;go('home');openShiftPrepCheck();$('toast').hidden=true")
+                assert run("!draftMenu.length&&document.querySelectorAll('.menuPick').length===7")
+                shot('menu-cover-'+str(w))
+                for star in range(1,6):
+                    assert run(f"$('menuRatings').children[{star}].click();document.querySelectorAll('.menuPick').length===Object.values(db.recipes).filter(r=>r.stars==={star}).length")
+                run("filterMenu(0);document.querySelector('.menuPick').click()")
+                assert run("draftMenu.length===1&&!!document.querySelector('.menuSlot')")
+                run("document.querySelector('.menuSlot').click()")
+                assert run("!draftMenu.length")
+                run("for(let j=0;j<5;j++)document.querySelectorAll('.menuPick')[j].click();$('toast').hidden=true")
+                assert run("draftMenu.length===4&&$('sheet').scrollWidth<=$('sheet').clientWidth+1&&$('menuRows').clientHeight>100")
+                shot('menu-picked-'+str(w))
+                assert run("document.querySelector('.startMenu').click();db.shift.active&&db.menu.length===4")
+                run("db.shift=makeShift();db.served=350;db.counter.queue=[];Object.values(db.recipes).forEach((r,i)=>r.stars=i%5+1);openShiftPrepCheck();$('toast').hidden=true")
+                assert run("menuLimit()===7&&$('menuPicks').children.length===7")
+                for star in range(1,6):
+                    assert run(f"filterMenu({star});document.querySelector('.menuPick').click();db.recipes[draftMenu.at(-1)].stars==={star}")
+                assert run("filterMenu(0);document.querySelector('.menuSuggest').click();draftMenu.length===7&&$('menuRows').clientHeight>90")
+                shot('menu-seven-'+str(w))
+                assert run("document.querySelector('.menuClear').click();!draftMenu.length")
+                assert run("document.querySelector('.menuTools button:nth-child(2)').click();draftMenu.join()===db.menu.join()")
+            sys.exit(0)
+        if '--prep' in sys.argv:
+            run('finishIntro();closeSheet();clearInterval(patienceInterval)')
+            run(fixture)
+            call('Emulation.setTouchEmulationEnabled',enabled=True)
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                run("fishFixture();admit(current());$('toast').hidden=true;grant('salad');current().recipe='salad';gain('thit_bo',500);gain('rau_cai',500);go('cook')")
+                assert run("!!$('dishWait')&&$('view').scrollWidth<=$('view').clientWidth")
+                assert run("$('view').scrollHeight<=$('view').clientHeight+1")
+                shot('prep-'+str(w))
+                assert run("const clock"+str(w)+"=$('dishWait').textContent;tickPatience();tickPatience();$('dishWait').textContent!==clock"+str(w))
+                swipe(0,(130,2),(130,142))
+                assert run("!!document.querySelector('.cutResult.bad')&&!$('block1')")
+                shot('cut-off-'+str(w))
+                assert run("document.querySelector('.cutRetry').click();!current().prep.cut[0]&&!document.querySelector('.cutResult')")
+                x=run("(()=>{for(let x=20;x<300;x++){if(Math.abs(measureCutSmart('thit_bo',[x,2,x,142],500,150)?.grams-150)<=2)return x}})()")
+                swipe(0,(x,2),(x,142))
+                assert run("!!document.querySelector('.cutResult.perfect')&&!$('block1')&&$('toPotBtn').hidden")
+                shot('cut-perfect-'+str(w))
+                assert run("document.querySelector('.cutResult').getBoundingClientRect().bottom<=document.querySelector('.prepTask').getBoundingClientRect().top")
+                time.sleep(.65)
+                assert run("!!$('block0')&&$('prepPrev').disabled&&!$('prepNext').disabled")
+                assert run("$('prepNext').click();!!$('block1')&&$('prepNext').disabled")
+                assert run("$('prepPrev').click();$('block0').classList.contains('separated')&&current().prep.cut[0]>0")
+                run("$('prepNext').click()")
+                shot('prep-next-'+str(w))
+                assert run("document.querySelector('.backKitchen').click();route==='home'")
+                run("go('cook')")
+                wait_for("!!$('block1')")
+                swipe(1,(105,142),(105,2))
+                assert run("!!document.querySelector('#cutFeedback .cutResult')&&!$('toPotBtn').hidden&&!$('toPotBtn').disabled")
+                assert run("$('toPotBtn').getBoundingClientRect().bottom<=innerHeight")
+                shot('prep-done-'+str(w))
+                assert run("$('toPotBtn').click();!!$('potScene')&&!!$('dishWait')")
+                shot('prep-pot-'+str(w))
+                assert run("$('view').scrollWidth<=$('view').clientWidth+1")
+                assert run("document.querySelector('.backKitchen').click();route==='home'")
+                run("fishFixture();admit(current());grant('salad');current().recipe='salad';db.shift.help=true;gain('thit_bo',500);gain('rau_cai',500);go('cook');$('directPrep0').querySelector('button').click()")
+                time.sleep(.75)
+                assert run("!!$('directPrep0')&&!$('directPrep1')")
+                assert run("$('prepNext').click();!!$('directPrep1')")
+                assert run("$('directPrep1').querySelector('button').click();!$('toPotBtn').hidden&&current().prep.cut.every(n=>n>0)")
             sys.exit(0)
         if '--season' in sys.argv:
             run("finishIntro()")
@@ -77,11 +258,25 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 print('balance',w,run((root/'check_balance.js').read_text(encoding='utf8')))
             sys.exit(0)
         if '--starter' in sys.argv:
+            call('Emulation.setEmulatedMedia',features=[{'name':'prefers-reduced-motion','value':'no-preference'}])
             run('finishIntro()')
             assert run("starterKits.length>=1000 && starterKits.every((_,i)=>{const kit=starterContents(i),stock={...kit.fridgeGrams},keys=Object.keys(kit.recipes);if(keys.length!==7||new Set(keys.map(k=>getDish(k).name)).size!==7||kit.unlockedIngredients.length!==4||Object.values(stock).reduce((a,b)=>a+b,0)>3500)return false;for(const k of keys)for(const [id,n] of Object.entries(getDish(k).req))stock[id]-=n;return Object.values(stock).every(x=>x===0)})")
             for w,h in [(320,640),(360,800)]:
                 size(w,h)
-                assert run("openStarterBox();document.querySelector('.spinStarter').click();document.querySelectorAll('.starterDishRow').length===7&&document.querySelectorAll('.starterIngChip').length===4&&$('sheet').scrollWidth<=$('sheet').clientWidth+1")
+                assert run("openStarterBox();document.querySelectorAll('.luckyBall').length===4&&$('sheet').scrollWidth<=$('sheet').clientWidth+1")
+                shot('starter-draw-'+str(w))
+                run("document.querySelector('.spinStarter').click()")
+                assert run("!!document.querySelector('.rolling')")
+                wait_for("!!document.querySelector('.cracked')")
+                time.sleep(.32)
+                shot('starter-open-'+str(w))
+                wait_for("document.querySelectorAll('.bloom .dishBloom>div').length===7")
+                time.sleep(.33)
+                shot('starter-bloom-'+str(w))
+                wait_for("!!$('luckyResults')")
+                assert run("document.querySelectorAll('.starterDishRow').length===7&&document.querySelectorAll('.starterIngChip').length===4&&$('sheet').scrollWidth<=$('sheet').clientWidth+1")
+                time.sleep(.6)
+                shot('starter-rewards-'+str(w))
             print('PASS',run('starterKits.length'),'starter kits')
             sys.exit(0)
         if '--mun' in sys.argv:
@@ -137,22 +332,33 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         shot('intro-bubble')
         run("$('memoryBubble').click()")
         time.sleep(.55)
-        assert run("(introState.stage==='video'||introState.stage==='storyboard') && document.querySelectorAll('.introSeg').length===4")
-        run("seekIntroScene(1)")
-        time.sleep(.35)
-        assert run("introState.sceneIdx===1 && $('introSceneBadge').textContent.includes('Cháo Nghêu')")
-        assert run("$('introLayer').scrollWidth<=$('introLayer').clientWidth+1")
-        shot('intro-video')
-        run("onIntroEnded()")
-        time.sleep(.2)
-        assert run("introState.stage==='ended' && !$('introEndOverlay').hidden")
-        shot('intro-end')
-        run("finishIntro()")
+        wait_for("introState.stage==='storyboard'")
+        assert run("!$('introLayer').querySelector('video')")
+        for iw,ih in [(320,640),(360,800)]:
+            size(iw,ih)
+            run('turnComic(-introState.page)')
+            for page in range(6):
+                if page:run("$('comicNext').click()")
+                assert run('introState.page')==page
+                wait_for("Array.from($('comicArt').querySelectorAll('img')).every(x=>x.naturalWidth>0)")
+                assert run("$('introLayer').scrollWidth<=$('introLayer').clientWidth+1 && $('introLayer').scrollHeight<=$('introLayer').clientHeight+1")
+                if iw==360:shot('intro-comic-'+str(page+1))
+        for x,end,page in [(60,265,4),(265,60,5)]:
+            call('Input.dispatchTouchEvent',type='touchStart',touchPoints=[dict(x=x,y=250)])
+            call('Input.dispatchTouchEvent',type='touchMove',touchPoints=[dict(x=end,y=250)])
+            call('Input.dispatchTouchEvent',type='touchEnd',touchPoints=[])
+            wait_for(f'introState.page==={page}')
+        run("$('comicBack').click()")
+        assert run("introState.page===4")
+        run("$('comicNext').click();$('comicNext').click()")
         time.sleep(.35)
         assert run("db.introSeen===true && $('introLayer').hidden===true && route==='home'")
-        assert run("document.querySelector('.spinStarter').click();document.querySelector('.claimStarter').click();!!document.querySelector('.startMenu')")
+        assert run("document.querySelector('.spinStarter').click();document.querySelector('.spinStarter')?.click();document.querySelector('.claimStarter').click();!!$('menuPlanner')&&!draftMenu.length")
         run("closeSheet()")
         size(1300,870)
+        run("replayIntro();document.querySelector('.introSkipBtn').click()")
+        assert run("!introState.open && db.introSeen")
+        if '--intro' in sys.argv:sys.exit(0)
         shot('desktop')
         size(360,800)
         shot('home')
@@ -191,7 +397,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         run("demo=null;go('home')")
         wait_for("$('kitchen').dataset.ready")
         run("window.firstKitchen=$('kitchen').contentDocument")
-        assert run("document.querySelector('.shiftToggle').click();document.querySelector('.startMenu').click();counterGuests().length===1&&!hallOrders().length")
+        assert run("document.querySelector('.shiftToggle').click();document.querySelector('.menuSuggest').click();document.querySelector('.startMenu').click();counterGuests().length===1&&!hallOrders().length")
         wait_service()
         assert run("document.querySelector('.requestBubble').click();!!document.querySelector('.declineTicket')")
         assert run("document.querySelector('.acceptTicket').click();route==='home'&&hallOrders().length===1")
@@ -202,7 +408,6 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         assert run("!!document.querySelector('.requestBubble')")
         assert run("document.querySelector('.orderCorner').click();document.querySelector('.kitchenTicket').click();route==='cook'&&current().place[0]===0")
         # Fixed two-fish fixture for the legacy slicing/stock touch assertions.
-        fixture="window.fishFixture=()=>{db=newGame();db.starterSpun=true;db.introSeen=true;db.fridgeGrams={ca_tuoi:500};grant('fish');db.menu=['fish'];db.unlockedIngredients.push('rau_cu','ca_rot','tao','xoai');seatIndex=0;db.shift=plannedShift(1);db.shift.regular=[];queue()[0]={guest:guests[0].id,recipe:'fish',arrival:1,strikes:0,patienceLeft:75,patienceMax:75};db.shift.shown=1};fishFixture();go('orders')"
         run(fixture)
         assert run("$('bottom').children[1].click();route==='draw'&&$('bottom').children[1].matches('.active')&&!!$('gachaSvg')")
         assert run("document.querySelector('.drawTabs button:last-child').click();!!$('forgeSvg')")
@@ -218,19 +423,6 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         run("go('hall')")
         assert run("pickSeat(0);document.querySelector('.hallButtons button').click();route==='cook'&&current().guest===guests[0].id")
         call('Emulation.setTouchEmulationEnabled',enabled=True)
-        def swipe(i,a,b,preview=False,cancel=False):
-            x,y,w,h=run(f"(()=>{{const el=$('block{i}').querySelector('svg');el.scrollIntoView({{block:'center'}});const r=el.getBoundingClientRect();return [r.left,r.top,r.width,r.height]}})()")
-            def touch(kind,pt=None):
-                call('Input.dispatchTouchEvent',type='touch'+kind,touchPoints=[] if not pt else [dict(x=x+w*pt[0]/320,y=y+h*pt[1]/144)])
-            touch('Start',a)
-            touch('Move',b)
-            time.sleep(.1)
-            assert run(f"$('block{i}').classList.contains('drawing')")
-            if preview:
-                assert run("!$('block0').classList.contains('separated')")
-                shot('slice-drag')
-            touch('Cancel' if cancel else 'End')
-            time.sleep(.1)
         def cut_fish():
             assert run("document.querySelector('.woodBoard').dataset.item==='ca_tuoi'&&!document.querySelector('.cut,input[type=range]')")
             x=run("(()=>{let a=20,b=295;for(let i=0;i<10;i++){const m=(a+b)/2;if(measureCut('ca_tuoi',[m,1,m,143],500)<200)a=m;else b=m}return b})()")
@@ -257,7 +449,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         run("go('shop');chooseGroup(0)")
         assert run("go('history');route==='shop' && location.hash==='#shop'")
         run("go('home')")
-        run("db.starterSpun=true;toggleRealShift();startMenuShift();queue().push(...[1,2].map(i=>({guest:guests[i].id,recipe:'soup',strikes:0})));queue()[1]={guest:guests[15].id,recipe:'fish',strikes:0};render()")
+        run("db.starterSpun=true;toggleRealShift();document.querySelector('.menuSuggest').click();startMenuShift();queue().push(...[1,2].map(i=>({guest:guests[i].id,recipe:'soup',strikes:0})));queue()[1]={guest:guests[15].id,recipe:'fish',strikes:0};render()")
         shot('full-counter')
         wait_for("document.querySelector('iframe')?.contentDocument?.querySelectorAll('#waitingGuests > g').length>=4")
         print('guests',run("document.querySelector('iframe').contentDocument?.querySelectorAll('#waitingGuests foreignObject svg').length"))
@@ -312,12 +504,13 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         run("grant('salad');queue()[0].recipe='salad';gain('thit_bo',500);gain('rau_cai',500);go('cook')")
         swipe(0,(130,2),(130,142))
         assert run("putInPot();current().prep.stage===1")
+        assert run("$('prepNext').click();!!$('block1')&&!$('block0')")
         swipe(1,(105,142),(105,2))
         assert run("current().prep.lines.length===2&&current().prep.cut.every(n=>n>0&&n<500&&n!==250)")
         assert run("putInPot();current().prep.stage===2")
         run("db=newGame()")
         for recipe in run("Object.keys(book)"):
-            assert run(f"fishFixture();db.shift=makeShift();grant('{recipe}');queue()[0].recipe='{recipe}';for(const [id] of required(current()))db.fridgeGrams[id]=500;go('cook');document.querySelectorAll('.woodBoard').length===required(current()).length&&!document.querySelector('.cut,input[type=range]')")
+            assert run(f"fishFixture();db.shift=makeShift();grant('{recipe}');queue()[0].recipe='{recipe}';for(const [id] of required(current()))db.fridgeGrams[id]=500;go('cook');document.querySelectorAll('.woodBoard,.directPrepCard').length===1&&document.querySelectorAll('.prepTab').length===required(current()).length&&!document.querySelector('.cut,input[type=range]')")
         run("fishFixture();db.shift=makeShift();go('cook')")
         shot('cook-fish')
         cut_fish()
@@ -344,13 +537,13 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         run("tasteBroth();$('jarWater').click()")
         touch_jar('activePourer',0.05)
         assert run("current().prep.waterUsed===1")
-        run("current().prep.taste=[3,1,2,0];render();location.reload()")
-        time.sleep(1)
+        run("current().prep.taste=[3,1,2,0];render();window.beforeCookReload=true;location.reload()")
+        wait_for("!window.beforeCookReload && "+ready)
         assert run("current().prep.cut[0]") == cooked
         print(run("serve();[db.served,db.currencies,grams('ca_tuoi'),db.cat.xp]"))
         assert run(f"db.served===1&&grams('ca_tuoi')===500-{cooked}&&db.cat.xp===20")
         print(run("go('daily');checkin();dailyWin();let cash=db.currencies.fish;dailyWin();checkin();db.currencies.fish===cash"))
-        assert run(f"go('market');db.currencies.fish=0;go('fridge');advance();buy('ca_tuoi',500);const blocked=grams('ca_tuoi')===500-{cooked};grantMarketPass();buy('ca_tuoi',500);blocked&&grams('ca_tuoi')===1000-{cooked}&&db.currencies.fish===100-packPrice('ca_tuoi',500)")
+        assert run(f"go('market');db.currencies.fish=100;go('fridge');buy('ca_tuoi',500);const blocked=grams('ca_tuoi')===500-{cooked};grantMarketPass();buy('ca_tuoi',500);blocked&&grams('ca_tuoi')===1000-{cooked}&&db.currencies.fish===100-packPrice('ca_tuoi',500)")
         assert run("go('shop');trial=0;equip();db.currencies.fish===100-packPrice('ca_tuoi',500)&&!db.owned.includes('strawberry_apron')")
         print(run("go('doctor');for(let i=0;i<30;i++)answer(i,1);[db.certificates,queue()[1],JSON.stringify(db).length]"))
     finally:

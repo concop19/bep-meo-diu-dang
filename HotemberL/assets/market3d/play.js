@@ -3,6 +3,14 @@ const $=id=>document.getElementById(id),D=marketData
 let world,route,cat,shadow,mode='menu',t=0,player,seed=0,paused=false,lastHint='',messageUntil=0
 const pi=Math.PI
 const opt={sound:false,motion:true,large:false}
+const params=new URLSearchParams(location.search)
+const diner=parent!==window&&params.get('diner')==='1'
+let entered=false
+function enterMarket(won){
+ if(!diner||entered)return
+ entered=true
+ parent.postMessage({type:'market_arrived',collectedFish:won?player.fish:0,marketDiscount:won?player.discount/100:0},'*')
+}
 const voices=new Map()
 let ambient=null
 function sound(name,loop=false){
@@ -420,6 +428,16 @@ function finish(kind){
  $('alt').textContent=won?'Đi lại tuyến này':'Đi thẳng tới chợ'
  $('alt').hidden=skipped;$('back').hidden=skipped
  $('again').onclick=()=>{if(skipped)return menu();if(won)seed=(seed+1)%D.routes.length;$('routes').value=seed;build();start()}
+ if(diner){
+  $('resultZone').textContent=route.name
+  if(won){
+   $('result').textContent='+'+player.fish+' Cá'+(player.discount?' · Giảm '+player.discount+'% tại sạp':'')
+   $('again').textContent='Vào sạp Bác Gấu'
+   $('again').onclick=()=>enterMarket(true)
+   $('alt').hidden=$('back').hidden=true
+  }else $('alt').onclick=()=>enterMarket(false)
+  return
+ }
  $('alt').onclick=()=>{if(won){build();start()}else{mode='play';finish('skip')}}
 }
 function menu(){
@@ -454,16 +472,25 @@ function tick(dt){
  draw()
 }
 async function boot(){
+ if(diner){
+  document.body.classList.add('diner')
+  document.querySelector('#menu small').textContent='CHỢ VEN SÔNG'
+  $('length').value='long'
+  $('skip').onclick=()=>enterMarket(false)
+  $('audioOn').checked=opt.sound=params.get('sound')==='1'
+  $('big').checked=opt.large=params.get('large')==='1'
+  document.body.classList.toggle('big',opt.large)
+ }
  world=await openMarketScene($('road'))
  for(let j=0;j<D.routes.length;j++)$('routes').add(new Option((j+1)+' · '+D.routes[j][1],j))
  seed=Math.min(17,Math.max(0,(parseInt(location.hash.slice(1))||1)-1));$('routes').value=seed
  $('length').onchange=menu
- $('routes').onchange=e=>{seed=+e.target.value;location.hash=seed+1;menu()}
+ $('routes').onchange=e=>{seed=+e.target.value;if(!diner)location.hash=seed+1;menu()}
  $('debug').onchange=()=>{$('bounds').hidden=!$('debug').checked;if(route)draw()}
  $('pause').onclick=pause;$('back').onclick=menu;$('start').onclick=start
- $('skip').onclick=()=>finish('skip')
+ if(!diner)$('skip').onclick=()=>finish('skip')
  $('audioOn').onchange=e=>{opt.sound=e.target.checked;if(!opt.sound)quiet()}
- $('moving').checked=opt.motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ $('moving').checked=opt.motion=(!diner||params.get('motion')!=='0')&&!matchMedia('(prefers-reduced-motion: reduce)').matches
  $('moving').onchange=e=>{opt.motion=e.target.checked;if(route)draw()}
  $('big').onchange=e=>document.body.classList.toggle('big',opt.large=e.target.checked)
  $('left').onchange=e=>{$('pad').classList.toggle('left',e.target.checked);$('stamp').classList.toggle('right',e.target.checked)}

@@ -3,6 +3,8 @@ const check=(b,s)=>{if(!b)throw Error(s)}
 clearInterval(patienceInterval)
 db=newGame();db.introSeen=true;db.settings.motion=false;go('home')
 openStarterBox();revealStarterBox();claimStarterBox()
+check(draftMenu.length===0,'empty menu')
+document.querySelector('.menuSuggest').click()
 check(draftMenu.length===4&&$('sheet').scrollWidth<=$('sheet').clientWidth+1,'starter menu overflow')
 const before=JSON.stringify(db.fridgeGrams)
 claimStarterBox();check(before===JSON.stringify(db.fridgeGrams),'double claim')

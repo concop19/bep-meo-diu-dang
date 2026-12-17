@@ -9,6 +9,8 @@ Bản duyệt ngày 14/12/2026 cho Bếp Mèo Dịu Dàng. Giải nén cả thư
 
 ## Chuyến dài X5 và Chuyến nhanh
 
+Trong [Bếp Mèo Dịu Dàng](../../index.html), nút **Đi chợ 3D** mở X5 trong khung trò chơi. Khi về đích, bấm **Vào sạp Bác Gấu** để nhận số Cá và vé giảm giá đã nhặt. Đi thẳng sẽ vào sạp mà không nhận thưởng. Mở riêng `play.html` vẫn là chế độ thử, không cập nhật ví. Chạy `python check.py --river` từ thư mục `HotemberL` để kiểm tra kết nối với quán.
+
 Mở [bản chơi](play.html), chọn chế độ rồi chọn một trong 18 tuyến. Chuyến dài X5 là mặc định. Ở tuyến 01, sân nằm ở hàng 0, bờ nghỉ ở 16, 32, 48 và 64, cổng ở 80. Bờ nghỉ cho phép chờ an toàn. Thử lại sẽ đưa mèo về sân. Chuyến nhanh giữ bản đồ, tốc độ xe và bè gốc, thêm đồng hồ và một kiểu thời tiết.
 
 Cả hai chế độ tính cả thời gian chờ và trôi bè. Bấm Nghỉ hoặc Esc để tạm dừng. Khi ẩn trang, trò chơi tự nghỉ. Bấm Tiếp tục để chơi tiếp. Đổi tuyến hoặc chế độ trong menu bắt đầu lượt mới. Khi thua hoặc bỏ qua, quà của lượt đó trở về 0.
