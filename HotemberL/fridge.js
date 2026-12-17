@@ -66,6 +66,7 @@ function filterBins(){
  $('binHint').textContent=q?(count?'Tìm thấy '+count+' ngăn có nguyên liệu phù hợp':'Không có nguyên liệu này trong tủ lạnh'):''
 }
 function openBin(index){
+ AudioEngine.play('sfx_diner_door_open',{rate:1.35,volume:.38})
  const bin=bins[index],q=$('fridgeSearch').value
  drawer={bin}
  show(bin.title,`<div class="binPanel" role="dialog" aria-label="${bin.title}">
@@ -94,12 +95,12 @@ function listBin(){
  const giTag=item.gi>0?` · GI ${item.gi}`:''
  const allRef=ingredientRefundFish(id,have)
  const refTag=item.price?` · 40%: +${allRef} 🐟`:''
- return `<div class="ingredient stockedRow"><div class="ingMain">${itemIcon(id)}<div class="ingMeta"><b>${item.name}</b><small>${weigh(have)}${giTag}${refTag}</small></div></div>
+ return `<div class="ingredient stockedRow" onclick="tapStock(this)"><div class="ingMain">${itemIcon(id)}<div class="ingMeta"><b>${item.name}</b><small>${oldStock(id)?tr("Ưu tiên dùng · ","Use first · "):""}${weigh(have)}${giTag}${refTag}</small></div></div>
  <div class="stockedBtns">${scrap?btn(tr('Cho mèo (+5 EXP)','Feed (+5 XP)'),`feedScrap('${id}')`,'chip'):''}${btn(item.price?tr('💰 Bán 40%','💰 Sell 40%'):tr('🧹 Bỏ bớt','🧹 Clear'),`openLiquidateItem('${id}',false)`,'chip sellBtn')}</div></div>`
  }).join(''):`<section class="card emptyBinCard"><p>${tr('Ngăn này chưa có nguyên liệu nào trong tủ lạnh.','No ingredients stocked in this tray yet.')}</p><small>${tr('Hãy ghé Chợ Mua Sỉ hoặc Quay Nguyên Liệu để nhập thêm hàng tươi ngon nhé!','Visit Wholesale Market or Ingredient Gacha to stock up!')}</small></section>`
 }
 function feedScrap(id){
- if(grams(id)>0&&grams(id)<50&&items[id].price){earnXP(5);delete db.fridgeGrams[id];render(true);toast('+5 EXP')}
+ if(availableGrams(id)===grams(id)&&grams(id)>0&&grams(id)<50&&items[id].price){earnXP(5);delete db.fridgeGrams[id];render(true);toast('+5 EXP')}
 }
 function openLiquidateItem(id,returnToManager=false){
  const item=items[id],have=grams(id)
@@ -201,4 +202,9 @@ function buyBin(){
  const total=drawer.size*drawer.selected.size
  drawer.selected.clear()
  render(true);toast('Đã thêm '+weigh(total)+' vào tủ')
+}
+
+function tapStock(row){
+ AudioEngine.play('sfx_jar_pick_bench',{rate:1.15,volume:.42})
+ if(db.settings.motion)row.querySelector('.ingMain')?.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:180})
 }

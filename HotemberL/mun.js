@@ -66,119 +66,62 @@ munSet('b','bowl',11,4,[1,2,2,0],[
  ['Trái cây đôi bạn chuối xoài','chuoi','xoai',140,115]
 ])
 
-function munNew(){return {shifts:0,paid:0,phase:'active'}}
-function munPending(){return ['due','seize'].includes(db.mun?.phase)}
-function munTotal(m){return 600+550*(5-m.paid)}
+
+function munNew(){return {version:2,shifts:0,paid:0,loan:0,arrears:0,phase:'active'}}
+function migrateMun(){
+ const m=db.mun
+ if(!m||m.version===2)return
+ const paid=m.phase==='done'?6:Math.min(6,m.paid||0)
+ db.mun={...munNew(),paid,phase:paid===6?'done':'active',shifts:5*paid+Math.min(4,Math.max(0,(m.shifts||0)-7*paid)),changed:true}
+}
+function munPending(){return !!db.mun?.statement}
+function munLoanDue(m){return Math.floor((m.loan*11+5)/10)}
+function munTotal(m){return BALANCE.debt.slice(m.paid).reduce((a,b)=>a+b,0)+m.arrears+munLoanDue(m)}
+function munRewards(m){
+ if(m.paid!==6||m.arrears||m.phase==='done')return
+ m.phase='done'
+ for(const id of Object.keys(munRecipes))grant(id)
+ AudioEngine.play('sfx_mun_debt_free_50')
+}
 function munEnd(snap){
  const m=db.mun
- if(!m||!snap.served||m.phase==='done')return
+ if(!m||!snap.served||m.statement)return
  m.shifts++
- if(m.phase==='grace'||m.shifts===7*(m.paid+1)){
-  m.phase=m.phase==='grace'?'seize':'due'
-  m.summary={served:snap.served,fish:snap.fish||0}
- }
+ const collect=Math.min(m.arrears,Math.floor(snap.fish*BALANCE.collect),Math.max(0,db.currencies.fish-BALANCE.reserve))
+ if(collect&&pay(collect,'fish','Mun · Trả dần'))m.arrears-=collect
+ const due=m.shifts%5===0
+ const principal=due?(BALANCE.debt[m.paid]||0):0
+ const extra=due?munLoanDue(m):0
+ if(principal)m.paid++
+ if(due)m.loan=0
+ const payment=Math.min(principal+extra,Math.max(0,db.currencies.fish-BALANCE.reserve))
+ if(payment)pay(payment,'fish','Mun · Kỳ 5 ca')
+ m.arrears+=principal+extra-payment
+ if(principal||extra||collect)m.statement={principal,extra,paid:payment+collect,served:snap.served,fish:snap.fish}
+ munRewards(m)
 }
-
-// Compute in thousandths of a Fish. Only round once, after pooling all grams.
-function munQuote(){
- const cash=Math.min(db.currencies.fish,600)
- let left=(600-cash)*1000
- const stock=[],decor=[]
- for(const [id,g] of Object.entries(db.fridgeGrams)){
-  const price=items[id]?.price
-  if(!price||g<=0||left<=0)continue
-  const take=Math.min(g,Math.ceil(left/price))
-  stock.push({id,take})
-  left-=take*price
- }
- const defaults=new Set([...baseOwned,...Object.values(initialLook)])
- const list=[...HALL_DECOR_CATALOG,...goods.filter(([tab,,,id])=>tab===2&&!defaults.has(id))
-  .map(([,name,k,id,cost,coin])=>({name,k,id,cost,coin}))]
- const options=list.filter(x=>!defaults.has(x.id)&&db.owned.includes(x.id))
-  .map(x=>({...x,value:Math.floor((db.decorPaid?.[x.id]??x.cost)*(x.coin==='bell'?100:1)/2)}))
-  .sort((a,b)=>(a.coin==='bell')-(b.coin==='bell')||a.value-b.value)
- for(const item of options){
-  if(left<=0)break
-  if(!item.value)continue
-  decor.push(item)
-  left-=item.value*1000
- }
- return {stock,decor,cash,short:Math.max(0,Math.ceil(left/1000)),refund:Math.max(0,Math.floor(-left/1000))}
+function canUpgrade(){
+ if(!db.mun?.arrears)return true
+ toast(tr('Trả phần quá hạn cho Mun trước nhé','Clear overdue payments first'))
+ return false
 }
-
 function munButton(){
  const m=db.mun
- const label=!m?tr('Gặp Mun','Meet Mun'):m.phase==='done'?tr('50 món','50 dishes'):
-  m.phase==='grace'?tr('Khất 1 ca','Grace'):m.shifts===0?tr('Nợ 3.600','Debt 3,600'):tr('Nợ ','Debt ')+(m.shifts%7)+'/7'
- return btn('📜 '+label,'munOpen()','chip munChip')
-}
-function munJoin(){
- if(db.mun)return
- db.mun=munNew()
- save();render(true);munOpen()
-}
-function munGrace(){
- const m=db.mun
- if(m?.phase!=='due'||db.currencies.fish>=600)return
- m.phase='grace'
- save();munClose();render(true)
- toast(tr('Mun sẽ trở lại sau 1 ca có phục vụ khách.','Mun returns after one qualifying shift.'))
-}
-function munPay(all=false){
- const m=db.mun
- if(!m||m.phase==='done'||(!all&&!munPending()))return
- const amount=all?munTotal(m):600
- if(!spendCurrency('fish',amount,'Đại Ca Mun · '+(all?'Tất toán':'Kỳ '+(m.paid+1))))return
- munFinish(all)
-}
-function munFinish(all){
- const m=db.mun
- m.paid=all?6:m.paid+1
- m.phase=m.paid===6?'done':'active'
- delete m.summary
- if(m.phase==='done'){
-  for(const id of Object.keys(munRecipes))grant(id)
-  AudioEngine?.play('sfx_mun_debt_free_50',{volume:0.9})
- }
- save();munClose();render(true)
- if(m.phase==='done')munOpen()
- else toast(tr('Đã trả kỳ ','Paid installment ')+m.paid+'/6')
-}
-function munCollect(){
- if(db.mun?.phase!=='seize'||db.currencies.fish>=600)return
- const q=munQuote()
- if(q.short){
-  // Only gameplay progress is reset. Preserve account identity, preferences and wallet balance.
-  const old=db
-  db=newGame()
-  db.player=old.player
-  db.settings=old.settings
-  db.currencies.bell=old.currencies.bell
-  db.introSeen=true
-  recipeTab='owned'
-  demo=null;focusedDiner=null;seatIndex=0
-  save();munClose();go('home')
-  toast(tr('Quán mới · Đã giữ nguyên Chuông','New diner · Bells retained'))
-  return
- }
- const fallback={...initialLook,...baseLook}
- spendCurrency('fish',q.cash,'Đại Ca Mun · Thu nợ')
- for(const {id,take} of q.stock){
-  gain(id,-take)
-  if(!grams(id))delete db.fridgeGrams[id]
- }
- for(const {id,k} of q.decor){
-  db.owned=db.owned.filter(x=>x!==id)
-  if(db.look[k]===id)db.look[k]=fallback[k]
-  if(db.decorPaid)delete db.decorPaid[id]
- }
- earnCurrency('fish',q.refund,'Đại Ca Mun · Hoàn tiền dư')
- munFinish(false)
+ return btn('📜 '+(!m?'Mun':m.arrears?'Mun · '+m.arrears:m.phase==='done'&&!m.loan?'Mun ✓':'Mun '+m.shifts%5+'/5'),'munOpen()','chip munChip')
 }
 function munClose(){
- if(munPending())return
+ if(db.mun){delete db.mun.statement;delete db.mun.changed}
  $('munDialog')?.close()
- AudioEngine?.syncScene?.()
+ save();AudioEngine.syncScene()
+}
+function munPay(){
+ const m=db.mun
+ if(!m)return
+ const amount=munTotal(m)
+ if(!amount||!pay(amount,'fish','Mun · Tất toán'))return
+ m.loan=m.arrears=0;m.paid=6
+ munRewards(m)
+ munClose();render(true);munOpen()
 }
 function munOpen(confirm=false){
  let box=$('munDialog')
@@ -186,71 +129,49 @@ function munOpen(confirm=false){
   box=document.createElement('dialog')
   box.id='munDialog'
   box.setAttribute('aria-labelledby','munTitle')
-  box.addEventListener('cancel',e=>{if(munPending())e.preventDefault()})
+  box.addEventListener('cancel',e=>{e.preventDefault();munClose()})
   document.body.append(box)
  }
- const m=db.mun,fish=db.currencies.fish,t=tr
- const done=m?.phase==='done',due=munPending(),grace=m?.phase==='grace'
- const total=m&&!done?munTotal(m):0
- const title=done?t('Tự do tài chính','Debt free'):due?t('Mun đến thu nợ','Payment due'):t('Giấy nợ của Mun','Mun’s contract')
- const money=n=>n.toLocaleString(isEn()?'en-US':'vi-VN')+t(' Cá',' Fish')
- const action=(label,cmd,style='cta')=>btn(label,cmd,'munAction '+style)
- const line=(a,b)=>`<div class="munLine"><span>${a}</span><b>${b}</b></div>`
+ const m=db.mun,t=tr,st=m?.statement,due=!!st,total=m?munTotal(m):0
+ const title=due?t('Sổ cuối ca','Shift statement'):t('Đại Ca Mun','Boss Mun')
+ const line=(label,n)=>`<div class="munLine"><span>${label}</span><b>${n} ${tr('Cá','Fish')}</b></div>`
  let body=''
- if(!m){
-  body=`<h3>${t('Thử thách 42 ca','42-shift challenge')}</h3><p>${t('Giữ quán hiện tại và nhận khoản nợ 3.600 Cá. Mỗi 7 ca có khách được phục vụ, trả 600 Cá. Trả hết để mở quà bí mật.','Keep your diner and take on 3,600 Fish of debt. Pay 600 every 7 qualifying shifts to earn a secret gift.')}</p>
-  <p class="munWarn">${t('Sau 1 ca khất, Mun thu nguyên liệu và đồ trang trí, kể cả đồ mua bằng Chuông. Nếu vẫn thiếu, quán chơi lại từ đầu, chỉ giữ Chuông. Đã tham gia sẽ không thể rút lui.','After one grace shift Mun collects food and decorations including Bell purchases. If still short, restart with only your Bells. Joining is permanent.')}</p>`+
-  action(t('Đồng ý tham gia','Join challenge'),'munJoin()')+action(t('Để sau','Later'),'munClose()','line')
- }else if(done){
-  body=`<h3>${t('Đã trả hết nợ!','Paid in full!')}</h3><p>${t('“Sổ sách xong rồi. Anh tặng chú bí kíp nhà Mun!”','“All settled. Take my family recipes!”')}</p>`+
-  action(t('🎁 Xem 50 công thức mới','🎁 Open 50 recipes'),"munClose();recipeTab='mun';go('recipes')")
- }else if(confirm){
-  body=`<h3>${t('Xác nhận tất toán','Confirm payoff')}</h3>`+
-  line(t('Số dư ví','Balance'),money(fish))+line(t('Trả một lần','Pay now'),money(total))+
-  line(t('Còn lại','Remaining'),money(fish-total))+
-  action(t('Trả hết ngay','Pay in full'),'munPay(true)')+action(t('Quay lại','Back'),'munOpen()','line')
- }else{
-  const n=m.paid+1,limit=7*n
-  const shortage=Math.max(0,600-fish)
-  body=`<h3>${t('Kỳ ','Month ')}${n}/6 · ${t('Ca ','Shift ')}${Math.min(m.shifts,42)}/42</h3>
-   <div class="munTrack">${Array.from({length:6},(_,i)=>`<span class="${i<m.paid?'paid':i===m.paid?'now':''}">${i<m.paid?'✓':7*(i+1)}</span>`).join('')}</div>
-   <p>${due?t('Vừa phục vụ ','Served ')+m.summary.served+t(' khách · Thu ',' guests · Earned ')+money(m.summary.fish):
-   grace?t('Còn 1 ca khất. Giá tất toán giữ nguyên.','One grace shift left. Payoff frozen.'):
-   t('Còn ','Due in ')+(limit-m.shifts)+t(' ca có phục vụ khách.',' qualifying shifts.')}</p>`+
-   line(t('Trong ví','Wallet'),money(fish))+(due?'':line(t('Dư nợ theo lịch','Scheduled balance'),money(600*(6-m.paid))))+line(t('Kỳ này · 500 gốc + 100 lãi','Due · 500 + 100 interest'),money(600))
-  if(due&&shortage){
-   body+=`<p class="munWarn">${t('Còn thiếu ','Short by ')}${money(shortage)}</p>`
-   if(m.phase==='due'){
-    body+=`<p>${t('“Anh cho thêm một ca. Sau đó phải trừ vào đồ trong quán đấy!”','“One more shift. Then I collect stock and décor!”')}</p>`+
-     action(t('Khất 1 ca · Không thêm lãi','One grace shift · No fee'),'munGrace()')
-   }else{
-    const q=munQuote()
-    const gramsList=q.stock.map(x=>esc(items[x.id].name)+' '+x.take+' g').join(' · ')
-    body+=`<div class="munReceipt">${line(t('Thu từ ví','Cash'),money(q.cash))}
-     ${gramsList?`<p>${gramsList}</p>`:''}
-     ${q.decor.map(x=>line(esc(x.name),money(x.value))).join('')}
-     ${line(t('Giá trị tài sản','Asset value'),money(shortage-q.short+q.refund))}
-     ${line(t('Hoàn lại ví','Change'),money(q.refund))}</div>`
-    if(q.short){
-     body+=`<p class="munWarn">${t('Phá sản · Còn thiếu ','Bankrupt · Short by ')}${money(q.short)}. ${t('Mất toàn bộ tiến trình, chỉ giữ ','All progress resets. Keep ')}${db.currencies.bell} 🔔.</p>`+
-      action(t('Xác nhận chơi lại từ đầu','Confirm restart'),'munCollect()')
-    }else body+=action(t('Xác nhận trả bằng tài sản','Settle with assets'),'munCollect()')
-   }
-  }else{
-   if(due)body+=action(t('Trả kỳ này · 600 Cá','Pay 600 Fish'),'munPay()')
-   if(!due||n<6){
-    body+=line(t('Tất toán ngay','Payoff'),money(total))+line(t('Lãi được giảm','Interest saved'),money(600*(6-m.paid)-total))
-    if(fish>=total)body+=action(t('Trả hết nợ','Pay in full'),'munOpen(true)',due?'line':'cta')
-    else body+=`<small>${t('Cần thêm ','Need ')}${money(total-fish)}${t(' để tất toán.',' more.')}</small>`
-   }
-  }
-  body+=`<details><summary>${t('Điều khoản & quà bí mật','Terms & secret gift')}</summary><p>${t('3.000 Cá gốc + 600 Cá lãi. Tất toán giảm nửa lãi các kỳ sau. Khất 1 ca không dời kỳ kế tiếp. Sau đó thu nguyên liệu theo 50% giá niêm yết, rồi trang trí theo 50% giá mua (1 Chuông = 100 Cá), hoàn phần dư. Phá sản chỉ giữ Chuông. Trả hết để nhận quà bí mật.','3,000 principal + 600 interest. Save half of future interest. One grace shift. Food at half list price, then décor at half paid price (1 Bell = 100 Fish). Change refunded. Bankruptcy keeps only Bells. Settle for a secret gift.')}</p></details>`
+ if(!m)body=btn(t('Tham gia 6 kỳ · 2.250 Cá','Join · 6 payments · 2,250 Fish'),'db.mun=munNew();save();munOpen()','cta')
+ else{
+  if(m.changed)body+=`<p>${t('Lịch mới 5 ca, giữ số kỳ đã trả.','New 5-shift cycle. Paid periods preserved.')}</p>`
+  if(st)body+=`<h3>${st.served} ${t('khách','guests')} · +${st.fish} 🐟</h3>`+line(t('Đến hạn','Due'),st.principal+st.extra)+line(t('Đã thu','Collected'),st.paid)
+  body+=`<div class="munTrack">${BALANCE.debt.map((v,i)=>`<span class="${i<m.paid?'paid':i===m.paid?'now':''}">${i<m.paid?'✓':v}</span>`).join('')}</div>`
+  if(total)body+=line(t('Trong ví','Wallet'),db.currencies.fish)+line(t('Quá hạn','Overdue'),m.arrears)+
+    line(t('Vay + lãi 10%','Loan + 10%'),munLoanDue(m))+
+    line(t(`Sau ${5-m.shifts%5} ca`,`In ${5-m.shifts%5} shifts`),(BALANCE.debt[m.paid]||0)+munLoanDue(m))+
+    `<small>${t('Giữ 70 Cá vốn. Nợ quá hạn trả dần tối đa 35% doanh thu mỗi ca, không thêm lãi.','Keep 70 Fish. Repay arrears from up to 35% of shift sales, interest free.')}</small>`+
+    (db.currencies.fish>=total?(confirm?line(t('Còn lại','Remaining'),db.currencies.fish-total)+btn(t('Xác nhận','Confirm'),'munPay()','cta'):btn(t('Tất toán · ','Pay off · ')+total,'munOpen(true)','line')):'')
+  if(m.phase==='done')body+=btn(t('🎁 50 công thức nhà Mun','🎁 50 family recipes'),"munClose();recipeTab='mun';go('recipes')",'cta')
  }
+ body+=btn(t('Đã hiểu','Got it'),'munClose()','line munAction')
  box.innerHTML=`<div class="munTop"><strong id="munTitle">${title}</strong>${due?'':btn('×','munClose()','round')}</div><div id="munPortrait"></div>${body}`
- const shadow=$('munPortrait').attachShadow({mode:'open'})
- shadow.innerHTML=munArt.replace('<svg ',`<svg class="${due?'collect':'waving'}" `).replace('100 Cá',due?'600 Cá':'').replace('width="400" height="466"','width="100%" height="100%"')
+ paintMun($('munPortrait'),m?.phase==='done'&&!total?'done':due?'collect':'waving',st?.paid)
  if(!box.open)box.showModal()
  AudioEngine?.syncScene?.()
- if(!db.settings.motion||matchMedia('(prefers-reduced-motion: reduce)').matches)for(const a of shadow.querySelector('svg').getAnimations({subtree:true})){a.pause();a.currentTime=due?8000:0}
  box.scrollTop=0
+}
+
+function paintMun(host,mood,paid=0){
+ const root=host.attachShadow({mode:'open'})
+ const mode=mood==='collect'?'collect':'waving'
+ root.innerHTML=munArt.replace('<svg ',`<svg class="${mode} ${mood}" `).replace('100 Cá',mode==='collect'?paid+' Cá':'').replace('width="400" height="466"','width="100%" height="100%"')
+ const svg=root.querySelector('svg')
+ if(mood==='loan'||mood==='done'){
+  const mouth=svg.querySelector('#mouth')
+  if(mouth)mouth.innerHTML='<path d="M188 164Q211 174 234 163Q214 212 188 164" fill="#702b33" stroke-width="3"/><path d="M201 180Q211 175 222 180Q212 192 201 180" fill="#ff9183" stroke="none"/>'
+ }
+ if(mood==='collect'){
+  svg.insertAdjacentHTML('beforeend','<g transform="translate(318 112)" stroke="#663823" stroke-width="6" fill="#fff3c7"><circle r="40"/><path d="M0 -28V0L17 9"/><path class="tick" d="M-45 -19L-60 -29M44 -19L60 -29"/></g>')
+ }
+ if(!db.settings.motion||matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(const a of svg.getAnimations({subtree:true})){a.pause();a.currentTime=mode==='collect'?8000:0}
+  return
+ }
+ if(mood==='done')host.animate([{transform:'translateY(0)'},{transform:'translateY(-9px) rotate(4deg)'},{transform:'translateY(0)'}],{duration:440,iterations:3})
+ svg.querySelector('.tick')?.animate([{opacity:0},{opacity:1},{opacity:0}],{duration:600,iterations:5})
 }

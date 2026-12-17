@@ -444,4 +444,5 @@ function finishIntro(keepRoute=false){
   },delay)
  }
  if(!keepRoute&&wasFirstTime&&route!=='home')go('home')
+ if(!keepRoute&&wasFirstTime&&!db.starterSpun)openStarterBox()
 }

@@ -1729,3 +1729,24 @@ body.still .memoryBubble,body.still .memoryCta,body.still .thoughtDots i{animati
 .munReceipt{background:#fffdf6;padding:8px;border-radius:10px;font-size:14px}
 #munDialog small{display:block;margin-top:8px}
 @media(max-height:660px){#munPortrait{height:105px}#munDialog{padding:10px 14px;font-size:14px}}
+
+#shiftHud{display:flex;gap:4px;padding:5px 8px;background:#573926;color:#fff3da;align-items:center;z-index:4}
+#shiftHud button{border-radius:14px;background:#ffffff19;font-size:12px;min-height:32px}
+#shiftHud button:first-child{flex:1}
+#shiftHud.warning{background:#9c4126}
+#shiftHud .lucky{background:#ffd475;color:#573926}
+#shiftHud :disabled{opacity:.52}
+.planTop{border-radius:16px;padding:12px;background:#f5e5cd}
+.planTop input{width:100%;margin-top:6px}
+.menuPick{display:flex;align-items:center;text-align:left;gap:10px;width:100%;border-radius:14px;border:1px solid var(--border);background:#fffaf1;margin:7px 0}
+.menuPick>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.menuPick.chosen{background:#edf4dc;border-color:#8fa461}
+.menuPick strong{color:#5c773e;font-size:17px}
+#menuFooter{position:sticky;bottom:0;background:var(--paper);padding:8px;border-radius:15px;box-shadow:0 -3px 14px #57392615}
+#menuFooter .cta{margin:5px 0}
+.starterDishRow>div,.starterIngChip>div{min-width:0;overflow-wrap:anywhere}
+
+.skillTray{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:6px 0 20px}
+.turnBoard{animation:boardTilt 4s ease-in-out infinite alternate;transform-origin:center}
+@keyframes boardTilt{from{transform:scale(.85) rotate(-10deg)}to{transform:scale(.85) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.turnBoard{animation:none}}

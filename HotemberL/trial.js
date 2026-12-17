@@ -66,24 +66,14 @@ function orderBubble(o,i,n){
 function cookDemoOrder(target){
  if(!demo)return
  demo=null
- const sh=ensureShift()
- if(!sh.active)db.shift={...makeShift((sh.number||0)+1),open:true,active:true,maxGuests:calcShiftMax()}
- if(!queue().some(Boolean))refill()
- const o=queue().find(Boolean)
- if(o&&!o.place){
-  const place=freePlace(o)
-  if(place)o.place=place
- }
- if(o){seatIndex=queue().indexOf(o);focusedDiner=o}
- save()
- go('cook')
- toast(tr('🔪 Đã thoát chế độ thử & vào bếp thật! Kéo dao cắt nguyên liệu rồi cho vào nồi nhé!','🔪 Exited demo into real kitchen! Slice ingredients and cook!'))
+ go('home')
+ openShiftPrepCheck()
 }
 function paintService(){
  const host=$('serviceDemo')
  if(!demo){
    const list=$('kitchen').dataset.walking?[]:counterGuests()
-   host.innerHTML=(ensureShift().open?'':btn('Thử đón khách','startService()','openDemo'))+
+   host.innerHTML=(ensureShift().active?'':btn('Thử đón khách','startService()','openDemo'))+
     `<div class="sceneFit liveRequests">${list.map((o,i)=>{
      const x=[[],[28],[28,68],[26,53,78],[22,42,63,83]][list.length][i]
      const dish=getDish(o.recipe)

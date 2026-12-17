@@ -34,15 +34,18 @@ function render(keep=false){
  else stopGachaAnim()
  if(route==='market')mountMarketStage()
  else stopMarketStage()
- cleanup();pets($('view'))
+ paintShiftHud();cleanup();pets($('view'))
  if($('kitchen'))$('kitchen').srcdoc=kitchen
  $('view').scrollTop=y;save()
  AudioEngine?.syncScene?.()
  if(munPending())munOpen()
 }
 addEventListener('popstate',()=>go(location.hash.slice(1)))
+migrateDiner()
 startPatienceTicker()
 GameApiService.init()
 go(location.hash.slice(1))
 maybeStartIntro()
 
+
+if(db.introSeen&&!db.starterSpun&&!introState.open)openStarterBox()

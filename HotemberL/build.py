@@ -16,6 +16,8 @@ def slugify(s):
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
     return re.sub(r'[^a-z0-9]+', '_', s).strip('_')
 
+balance = json.loads(read('balance.json'))
+
 def compile_real_data():
     data_dir = root / 'data'
     raw_ings = json.loads((data_dir / 'ingredients.json').read_text(encoding='utf-8-sig'))['data']
@@ -35,7 +37,6 @@ def compile_real_data():
         'Ngũ cốc & Tinh bột': '🌾', 'Dầu & Mỡ': '🫒', 'Rau củ': '🥬',
         'Trái cây': '🍎', 'Đậu & Hạt': '🥜', 'Gia vị': '🧂', 'Đồ uống': '🧃'
     }
-    price_overrides = {'tao': 50, 'xoai': 50, 'ca_tuoi': 85}
     free_slugs = {'nuoc_loc', 'nuoc_so_i', 'nuoc', 'da_vien'}
 
     items_out = {}
@@ -56,19 +57,13 @@ def compile_real_data():
                 suffix += 1
             raw_name = (x['name'] or '').strip()
             name = raw_name[:1].upper() + raw_name[1:] if raw_name else slug
-            fixed_price = price_overrides.get(slug)
             fixed_art = old_ings.get(slug, {}).get('art')
 
         used_slugs.add(slug)
         id_to_slug[nid] = slug
 
-        if fixed_price is not None:
-            price = fixed_price
-        elif slug in free_slugs:
-            price = 0
-        else:
-            pkg = x.get('price_per_kg') or 60000
-            price = max(15, min(150, int(round((pkg / 2000.0) / 5.0)) * 5))
+        vnd_kg = x['price_per_kg']
+        price = vnd_kg / (2 * balance['vndPerFish'])
 
         pack_g = 200 if cat in ('Gia vị', 'Dầu & Mỡ') else (250 if cat in ('Đậu & Hạt', 'Đồ uống') else 500)
         name_low = name.lower()
@@ -89,7 +84,7 @@ def compile_real_data():
             'name': name,
             'category': cat,
             'icon': icon,
-            'price': price,
+            'price': price, 'vndKg': vnd_kg,
             'pack': pack_g,
             'prep': prep_mode,
             'gi': round(x.get('glycemic_index') or 0),
@@ -135,12 +130,10 @@ def compile_real_data():
         else:
             stars = 1
 
-        # Cost-Plus Pricing: BaseFish = max(floor, round(COGS * markup + labor))
-        markup_cfg = {1: (2.2, 15, 45), 2: (2.4, 20, 60), 3: (2.7, 25, 80), 4: (3.1, 45, 130), 5: (3.5, 55, 165)}
         tp_raw = x.get('taste_profile')
         try:
             tp = json.loads(tp_raw) if isinstance(tp_raw, str) else (tp_raw or {})
-        except Exception:
+        except ValueError:
             tp = {}
         taste4 = [
             min(5, round((tp.get('salty', 0) or 0) * 5, 1)),
@@ -216,8 +209,7 @@ def compile_real_data():
             station_code = 'P'
 
         cogs_val = sum((items_out[sl]['price'] * (qty / 500.0)) for sl, qty in req_pairs if sl in items_out)
-        mul, labor, floor_p = markup_cfg[stars]
-        base_fish = max(floor_p, int(round(cogs_val * mul + labor)))
+        base_fish = int(cogs_val * balance['markup'] + balance['labor'] + 0.5)
         cogs_int = max(1, int(round(cogs_val)))
 
         reg_map = {'northern': 'B', 'central': 'T', 'southern': 'N', 'northwestern': 'TB', 'highland': 'TN'}
@@ -274,6 +266,8 @@ body,body>div.studio-shell,#phoneFrame{display:block!important;width:100%!import
 </style></head>''').replace('</body>', '<script>const weatherSkies=' + js(weathers) + ';</script><script>' + read('assets/lottie.min.js') + '</script><script>' + read('kitchen.js') + '</script></body>')
 
 items, dish_catalog, id_to_slug, dish_steps = compile_real_data()
+from starter import starter_kits
+kits = starter_kits(items, dish_catalog, {k: v['vndKg']/1000 for k, v in items.items()}, slugify)
 
 css = read('app.css').replace('assets/food.png', 'data:image/png;base64,' + base64.b64encode((root / 'assets/food.png').read_bytes()).decode())
 css = css.replace('assets/fridge.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/fridge/shell.jpg').read_bytes()).decode())
@@ -287,6 +281,7 @@ html = read('shell.html').replace('/*CSS*/', css)
 
 scripts = [
     read('assets/lottie.min.js'),
+    'const BALANCE=' + js(balance) + ', starterKits=' + js(kits),
     'const diningRoom=' + js(read('counter.svg')) + ', cats=' + js(cats) + ', catsBack=' + js(cats_back) +
     ', kitchen=' + js(kitchen) + ', items=' + js(items) + ', dishCatalog=' + js(dish_catalog) + ', dishSteps=' + js(dish_steps)
 ]
@@ -345,7 +340,7 @@ if mkt_dir.exists():
 scripts.append('const marketArt=' + js(market_art))
 
 scripts.append('const munArt=' + js(read(studio+'characters/dai-ca-mun.svg')))
-scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'audio', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'start')]
+scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'audio', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'shift', 'playtest', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('HotemberL/index.html', len(cats), 'characters', len(items), 'ingredients', len(dish_catalog), 'dishes')

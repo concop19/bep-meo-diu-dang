@@ -46,11 +46,9 @@ function unlockCatalogDish(key){
 function cookCatalogDish(key){
  const d=getDish(key)
  if(!d||!db.recipes[d.key])return
- const slot=queue()[0]?0:queue().findIndex(Boolean)
- if(slot>=0){queue()[slot].recipe=d.key;delete queue()[slot].prep;seatIndex=slot}
- else{queue()[0]={guest:guests[0].id,recipe:d.key,strikes:0};seatIndex=0}
- save();closeSheet();go('orders')
- toast('🍽 Đã đưa '+d.name+' lên quầy phục vụ!')
+ closeSheet()
+ if(ensureShift().active)return shiftPanel()
+ openShiftPrepCheck(key)
 }
 const ACTION_LABELS={
  WASH_CLEAN:['Rửa sạch','Wash'],CUT_SLICE:['Cắt thái','Slice'],CRUSH_POUND:['Giã / Băm','Crush'],MARINATE:['Ướp','Marinate'],
@@ -705,7 +703,7 @@ function doForgeDish(){
  if(forgeUseSpice){
   if(!spendCurrency('spice',5,tr('Gia vị tăng tỷ lệ Đập Hộp','Forge Rate Boost Spice')))return
  }
- forgeSlots.forEach(sl=>{if(grams(sl)>=50)gain(sl,-50)})
+ forgeSlots.forEach(sl=>{if(availableGrams(sl)>=50)gain(sl,-50)})
  const rate=forgeSuccessRate(forgeSlots)
  const ok=Math.random()*100<rate
  let picked=null,known=false,spiceGain=0
@@ -802,7 +800,7 @@ function draw(){
    <span>${ico('magic_spice',15)} <b>${db.currencies.spice}</b> ${tr('gia vị','spice')}</span>
   </div>
   ${tabs}
-  ${!db.starterSpun?btn(tr('🎁 Quay 10 Nguyên Liệu Khởi Nghiệp → Sinh 5 Món Khớp 100%','🎁 Spin 10 Starter Ingredients → Build 5 Matched Dishes'),'openStarter10Modal()','cta starterCtaBanner'):''}
+  ${!db.starterSpun?btn(tr('🎁 Quay 4 nguyên liệu và 7 món','🎁 Spin 4 ingredients and 7 dishes'),'openStarterBox()','cta starterCtaBanner'):''}
   ${drawTab==='forge'?renderForgeBox():`
   <section class="gachaStage" onclick="skipGachaSpin()">
    ${drawScenery()}
@@ -831,15 +829,15 @@ function draw(){
    <div class="scrollRoll bot"></div>
   </section>
   <div class="gachaDivider"><span>${tr('QUAY 1 LẦN','SPIN ×1')}</span></div>
-  ${(()=>{const gv=bestVoucher('draw');const p1=gv?Math.round(150*(1-gv.pct)):150,p10=gv?Math.round(1350*(1-gv.pct)):1350;return (gv?`<div class="vNotice">🎟 ${tr(`Đang áp ${esc(gv.label)} (-${Math.round(gv.pct*100)}%) cho lượt quay bằng Cá!`,`Applying ${esc(gv.label)} (-${Math.round(gv.pct*100)}%) on Fish spins!`)}</div>`:'')+`
+  ${(()=>{const gv=bestVoucher('draw');const p1=gv?Math.round(BALANCE.draw*(1-gv.pct)):BALANCE.draw,p10=gv?Math.round(BALANCE.draw10*(1-gv.pct)):BALANCE.draw10;return (gv?`<div class="vNotice">🎟 ${tr(`Đang áp ${esc(gv.label)} (-${Math.round(gv.pct*100)}%) cho lượt quay bằng Cá!`,`Applying ${esc(gv.label)} (-${Math.round(gv.pct*100)}%) on Fish spins!`)}</div>`:'')+`
   <div class="rollRow1">
-   ${btn(`${ico('fish',16)} ${p1} ${tr('Cá','Fish')}${gv?' 🎟':''}`,"roll('fish',150,1)",'gBtn gold')}
+   ${btn(`${ico('fish',16)} ${p1} ${tr('Cá','Fish')}${gv?' 🎟':''}`,"roll('fish',BALANCE.draw,1)",'gBtn gold')}
    ${btn(`${ico('ticket',16)} 1 ${tr('Vé','Ticket')}`,"roll('ticket',1,1)",'gBtn mint')}
    ${btn(`${ico('bell',16)} 5 ${tr('Chuông','Bells')}`,"roll('bell',5,1)",'gBtn coral')}
   </div>
   <div class="gachaDivider"><span>${tr('QUAY 10 LẦN','SPIN ×10')}</span></div>
   <div class="rollRow10">
-   ${btn(`<em class="tagSave">${gv?'-'+Math.round(gv.pct*100)+'%':'-10%'}</em><span class="gBtnMain">${ico('fish',18)} ${p10} ${tr('Cá','Fish')}</span>`,"roll('fish',1350,10)",'gBtn gold big')}
+   ${btn(`<em class="tagSave">${gv?'-'+Math.round(gv.pct*100)+'%':'-10%'}</em><span class="gBtnMain">${ico('fish',18)} ${p10} ${tr('Cá','Fish')}</span>`,"roll('fish',BALANCE.draw10,10)",'gBtn gold big')}
    ${btn(`<em class="tagSave">-10%</em><span class="gBtnMain">${ico('bell',18)} 45 ${tr('Chuông','Bells')}</span>`, "roll('bell',45,10)",'gBtn red big')}
   </div>`})()}`}
   ${ftueBanner('draw')}
@@ -853,6 +851,8 @@ function pickGachaIng(tier){
  return pickOne(fresh.length&&Math.random()<.78?fresh:pool)
 }
 function roll(c,n,t){
+ if(c==='fish'&&!canUpgrade())return
+ if(c==='fish')n=t===10?BALANCE.draw10:BALANCE.draw
  if(gachaSpin||forgeRun)return
  const gv=c==='fish'?bestVoucher('draw'):null
  const finalCost=gv?Math.max(1,Math.round(n*(1-gv.pct))):n

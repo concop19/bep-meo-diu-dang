@@ -90,11 +90,15 @@ function sliceBoard(id,i,amount,total,target){
  const side=route==='practice'?-1:(current().prep.sides?.[i]||-1)
  const g=line&&sliceGeometry(line)
  const cookSide=side,keepSide=-side
+ const order=route==='practice'?null:current()
+ const rotating=!line&&order?.challenge==='spin'&&db.settings.motion&&quietKitchen(order)&&!order.fixedBoard&&
+  i===required(order).findIndex(([id,g])=>items[id]?.prep!=='direct'&&availableGrams(id,order)>g)
  return `<div class="sliceBlock${line?' separated':''}" id="block${i}">
+ ${rotating&&level()>=6?btn(tr('Giữ thớt','Steady board'),'current().fixedBoard=true;render(true)','chip'):''}
  <div class="woodBoard" data-item="${id}" data-total="${total}" data-target="${target}"
  onpointerdown="drawCut(event,${i})" onpointermove="drawCut(event,${i})" onpointerup="drawCut(event,${i})"
  onpointercancel="drawCut(event,${i})" onlostpointercapture="drawCut(event,${i})" oncontextmenu="event.preventDefault()">
- <svg viewBox="0 0 320 144" aria-label="${items[id].name}">
+ <svg class="${rotating?'turnBoard':''}" viewBox="0 0 320 144" aria-label="${items[id].name}">
  <defs><g id="raw${i}">${body}</g>
  <clipPath id="left${i}"><polygon points="${line?g.polygon(cookSide):'0,0 320,0 320,144 0,144'}"/></clipPath>
  <clipPath id="right${i}"><polygon points="${line?g.polygon(keepSide):''}"/></clipPath></defs>
@@ -111,6 +115,7 @@ function drawCut(e,i){
  const point=()=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
  if(e.type==='pointerdown'){
    if(board.stroke||e.button!==0)return
+   svg.style.animationPlayState='paused'
    board.setPointerCapture(e.pointerId)
    board.stroke={id:e.pointerId,from:point()}
    block.classList.add('drawing')
@@ -150,7 +155,7 @@ function drawCut(e,i){
    save()
    if(typeof updatePotBtnState==='function')updatePotBtnState()
    const reqs=required(current())
-   if(reqs.every(([k],idx)=>items[k]?.prep==='direct'?prep.cut[idx]>0:!!prep.lines?.[idx])){
+   if(reqs.every(([k],idx)=>prep.cut[idx]>0)){
     const sm=stationOf(getDish(current().recipe))
     toast(tr(`${sm.icon} Đã sơ chế xong! Bấm chuyển sang ${sm.nameVi.split('/')[0].trim()} nhé!`,`${sm.icon} Prep complete! Tap to continue!`))
    }
@@ -166,7 +171,7 @@ function putInPot(){
  const o=current()
  const chk=RecipeInventoryEngine.validateDishStock(o.recipe)
  if(!chk.ok)return toast(tr('🚫 Thiếu nguyên liệu trong tủ lạnh!','🚫 Missing ingredients in Fridge!'))
- if(required(o).some(([k],i)=>items[k]?.prep==='direct'?!o.prep.cut?.[i]:!o.prep.lines?.[i]))return toast(tr('Hoàn tất sơ chế hết nguyên liệu trước nhé!','Finish prepping all ingredients first!'))
+ if(required(o).some(([k],i)=>!o.prep.cut?.[i]))return toast(tr('Hoàn tất sơ chế hết nguyên liệu trước nhé!','Finish prepping all ingredients first!'))
  o.prep.stage=2
  o.prep.dropped=false
  o.prep.waterUsed=0

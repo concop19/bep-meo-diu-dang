@@ -20,7 +20,9 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             ws.send(json.dumps(dict(method=method,id=1,params=args)))
             while True:
                 res=json.loads(ws.recv())
-                if res.get('method')=='Runtime.exceptionThrown':print('ERROR',str(res['params']['exceptionDetails'])[:400])
+                if res.get('method')=='Runtime.exceptionThrown':
+                    detail=res['params']['exceptionDetails']
+                    raise RuntimeError(detail.get('exception',{}).get('description',str(detail)[:600]))
                 if res.get('id')==1:return res['result']
         def run(js):
             out=call('Runtime.evaluate',expression=js,returnByValue=True)
@@ -45,6 +47,43 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         ready="typeof newGame==='function' && typeof go==='function' && document.readyState==='complete'"
         wait_for(ready)
 
+        if '--river' in sys.argv:
+            size(360,800)
+            for motion,reduced in [(1,False),(0,False),(1,True)]:
+                call('Emulation.setEmulatedMedia',features=[{'name':'prefers-reduced-motion','value':'reduce' if reduced else 'no-preference'}])
+                call('Page.navigate',url=(root/'market3d.html').as_uri()+'?motion='+str(motion))
+                wait_for("window.__marketGame?.metrics().frames>8",30)
+                assert run("__marketGame.motion") == (bool(motion) and not reduced)
+                
+                before=run("__marketGame.scene.player.mesh.position.x")
+                call('Input.dispatchKeyEvent',type='keyDown',key='ArrowUp',code='ArrowUp',windowsVirtualKeyCode=38)
+                time.sleep(.1)
+                call('Input.dispatchKeyEvent',type='keyUp',key='ArrowUp',code='ArrowUp',windowsVirtualKeyCode=38)
+                wait_for("!!__marketGame.scene.player.landTime",20)
+                assert run("Number.isFinite(__marketGame.scene.followTarget.x)")
+                after=run("__marketGame.scene.player.mesh.position.x+0")
+                assert after is not None and after>before
+                print('river',motion,reduced,before,after,run("__marketGame.metrics()"))
+            sys.exit(0)
+        if '--season' in sys.argv:
+            run("finishIntro()")
+            for speed in [1.35,-1.35,1,.75]:
+                print('season',speed,run((root/'check_season.js').read_text(encoding='utf8').replace('SPEED_FACTOR',str(speed))))
+            sys.exit(0)
+        if '--balance' in sys.argv:
+            run("finishIntro()")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                print('balance',w,run((root/'check_balance.js').read_text(encoding='utf8')))
+            sys.exit(0)
+        if '--starter' in sys.argv:
+            run('finishIntro()')
+            assert run("starterKits.length>=1000 && starterKits.every((_,i)=>{const kit=starterContents(i),stock={...kit.fridgeGrams},keys=Object.keys(kit.recipes);if(keys.length!==7||new Set(keys.map(k=>getDish(k).name)).size!==7||kit.unlockedIngredients.length!==4||Object.values(stock).reduce((a,b)=>a+b,0)>3500)return false;for(const k of keys)for(const [id,n] of Object.entries(getDish(k).req))stock[id]-=n;return Object.values(stock).every(x=>x===0)})")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                assert run("openStarterBox();document.querySelector('.spinStarter').click();document.querySelectorAll('.starterDishRow').length===7&&document.querySelectorAll('.starterIngChip').length===4&&$('sheet').scrollWidth<=$('sheet').clientWidth+1")
+            print('PASS',run('starterKits.length'),'starter kits')
+            sys.exit(0)
         if '--mun' in sys.argv:
             run("finishIntro()")
             for w,h in [(320,640),(360,800)]:
@@ -53,13 +92,9 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 run("location.reload()")
                 time.sleep(1)
                 wait_for(ready)
-                assert run("db.mun.shifts===7&&munPending()&&$('munDialog').open")
+                assert run("db.mun.shifts===5&&munPending()&&$('munDialog').open")
                 shot('mun-due-'+str(w))
-                assert run("munGrace();db.mun.phase==='grace'")
-                shot('mun-home-'+str(w))
-                run("db.currencies.fish=3350;munOpen()")
-                shot('mun-contract-'+str(w))
-                run("munClose()")
+                assert run("munClose();!munPending()&&db.mun.arrears===180")
             sys.exit(0)
         if '--lesson-preview' in sys.argv:
             size(360,800)
@@ -115,6 +150,8 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         run("finishIntro()")
         time.sleep(.35)
         assert run("db.introSeen===true && $('introLayer').hidden===true && route==='home'")
+        assert run("document.querySelector('.spinStarter').click();document.querySelector('.claimStarter').click();!!document.querySelector('.startMenu')")
+        run("closeSheet()")
         size(1300,870)
         shot('desktop')
         size(360,800)
@@ -154,7 +191,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         run("demo=null;go('home')")
         wait_for("$('kitchen').dataset.ready")
         run("window.firstKitchen=$('kitchen').contentDocument")
-        assert run("document.querySelector('.shiftToggle').click();counterGuests().length===1&&!hallOrders().length")
+        assert run("document.querySelector('.shiftToggle').click();document.querySelector('.startMenu').click();counterGuests().length===1&&!hallOrders().length")
         wait_service()
         assert run("document.querySelector('.requestBubble').click();!!document.querySelector('.declineTicket')")
         assert run("document.querySelector('.acceptTicket').click();route==='home'&&hallOrders().length===1")
@@ -164,7 +201,9 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         wait_service()
         assert run("!!document.querySelector('.requestBubble')")
         assert run("document.querySelector('.orderCorner').click();document.querySelector('.kitchenTicket').click();route==='cook'&&current().place[0]===0")
-        run("db=newGame();seatIndex=0;go('orders')")
+        # Fixed two-fish fixture for the legacy slicing/stock touch assertions.
+        fixture="window.fishFixture=()=>{db=newGame();db.starterSpun=true;db.introSeen=true;db.fridgeGrams={ca_tuoi:500};grant('fish');db.menu=['fish'];db.unlockedIngredients.push('rau_cu','ca_rot','tao','xoai');seatIndex=0;db.shift=plannedShift(1);db.shift.regular=[];queue()[0]={guest:guests[0].id,recipe:'fish',arrival:1,strikes:0,patienceLeft:75,patienceMax:75};db.shift.shown=1};fishFixture();go('orders')"
+        run(fixture)
         assert run("$('bottom').children[1].click();route==='draw'&&$('bottom').children[1].matches('.active')&&!!$('gachaSvg')")
         assert run("document.querySelector('.drawTabs button:last-child').click();!!$('forgeSvg')")
         assert run("document.querySelector('.drawHead .pawBack').click();route==='orders'")
@@ -173,8 +212,8 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         time.sleep(1.6)
         shot('hall-real')
         assert run("current().place[0]===0&&route==='hall'")
-        assert run("db.currencies.fish=900;tableOffer(0);$('sheet').querySelector('.cta').click();hallTables()[0]===2&&db.currencies.fish===400")
-        assert run("hallNext();route==='orders'&&!current().place")
+        assert run("db.currencies.fish=900;tableOffer(3);$('sheet').querySelector('.cta').click();hallTables()[3]===1&&db.currencies.fish===700")
+        assert run("grant('soup');gain('rau_cu',300);gain('ca_rot',200);db.menu=['soup'];queueGuest();hallNext();route==='orders'&&!current().place")
         assert run("admit(current());route==='home'&&current().place.join()==='0,1'")
         run("go('hall')")
         assert run("pickSeat(0);document.querySelector('.hallButtons button').click();route==='cook'&&current().guest===guests[0].id")
@@ -199,7 +238,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             assert run("Math.abs(current().prep.cut[0]-200)<=6&&!!current().prep.lines[0]")
         cut_fish()
         assert run("putInPot();current().prep.taste=[3,1,2,0];serve();route==='home'&&hallOrders().length===1&&focusedDiner.place[1]===1")
-        run("db=newGame();db.introSeen=true;seatIndex=0;go('home')")
+        run("fishFixture();db.shift=makeShift();go('home')")
         assert run("$('bottom').lastElementChild.click();route==='shop' && $('bottom').lastElementChild.matches('.active') && !Object.hasOwn(pages,'history')")
         time.sleep(.8)
         print('catalog',run('[goods.length,new Set(goods.map(g=>g[3])).size,thumbs.length,thumbs.filter(x=>!x||x.includes("undefined")).length]'))
@@ -214,10 +253,11 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         run("window.beforeShopReload=true;location.reload()")
         wait_for("!window.beforeShopReload && "+ready)
         assert run("db.look.medicine===catalog.medicine.at(-1).id")
+        run(fixture.split(";fishFixture();")[0])
         run("go('shop');chooseGroup(0)")
         assert run("go('history');route==='shop' && location.hash==='#shop'")
         run("go('home')")
-        run("toggleRealShift();queue().push(...[1,2].map(i=>({guest:guests[i].id,recipe:'soup',strikes:0})));queue()[1]={guest:guests[15].id,recipe:'fish',strikes:0};render()")
+        run("db.starterSpun=true;toggleRealShift();startMenuShift();queue().push(...[1,2].map(i=>({guest:guests[i].id,recipe:'soup',strikes:0})));queue()[1]={guest:guests[15].id,recipe:'fish',strikes:0};render()")
         shot('full-counter')
         wait_for("document.querySelector('iframe')?.contentDocument?.querySelectorAll('#waitingGuests > g').length>=4")
         print('guests',run("document.querySelector('iframe').contentDocument?.querySelectorAll('#waitingGuests foreignObject svg').length"))
@@ -228,7 +268,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         shot('orders-full')
         run("document.querySelector('#orderScene .after').click()")
         assert run("seatIndex===0")
-        run("db=newGame();db.introSeen=true;seatIndex=0;go('home')")
+        run("fishFixture();db.shift=makeShift();go('home')")
         for page in run('Object.keys(pages)'):
             print(page,run(f"go('{page}');document.querySelectorAll('button[onclick]').forEach(b=>new Function(b.getAttribute('onclick')));[$('view').scrollWidth,$('view').clientWidth]"))
             if page in ['orders','cook','shop','customers']:shot(page)
@@ -247,13 +287,13 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         assert run("$('itemSearch').value='xoai';listBin();visibleItems().join()==='xoai'")
         assert run("openEconomyModal();document.querySelectorAll('.ecoCard').length===4&&ensureLedger().length>=0")
         assert run("closeSheet();db.currencies.fish=5000;buyHallDecor('hall_lamp_2');db.look.hall_lamp==='hall_lamp_2'")
-        assert run("go('draw');roll('fish',150,1);db.draws===1&&ensureUnlockedIngredients().length>=8")
+        assert run("go('draw');let beforeDraw=db.currencies.fish;roll('fish',260,1);beforeDraw-db.currencies.fish===260&&db.draws===1&&ensureUnlockedIngredients().length>=8")
         assert run("skipGachaSpin();closeSheet();switchDrawTab('forge');toggleForgeSlot('ca_tuoi');toggleForgeSlot('rau_cu');forgeCandidates(forgeSlots).length>0 && !!document.querySelector('.charge2 .catStand')")
         assert run("let fishBeforeForge=db.currencies.fish,spiceBeforeForge=db.currencies.spice;db.currencies.spice=0;forgeUseSpice=true;doForgeDish();db.currencies.fish===fishBeforeForge")
         run("forgeUseSpice=false;db.currencies.spice=spiceBeforeForge")
         assert run("recipeTab='ingredients';go('recipes');document.querySelectorAll('.ingBookCard').length>0")
         assert run("inspectDish('d_10668025');document.querySelectorAll('.cookStepRow').length===7")
-        run("db=newGame();go('home')")
+        run("fishFixture();db.shift=makeShift();go('home')")
         time.sleep(3)
         run("window.beforePractice=JSON.stringify(db);go('practice')")
         swipe(0,(120,2),(120,70))
@@ -277,8 +317,8 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         assert run("putInPot();current().prep.stage===2")
         run("db=newGame()")
         for recipe in run("Object.keys(book)"):
-            assert run(f"db=newGame();grant('{recipe}');queue()[0].recipe='{recipe}';for(const [id] of required(current()))db.fridgeGrams[id]=500;go('cook');document.querySelectorAll('.woodBoard').length===required(current()).length&&!document.querySelector('.cut,input[type=range]')")
-        run("db=newGame();go('cook')")
+            assert run(f"fishFixture();db.shift=makeShift();grant('{recipe}');queue()[0].recipe='{recipe}';for(const [id] of required(current()))db.fridgeGrams[id]=500;go('cook');document.querySelectorAll('.woodBoard').length===required(current()).length&&!document.querySelector('.cut,input[type=range]')")
+        run("fishFixture();db.shift=makeShift();go('cook')")
         shot('cook-fish')
         cut_fish()
         shot('cook-fish-cut')
@@ -310,8 +350,8 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         print(run("serve();[db.served,db.currencies,grams('ca_tuoi'),db.cat.xp]"))
         assert run(f"db.served===1&&grams('ca_tuoi')===500-{cooked}&&db.cat.xp===20")
         print(run("go('daily');checkin();dailyWin();let cash=db.currencies.fish;dailyWin();checkin();db.currencies.fish===cash"))
-        assert run(f"go('market');db.currencies.fish=0;go('fridge');advance();buy('ca_tuoi',500);const blocked=grams('ca_tuoi')===500-{cooked};grantMarketPass();buy('ca_tuoi',500);blocked&&grams('ca_tuoi')===1000-{cooked}&&db.currencies.fish===15")
-        assert run("go('shop');trial=0;equip();db.currencies.fish===15&&!db.owned.includes('strawberry_apron')")
+        assert run(f"go('market');db.currencies.fish=0;go('fridge');advance();buy('ca_tuoi',500);const blocked=grams('ca_tuoi')===500-{cooked};grantMarketPass();buy('ca_tuoi',500);blocked&&grams('ca_tuoi')===1000-{cooked}&&db.currencies.fish===100-packPrice('ca_tuoi',500)")
+        assert run("go('shop');trial=0;equip();db.currencies.fish===100-packPrice('ca_tuoi',500)&&!db.owned.includes('strawberry_apron')")
         print(run("go('doctor');for(let i=0;i<30;i++)answer(i,1);[db.certificates,queue()[1],JSON.stringify(db).length]"))
     finally:
         p.terminate()

@@ -11,6 +11,7 @@ function awardCourse(id){
  if(db.certificates.includes(id))return
  const [who,name,,meals]=academyVIP[id]
  db.certificates.push(id)
+ if(!hallTables()[1])db.counter.tables[1]=1
  if(!db.unlockedCustomers.includes(who))db.unlockedCustomers.push(who)
  ;(db.welcome??=[]).push(who)
  meals.forEach(grant)
@@ -47,12 +48,9 @@ const STATION_META={
  bowl:{id:'bowl',icon:'🥗',nameVi:'Tô trộn tươi (Không lửa)',nameEn:'Mixing Bowl (No Fire)',stepVi:'2. Trộn & Nêm',stepEn:'2. Toss & Season',toBtnVi:'🥗 Đã sơ chế xong! Cho vào tô trộn →',toBtnEn:'🥗 Prepped! Toss in Bowl →',verbVi:'Đang trộn tươi',verbEn:'Tossing',actVi:'🥄 Trộn đều',actEn:'🥄 Toss Well',actDoneVi:'✓ Đã trộn thấm sốt (+chuẩn vị)',actDoneEn:'✓ Tossed (+precision)',waterVi:'Dịu sốt',waterEn:'Thin Sauce',serveVi:'Trộn xong & phục vụ',serveEn:'Toss & Serve'}
 }
 const BOOK_STATIONS={fish:'steamer',soup:'pot',pork:'pot',tofu:'pan',salad:'bowl',shrimp:'steamer',squid:'pan',crab:'steamer',gardenTofu:'steamer',pumpkinPot:'pot',silkTofu:'pot',herbFish:'steamer',greenSoup:'pot',steamFish:'steamer',tomatoTofu:'pan',ginger:'steamer'}
-const DISH_MARKUP={1:[2.2,15,45],2:[2.4,20,60],3:[2.7,25,80],4:[3.1,45,130],5:[3.5,55,165]}
-function calcCostPlus(req,stars){
- const [mul,labor,floorP]=DISH_MARKUP[stars]||DISH_MARKUP[1]
- const cogs=Object.entries(req||{}).reduce((s,[sl,g])=>s+((items[sl]?.price||30)*(g/500)),0)
- const base=Math.max(floorP,Math.round(cogs*mul+labor))
- return {cogs:Math.max(1,Math.round(cogs)),base,markupPct:Math.round(mul*100)}
+function calcCostPlus(req){
+ const cogs=Object.entries(req).reduce((sum,[id,g])=>sum+items[id].price*g/500,0)
+ return {cogs:Math.round(cogs),base:Math.round(cogs*BALANCE.markup+BALANCE.labor),markupPct:BALANCE.markup*100}
 }
 function getDish(key){
  if(book[key]||munRecipes[key]){
@@ -76,7 +74,7 @@ function getDish(key){
  const firstCat=items[r[5][0]?.[0]]?.category||''
  const sprite=firstCat==='Hải sản'?6:firstCat==='Thịt'?1:firstCat==='Rau củ'?12:11
  const unlockPrice={1:120,2:220,3:360,4:580,5:900}[r[2]]||250
- const [mul]=DISH_MARKUP[r[2]]||DISH_MARKUP[1]
+ const mul=BALANCE.markup
  const station=STATION_CODE_MAP[r[19]]||'pot'
  return {
   key:'d_'+r[0],name:r[1],sprite,base:r[3],cogs:r[18]||Math.max(1,Math.round(r[3]/mul)),markupPct:Math.round(mul*100),req,stars:r[2],price:unlockPrice,dishId:r[0],
@@ -100,10 +98,10 @@ const guest=id=>guests.find(x=>x.id===id)
 const costs=[10,20,40,80]
 const FRIDGE_TIERS=[
  {tier:1,id:'fridge-3',name:'Tủ Lạnh Kem Cơ Bản',cap:3500,price:0,coin:'fish',perk:'Khởi đầu · 3,5 kg (~1,2 Ca)'},
- {tier:2,id:'fridge-9',name:'Tủ Lạnh Gỗ Sồi',cap:7000,price:400,coin:'fish',perk:'Sức chứa 7 kg (~1,6 Ca)'},
- {tier:3,id:'fridge-10',name:'Tủ Lạnh Trắng Cổ Điển',cap:12000,price:900,coin:'fish',perk:'Sức chứa 12 kg (~2,1 Ca)'},
- {tier:4,id:'fridge-1',name:'Tủ Lạnh Xanh Bơ',cap:18000,price:15,coin:'bell',perk:'18 kg · +5% Cá món dùng tủ'},
- {tier:5,id:'fridge-6',name:'Tủ Lạnh Hai Cánh Hoàng Gia',cap:28000,price:30,coin:'bell',perk:'28 kg · Tăng Độ Ấm Cúng'}
+ {tier:2,id:'fridge-9',name:'Tủ Lạnh Gỗ Sồi',cap:7000,price:BALANCE.fridgePrices[1],coin:'fish',perk:'Sức chứa 7 kg (~1,6 Ca)'},
+ {tier:3,id:'fridge-10',name:'Tủ Lạnh Trắng Cổ Điển',cap:12000,price:BALANCE.fridgePrices[2],coin:'fish',perk:'Sức chứa 12 kg (~2,1 Ca)'},
+ {tier:4,id:'fridge-1',name:'Tủ Lạnh Xanh Bơ',cap:18000,price:BALANCE.fridgePrices[3],coin:'fish',perk:'18 kg · Kho rộng'},
+ {tier:5,id:'fridge-6',name:'Tủ Lạnh Hai Cánh Hoàng Gia',cap:28000,price:BALANCE.fridgePrices[4],coin:'fish',perk:'28 kg · Tăng Độ Ấm Cúng'}
 ]
 const makeRecipe=(stars=1)=>({stars,shards:0})
 const makeShift=(n=0)=>({open:false,active:false,number:n,served:0,maxGuests:8,fish:0,bell:0,xp:0,perfect:0,rush:false,rushAnnounced:false,reviews:[]})
@@ -120,15 +118,24 @@ const WEATHER_LIST=[
 ]
 const baseOwned=['fish_apron','chef_hat','steel','fridge-3','chair-1','table-1','hall_lamp_1','hall_plant_1','hall_rug_1']
 const baseLook={outfit:'fish_apron',headwear:'chef_hat',fridge:'fridge-3',chair:'chair-1',table:'table-1',pot:'steel',hall_lamp:'hall_lamp_1',hall_plant:'hall_plant_1',hall_rug:'hall_rug_1'}
+function starterContents(index){
+ const recipes={},fridgeGrams={}
+ for(const i of starterKits[index]){
+  const r=dishCatalog[i]
+  recipes['d_'+r[0]]=makeRecipe(r[2])
+  for(const [id,g] of r[5])fridgeGrams[id]=(fridgeGrams[id]||0)+g
+ }
+ return {recipes,fridgeGrams,unlockedIngredients:Object.keys(fridgeGrams)}
+}
 function newGame(){
+ const starterIndex=Math.floor(Math.random()*starterKits.length)
+ const kit=starterContents(starterIndex)
+
  return {version:1,mun:munNew(),player:{id:crypto.randomUUID(),name:'Chủ quán',created:Date.now()},
- currencies:{fish:300,bell:5,ticket:1,spice:0},fridgeGrams:{ca_tuoi:500,rau_cu:500,ca_rot:300,thit_heo:400,hanh_tim:200},
- cat:{xp:0,skills:[0,0,0,0]},recipes:{fish:makeRecipe(),soup:makeRecipe(),pork:makeRecipe()},
- unlockedCustomers:guests.slice(0,3).map(g=>g.id),
- unlockedIngredients:['ca_tuoi','rau_cu','ca_rot','thit_heo','hanh_tim','rau_cai','trung_ga','ca_chua','dau_phu','hanh_tay'],
- starterSpun:false,
+ currencies:{fish:BALANCE.startFish,bell:5,ticket:1,spice:0},cat:{xp:0,skills:[0,0,0,0]},
+ ...kit,starterIndex,starterSpun:false,unlockedCustomers:guests.slice(0,3).map(g=>g.id),
  customersBond:{},customerReturn:{},certificates:[],
- counter:{queue:[{guest:guests[0].id,recipe:'fish',strikes:0,patienceMax:75,patienceLeft:75},null],pity:0,lure:false,extra:false,blessing:0},
+ counter:{tables:[2,0,2,0,0,0],queue:[null,null],pity:0,lure:false,extra:false,blessing:0},
  shift:makeShift(0),
  owned:[...baseOwned],
  look:{...baseLook},
@@ -140,6 +147,7 @@ let db,storageOK=true
 try{
  const old=JSON.parse(localStorage.getItem(key))
  db=old?.version===1?old:newGame()
+ if(!Number.isInteger(db.starterIndex))db.starterSpun=true
  if(old?.version===1&&typeof db.introSeen!=='boolean'){
   db.introSeen=!!(db.served>0||db.ftue?.done||db.ftue?.dismissed)
  }
@@ -166,7 +174,21 @@ const beautyTier=()=>{
 const pickOne=arr=>arr[Math.floor(Math.random()*arr.length)]
 const queue=()=>db.counter.queue
 const grams=id=>db.fridgeGrams[id]||0
-const gain=(id,n)=>db.fridgeGrams[id]=grams(id)+n
+function reconcileShorts(){
+ if(!db.shift?.active)return
+ for(const order of pendingOrders().sort((a,b)=>a.arrival-b.arrival)){
+  for(const id of Object.keys(order.short||{})){
+   const fill=Math.min(order.short[id]||0,availableGrams(id))
+   if(fill&&!(order.short[id]-=fill))delete order.short[id]
+  }
+ }
+}
+function gain(id,n){
+ if(n>0&&!grams(id))(db.stockSince??={})[id]=db.completedShifts||0
+ db.fridgeGrams[id]=grams(id)+n
+ if(n>0&&db.shift?.active)reconcileShorts()
+ return grams(id)
+}
 const fridgeTier=()=>{let best=FRIDGE_TIERS[0];for(const t of FRIDGE_TIERS)if(db.owned.includes(t.id))best=t;return best}
 const fridgeCap=()=>fridgeTier().cap
 const fridgeUsed=()=>Object.values(db.fridgeGrams).reduce((s,n)=>s+(n>0?n:0),0)
@@ -180,7 +202,7 @@ function ingredientRefundFish(id,g){
 }
 function liquidateIngredient(id,g){
  const have=grams(id)
- const take=Math.min(have,Math.max(0,Math.floor(Number(g)||0)))
+ const take=Math.min(availableGrams(id),Math.max(0,Math.floor(Number(g)||0)))
  if(take<=0)return null
  const refund=ingredientRefundFish(id,take)
  const left=Math.max(0,have-take)
@@ -221,12 +243,8 @@ function arrivalRate(){
   : (typeof tr==='function'?tr(`✅ ${pct}% Ổn định`,`✅ ${pct}% Steady`):`✅ ${pct}%`)
  return {mul,pct,rep,inDebuff,debuffLeft,label}
 }
-function orderPatienceMax(d,g){
- const reqCount=Object.keys(d?.req||{}).length
- const base=g?.vip||d?.stars>=5?120:reqCount>=2||d?.stars>=3?105:75
- const beautyBoost=1+Math.min(.25,shopBeauty()/800)
- const tierBoost=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.getTrafficProfile().patienceMul:1
- return Math.round(base*beautyBoost*tierBoost)
+function orderPatienceMax(){
+ return BALANCE.patience[shiftTier()]+(ensureShift().help?15:0)
 }
 function ensureUnlockedIngredients(){
  if(!Array.isArray(db.unlockedIngredients)){
@@ -289,31 +307,12 @@ function canCookDish(k){
  const d=getDish(k)
  return !!d&&Object.entries(d.req||{}).every(([sl,n])=>grams(sl)>=n)
 }
-function assignOrder(i,g){
- const choices=Object.keys(db.recipes).filter(k=>!academyMeals.has(k)&&getDish(k))
- // Smart Risk-Reward: first 3 served dishes stay 100% in-stock for smooth onboarding;
- // afterwards ~70% prefer in-stock dishes & ~30% draw from full Recipe Book to reward proactive Market prep.
- const regChoices=choices.filter(k=>getDish(k).stars<=3)
- const vipChoices=choices.filter(k=>getDish(k).stars>=4)
- const basePool=g.vip&&!g.course?(vipChoices.length?vipChoices:choices):(regChoices.length?regChoices:choices)
- const stockedPool=basePool.filter(canCookDish)
- const preferStock=(db.served||0)<3||Math.random()<.7
- const pool=stockedPool.length&&preferStock?stockedPool:basePool
- const wId=db.weather||'sunny'
- const weatherPref=pool.filter(k=>{const d=getDish(k);return wId==='sunny'?d.coolScore>=.55:(wId==='rainy'||wId==='snowy'||wId==='stormy')?d.coolScore<=.45:false})
- const meals=g.course?academyVIP[g.course][3]:[]
- const recipe=g.course?pickOne(meals):pickOne(weatherPref.length&&Math.random()<.55?weatherPref:pool)
- const dishObj=getDish(recipe)
- const pMax=orderPatienceMax(dishObj,g)
- // Reusing a free queue slot must not let a newcomer skip the line.
- const arrival=1+Math.max(0,...queue().map(o=>o?.arrival||0))
- queue()[i]={guest:g.id,recipe,strikes:0,arrival,patienceMax:pMax,patienceLeft:pMax}
-}
 function declineOrder(slotIdx,reason='decline'){
  const o=queue()[slotIdx]
  if(!o)return null
  const g=guest(o.guest),d=getDish(o.recipe),wasSeated=!!o.place
- const repLoss=wasSeated?-8:-3
+ if(o.group&&reason==='decline')return null
+ const repLoss=wasSeated?-8:o.outside?-2:-3
  adjustReputation(repLoss,reason)
  const entry={guest:g.id,recipe:o.recipe,grade:0,fish:0,baseFish:0,tipFish:0,bell:0,ticket:0,at:Date.now(),left:true,reason}
  db.history.unshift(entry);db.history.length=Math.min(80,db.history.length)
@@ -322,6 +321,7 @@ function declineOrder(slotIdx,reason='decline'){
   sh.reviews.unshift({guest:g.name,dish:d?d.name:o.recipe,grade:0})
  }
  queue()[slotIdx]=null
+ reconcileShorts()
  save()
  return {repLoss,wasSeated,guest:g,dish:d}
 }
@@ -333,28 +333,10 @@ function pickWeightedGuest(list){
  for(let i=0;i<list.length;i++){r-=weights[i];if(r<=0)return list[i]}
  return list[list.length-1]
 }
-function refill(forceVIP=false){
- const c=db.counter,q=c.queue
- const seats=2+Number(level()>=6)+Number(c.extra||level()>=16)
- while(q.length<seats)q.push(null)
- const pool=guests.filter(g=>!visitPending(g)&&db.unlockedCustomers.includes(g.id))
- const eligible=vip=>pool.filter(g=>g.vip===vip&&!q.some(o=>o?.guest===g.id))
- for(let i=0;i<seats;i++){
- if(i===1||q[i])continue
- const g=pickWeightedGuest(eligible(false))
- if(g){assignOrder(i,g);c.pity++}
- }
- const baseVip=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.getTrafficProfile().vipChance:.12
- const vipProb=c.lure?Math.max(.35,baseVip+.15):(baseVip>0?baseVip+c.pity*.04:0)
- if(!q[1]&&eligible(true).length&&(forceVIP||(vipProb>0&&Math.random()<vipProb))){
- assignOrder(1,pickWeightedGuest(eligible(true)));c.pity=0
- }
-}
 function earnXP(n){
  const before=level()
  db.cat.xp+=n
  if(level()>before){
- refill()
  if(level()>=16&&!db.owned.includes('royal'))db.owned.push('royal')
  }
 }
@@ -369,51 +351,45 @@ function resolveOrder(i,grade,ev=null){
  let fish=0,baseFish=0,tipFish=0,bell=0,ticket=0
  if(grade){
  const prior=bond(g.id),sh=ensureShift(),bt=beautyTier()
- const fridgePerk=db.owned.includes('fridge-1')?1.05:1
- const rushBonus=(sh.active&&sh.rush?.2:0)
- const rawBase=d.base*fridgePerk*(1+[0,.1,.25,.3,.4,.5][r.stars]+(level()>=6?.1:0)+(g.price?.15:0)+s[1]*.03+(id==='soup'&&s[0]?(.15+(s[0]-1)*.0375):0))
- const base=rawBase*payScale
- baseFish=Math.max(1,Math.round(base*(1+rushBonus)*(c.blessing?1.2:1)))
- const tipChanceAdj=perfect?1:Math.min(.9,bt.tipChance*(score/90))
- const getsTip=perfect||Math.random()<tipChanceAdj
- if(getsTip){
-  const tipRate=(perfect?.5:.2)*(g.vip?2.4:1)*(1+bt.tipBonus+s[3]*.04+(Date.now()<db.dailyStreak.buff&&d.req.ca_tuoi?.3:0))
-  tipFish=Math.max(4,Math.round(base*tipRate*(c.blessing?1.2:1)))
- }
+ const favorite=favoriteOf(g)===id
+ const base=d.base*(1+.025*shiftTier())*(o.strikes?.8:1)
+ baseFish=Math.round(base)
+ const getsTip=!o.strikes&&(perfect||Math.random()<Math.min(.45,(favorite?.12:0)+s[3]*.02+bt.tipChance*.08))
+ tipFish=getsTip?Math.round(base*.15):0
  fish=baseFish+tipFish
  if(c.blessing)c.blessing--
  if(perfect&&g.vip)c.blessing=3
  if(perfect&&Math.random()<(g.vip?.5:.05))bell++
  if(perfect&&Math.random()<.15)ticket++
+ const supplyPaid=Math.min(fish,o.supply||0)
+ fish-=supplyPaid
  const repayment=Math.min(db.advance||0,Math.floor(fish/4))
  db.advance=(db.advance||0)-repayment
  fish-=repayment
- const netBase=Math.max(0,baseFish-repayment)
+ const netBase=Math.max(0,baseFish-repayment-supplyPaid)
  earnCurrency('fish',netBase,'Phục vụ '+d.name+` (${score}đ)`)
  if(tipFish>0)earnCurrency('fish',tipFish,'Tip ✨ ('+bt.name+')')
  if(bell>0)earnCurrency('bell',bell,'Thưởng từ '+g.name)
  if(ticket>0)earnCurrency('ticket',ticket,'Thưởng Hoàn hảo')
- db.customersBond[g.id]=(db.customersBond[g.id]||0)+(score>=90?2:grade)
+ db.customersBond[g.id]=(db.customersBond[g.id]||0)+(score>=90?2:grade)+(favorite?1:0)
  if(prior<3&&bond(g.id)>=3)grant(['tofu','salad','shrimp'][guests.indexOf(g)%3])
- if(prior<5&&bond(g.id)===5)gain('ca_tuoi',500)
+ if(prior<5&&bond(g.id)===5)gain('ca_tuoi',Math.min(fridgeFree(),500))
  db.served++;r.shards+=grade
- adjustReputation(score>=90?3:score>=70?1:-1,'Phục vụ '+d.name+` (${score}đ)`)
+ adjustReputation(perfect?1:.5,'Phục vụ '+d.name+` (${score}đ)`)
  if(sh.active){
   sh.served++;sh.fish+=fish;sh.bell+=bell;sh.xp+=grade*10;if(perfect)sh.perfect++
   sh.reviews.unshift({guest:g.name,dish:d.name,grade,score,returnPct})
-  const allowRush=typeof GuestTrafficEngine==='object'?GuestTrafficEngine.getTrafficProfile().rushEnabled:true
-  if(allowRush&&!sh.rush&&sh.served>=Math.ceil(sh.maxGuests/2))sh.rush=true
  }
- if(typeof GuestTrafficEngine==='object')GuestTrafficEngine.noteServed()
  }else{
   o.strikes++
   if(o.strikes>=2)adjustReputation(-8,'Khách rời quầy '+d.name)
  }
+ logDishResult(o,grade)
  const entry={guest:g.id,recipe:id,grade,score,returnPct,fish,baseFish,tipFish,bell,ticket,at:Date.now(),left:!grade&&o.strikes>=2}
  db.history.unshift(entry);db.history.length=Math.min(80,db.history.length)
  if(grade||entry.left){
   queue()[i]=null
-  if(!ensureShift().active)refill()
+  recordShiftService(o,grade)
  }
  else delete o.prep
  if(grade)earnXP(grade*10)

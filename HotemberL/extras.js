@@ -66,7 +66,7 @@ function applyImportSave(rawText){
    throw new Error('invalid')
   }
   const base=newGame()
-  db={...base,...parsed,mun:parsed.mun??null,
+  db={...base,...parsed,starterSpun:!Number.isInteger(parsed.starterIndex)||parsed.starterSpun===true,mun:parsed.mun??null,
    player:{...base.player,...parsed.player},
    currencies:{...base.currencies,...parsed.currencies},
    cat:{...base.cat,...parsed.cat},
@@ -80,7 +80,7 @@ function applyImportSave(rawText){
    ledger:Array.isArray(parsed.ledger)?parsed.ledger:[],
    unlockedIngredients:Array.isArray(parsed.unlockedIngredients)?parsed.unlockedIngredients:undefined
   }
-  save();closeSheet();go('home')
+  migrateDiner();save();closeSheet();go('home')
   toast(tr('Khôi phục Save thành công! Chào mừng trở lại, '+db.player.name,'Save restored! Welcome back, '+db.player.name))
  }catch{
   toast(tr('Mã Save JSON không hợp lệ hoặc sai định dạng!','Invalid Save JSON format!'))
@@ -107,8 +107,8 @@ const FTUE_STEPS=[
   id:'slice',
   titleVi:'Bước 3/5 · Kéo dao cắt nguyên liệu chuẩn gram',
   titleEn:'Step 3/5 · Slice Ingredients to Target Grams',
-  descVi:'Vuốt qua miếng cá trên thớt để cắt khoảng 200 ± 20 g rồi bấm Đưa vào nồi.',
-  descEn:'Swipe across the fish on the board (~200 ± 20 g) then put it in the pot.'
+  descVi:'Cắt theo số gram ghi trên từng thớt. Chạm để thêm nguyên liệu dùng trực tiếp.',
+  descEn:'Slice to each target weight. Tap ingredients that need no cutting.'
  },
  {
   id:'season',
@@ -153,7 +153,7 @@ function ftueStepAction(){
   if(inp&&inp.value.trim())db.player.name=inp.value.trim()
   f.step=1;trackFtueEvent('ftue_start');save();render(true)
  }else if(st===1){
-  trackFtueEvent('ftue_open_door');f.step=2;save();go('orders')
+  trackFtueEvent('ftue_open_door');f.step=2;save();if(ensureShift().active)go('orders');else openShiftPrepCheck()
  }else if(st===2){
   trackFtueEvent('ftue_slice_done');go('cook')
  }else if(st===3){
@@ -353,7 +353,7 @@ function journal(){
   </article>`
  }).join(''):panel(tr('Chưa có lượt phục vụ nào trong mục này. Hãy mở cửa đón khách nhé!','No served orders in this filter yet. Open the diner to welcome guests!'))
 
- return head(tr('Nhật ký Quầy & MèoReview','Diner Journal & Reviews'))+
+ return head(tr('Nhật ký Quầy & MèoReview','Diner Journal & Reviews'))+weeklyPanel()+
  `<section class="card jSummary">
   <div class="jKpi">
    <div><b>${avg.toFixed(1)} ★</b><small>MèoReview</small></div>

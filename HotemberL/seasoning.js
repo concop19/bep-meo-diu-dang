@@ -1,3 +1,55 @@
+function flavorCount(o){
+ return ensureShift().active?Math.max(2,Math.min(4,getDish(o.recipe).stars||2)):4
+}
+function quietKitchen(o){
+ const sh=ensureShift()
+ return sh.active&&!o.group&&!sh.help&&!pendingOrders().some(x=>x.group)&&
+  !(sh.partySize&&sh.elapsed>=sh.partyAt-15&&sh.partySent<sh.partySize)
+}
+function jarIndex(o,i){
+ return o.challenge==='swap'&&!o.identified&&i<2?1-i:i
+}
+function kitchenSkills(o){
+ const swap=o.challenge==='swap'&&!o.identified
+ return '<div class="skillTray">'+
+ (swap?btn(tr('Lọ bị tráo · Nhận diện','Swapped jars · Identify'),'identifyJars()','chip'):'')+
+ (level()>=3?btn(tr('Gợi ý lọ','Hint'),'suggestJar()','chip'):'')+
+ (level()>=6?btn(o.precise?tr('Định lượng ✓','Measured ✓'):tr('Định lượng','Measure'),'measureDose(this)','chip'):'')+
+ (level()>=10&&!o.mixed?btn(tr('Mắm + nấm · Umami','Fish sauce + mushroom'),"blendUmami()",'chip'):'')+'</div>'
+}
+function measureDose(button){
+ const o=current()
+ if(level()<6||!o)return
+ o.precise=!o.precise
+ button.textContent=o.precise?tr('Định lượng ✓','Measured ✓'):tr('Định lượng','Measure')
+ save()
+}
+function identifyJars(){
+ const o=current()
+ if(!o||level()<16)return
+ o.identified=true;selectedJar=null;save();render(true)
+}
+function suggestJar(){
+ const o=current()
+ if(!o?.prep||level()<3)return
+ const target=guest(o.guest).taste.slice(0,flavorCount(o))
+ const idx=target.findIndex((t,i)=>flavorStatus(o.prep.taste[i],t)==='under')
+ if(idx<0)return tasteBroth()
+ toast(tr('Thử lọ ','Try ')+spiceMeta[jarIndex(o,idx)].name)
+}
+function buyMushroom(){
+ if(level()<10||!hasMarketPass()||!pay(8,'fish',tr('Bột nấm','Mushroom powder')))return
+ db.powder=(db.powder||0)+1;save();render(true)
+}
+function blendUmami(){
+ const o=current()
+ if(level()<10||!o?.prep||o.mixed)return
+ if(!db.powder)return toast(tr('Mua bột nấm ở chợ · 8 Cá','Buy mushroom powder at market · 8 Fish'))
+ db.powder--;o.mixed=true
+ playPotSfx('ding');save();render(true)
+ toast(tr('Umami · +5 điểm nêm','Umami · +5 seasoning'))
+}
+
 const spiceMeta=[
  {key:'salt',name:'Muối',flavor:'Mặn',color:'#ffffff',stroke:'#9cb8c9',shape:'crystal'},
  {key:'sugar',name:'Đường',flavor:'Ngọt',color:'#ffe391',stroke:'#c78a2e',shape:'crystal'},
@@ -61,9 +113,9 @@ function potStage(o,g,d){
  if(!p.dropped)selectedJar=null
  const dishObj=d||getDish(o.recipe)
  const dishName=dishObj.name,sm=stationOf(dishObj)
- const allOk=g.taste.every((target,idx)=>flavorStatus(p.taste[idx],target)==='ok')
+ const allOk=g.taste.slice(0,flavorCount(o)).every((target,idx)=>flavorStatus(p.taste[idx],target)==='ok')
 
- const bubbles=flavors.map((name,i)=>{
+ const bubbles=flavors.slice(0,flavorCount(o)).map((name,i)=>{
   const v=p.taste[i],t=g.taste[i],st=flavorStatus(v,t)
   const left=Math.max(0,(t-tol)/5*100),right=Math.min(100,(t+tol)/5*100)
   return `<div class="fBubble fGauge ${st}" id="fg${i}">
@@ -75,7 +127,7 @@ function potStage(o,g,d){
   </div>`
  }).join('')
 
- const jars=spiceMeta.map((m,i)=>`<button type="button" class="spiceJar benchJar ${selectedJar===i?'picked':''}" id="jar${i}" data-spice="${i}" onclick="selectJar(${i})">
+ const jars=spiceMeta.slice(0,flavorCount(o)).map((m,i)=>`<button type="button" class="spiceJar benchJar ${selectedJar===i?'picked':''}" id="jar${i}" data-spice="${i}" onclick="selectJar(${i})">
   <span class="jarArt">${seasonImg(m.key)}</span>
   <span class="jarTag"><b>${m.name}</b></span>
  </button>`).join('')
@@ -150,7 +202,7 @@ function potStage(o,g,d){
     ${db.recipes[o.recipe]?.stars>=3?btn(tr('★ Nấu tự động','★ Auto Cook'),'serve(true)','chip'):''}
    </div>
   </div>
- </section>`
+ </section>${kitchenSkills(o)}`
 }
 
 function selectJar(key){
@@ -366,7 +418,7 @@ function syncFlavorRow(i,wasOk){
    burst._t=setTimeout(()=>burst.hidden=true,900)
   }
  }
- const allOk=g.taste.every((target,idx)=>flavorStatus(o.prep.taste[idx],target)==='ok')
+ const allOk=g.taste.slice(0,flavorCount(o)).every((target,idx)=>flavorStatus(o.prep.taste[idx],target)==='ok')
  const statusEl=$('potStatus')
  if(statusEl){
   statusEl.textContent=allOk?'✨ Chuẩn vị hoàn hảo!':`Đang nêm ${flavors[i]}…`
@@ -391,7 +443,7 @@ function shakeEquippedOnce(){
  const i=selectedJar
  triggerPourAnim(false)
  spawnParticles(i,7)
- stepSpice(i,0.5)
+ stepSpice(jarIndex(o,i),(db.completedShifts||0)<2||o.precise||ensureShift().help?.5:.4+Math.floor(Math.random()*3)/10)
  playPotSfx('sprinkle',o.prep.taste[i],i)
  navigator.vibrate?.(10)
  save()
@@ -421,7 +473,7 @@ function startActiveShake(e){
    }
    const dt=(ts-pourState.lastTick)/1000
    pourState.lastTick=ts
-   stepSpice(i,dt*1.35)
+   stepSpice(jarIndex(o,i),dt*1.35)
    if(ts-pourState.lastFx>145){
     pourState.lastFx=ts
     spawnParticles(i,3)
@@ -444,8 +496,10 @@ function stopActiveShake(e){
  if(e.type==='pointerup'&&!st.held){
   shakeEquippedOnce()
  }else{
-  if(o?.prep)o.prep.taste[st.i]=Math.round(o.prep.taste[st.i]*10)/10
-  syncFlavorRow(st.i,true)
+  if(!o?.prep)return
+  const real=jarIndex(o,st.i)
+  o.prep.taste[real]=Math.round(o.prep.taste[real]*10)/10
+  syncFlavorRow(real,true)
   save()
  }
 }
@@ -497,7 +551,7 @@ function tasteBroth(){
  const o=current(),g=guest(o.guest)
  if(!o?.prep)return
  const hints=[]
- flavors.forEach((name,i)=>{
+ flavors.slice(0,flavorCount(o)).forEach((name,i)=>{
   const st=flavorStatus(o.prep.taste[i],g.taste[i])
   if(st==='under')hints.push('thiếu '+name.toLowerCase())
   else if(st==='over')hints.push('hơi dư '+name.toLowerCase())

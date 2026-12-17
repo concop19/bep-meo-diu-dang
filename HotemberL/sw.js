@@ -6,7 +6,7 @@
 //   - Cache-First: static images, SVGs, CSS, JS, fonts under ./assets/
 // =============================================================================
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2-diner-s';
 const SHELL_CACHE = `bep-meo-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `bep-meo-runtime-${CACHE_VERSION}`;
 

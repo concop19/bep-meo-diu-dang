@@ -25,7 +25,7 @@ const departments=[
 const originalPrices={strawberry_apron:300,fish_apron:200,bunny_hat:450,chef_hat:100,royal:25,orange:600,steel:200,blue:300,'fridge-3':300,'fridge-9':400,'fridge-10':900,'fridge-1':15,'fridge-6':30,'chair-1':200,'chair-2':150,'table-1':400,'table-2':400}
 const basePrices={outfit:300,headwear:300,prop:150,medicine:600,fridge:600,chair:200,table:400,fruit:100,floor:150,wall:150,frame:150}
 const goods=departments.flatMap(([,keys],tab)=>Object.keys(keys).flatMap(k=>catalog[k].map(({name,id},i)=>
- [tab,name,k,id,originalPrices[id]??basePrices[k]+i%4*50,['royal','fridge-1','fridge-6'].includes(id)?'bell':'fish'])))
+ [tab,name,k,id,FRIDGE_TIERS.find(t=>t.id===id)?.price??originalPrices[id]??basePrices[k]+i%4*50,id==='royal'?'bell':'fish'])))
 const initialLook=Object.fromEntries(['medicine','fruit','floor','wall','frame'].map(k=>[k,catalog[k][0].id]))
 initialLook.prop='spoon'
 const owns=id=>db.owned.includes(id)||Object.values(initialLook).includes(id)
@@ -212,6 +212,7 @@ function sendLook(){
 function equip(){
  const [,,k,id,cost,coin='fish']=goods[trial]
  if(!owns(id)){
+  if(k==='fridge'&&(!canUpgrade()||nextFridgeTier()?.id!==id))return toast(tr('Cần nâng tủ theo thứ tự và trả khoản quá hạn','Upgrade in order and clear arrears'))
   const sv=coin==='fish'?bestVoucher('shop'):null
   const finalCost=sv?Math.max(1,Math.round(cost*(1-sv.pct))):cost
   if(!spendCurrency(coin,finalCost,'Mua '+goods[trial][1]))return

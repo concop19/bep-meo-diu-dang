@@ -1,0 +1,125 @@
+{
+  "pricing_mode": "pure",
+  "vnd_per_fish": 1081.883260732126,
+  "markup": 2.309013086637,
+  "labor": 12.065050020309188,
+  "price_floor": 5.0,
+  "bonus_cap": 0.6,
+  "tip_prob": 0.2693949717769417,
+  "tip_rate": 0.15,
+  "tier_X": [
+    165,
+    231,
+    297,
+    374,
+    452
+  ],
+  "tier_Y": [
+    7,
+    10,
+    13,
+    18,
+    24
+  ],
+  "tier_Z_ref": [
+    26,
+    28,
+    30,
+    33,
+    36
+  ],
+  "tier_lv": [
+    1,
+    3,
+    6,
+    10,
+    16
+  ],
+  "arrival_span": 0.8627062177720931,
+  "counter_cap": 2,
+  "counter_wait": 19.808982680106517,
+  "patience_seated": {
+    "1": 75,
+    "2": 75,
+    "3": 105,
+    "4": 120,
+    "5": 120
+  },
+  "patience_mul": 1.35,
+  "seated_mult": 1.0,
+  "bell_ratio": 0.5299603561390429,
+  "bell_cd": 6.0,
+  "lucky_windows": 1,
+  "lucky_reward_fish": 15.0,
+  "lucky_reward_bell": 0.0,
+  "frenzy_from_shift": 3,
+  "frenzy_k": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "frenzy_wait": 45.0,
+  "frenzy_pay_mul": 0.8182352766908493,
+  "frenzy_bonus_fish": 21.930114576718147,
+  "rep_lost_seated": -8.0,
+  "rep_lost_counter": -3.0,
+  "rep_lost_outside": -2.0,
+  "rep_turned_away": -1.0,
+  "rep_perfect": 1.0,
+  "rep_good": 0.5,
+  "debt_period": 5,
+  "debt_ratio": 0.20471493840805186,
+  "debt_installments": 6,
+  "start_seats": 4,
+  "start_cash": 260.44441712633875,
+  "fridge_caps": [
+    3500,
+    7000,
+    12000,
+    18000,
+    28000
+  ],
+  "fridge_costs": [
+    0,
+    158,
+    348,
+    632,
+    1264
+  ],
+  "seat_costs": [
+    163,
+    298,
+    474,
+    704,
+    1016,
+    1422,
+    1964,
+    2709
+  ],
+  "seat_max": 12,
+  "spoil_shifts": 4,
+  "spoil_refund": 0.0,
+  "unlock_ing_cost": 42.770889487788885,
+  "gacha_price": 173.31441335222902,
+  "gacha_pity": 10,
+  "pack_g": 500,
+  "base_cook_T": {
+    "1": 16,
+    "2": 18,
+    "3": 22,
+    "4": 26,
+    "5": 30
+  },
+  "skill_T_cut_per_lv": 0.01,
+  "menu_slots": [
+    4,
+    4,
+    5,
+    6,
+    7
+  ],
+  "xp_serve": 10.0,
+  "xp_perfect": 20.0
+}

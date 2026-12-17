@@ -84,8 +84,10 @@
   const [who,name,title,meals]=academyVIP[id]
   check(meals.every(k=>db.recipes[k]),'meals '+id)
   db.counter.queue=[null,null];db.shift=makeShift()
-  go('hall');toggleRealShift()
-  check(queue()[1]?.guest===who&&meals.includes(queue()[1].recipe)&&!queue()[1].place,'visit '+id)
+  db.starterSpun=true
+  grant('fish');db.fridgeGrams={...getDish(meals[0]).req,ca_tuoi:500}
+  go('hall');toggleRealShift();draftMenu=['fish',meals[0]];startMenuShift()
+  check(queue()[1]?.guest===who&&meals.includes(queue()[1].recipe)&&!queue()[1].place,'visit '+id+JSON.stringify([queue(),db.welcome,db.menu,db.counter.tables,db.fridgeGrams]))
   admit(queue()[1]);check(route==='home'&&queue()[1].place,'accepted '+id)
  }
  check(!db.welcome.length,'pending')

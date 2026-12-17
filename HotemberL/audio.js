@@ -387,6 +387,20 @@ const AudioEngine = (() => {
   play('sfx_shake_chili_pepper', { volume: 0.72, rate: 0.9, jitter: 0.05 })
  }
 
+ let lastGuestMeowAt = 0
+ function playGuestMeow(count = 1) {
+  if (!enabled()) return
+  const now = performance.now()
+  if (now - lastGuestMeowAt < 650) return
+  lastGuestMeowAt = now
+  const rates = count >= 2 ? [1.02, 1.18, 1.28] : [1.05, 1.16, 1.10]
+  rates.forEach((rate, idx) => {
+   setTimeout(() => {
+    if (enabled()) play('sfx_cat_chef_meow_happy', { volume: idx === 1 ? 0.86 : 0.78, rate, jitter: 0.04, cooldown: 0 })
+   }, idx * 220)
+  })
+ }
+
  // Unlock audio & preload core P0 SFX on first user interaction
  const onFirstGesture = () => {
   unlock()
@@ -395,7 +409,8 @@ const AudioEngine = (() => {
    'sfx_knife_swipe_guide', 'sfx_slice_fish_seafood', 'sfx_slice_meat_boneless', 'sfx_slice_veg_crunchy', 'sfx_slice_perfect_ding',
    'sfx_jar_pick_bench', 'sfx_shake_salt_sugar_tap', 'sfx_pour_lemon_sour', 'sfx_shake_chili_pepper',
    'sfx_pour_fish_sauce', 'sfx_ladle_water_dilute', 'sfx_flavor_sweetspot_ding',
-   'sfx_coin_fish_gain', 'sfx_buy_item_checkout', 'sfx_not_enough_coin'
+   'sfx_coin_fish_gain', 'sfx_buy_item_checkout', 'sfx_not_enough_coin',
+   'sfx_cat_chef_meow_happy'
   ])
  }
  ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, onFirstGesture, { once: true, capture: true }))
@@ -424,6 +439,7 @@ const AudioEngine = (() => {
   stopAmbience,
   playSlice,
   playDirectPrep,
+  playGuestMeow,
   preload
  }
 })()

@@ -1,0 +1,385 @@
+
+const dinerTier=()=>BALANCE.thresholds.filter(n=>db.served>=n).length-1
+const guestRangeFor=(t=dinerTier())=>BALANCE.guestRange?.[t]||[BALANCE.guests[t],BALANCE.guests[t]]
+const guestRangeText=(t=dinerTier())=>{const [a,b]=guestRangeFor(t);return a===b?String(a):`${a}–${b}`}
+const shiftTier=()=>ensureShift().tier??dinerTier()
+const menuLimit=()=>BALANCE.slots[shiftTier()]
+const pendingOrders=()=>queue().filter(Boolean)
+const lockedStock=(id,except)=>pendingOrders().reduce((n,o)=>n+(o===except?0:Math.max(0,(getDish(o.recipe)?.req[id]||0)-(o.delivery?.[id]||0)-(o.short?.[id]||0))),0)
+const availableGrams=(id,except)=>Math.max(0,grams(id)-lockedStock(id,except))+(except?.delivery?.[id]||0)
+const portions=(k,o)=>!o&&db.shift?.supply?.recipe===k?1:Math.min(...Object.entries(getDish(k).req).map(([id,g])=>Math.floor(availableGrams(id,o)/g)))
+const goodWeather=k=>{
+ const cool=getDish(k).coolScore
+ return db.weather==='sunny'?cool>=.55:['foggy','snowy','stormy','rainy'].includes(db.weather)&&cool<=.45
+}
+function favoriteOf(g){
+ if(g.course)return academyVIP[g.course][3][0]
+ const owned=Object.keys(db.recipes).filter(k=>!academyMeals.has(k)&&getDish(k)).sort()
+ return db.favorites?.[g.id]||owned[guests.indexOf(g)%owned.length]
+}
+function suggestMenu(){
+ const vip=db.welcome?.[0]&&guest(db.welcome[0])
+ const interest=new Set(guests.filter(g=>db.unlockedCustomers.includes(g.id)).map(favoriteOf))
+ const score=k=>Math.min(5,portions(k))*8+Number(goodWeather(k))*2+Number(interest.has(k))*2+
+  (vip&&academyVIP[vip.course][3].includes(k)&&portions(k)?100:0)+
+  Number(Object.keys(getDish(k).req).some(id=>oldStock(id)))
+ return Object.keys(db.recipes).filter(k=>getDish(k)).map(k=>[k,score(k)]).sort((a,b)=>b[1]-a[1]).slice(0,menuLimit()).map(([k])=>k)
+}
+function oldStock(id){
+ return grams(id)>0&&['Thịt','Hải sản','Rau củ','Trái cây','Sữa & Trứng'].includes(items[id]?.category)&&
+  (db.completedShifts||0)-(db.stockSince?.[id]||0)>=3
+}
+let draftMenu=[],menuQuery=''
+function openShiftPrepCheck(preferred){
+ if(demo)return
+ if(!db.starterSpun)return openStarterBox()
+ if(ensureShift().active)return shiftPanel()
+ menuQuery=''
+ draftMenu=preferred&&db.recipes[preferred]?[preferred]:suggestMenu()
+ show(tr('Thực đơn ca mới','Plan this shift'),`<div class="planTop">
+ <b>${currentWeather().icon} ${currentWeather().name} · ${guestRangeText()} ${tr('khách','guests')}</b>
+ <small>${tr('Chọn món theo kho. Số phần từng món dùng chung nguyên liệu.','Choose dishes based on stock. Servings share ingredients.')}</small>
+ <div>${btn(tr('Gợi ý','Suggest'),'draftMenu=suggestMenu();paintMenu()','chip')}
+ ${db.menu?.length?btn(tr('Ca trước','Last menu'),'draftMenu=db.menu.filter(k=>db.recipes[k]).slice(0,menuLimit());paintMenu()','chip'):''}
+ ${btn(tr('Bỏ chọn','Clear'),'draftMenu=[];paintMenu()','chip')}</div>
+ <input type="search" placeholder="${tr('Tìm món trong sổ…','Search recipes…')}" oninput="menuQuery=fold(this.value);paintMenu()"></div>
+ <div id="menuRows"></div><div id="menuFooter"></div>`)
+ paintMenu()
+}
+function toggleMenuDish(key){
+ if(draftMenu.includes(key))draftMenu=draftMenu.filter(k=>k!==key)
+ else if(draftMenu.length>=menuLimit())return toast(tr('Bỏ một món để đổi món mới','Remove a dish to make space'))
+ else draftMenu.push(key)
+ paintMenu()
+}
+function paintMenu(){
+ const favorites=guests.filter(g=>db.unlockedCustomers.includes(g.id)).map(g=>[favoriteOf(g),g.name])
+ const keys=Object.keys(db.recipes).filter(k=>getDish(k)&&fold(getDish(k).name).includes(menuQuery))
+ const rows=keys.map(k=>({k,n:portions(k),d:getDish(k)})).sort((a,b)=>Number(draftMenu.includes(b.k))-Number(draftMenu.includes(a.k))||b.n-a.n)
+ $('menuRows').innerHTML=rows.slice(0,60).map(({k,n,d})=>{
+  const who=favorites.find(f=>f[0]===k)?.[1],on=draftMenu.includes(k)
+  return `<button class="menuPick ${on?'chosen':''}" aria-pressed="${on}" onclick="toggleMenuDish('${d.key}')">${dishImg(k,42)}<span><b>${esc(d.name)}</b><small>${n} ${tr('phần','servings')} · +${d.base-d.cogs} ${tr('Cá','Fish')} ${goodWeather(k)?currentWeather().icon:''} ${who?'♥ '+who:''} ${academyMeals.has(k)?'VIP':''}</small></span><strong>${on?'✓':'+'}</strong></button>`
+ }).join('')
+ const ready=draftMenu.some(k=>!academyMeals.has(k)&&portions(k)>0)
+ const lacks=draftMenu.some(k=>!portions(k))
+ $('menuFooter').innerHTML=`<b>${draftMenu.length}/${menuLimit()} ${tr('món','dishes')}</b> `+
+ (lacks?btn(tr('Mua bù','Restock'),'goMarketForShiftMissing()','chip'):'')+
+ (ready?btn(tr('Mở cửa đón khách','Open diner'),'startMenuShift()','cta startMenu'):
+  `<small>${tr('Cần một món thường đủ đồ.','Select an in-stock regular dish.')}</small>`+btn(tr('Đi chợ','Market'),"go('market')",'line')+rescue())
+}
+function startMenuShift(supply=null){
+ if(ensureShift().active||!db.starterSpun||!draftMenu.length||draftMenu.length>menuLimit()||
+ new Set(draftMenu).size!==draftMenu.length||draftMenu.some(k=>!db.recipes[k])||(!supply&&!draftMenu.some(k=>!academyMeals.has(k)&&portions(k))))return
+ db.menu=draftMenu.slice()
+ db.favorites??={}
+ for(const g of guests)if(db.unlockedCustomers.includes(g.id))db.favorites[g.id]??=favoriteOf(g)
+ db.counter.queue=[null,null]
+ seatIndex=0;focusedDiner=null
+ db.shift=plannedShift(ensureShift().number+1)
+ if(supply)db.shift.supply=supply
+ AudioEngine.play('sfx_diner_door_open')
+ closeSheet();advanceShift(0);paintShiftHud()
+ if(route==='home')refreshCounter()
+ else go('home')
+}
+function plannedShift(number,random=Math.random){
+ const tier=dinerTier(),duration=BALANCE.seconds[tier]
+ const [minG,maxG]=guestRangeFor(tier)
+ const maxGuests=minG+Math.floor(random()*(maxG-minG+1))
+ const partySize=(db.completedShifts||0)>=2&&random()<BALANCE.partyChance?Math.min(BALANCE.party[tier],Math.max(0,maxGuests-1)):0
+ const partyAt=partySize?Math.round(duration*(.34+.26*random())):null
+ const count=maxGuests-partySize
+ const regular=[0]
+ let rem=count-1
+ const waves=[]
+ while(rem>0){
+  let size=1
+  if(rem>=3&&tier>=2&&random()<.14)size=3
+  else if(rem>=2&&random()<.55)size=2
+  waves.push(size);rem-=size
+ }
+ const perGuest=[18.5,17.5,16.5,15.5,14.5][tier]||16
+ let t=0,prevSize=1
+ const maxT=Math.max(20,duration-20)
+ waves.forEach((size,idx)=>{
+  const baseGap=idx===0?(10+random()*4):(prevSize*perGuest*(.85+random()*.30))
+  t=Math.min(maxT,Math.round(t+baseGap))
+  if(partyAt&&Math.abs(t-partyAt)<14)t=Math.min(maxT,partyAt+14)
+  for(let k=0;k<size;k++)regular.push(t)
+  prevSize=size
+ })
+ regular.sort((a,b)=>a-b)
+ return {...makeShift(number),open:true,active:true,tier,duration,maxGuests,elapsed:0,regular,partyAt,partySize,partySent:0,partyServed:0,
+  rings:0,bellMax:BALANCE.bells[tier],bellReady:0,luckyAt:Math.round(duration*(.15+.65*random())),eating:[],
+  help:!!db.settings.assist&&(db.completedShifts||0)>=2,shown:0}
+}
+function ordersFor(g){
+ const menu=ensureShift().menu||db.menu||Object.keys(db.recipes)
+ return menu.filter(k=>db.recipes[k]&&(g.course?academyVIP[g.course][3].includes(k):!academyMeals.has(k)))
+}
+function chooseDish(g,force=false){
+ const menu=ordersFor(g)
+ const ready=menu.filter(k=>portions(k))
+ const list=ready.length?ready:force?menu:[]
+ if(!list.length)return null
+ if(list.includes(favoriteOf(g)))return favoriteOf(g)
+ const seasonal=list.filter(goodWeather)
+ return pickOne(seasonal.length?seasonal:list)
+}
+function assignOrder(i,g,group=false){
+ const offer=!g.vip&&ensureShift().supply
+ const recipe=offer?.recipe||chooseDish(g,!g.vip||group)
+ if(!recipe)return false
+ const sh=ensureShift(),pMax=group?45:26
+ const short={}
+ for(const [id,n] of Object.entries(getDish(recipe).req)){
+  const deficit=n-availableGrams(id)
+  if(deficit>0)short[id]=deficit
+ }
+ queue()[i]={guest:g.id,recipe,strikes:0,arrival:++sh.shown,patienceMax:pMax,patienceLeft:pMax,group,outside:group,short}
+ if(offer){
+  queue()[i].delivery=short
+  queue()[i].short={}
+  queue()[i].supply=Math.round(Object.entries(short).reduce((s,[k,n])=>s+items[k].price*n/500,0))
+  delete sh.supply
+ }
+ return true
+}
+function queueGuest(group=false){
+ const sh=ensureShift()
+ const list=guests.filter(g=>db.unlockedCustomers.includes(g.id))
+ const vip=!group&&!sh.welcomed&&db.welcome?.[0]&&guest(db.welcome[0])
+ const welcome=vip&&chooseDish(vip)&&freePlace({guest:vip.id})
+ const normal=list.filter(g=>!g.vip)
+ const special=list.filter(g=>g.vip&&!visitPending(g)&&chooseDish(g)&&freePlace({guest:g.id}))
+ const odds=GuestTrafficEngine.getTrafficProfile().vipChance
+ const pool=(!group&&special.length&&Math.random()<odds)?special:normal
+ const unique=pool.filter(g=>!pendingOrders().some(o=>o.guest===g.id))
+ const g=welcome?vip:pickWeightedGuest(unique.length?unique:pool)
+ if(!g)return false
+ let slot=g.vip&&!queue()[1]?1:queue().findIndex((o,i)=>!o&&i!==1)
+ if(slot<0)slot=queue().length
+ if(!assignOrder(slot,g,group))return false
+ if(welcome){db.welcome.shift();sh.welcomed=true}
+ return queue()[slot]
+}
+function notifyGuestArrival(arrived,isParty=false){
+ if(!arrived?.length)return
+ AudioEngine?.playGuestMeow?.(isParty?ensureShift().partySize:arrived.length)
+ if(isParty){
+  const n=ensureShift().partySize||arrived.length
+  toast(tr(`🐱 Meo meo meo! Đoàn ${n} khách mới vừa vào quán!`,`🐱 Meow meow meow! A party of ${n} new guests just arrived!`))
+  return
+ }
+ if(arrived.length>=2){
+  const names=arrived.map(o=>guest(o.guest).name).join(', ')
+  toast(tr(`🐱 Meo meo meo! ${arrived.length} khách mới vừa vào: ${names}`,`🐱 Meow meow meow! ${arrived.length} new guests arrived: ${names}`))
+  return
+ }
+ const o=arrived[0],g=guest(o.guest),d=getDish(o.recipe)
+ toast(tr(`🐱 Meo meo meo! Khách mới ${g.name} vừa vào${d?' gọi '+d.name:''}!`,`🐱 Meow meow meow! New guest ${g.name} arrived${d?' for '+d.name:''}!`))
+}
+function canInvite(){
+ const sh=ensureShift()
+ return sh.open&&sh.regular?.length>0&&counterGuests().length<3&&db.menu.some(k=>!academyMeals.has(k)&&getDish(k))
+}
+function bellLucky(sh){
+ return !sh.luckyUsed&&sh.elapsed>=sh.luckyAt&&sh.elapsed<sh.luckyAt+3
+}
+function ringBell(){
+ if(demo)return
+ const sh=ensureShift()
+ if(!sh.active)return openShiftPrepCheck()
+ if(!canInvite()||sh.elapsed<sh.bellReady||sh.rings>=sh.bellMax)return toast(tr('Chưa thể mời khách','Cannot invite yet'))
+ const o=queueGuest()
+ if(!o)return
+ sh.regular.shift()
+ if(bellLucky(sh))sh.luckyUsed=true
+ else sh.rings++
+ sh.bellReady=sh.elapsed+6
+ playBellSfx();refreshShiftView()
+ setTimeout(()=>AudioEngine?.playGuestMeow?.(1),180)
+ const g=guest(o.guest),d=getDish(o.recipe)
+ toast(tr(`🐱 Meo meo meo! Khách mới ${g.name} vừa vào${d?' gọi '+d.name:''}!`,`🐱 Meow meow meow! New guest ${g.name} arrived${d?' for '+d.name:''}!`))
+}
+function toggleRealShift(){
+ if(demo)return
+ const sh=ensureShift()
+ if(!sh.active)return openShiftPrepCheck()
+ if(!sh.open)return pendingOrders().length?shiftPanel():endRealShift()
+ sh.open=false;sh.regular=[]
+ if(!sh.warned)sh.partySize=0
+ if(shiftFinished())return endRealShift()
+ refreshShiftView()
+}
+function shiftFinished(){
+ const sh=ensureShift()
+ return sh.active&&!sh.open&&!pendingOrders().length&&!(sh.partySent<sh.partySize)
+}
+function advanceShift(seconds){
+ const sh=ensureShift()
+ if(!sh.active||!sh.regular)return
+ sh.elapsed+=seconds
+ sh.eating=sh.eating.filter(x=>x.until>sh.elapsed)
+ let changed=false
+ if(sh.partySize&&!sh.warned&&sh.elapsed>=sh.partyAt-5){
+  sh.warned=true;AudioEngine.play('sfx_cat_chef_meow_happy',{rate:1.15,volume:.75});changed=true
+  toast(tr('Đoàn sắp tới!','Party incoming!'))
+ }
+ const partyArrived=[]
+ while(sh.partySent<sh.partySize&&sh.elapsed>=sh.partyAt+1.25*sh.partySent){
+  const po=queueGuest(true)
+  if(!po)break
+  if(sh.partySent===0)partyArrived.push(po)
+  sh.partySent++;changed=true
+ }
+ if(partyArrived.length)notifyGuestArrival(partyArrived,true)
+ if(sh.open&&!pendingOrders().length){
+  if(sh.regular.length&&sh.regular[0]>sh.elapsed+3){
+   const pull=sh.regular[0]-(sh.elapsed+3)
+   sh.regular=sh.regular.map(t=>Math.max(sh.elapsed+3,t-pull))
+   changed=true
+  }else if(!sh.regular.length&&sh.partySent<sh.partySize&&sh.partyAt>sh.elapsed+7){
+   sh.partyAt=sh.elapsed+7;changed=true
+  }
+ }
+ const arrived=[]
+ while(sh.open&&sh.regular.length&&sh.regular[0]<=sh.elapsed&&canInvite()){
+  const ro=queueGuest()
+  if(!ro)break
+  sh.regular.shift();arrived.push(ro);changed=true
+ }
+ if(arrived.length)notifyGuestArrival(arrived,false)
+ if(sh.open&&sh.elapsed>=sh.duration){sh.open=false;sh.regular=[];changed=true}
+ if(sh.open&&!sh.regular.length&&sh.partySent===sh.partySize){sh.open=false;changed=true}
+ if(changed)save()
+ return changed
+}
+function recordShiftService(o,grade){
+ const sh=ensureShift()
+ if(!sh.active||!sh.regular)return
+ if(o.place&&grade)sh.eating.push({place:o.place,guest:o.guest,until:sh.elapsed+BALANCE.eating})
+ if(o.group&&grade&&++sh.partyServed===sh.partySize&&sh.elapsed-sh.partyAt<=Math.max(90,23*sh.partySize)+(sh.help?20:0)){
+  sh.bonus=BALANCE.partyBonus
+  earnCurrency('fish',sh.bonus,tr('Phục vụ trọn đoàn','Party bonus'))
+  sh.fish+=sh.bonus
+ }
+}
+
+function quickQuote(){
+ const missing={}
+ for(const o of pendingOrders())for(const [id,g] of Object.entries(o.short||{}))missing[id]=(missing[id]||0)+g
+ if(!Object.keys(missing).length){
+  const k=db.menu?.filter(k=>!academyMeals.has(k)).sort((a,b)=>getDish(a).base-getDish(b).base)[0]
+  if(k&&!db.menu.some(k=>!academyMeals.has(k)&&portions(k)))for(const [id,g] of Object.entries(getDish(k).req)){
+   const shortage=g-availableGrams(id)
+   if(shortage>0)missing[id]=shortage
+  }
+ }
+ const cost=Math.round(Object.entries(missing).reduce((sum,[k,n])=>sum+items[k].price*n/500,0)*BALANCE.express)
+ return {missing,cost,loan:Math.max(0,cost-db.currencies.fish)}
+}
+function showQuick(){
+ const {missing,cost,loan}=quickQuote()
+ if(!Object.keys(missing).length)return shiftPanel()
+ const group=pendingOrders().some(o=>o.group&&Object.keys(o.short||{}).length)
+ show(tr('Giao ngay tại bếp','Express delivery'),`<section class="card">${Object.entries(missing).map(([id,n])=>row(art(id,36)+items[id].name,`${n} g`)).join('')}
+ <h3>${cost} ${tr('Cá · 140% giá chợ','Fish · 140% of market price')}</h3>
+ ${loan&&group?`<small>${tr('Mun cho vay','Mun lends')} ${loan} · ${tr('Gốc và lãi kỳ tới','Due incl. interest')} ${Math.round(((db.mun?.loan||0)+loan)*1.1)} ${tr('Cá · lãi 10%','Fish · 10% interest')}</small>`:''}</section>`+
+ (loan&&group?'<div id="munHelp" style="height:96px"></div>':'')+
+ (loan&&!group?rescue():btn(loan?tr('Vay Mun và mua','Borrow and buy'):tr('Mua ngay','Buy now'),`buyQuick(${cost},${loan})`,'cta quickBuy')))
+ if($('munHelp'))paintMun($('munHelp'),'loan')
+}
+function buyQuick(price,borrow){
+ const {missing,cost,loan}=quickQuote()
+ if(!Object.keys(missing).length)return closeSheet()
+ if(price!==cost||borrow!==loan)return showQuick()
+ const orders=pendingOrders().filter(o=>Object.keys(o.short||{}).length)
+ if(loan&&!orders.some(o=>o.group))return
+ if(!orders.length&&Object.values(missing).reduce((s,g)=>s+g,0)>fridgeFree())return toast(tr('Dọn chỗ trong tủ trước','Make room in the fridge'))
+ if(!pay(cost-loan,'fish',tr('Giao nhanh','Express delivery')))return
+ if(loan){db.mun??=munNew();db.mun.loan=(db.mun.loan||0)+loan}
+ if(orders.length)for(const o of orders){
+  o.delivery=o.delivery||{}
+  for(const [id,g] of Object.entries(o.short||{}))o.delivery[id]=(o.delivery[id]||0)+g
+  o.short={}
+ }
+ else for(const [id,g] of Object.entries(missing))gain(id,g)
+ if(ensureShift().active)ensureShift().express=(ensureShift().express||0)+1
+ AudioEngine.play('sfx_buy_item_checkout')
+ if(loan){
+  AudioEngine.play('sfx_cat_chef_meow_happy',{volume:.6})
+  toast(tr('Mun ứng giúp ','Mun covered ')+loan+' 🐟')
+ }
+ save();render(true)
+}
+function goMarketForPendingMissing(){
+ const {missing}=quickQuote()
+ if(!Object.keys(missing).length)return go('market')
+ marketTab='owned'
+ Object.entries(missing).forEach(([id,diff])=>{
+  if(!isIngUnlocked(id))ensureUnlockedIngredients().push(id)
+  const step=buyTiers(id)[0],add=Math.ceil(diff/step)*step
+  marketCart[id]=Math.max(marketCart[id]||0,add)
+ })
+ closeSheet();save()
+ if(hasMarketPass())go('market')
+ else openMarket3D()
+}
+function shiftPanel(){
+ const sh=ensureShift()
+ if(!sh.active)return openShiftPrepCheck()
+ if(shiftFinished())return endRealShift()
+ const cards=pendingOrders().sort((a,b)=>a.patienceLeft-b.patienceLeft).map(o=>{
+  const i=queue().indexOf(o),miss=Object.keys(o.short||{}).length
+  return `<div class="kitchenTicket">${dishImg(o.recipe,38)}<div><b>${guest(o.guest).name} · <span data-wait="${i}">${Math.ceil(o.patienceLeft)}</span>s</b><small>${o.outside?tr('Ngoài cửa','Outside'):o.place?tr('Bàn ','Table ')+(o.place[0]+1):tr('Quầy','Counter')} · ${getDish(o.recipe).name}${miss?' · ⚠️ '+tr('Thiếu đồ','Short'):''}</small></div>`+
+  (o.place?btn(miss?tr('Mua đồ','Restock'):tr('Nấu','Cook'),`seatIndex=${i};go('cook')`,'chip'):btn(tr('Xếp bàn','Seat'),`admit(queue()[${i}])`,'chip'))+'</div>'
+ }).join('')
+ const hasMissing=Object.keys(quickQuote().missing).length>0
+ show(tr(`Ca ${sh.number} · ${sh.served}/${sh.maxGuests} khách`,`Shift ${sh.number} · ${sh.served}/${sh.maxGuests} guests`),`<div id="shiftCards">${cards}</div>`+
+ (hasMissing?btn(hasMarketPass()?tr('🛒 Vào Sạp Chợ mua đồ thiếu','🛒 Buy missing at Market'):tr('🚶 Đi Chợ 3D mua đồ thiếu','🚶 Run 3D Market for missing'),'goMarketForPendingMissing()','cta')+btn(tr('⚡ Giao ngay · 140%','⚡ Express restock · 140%'),'showQuick()','line'):'')+
+ (sh.open?btn(tr('Ngừng đón khách','Stop arrivals'),'toggleRealShift()','line'):'')+link(tr('Xem sảnh','View hall'),'hall','line'))
+}
+function refreshShiftView(){
+ save()
+ if(route==='home'&&$('kitchen'))refreshCounter()
+ else if(['hall','orders'].includes(route))render(true)
+ else closeSheet()
+ paintShiftHud()
+}
+function paintShiftHud(){
+ const sh=ensureShift(),el=$('shiftHud')
+ el.hidden=!!demo||!sh.active||!sh.regular
+ if(el.hidden)return
+ const warn=sh.warned&&sh.partySent<sh.partySize
+ const left=Math.max(0,Math.ceil(sh.duration-sh.elapsed))
+ const pending=pendingOrders(),wait=pending.filter(o=>!o.place)
+ const urgent=pending.reduce((n,o)=>Math.min(n,Math.ceil(o.patienceLeft)),Infinity)
+ const lacking=pending.some(o=>Object.keys(o.short||{}).length)||!db.menu.some(k=>!academyMeals.has(k)&&portions(k))
+ const label=shiftFinished()?tr('Tổng kết','Summary'):warn?`⚡ ${sh.partySize} ${tr('khách','guests')}`:
+ `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} · ${sh.served}/${sh.maxGuests} ${wait.length?'🐾 '+wait.length:''} ${urgent<Infinity?'⏳'+urgent:''}`
+ el.classList.toggle('warning',warn||urgent<=8)
+ el.children[0].textContent=label
+ el.children[1].hidden=!lacking||shiftFinished()
+ const bell=el.children[2]
+ bell.disabled=!canInvite()||sh.rings>=sh.bellMax||sh.elapsed<sh.bellReady
+ bell.classList.toggle('lucky',bellLucky(sh)&&!bell.disabled)
+ bell.textContent=`🔔 ${sh.bellMax-sh.rings}/${sh.bellMax}`
+}
+function migrateDiner(){
+ migrateMun()
+ if(!Number.isInteger(db.starterIndex))db.starterSpun=true
+ db.completedShifts??=db.mun?.shifts||0
+ db.counter.tables??=[1,1,0,0,0,0]
+ if(db.counter.tables[1]===0&&guests.some(g=>g.vip&&db.unlockedCustomers.includes(g.id)))db.counter.tables[1]=1
+ db.stockSince??={}
+ db.menu??=suggestMenu()
+ const old=ensureShift()
+ if(old.active&&!old.regular){
+  const sh=plannedShift(old.number)
+  Object.assign(sh,{served:old.served,fish:old.fish,bell:old.bell,perfect:old.perfect,xp:old.xp,reviews:old.reviews,shown:pendingOrders().length,open:old.open,partySize:0})
+  sh.regular=old.open?sh.regular.slice(sh.shown+sh.served):[]
+  db.shift=sh
+ }
+}
+

@@ -1,76 +1,31 @@
 (()=>{
- const check=(ok,why)=>{if(!ok)throw Error(why)}
- const fresh=()=>{
-  db=newGame();db.introSeen=true;db.ftue.done=true;db.settings.motion=false
-  db.counter.queue=[null,null];demo=null;munClose();go('home')
- }
- const shift=(served=1)=>{
-  db.shift={...makeShift(db.shift.number+1),active:true,served,fish:served*90}
-  endRealShift()
- }
- const fits=()=>check($('munDialog').scrollWidth<=$('munDialog').clientWidth+1,'dialog width')
- fresh()
- check(db.mun.phase==='active','new')
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+ const shift=(n=1,fish=100)=>{munEnd({served:n,fish});save()}
+ db=newGame();db.starterSpun=true;db.introSeen=true;db.settings.motion=false;go('home')
+ db.currencies.fish=2400
  shift(0);check(!db.mun.shifts,'empty')
- db.mun=null;shift();munOpen();fits();check(!db.mun,'legacy opt out')
- munJoin();check(db.mun.shifts===0,'opt in')
- munClose()
- const prices=[3350,2800,2250,1700,1150,600]
- db.currencies.fish=3600
  for(let i=0;i<6;i++){
-  check(munTotal(db.mun)===prices[i],'payoff')
-  for(let j=0;j<7;j++)munEnd({served:1})
-  check(db.mun.phase==='due','due')
-  munPay();munPay()
-  check(db.currencies.fish===3000-i*600,'double charge')
+  for(let j=0;j<5;j++)shift()
+  const amount=2400-BALANCE.debt.slice(0,i+1).reduce((a,b)=>a+b,0)
+  check(munPending()&&db.currencies.fish===amount,'installment '+i)
+  shift();check(db.currencies.fish===amount,'double charge')
+  munOpen();check($('munDialog').scrollWidth<=$('munDialog').clientWidth+1,'dialog width')
+  munClose()
  }
- check(db.mun.phase==='done','clear')
- check(Object.keys(db.recipes).length===53,'reward')
- const names=new Set()
- for(const k of Object.keys(munRecipes)){
-  const d=getDish(k)
-  check(db.recipes[k]&&d.base>0&&Object.keys(d.req).every(id=>items[id]),k)
-  names.add(d.name)
- }
- check(names.size===50,'unique')
- recipeTab='mun';munClose();go('recipes')
- check(document.querySelectorAll('.recRow').length===50,'book')
- check(JSON.stringify(db).length<50000,'save')
- const dish=Object.keys(munRecipes)[0]
- db.fridgeGrams={...getDish(dish).req}
- cookCatalogDish(dish);go('cook')
- check(current().prep&&RecipeInventoryEngine.validateDishStock(dish).ok,'secret dish')
- document.querySelector('button[onclick="serve(true)"]').click()
- check(db.history[0].recipe===dish&&db.history[0].grade===2,'serve secret')
- fresh();db.currencies.fish=3350
- document.querySelector('.homeControls .munChip').click()
- $('munDialog').querySelector('.munAction').click()
- $('munDialog').querySelector('.munAction').click()
- check(db.mun.phase==='done'&&db.currencies.fish===0,'button payoff')
- fresh();db.mun.shifts=6;shift()
- check(munPending()&&$('munDialog').open,'must settle');fits()
- munGrace();check(db.mun.phase==='grace'&&munTotal(db.mun)===3350,'grace')
- shift(0);check(db.mun.shifts===7,'empty grace')
- db.currencies.fish=550;db.fridgeGrams={};db.owned.push('hall_plant_2');db.look.hall_plant='hall_plant_2'
- shift();fits()
- check(munQuote().refund===150,'change')
- munCollect();check(db.currencies.fish===150&&db.look.hall_plant==='hall_plant_1'&&!db.owned.includes('hall_plant_2'),'remove')
- check(db.mun.shifts===8&&db.mun.paid===1,'schedule')
- for(let i=0;i<6;i++)munEnd({served:1})
- check(db.mun.phase==='due','14')
- db.currencies.bell=37;db.currencies.fish=0;db.owned.push('hall_lamp_3')
- munGrace();shift();check(munQuote().refund===0&&!munQuote().short,'rate')
- munCollect();check(db.currencies.bell===37&&db.mun.paid===2,'bell')
- db.currencies.fish=597;db.fridgeGrams={ca_rot:500};db.mun.shifts=20;shift();munGrace();shift()
- munCollect();check(grams('ca_rot')===300,'grams')
- db.mun.shifts=27;shift();munGrace();shift();fits()
- check(munQuote().short>0,'insolvent')
- munCollect();check(db.currencies.bell===37&&db.currencies.fish===300&&!db.mun.shifts&&!db.mun.paid,'restart')
- fresh();db.advance=100;db.mun.shifts=6;shift();munGrace();db.currencies.fish=3350
- munPay(true);check(db.advance===100&&db.mun.phase==='done'&&db.currencies.fish===0,'advance independent')
- fresh();db.mun={shifts:41,paid:5,phase:'active'};shift();munGrace();db.currencies.fish=600;shift()
- check(db.mun.shifts===43&&munTotal(db.mun)===600,'last grace')
- munPay();check(db.mun.phase==='done','last payoff')
- fresh();db.mun.shifts=6;shift();save()
+ check(db.mun.phase==='done'&&db.currencies.fish===150,'complete')
+ check(Object.keys(munRecipes).length===50&&Object.keys(munRecipes).every(k=>db.recipes[k]&&getDish(k).base>0),'bonus')
+ db.mun.loan=48
+ for(let j=0;j<5;j++)shift()
+ check(db.currencies.fish===97&&db.mun.loan===0,'post payoff credit')
+ munClose()
+ recipeTab='mun';go('recipes');check(document.querySelectorAll('.recRow').length===50,'book')
+ db.mun={paid:2,shifts:17,phase:'active'};migrateMun()
+ check(db.mun.shifts===13&&db.mun.paid===2,'migration')
+ db=newGame();db.mun.shifts=4;db.currencies.fish=100;db.mun.loan=100
+ shift();check(db.mun.arrears===330&&db.currencies.fish===70,'protect cash')
+ munClose();db.currencies.fish=170;shift()
+ check(db.mun.arrears===295&&db.currencies.fish===135&&!canUpgrade(),'35%')
+ munClose();db=newGame();db.introSeen=true;db.starterSpun=true;db.mun.shifts=4;db.currencies.fish=140
+ shift();go('home');check(munPending()&&db.mun.arrears===180,'statement')
  return 'OK'
 })()
