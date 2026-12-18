@@ -82,7 +82,7 @@ function reviewRequest(i){
  if(!o||o.place)return
  const d=getDish(o.recipe)
  show(tr('Khách gọi món','New order'),`
-  <div class="kitchenTicket">${dishImg(o.recipe,65)}<div><b>${d.name}</b><small>${guest(o.guest).name} · ${d.base} ${tr('Cá','Fish')}</small></div></div>
+  <div class="kitchenTicket">${dishImg(o.recipe,65)}<div><b>${d.name}</b><small>${guest(o.guest).name} · ${servicePrice(d)}${weatherTag(weatherBonus(d))} ${tr('Cá','Fish')}</small></div></div>
   ${Object.entries(d.req).map(([id,n])=>{const have=availableGrams(id,o);return row(items[id].name,`<b>${have<n?tr('Thiếu ','Short ')+(n-have):n} g</b>`)}).join('')}
   ${freePlace(o)?btn(tr('Nhận món','Accept'),`admit(queue()[${i}])`,'cta acceptTicket'):
    `<p>${tr('Chưa có bàn trống phù hợp. Khách sẽ chờ ở quầy.','No suitable table yet. This guest will wait at the counter.')}</p>`+btn(tr('Xem món chờ nấu','View cooking queue'),'kitchenQueue()','cta')}
@@ -137,21 +137,15 @@ function home(){
 }
 function openWeatherPicker(){
  const cur=currentWeather()
- show('Thời tiết ngoài cửa sổ',`<p class="wIntro">${cur.icon} <b>${cur.name} · ${cur.temp}</b> — ${cur.tip}</p>
-  <div class="weatherGrid">${WEATHER_LIST.map(w=>`<button class="weatherCard ${w.id===cur.id?'on':''}" onclick="pickWeather('${w.id}')">
-   <img src="${weatherSkies[w.id]}" alt="" draggable="false">
-   <span><b>${w.icon} ${w.name}</b><small>${w.temp}</small></span>
-  </button>`).join('')}</div>`)
-}
-function pickWeather(id){
- db.weather=id;save()
- const w=currentWeather()
- const k=$('kitchen')
- if(k&&k.contentWindow)k.contentWindow.postMessage({setWeather:id},'*')
- const chip=document.querySelector('.weatherChip')
- if(chip)chip.textContent=w.icon+' '+w.short
- closeSheet()
- toast(`${w.icon} Đã đổi bầu trời sang ${w.name} (${w.temp})`)
+ const temp=parseFloat(cur.temp)
+ const theme=temp>25?tr('thanh mát','cooling'):temp<25?tr('ấm nóng','warming'):tr('cân bằng','balanced')
+ const unlocked=new Set(ensureUnlockedIngredients())
+ show(`${cur.icon} ${cur.name} · ${cur.temp}`,`
+  <p class="wIntro">${tr('Ca này khách thích nguyên liệu','Guests favour')} <b>${theme}</b>.</p>
+  ${db.weatherPicks.map(id=>`<div class="skyDemand" onclick="ingredientInfo('${id}')">
+   ${art(id,36)}<div><b>${esc(items[id].name)}</b><br><small>${unlocked.has(id)?grams(id)+' g':tr('Chưa mở','Locked')} · ${weatherRecipes.get(id).length} ${tr('món','dishes')}</small></div>
+   <strong>+${weatherPct(id)}%</strong></div>`).join('')}
+  <p>${tr('Giá món tăng theo mức cao nhất. Mỗi nguyên liệu hợp thời tiết tiếp theo cộng 10 điểm phần trăm, tối đa 50%.','Dish prices use the highest bonus plus 10 percentage points per extra match, up to 50%.')}</p>`)
 }
 const flavors=['Mặn','Ngọt','Chua','Cay']
 const tastes=g=>g.taste.map((n,i)=>flavors[i]+' '+n).join(' · ')
@@ -219,7 +213,7 @@ function orders(){
  <div class="counterEdge"><strong>${g.vip?ico('crown_vip',18)+' ':''}${g.name}</strong> <span class="hearts">${o.strikes?ico('heart_full',16)+ico('heart_empty',16):ico('heart_full',16)+ico('heart_full',16)}</span>${patienceRingHtml(o,queue().indexOf(o))}${many?'　'+(waiting.indexOf(o)+1)+' / '+waiting.length:''}</div>
  </section>
  <article class="ticket">
- <div class="dishLine">${dishImg(o.recipe,54)}<div><h3>${d.name}</h3><small>${'★'.repeat(db.recipes[o.recipe]?.stars||d.stars)} · ${tr('Vốn','Cost')} ${d.cogs} → <b>${d.base} ${tr('Cá','Fish')}</b> (×${d.markupPct}%)</small></div>
+ <div class="dishLine">${dishImg(o.recipe,54)}<div><h3>${d.name}</h3><small>${'★'.repeat(db.recipes[o.recipe]?.stars||d.stars)} · ${tr('Vốn','Cost')} ${d.cogs} → <b>${servicePrice(d)}${weatherTag(weatherBonus(d))} ${tr('Cá','Fish')}</b></small></div>
  <button class="lure" aria-pressed="${db.counter.lure}" onclick="db.counter.lure=!db.counter.lure;render(true)">Bảng VIP<br>${db.counter.lure?'Đang bật':'Đang tắt'}</button></div>
  <div class="flavors">${flavors.map((f,i)=>'<div>'+ico('flavor_'+FLAVOR_KEYS[i],15)+f+' <b>'+g.taste[i]+'</b></div>').join('')}</div>
  ${Object.entries(d.req).map(([id,n])=>{const have=availableGrams(id,o);return row('<b>'+items[id].name+' · '+n+' g</b>',btn((have<n?'Thiếu · ':'Trong tủ · ')+have+' g ＋',`lot('${id}')`,'chip'))}).join('')}

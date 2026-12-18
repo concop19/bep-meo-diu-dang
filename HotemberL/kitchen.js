@@ -109,6 +109,9 @@ function pokeChef(){
 addEventListener('load',()=>{
   drawWeather=()=>applyKitchenWeather(skyMode)
   applyKitchenWeather(skyMode)
+  document.querySelector('[onclick="toggleWindow()"]')?.addEventListener('click',()=>{
+   if(windowOpen&&chefHome)parent.postMessage({weatherInfo:true},'*')
+  })
   const chef=$('catPlacement')
   $('phoneFrame').insertAdjacentHTML('beforeend','<output id="chefQuip" aria-live="polite"></output>')
   chef.style.touchAction='manipulation'

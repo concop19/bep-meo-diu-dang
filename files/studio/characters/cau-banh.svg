@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 17 244 274" width="400" height="466" role="img" aria-label="Cậu Bảnh · Giao hàng tận bếp">
+  <defs>
+  <clipPath id="turnHeadClip">
+    <path d="M 90 130 C 90 80, 122 66, 160 66 C 198 66, 230 80, 230 130 C 230 170, 198 186, 160 186 C 122 186, 90 170, 90 130 Z" />
+  </clipPath>
+  <radialGradient id="headBase" cx="0.36" cy="0.26" r="0.9"><stop offset="0%" stop-color="var(--cat-highlight, #FFC580)" /><stop offset="48%" stop-color="var(--cat-orange, #FBA34D)" /><stop offset="100%" stop-color="var(--cat-shadow, #EA8636)" /></radialGradient>
+  <radialGradient id="creamHead" cx="0.5" cy="0.3" r="0.85"><stop offset="0%" stop-color="#FFFCF6" /><stop offset="62%" stop-color="#FFF3E3" /><stop offset="100%" stop-color="#F7DCC2" /></radialGradient>
+  <linearGradient id="earPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--cat-ear, #FAB5A6)" /><stop offset="100%" stop-color="var(--cat-pink, #E5857B)" /></linearGradient>
+  <linearGradient id="earShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B8531A" stop-opacity="0" /><stop offset="100%" stop-color="#A5430F" stop-opacity="0.42" /></linearGradient>
+  <radialGradient id="headCore" gradientUnits="userSpaceOnUse" cx="140" cy="95" r="106"><stop offset="0.6" stop-color="#B8501C" stop-opacity="0" /><stop offset="0.84" stop-color="#B8501C" stop-opacity="0.24" /><stop offset="1" stop-color="#963B10" stop-opacity="0.52" /></radialGradient>
+  <radialGradient id="headBounce" gradientUnits="userSpaceOnUse" cx="106" cy="170" r="42"><stop offset="0" stop-color="#FFE0B4" stop-opacity="0.5" /><stop offset="1" stop-color="#FFE0B4" stop-opacity="0" /></radialGradient>
+  <radialGradient id="headSheen"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55" /><stop offset="1" stop-color="#FFFFFF" stop-opacity="0" /></radialGradient>
+  <radialGradient id="muzzleShade"><stop offset="0" stop-color="#EDBF9A" stop-opacity="0.55" /><stop offset="1" stop-color="#EDBF9A" stop-opacity="0" /></radialGradient>
+  <radialGradient id="eyeIris" cx="0.5" cy="0.7" r="0.62"><stop offset="0" stop-color="#6E4629" /><stop offset="1" stop-color="#3A2012" /></radialGradient>
+  <filter id="softEdge" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.8" /></filter>
+  <clipPath id="bodyClip"><path d="M116 182Q160 193 204 182C214 208 214 244 201 261C183 269 137 269 119 261C106 244 106 208 116 182Z" /></clipPath>
+  <clipPath id="sleeveClip"><polygon points="78,170 140,170 140,216 126,217.5 92,225 78,225" /></clipPath>
+  </defs>
+  
+  <g id="catPlacement" class="hotspot">
+
+    
+    <g id="layer-z0" transform="translate(160 276) scale(1.38 1)">
+      <ellipse id="shadowEllipse" cx="0" cy="0" rx="38" ry="8" fill="#D8BE9B" opacity="0.65" />
+      <ellipse id="shadowInner" cx="0" cy="0" rx="26" ry="5" fill="#C8AC87" opacity="0.45" />
+    </g>
+
+    
+    <g id="catScaleGroup">
+
+      
+      <g id="vfx-walk-dust" opacity="0">
+        <circle id="dust1" cx="122" cy="272" r="6" fill="#FFFDF8" />
+        <circle id="dust2" cx="195" cy="272" r="5" fill="#FFFDF8" />
+      </g>
+
+      
+      <g id="rig-root">
+
+        
+        <g id="rig-tail" class="layer-z1-group">
+          <path d="M 194 236 C 232 242, 248 214, 244 190 C 241 174, 256 164, 264 172 C 272 180, 261 196, 259 210 C 255 238, 232 258, 192 252 Z" fill="var(--cat-fur, #F5B26B)" />
+          <path d="M 193 247 C 228 253, 251 236, 257 210 C 259 200, 265 190, 266 182 C 270 189, 262 203, 260 214 C 256 242, 232 260, 192 252 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.45" />
+          <path d="M 213 249 C 216 243, 217 238, 215 235" stroke="var(--cat-stripe, #DF8942)" stroke-width="6" stroke-linecap="round" />
+          <path d="M 233 241 C 235 234, 234 229, 230 226" stroke="var(--cat-stripe, #DF8942)" stroke-width="6" stroke-linecap="round" />
+          <path d="M 247 224 C 244 220, 241 217, 238 216" stroke="var(--cat-stripe, #DF8942)" stroke-width="6" stroke-linecap="round" />
+          <path d="M 246 184 C 248 172, 258 166, 264 172 C 270 178, 264 189, 259 194 C 252 193, 248 189, 246 184 Z" fill="var(--cat-cream, #FFF9F0)" />
+        </g>
+
+        
+        <g id="rig-leg-l" class="layer-z1-group">
+          <path d="M 124 242 L 152 242 L 150 268 C 150 277, 122 277, 122 268 Z" fill="var(--cat-fur, #F5B26B)" />
+          <path d="M 142 242 L 152 242 L 150 268 C 150 272, 146 274, 142 275 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.4" />
+          <path d="M 122 264 C 122 275, 150 275, 150 265 C 150 260, 122 260, 122 264 Z" fill="var(--cat-cream, #FFF9F0)" />
+        </g>
+
+        
+        <g id="rig-leg-r" class="layer-z1-group">
+          <path d="M 168 242 L 196 242 L 198 268 C 198 277, 170 277, 170 268 Z" fill="var(--cat-fur, #F5B26B)" />
+          <path d="M 168 242 L 178 242 L 178 275 C 174 274, 170 272, 170 268 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.4" />
+          <path d="M 170 264 C 170 275, 198 275, 198 265 C 198 260, 170 260, 170 264 Z" fill="var(--cat-cream, #FFF9F0)" />
+        </g>
+
+        
+        <g id="rig-body">
+          <g class="layer-z1-group">
+            <path d="M 118 180 C 109 208, 109 242, 122 258 C 138 266, 182 266, 198 258 C 211 242, 211 208, 202 180 Z" fill="var(--cat-fur, #F5B26B)" />
+            <path d="M 117 224 C 115 244, 122 256, 134 261 C 150 266, 170 266, 186 261 C 198 256, 205 244, 203 224 C 200 245, 188 255, 160 256 C 132 255, 120 245, 117 224 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.45" />
+            <ellipse id="bellyPatch" cx="160" cy="222" rx="34" ry="34" fill="var(--cat-cream, #FFF9F0)" />
+            <ellipse cx="160" cy="189" rx="28" ry="6" fill="var(--cat-stripe, #DF8942)" opacity="0.22" />
+          </g>
+
+          
+          <g id="layer-z3"><path d="M117 179Q106 219 119 257Q160 271 201 257Q214 219 203 179Z" fill="url(#jacket)" />
+<path d="M136 179L160 231L185 179" fill="#fff9e9" />
+<path d="M130 183L120 205L133 206L129 215L158 237L137 182M190 183L200 205L187 206L191 215L162 237L183 182" fill="#68b7a5" />
+<path d="M158 194L144 188Q138 197 145 205L159 199L176 205Q182 195 176 188Z" fill="#b33d36" />
+<circle cx="160" cy="197" r="5" fill="#f4ad48" />
+<g fill="url(#gold)"><circle cx="160" cy="237" r="3.7" /><circle cx="160" cy="249" r="3.7" /></g>
+<path d="M178 226L186 218L192 224L196 221L197 228Z" fill="#ffd782" />
+<path d="M175 228H198" stroke="#123a38" stroke-width="4" />
+</g>
+          <path id="turnApronEdge" d="M202 183 C208 205 211 241 198 258" fill="none" stroke-width="4" stroke-linecap="round" display="none" />
+          <g id="turnOutfitBack" display="none">
+            <path d="M123 217Q158 230 197 217" fill="none" stroke="#ffead1" stroke-width="5" />
+            <path id="turnApronBow" d="M160 224q-17 -12 -18 -4t17 7l-6 12 8 -10 8 11 -4 -13q18 1 15 -7t-20 4Z" fill="#fff1d8" />
+          </g>
+
+          <g class="bone-overlay">
+            <line x1="160" y1="248" x2="160" y2="178" stroke="#E07A5F" stroke-width="3.2" />
+            <circle cx="160" cy="248" r="5.5" fill="#E07A5F" />
+          </g>
+        </g>
+
+        
+        <g id="rig-arm-l">
+          <g id="layer-z5"><g transform="rotate(-12 96 219)">
+ <rect x="61" y="180" width="47" height="63" rx="5" fill="#955037" />
+ <rect x="65" y="185" width="39" height="53" rx="2" fill="#fff3ce" />
+ <rect x="73" y="177" width="22" height="10" rx="3" fill="url(#gold)" />
+ <path d="M71 199H98M71 208H94M71 217H89M71 226H97" stroke="#c59565" stroke-width="3" />
+ <path d="M81 221l5 5 12-16" fill="none" stroke="#378571" stroke-width="4" />
+</g>
+</g>
+          <g class="layer-z1-group">
+            <path d="M 122 188 C 102 198, 92 220, 98 232 C 104 241, 118 236, 124 222 Z" fill="var(--cat-fur, #F5B26B)" />
+            <path d="M 124 218 C 118 234, 106 240, 100 234 C 108 233, 117 226, 120 212 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.45" />
+            <path d="M 98 226 C 100 236, 111 239, 117 231 C 112 225, 104 223, 98 226 Z" fill="var(--cat-cream, #FFF9F0)" />
+            <path d="M 102 206 L 112 209" stroke="var(--cat-stripe, #DF8942)" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+          <g id="layer-sleeve-l"><path d="M121 186Q103 193 96 216L125 222L133 194Z" fill="url(#jacket)" />
+<path d="M98 216L123 221" stroke="#fae2a4" stroke-width="5" />
+</g>
+          <g class="bone-overlay">
+            <line x1="120" y1="194" x2="105" y2="228" stroke="#E07A5F" stroke-width="3" />
+            <circle cx="120" cy="194" r="4.5" fill="#FFD166" />
+          </g>
+        </g>
+
+        
+        <g id="rig-head">
+          <g class="layer-z1-group">
+            <g id="rig-ear-l">
+              <path d="M 102 104 L 96 55 C 95 46, 105 42, 113 48 L 143 75 Z" fill="url(#headBase)" />
+              <path d="M 107 93 L 103 61 C 103 56, 108 54, 112 58 L 131 77 Z" fill="url(#earPink)" />
+              <path d="M 102 104 L 96 55 C 95 46, 105 42, 113 48 L 143 75 Z" fill="url(#earShade)" />
+            </g>
+            <g id="rig-ear-r">
+              <path d="M 218 104 L 224 55 C 225 46, 215 42, 207 48 L 177 75 Z" fill="url(#headBase)" />
+              <path d="M 213 93 L 217 61 C 217 56, 212 54, 208 58 L 189 77 Z" fill="url(#earPink)" />
+              <path d="M 218 104 L 224 55 C 225 46, 215 42, 207 48 L 177 75 Z" fill="url(#earShade)" />
+            </g>
+            <path d="M 90 130 C 90 80, 122 66, 160 66 C 198 66, 230 80, 230 130 C 230 170, 198 186, 160 186 C 122 186, 90 170, 90 130 Z" fill="url(#headBase)" />
+            <path d="M 126 75 C 148 69, 172 69, 194 75" stroke="#FFDFB0" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+            <g clip-path="url(#turnHeadClip)">
+              <g data-turn="mask">
+                <path d="M 160 100 C 146 126, 118 139, 94 145 C 102 173, 128 186, 160 186 C 192 186, 218 173, 226 145 C 202 139, 174 126, 160 100 Z" fill="url(#creamHead)" />
+                <g filter="url(#softEdge)"><rect x="156.5" y="68" width="7" height="23" rx="3.5" fill="#C8651F" fill-opacity="0.62" />
+                <rect x="142" y="71" width="6" height="19" rx="3" transform="rotate(-10, 145, 80)" fill="#C8651F" fill-opacity="0.62" />
+                <rect x="172" y="71" width="6" height="19" rx="3" transform="rotate(10, 175, 80)" fill="#C8651F" fill-opacity="0.62" />
+                <rect x="92" y="118" width="17" height="5" rx="2.5" transform="rotate(10, 100, 120)" fill="#C8651F" fill-opacity="0.62" />
+                <rect x="92" y="129" width="14" height="4.5" rx="2.2" transform="rotate(6, 99, 131)" fill="#C8651F" fill-opacity="0.62" />
+                <rect x="211" y="118" width="17" height="5" rx="2.5" transform="rotate(-10, 220, 120)" fill="#C8651F" fill-opacity="0.62" />
+                <rect x="214" y="129" width="14" height="4.5" rx="2.2" transform="rotate(-6, 221, 131)" fill="#C8651F" fill-opacity="0.62" />
+              </g></g>
+              <g pointer-events="none">
+                <rect x="80" y="60" width="160" height="135" fill="url(#headCore)" />
+                <ellipse cx="106" cy="170" rx="46" ry="26" fill="url(#headBounce)" />
+                <ellipse cx="128" cy="86" rx="36" ry="20" transform="rotate(-18 128 86)" fill="url(#headSheen)" />
+              </g>
+            </g>
+            <g data-turn="nape" fill="var(--cat-stripe, #DF8942)" opacity="0">
+              <path d="M140 70q5 28 11 21l-3 -22Zm16 -3q2 32 9 27l3 -27Zm19 2q-4 25 2 20l7 -18Z" />
+            </g>
+          </g>
+
+          
+          <g clip-path="url(#turnHeadClip)"><g id="layer-z2"><g fill="#fa957f" opacity=".68"><ellipse cx="115" cy="148" rx="12" ry="6" /><ellipse cx="205" cy="148" rx="12" ry="6" /></g>
+<g id="eyes" fill="url(#eyeIris)">
+ <circle cx="133" cy="132" r="10" /><circle cx="187" cy="132" r="10" />
+ <g fill="white"><circle cx="130" cy="129" r="3.8" /><circle cx="184" cy="129" r="3.8" /></g>
+</g>
+<g fill="none" stroke="#482b27" stroke-linecap="round" stroke-width="4">
+ <path d="M120 112Q128 106 139 112M179 115Q189 115 196 108" />
+ <path d="M145 153Q154 158 160 148Q168 157 178 149" stroke-width="3" />
+</g>
+<path id="mouth" d="M151 154Q162 173 175 152Q164 155 160 150Q157 155 151 154" fill="#b7594c" />
+<path d="M154 141Q160 137 166 141Q166 144 160 148Q154 144 154 141" fill="#e48073" />
+</g></g>
+          <g id="turnProfile" display="none" pointer-events="none">
+            <path d="M193 144Q201 141 211 137Q218 134 224 138Q230 145 220 153Q210 166 195 162Q186 158 193 144Z" fill="var(--cat-cream, #FFF9F0)" />
+            <ellipse cx="209" cy="147" rx="6" ry="3.5" fill="#F8A598" />
+            <ellipse cx="214" cy="131" rx="5.3" ry="7" fill="#4A2E1B" />
+            <circle cx="215" cy="129" r="1.8" fill="white" />
+            <path d="M220 139Q228 136 228 140L224 144Z" fill="#E88A82" />
+          </g>
+          <g id="groomTongue" style="display:none"><path d="M-4 0 Q1 2 6 -1 L7 10 Q5 19 -1 12Z" fill="#e88d91" /></g>
+          <g id="cheekSkin" pointer-events="none"><ellipse cx="206" cy="148" rx="11" ry="6" fill="#f8a598" /></g>
+          <ellipse id="cheekHit" cx="204" cy="147" rx="22" ry="19" fill="transparent" style="touch-action:none;cursor:grab" />
+
+          
+          <g id="layer-z4"><path d="M115 83Q128 63 154 58Q173 55 178 36Q194 43 190 56Q210 51 211 35Q235 72 193 85Q170 94 136 78L124 95Z" fill="url(#slick)" />
+<path d="M141 72Q174 81 183 53Q188 85 141 72M179 79Q211 72 214 52Q221 80 179 79" fill="#95747a" />
+<g id="glasses" stroke="url(#gold)" stroke-width="4" fill="#ffdb7d" fill-opacity=".12">
+ <circle cx="132" cy="132" r="20" /><circle cx="188" cy="132" r="20" />
+ <path d="M152 131Q160 126 168 131M94 124L112 130M208 130L226 124" fill="none" stroke="#bc702a" />
+</g>
+<path id="glint" d="M208 103L211 114L220 117L211 120L208 130L205 120L196 117L205 114Z" fill="#fffcd4" />
+</g>
+
+          <g class="bone-overlay">
+            <line x1="160" y1="178" x2="160" y2="108" stroke="#E07A5F" stroke-width="3" />
+            <circle cx="160" cy="178" r="5" fill="#FFD166" />
+          </g>
+        </g>
+      <g id="rig-arm-r">
+          <g class="layer-z1-group">
+            <path d="M 198 188 C 218 198, 228 220, 222 232 C 216 241, 202 236, 196 222 Z" fill="var(--cat-fur, #F5B26B)" />
+            <path d="M 196 218 C 202 234, 214 240, 220 234 C 212 233, 203 226, 200 212 Z" fill="var(--cat-stripe, #DF8942)" opacity="0.45" />
+            <path d="M 222 226 C 220 236, 209 239, 203 231 C 208 225, 216 223, 222 226 Z" fill="var(--cat-cream, #FFF9F0)" />
+            <path d="M 218 206 L 208 209" stroke="var(--cat-stripe, #DF8942)" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+          <g id="layer-sleeve-r"><path d="M198 185Q216 194 224 218L196 226L188 196Z" fill="url(#jacket)" />
+<path d="M196 224L222 217" stroke="#ffe8ac" stroke-width="5" />
+<g transform="translate(214 231) rotate(92)">
+ <path d="M-4 -51Q24 -24 -6 8" fill="none" stroke="#762e2c" stroke-width="16" stroke-linecap="round" />
+ <path d="M-4 -51Q22 -24 -6 8" fill="none" stroke="#e55643" stroke-width="11" />
+ <g fill="#d84735" stroke="#902f2b" stroke-width="2">
+  <rect x="-21" y="-63" width="26" height="24" rx="8" transform="rotate(-23 -8 -51)" />
+  <rect x="-24" y="-3" width="26" height="23" rx="8" transform="rotate(30 -11 8)" />
+ </g>
+ <path d="M-15 -55L-7 -58M-19 4L-12 8" stroke="#ffb093" stroke-width="4" stroke-linecap="round" />
+ <ellipse cx="5" cy="-8" rx="12" ry="11" fill="#fff4db" />
+ <path d="M0 -12l-3 5M7 -11L4 -5" stroke="#e4ba8a" stroke-width="2" stroke-linecap="round" />
+</g>
+</g>
+          <g class="bone-overlay">
+            <line x1="200" y1="194" x2="215" y2="228" stroke="#E07A5F" stroke-width="3" />
+            <circle cx="200" cy="194" r="4.5" fill="#FFD166" />
+          </g>
+        </g>
+
+        
+        </g> 
+
+      
+      <g id="vfx-cold-cat" opacity="0">
+        <g stroke="#7AC2EC" stroke-width="3.2" stroke-linecap="round" fill="none">
+          <path d="M 72 174 Q 66 186 72 198" />
+          <path d="M 248 174 Q 254 186 248 198" />
+        </g>
+        <g id="coldBreathPuff" opacity="0">
+          <path d="M 178 154 C 188 146, 200 148, 204 156 C 212 156, 214 166, 204 169 C 196 172, 184 168, 178 160 Z" fill="#FFFFFF" fill-opacity="0.9" />
+        </g>
+      </g>
+
+      
+      <g id="vfx-wave" opacity="0">
+        <g id="waveSparkle1">
+          <path d="M 248 84 L 252 94 L 262 98 L 252 102 L 248 112 L 244 102 L 234 98 L 244 94 Z" fill="#FFD166" />
+        </g>
+        <g id="waveSparkle2">
+          <path d="M 232 138 C 232 132, 240 132, 242 137 C 244 132, 252 132, 252 138 C 252 145, 242 151, 242 151 C 242 151, 232 145, 232 138 Z" fill="#F7A5A8" />
+        </g>
+      </g>
+    </g>
+  </g>
+<style>
+svg{--cat-highlight:#ffefd6;--cat-orange:#e8b781;--cat-shadow:#ae6942;--cat-fur:#d99759;--cat-stripe:#965131;--cat-cream:#fff5da}
+.bone-overlay,#cheekSkin{display:none}
+#rig-root{transform-origin:160px 276px;animation:breath 3.2s ease-in-out infinite}
+#rig-head{transform-origin:160px 179px;animation:listen 3.2s ease-in-out infinite}
+#rig-arm-r{transform-origin:200px 194px;transform:rotate(-92deg);animation:phone 3.2s ease-in-out infinite}
+#rig-arm-l{transform-origin:120px 194px;animation:quote 3.2s ease-in-out infinite}
+#rig-tail{transform-origin:196px 244px;animation:tail 2.8s ease-in-out infinite alternate}
+#eyes{transform-origin:160px 131px;animation:blink 4.1s infinite}
+#glint{transform-origin:208px 117px;animation:shine 3.2s infinite}
+#rig-ear-l{transform-origin:125px 92px;animation:twitch 4.1s infinite}
+#mouth{transform-origin:160px 153px;animation:talk 3.2s infinite}
+@keyframes breath{50%{transform:scale(1.008,.984)}}
+@keyframes listen{35%,65%{transform:rotate(4deg) translateY(2px)}}
+@keyframes phone{35%,65%{transform:rotate(-88deg)}}
+@keyframes quote{35%,65%{transform:rotate(11deg)}}
+@keyframes tail{to{transform:rotate(18deg)}}
+@keyframes blink{0%,45%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.07)}}
+@keyframes twitch{60%,70%{transform:rotate(0)}65%{transform:rotate(-10deg)}}
+@keyframes shine{0%,48%,80%,100%{transform:scale(0)}62%{transform:scale(1.3) rotate(90deg)}}
+@keyframes talk{0%,16%,34%,50%,100%{transform:scaleY(1)}8%,25%,43%{transform:scaleY(1.48)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+ <linearGradient id="slick" x2="0" y2="1"><stop stop-color="#665157" /><stop offset="1" stop-color="#322237" /></linearGradient>
+ <linearGradient id="jacket" x2="0" y2="1"><stop stop-color="#418a83" /><stop offset="1" stop-color="#174847" /></linearGradient>
+ <linearGradient id="gold"><stop stop-color="#da8636" /><stop offset=".5" stop-color="#ffe69c" /><stop offset="1" stop-color="#c67a25" /></linearGradient>
+</defs>
+</svg>

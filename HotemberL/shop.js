@@ -3,7 +3,7 @@ const catalog=JSON.parse(kitchen.match(/const collection = (.*);/)[1])
 const accessories=JSON.parse(kitchen.match(/const CATALOG = (.*);/)[1])
 catalog.headwear=accessories.headwear.filter(x=>x.id!=='none')
 catalog.prop=accessories.prop.filter(x=>x.id!=='none').concat({id:'basket',name:'Giỏ đi chợ'})
-catalog.outfit.push({id:'royal',name:'Yếm Hoàng Gia'})
+catalog.outfit.push({id:'royal',name:'Yếm Hoàng Gia'},{id:'harvest',name:'Yếm Mùa Vàng'})
 catalog.pot=[{id:'orange',name:'Nồi gang cam'},{id:'steel',name:'Nồi inox'},{id:'blue',name:'Nồi xanh biển'}]
 const HALL_DECOR_CATALOG=[
  {k:'hall_lamp',id:'hall_lamp_1',name:'Đèn lồng giấy ấm',en:'Warm Paper Lantern',cost:150,coin:'fish'},
@@ -181,7 +181,7 @@ function paintShop(){
   if(key!==k)return ''
   const ft=key==='fridge'?FRIDGE_TIERS.find(t=>t.id===id):null
   const title=ft?`Cấp ${ft.tier} · ${ft.cap/1000}kg`:n
-  return btn(`<div class="thumb" id="thumb${i}">${thumbs[i]||''}</div>${title}<small>${db.look[key]===id?'Đang dùng':owns(id)?'✓ Đã có':c+(u==='bell'?' 🔔':' 🐟')}</small>`,'tryItem('+i+')',i===trial?'selected':'')
+  return btn(`<div class="thumb" id="thumb${i}">${thumbs[i]||''}</div>${title}<small>${db.look[key]===id?'Đang dùng':owns(id)?'✓ Đã có':id==='harvest'?'🔒 414 nguyên liệu':c+(u==='bell'?' 🔔':' 🐟')}</small>`,'tryItem('+i+')',i===trial?'selected':'')
  }).join('')
  $('stockGrid').scrollTop=0
  paintTrial()
@@ -193,6 +193,10 @@ function paintTrial(){
  const finalCost=sv?Math.max(1,Math.round(cost*(1-sv.pct))):cost
  $('trying').textContent='Đang thử · '+(ft?`${ft.name} (${ft.perk})`:title)
  document.querySelector('.preview').dataset.kind=k
+ if(id==='harvest'&&!owns(id)){
+  $('checkout').innerHTML=btn(tr('Xem bộ sưu tập','View collection'),"recipeTab='ingredients';go('recipes')",'cta')
+  return
+ }
  $('checkout').innerHTML=(sv?`<div class="vNotice">🎟 Tự áp ${esc(sv.label)} (-${Math.round(sv.pct*100)}%: ${cost} → ${finalCost} 🐟)</div>`:'')+
   btn(owns(id)?(db.look[k]===id?'Đang trang bị · Về bếp':'Trang bị ngay'):'Mua & trang bị · '+finalCost+(coin==='bell'?' 🔔':' 🐟')+(sv?' 🎟':''),'equip()','cta')
 }
@@ -212,6 +216,7 @@ function sendLook(){
 function equip(){
  const [,,k,id,cost,coin='fish']=goods[trial]
  if(!owns(id)){
+  if(id==='harvest')return
   if(k==='fridge'&&(!canUpgrade()||nextFridgeTier()?.id!==id))return toast(tr('Cần nâng tủ theo thứ tự và trả khoản quá hạn','Upgrade in order and clear arrears'))
   const sv=coin==='fish'?bestVoucher('shop'):null
   const finalCost=sv?Math.max(1,Math.round(cost*(1-sv.pct))):cost
@@ -225,6 +230,7 @@ function equip(){
 }
 addEventListener('message',e=>{
  if(!$('kitchen')||e.source!==$('kitchen').contentWindow)return
+ if(route==='home'&&e.data.weatherInfo)return openWeatherPicker()
  if(e.data.sfx){AudioEngine?.play(e.data.sfx,{volume:0.78,jitter:0.04});return}
  if(e.data.ready){
   $('kitchen').dataset.ready='1'

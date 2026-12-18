@@ -73,6 +73,7 @@
  ],
  "vndPerFish": 2200,
  "markup": 2,
+ "starBonus": [0,5,20,40,60],
  "labor": 5,
  "startFish": 150,
  "seatPrices": [

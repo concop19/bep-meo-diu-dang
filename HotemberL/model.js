@@ -14,7 +14,7 @@ function awardCourse(id){
  if(!hallTables()[1])db.counter.tables[1]=1
  if(!db.unlockedCustomers.includes(who))db.unlockedCustomers.push(who)
  ;(db.welcome??=[]).push(who)
- meals.forEach(grant)
+ meals.forEach(id=>grant(id))
  earnCurrency('bell',10,'Chứng chỉ Bác Sĩ Mèo: '+name)
  save()
  toast('+10 Chuông · 2 công thức · '+name)
@@ -133,7 +133,7 @@ function newGame(){
 
  return {version:1,mun:munNew(),player:{id:crypto.randomUUID(),name:'Chủ quán',created:Date.now()},
  currencies:{fish:BALANCE.startFish,bell:5,ticket:1,spice:0},cat:{xp:0,skills:[0,0,0,0]},
- ...kit,starterIndex,starterSpun:false,unlockedCustomers:guests.slice(0,3).map(g=>g.id),
+ ...kit,separateUnlocks:true,starterIndex,starterSpun:false,unlockedCustomers:guests.slice(0,3).map(g=>g.id),
  customersBond:{},customerReturn:{},certificates:[],
  counter:{tables:[2,0,2,0,0,0],queue:[null,null],pity:0,lure:false,extra:false,blessing:0},
  shift:makeShift(0),
@@ -141,7 +141,7 @@ function newGame(){
  look:{...baseLook},
  dailyStreak:{date:'',count:0,quiz:false,buff:0},tipsSince:Date.now(),draws:0,forgePity:0,ledger:[],
  reputation:100,arrivalDebuffUntil:0,marketPassUntil:0,
- exam:{index:0,correct:0},courseExams:{},learn:makeLearn(),ftue:makeFtue(),introSeen:false,vouchers:[],voucherClaimed:{},weather:'sunny',history:[],served:0,settings:{motion:true,large:false,sound:true,lang:'vi',apiUrl:''}}
+ exam:{index:0,correct:0},courseExams:{},learn:makeLearn(),ftue:makeFtue(),introSeen:false,vouchers:[],voucherClaimed:{},...rollWeather(kit),history:[],served:0,settings:{motion:true,large:false,sound:true,lang:'vi',apiUrl:''}}
 }
 let db,storageOK=true
 try{
@@ -250,25 +250,27 @@ function ensureUnlockedIngredients(){
  if(!Array.isArray(db.unlockedIngredients)){
   db.unlockedIngredients=['ca_tuoi','rau_cu','thit_heo','rau_cai','trung_ga','nuoc_loc','ca_chua','dau_phu']
  }
- const set=new Set(db.unlockedIngredients)
- for(const k of Object.keys(db.recipes||{})){
+ const set=new Set(db.unlockedIngredients.filter(k=>Object.hasOwn(items,k)))
+ if(!db.separateUnlocks)for(const k of Object.keys(db.recipes||{})){
   const d=getDish(k)
   if(d)Object.keys(d.req).forEach(sl=>set.add(sl))
  }
  for(const [sl,g] of Object.entries(db.fridgeGrams||{})){if(g>0)set.add(sl)}
+ db.separateUnlocks=true
  db.unlockedIngredients=[...set]
  return db.unlockedIngredients
 }
 const isIngUnlocked=id=>ensureUnlockedIngredients().includes(id)
 const ingredientUnlockPrice=id=>{
- const p=items[id]?.price||40
+ const p=items[id]?.price??40
  return p===0?0:Math.max(40,Math.min(180,Math.round(p*1.25/5)*5))
 }
 const currentWeather=()=>WEATHER_LIST.find(w=>w.id===(db.weather||'sunny'))||WEATHER_LIST[0]
-const grant=id=>{
+const grant=(id,withIngredients=true)=>{
  const d=getDish(id)
  if(!d)return
  db.recipes[d.key]??=makeRecipe(d.stars)
+ if(!withIngredients)return
  const set=new Set(ensureUnlockedIngredients())
  Object.keys(d.req).forEach(sl=>set.add(sl))
  db.unlockedIngredients=[...set]
@@ -352,7 +354,7 @@ function resolveOrder(i,grade,ev=null){
  if(grade){
  const prior=bond(g.id),sh=ensureShift(),bt=beautyTier()
  const favorite=favoriteOf(g)===id
- const base=d.base*(1+.025*shiftTier())*(o.strikes?.8:1)
+ const base=servicePrice(d)*(o.strikes?.8:1)
  baseFish=Math.round(base)
  const getsTip=!o.strikes&&(perfect||Math.random()<Math.min(.45,(favorite?.12:0)+s[3]*.02+bt.tipChance*.08))
  tipFish=getsTip?Math.round(base*.15):0

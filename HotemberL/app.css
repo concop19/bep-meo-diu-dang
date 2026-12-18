@@ -2137,3 +2137,35 @@ body:not(.still) .cookPeek[data-side=right] .peekFace{transform:rotate(10deg)}
 @keyframes rewardHop{0%{transform:scale(1.04,.93)}42%{transform:translateY(-13%) rotate(5deg)}82%{transform:scale(1.05,.95)}100%{transform:none}}
 @keyframes littleStart{30%{transform:translate(8%,-4%) rotate(9deg)}75%{transform:translateY(4%) rotate(-3deg)}}
 @keyframes starLift{from{transform:scale(.3)}to{transform:translateY(-18px) scale(1.2);opacity:0}}
+.skyDemand{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #eadac3;overflow-wrap:anywhere}
+.skyDemand strong{color:#386534}
+.signatureSign{margin:6px 0;padding:6px 10px;text-align:center;background:#57321f;border:2px solid #ebb85e;border-radius:9px;color:#fff0bb;font-weight:700;font-size:.9em}
+.banhCall{font-variant-numeric:tabular-nums}
+#device:has(.banhCall) #toast{top:5px;bottom:auto;padding:6px 10px;font-size:.84em}
+#sheet:has(.banhCall){padding:0;background:#fff6e5;position:relative}
+#sheet:has(.banhCall)>.row{position:absolute;top:3px;right:10px;z-index:1}
+#sheet:has(.banhCall)>.row h2{display:none}
+.banhScene{display:grid;grid-template-columns:43% 1fr;align-items:center;gap:4px;padding:12px 14px 0 2px;background:radial-gradient(circle at 19% 63%,#86c4a9 0 23%,transparent 23.5%),repeating-linear-gradient(110deg,#ffffff08 0 12px,transparent 12px 24px),linear-gradient(145deg,#408c7c,#184c49);border-bottom:5px solid #d48a47}
+#banhRig{width:100%;height:clamp(145px,23dvh,198px);padding:0;align-self:end;filter:drop-shadow(0 4px 2px #12272038)}
+.banhScene small{font-size:.66em;letter-spacing:1px;color:#bdffda;padding-right:26px}
+.banhScene h2{color:#ffdf95;margin:0 0 5px;font-size:1.55em}
+#banhLine{position:relative;border-radius:13px;padding:9px 10px;color:#54351f;background:#fff8e6;font-weight:600;font-size:.93em;line-height:1.32}
+#banhLine:before{content:'';position:absolute;left:-8px;top:14px;border-width:7px 10px 7px 0;border-style:solid;border-color:transparent #fff8e6 transparent transparent}
+.banhBill{margin:11px 15px 0}
+.banhSum,.banhLoan{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0}
+.banhGoods{max-height:18dvh;overflow:auto;border-block:1px dashed #d6ac75;padding:3px 0;margin:7px 0}
+.banhGoods>div{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;min-height:37px;font-size:.94em}
+.banhGoods span{font-weight:700;color:#406f5d}
+.banhTotal{font-size:1.18em;color:#9b4426}
+.banhLoan{padding:4px 10px;background:#f5e4c9;border-radius:14px;justify-content:flex-start}
+.banhLoan #munHelp{width:52px;height:62px;flex:none}
+.banhCall footer{position:sticky;bottom:0;background:#fff6e5;padding:6px 15px 9px}
+.banhCall footer button{margin:0}
+.banhCall footer button:last-child{margin-top:4px}
+.banhCall .quickBuy{background:linear-gradient(#397f71,#216054);box-shadow:0 3px #123e35}
+.ecoDetails{margin:8px 0;padding:8px 10px;background:#fff6df;border:1px solid #e6cda5;border-radius:12px;color:#513221;text-align:left}
+.ecoDetails summary,.skyDemand{cursor:pointer;font-weight:700}
+.ecoList{max-height:34vh;overflow:auto;overscroll-behavior:contain;display:grid;gap:5px;margin-top:6px}
+.ecoList button{display:grid;gap:3px;padding:9px;background:#fffaf1;border:1px solid #e5cba5;border-radius:10px;color:#513221;text-align:left;overflow-wrap:anywhere}
+.ecoList small{color:#386534;font-weight:700}
+.menuFoil .menuStrategy{width:100%;margin:4px 0 0;padding:4px 8px;border-radius:8px;color:#ffe9a7;border:1px solid #dfbf75;background:#153a32;font:inherit}

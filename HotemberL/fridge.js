@@ -192,7 +192,7 @@ function toggleItem(el){
  quoteBin()
 }
 function selectVisible(checked=true){visibleItems().forEach(k=>checked?drawer.selected.add(k):drawer.selected.delete(k));listBin()}
-function binPrice(){return [...drawer.selected].reduce((sum,k)=>sum+items[k].price*drawer.size/500,0)}
+function binPrice(){return [...drawer.selected].reduce((sum,k)=>sum+packPrice(k,drawer.size),0)}
 function quoteBin(){
  const shown=visibleItems(),count=shown.filter(k=>drawer.selected.has(k)).length
  $('selectShown').checked=count>0&&count===shown.length

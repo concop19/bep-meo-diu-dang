@@ -103,7 +103,10 @@ for(let n=1;n<=30;n++){
  resolveOrder(queue().indexOf(order),2)
  sh.open=false;sh.regular=[]
  const beforePay=db.currencies.fish
+ const prevSky=db.weather
  endRealShift()
+ check(prevSky!==db.weather,'sky did not change '+n)
+ const forecast=JSON.stringify([db.weather,db.weatherPicks])
  db=JSON.parse(localStorage.getItem(key));migrateDiner()
  if(n%5===0)payments.push(beforePay-db.currencies.fish)
  if(munPending())munClose()
@@ -111,6 +114,7 @@ for(let n=1;n<=30;n++){
  const after=db.currencies.fish
  endRealShift()
  check(db.completedShifts===n&&db.mun.shifts===n&&after===db.currencies.fish,'reload and duplicate settlement '+n)
+ check(forecast===JSON.stringify([db.weather,db.weatherPicks]),'weather rerolled '+n)
  check(new TextEncoder().encode(JSON.stringify(db)).length<50000,'save size '+n)
 }
 check(JSON.stringify(payments)===JSON.stringify(BALANCE.debt),'six payments '+payments)

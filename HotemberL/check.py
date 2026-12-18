@@ -26,6 +26,8 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 if res.get('method')=='Runtime.executionContextCreated':
                     ctx=res['params']['context']
                     if ctx['auxData']['isDefault']:contexts[ctx['auxData']['frameId']]=ctx['id']
+                if res.get('method')=='Runtime.consoleAPICalled' and res['params']['type']=='error':
+                    raise RuntimeError(str(res['params']['args'])[:600])
                 if res.get('method')=='Runtime.exceptionThrown':
                     detail=res['params']['exceptionDetails']
                     raise RuntimeError(detail.get('exception',{}).get('description',str(detail)[:600]))
@@ -52,6 +54,52 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         call('Page.navigate',url=(root/'index.html').as_uri())
         ready="typeof newGame==='function' && typeof go==='function' && document.readyState==='complete'"
         wait_for(ready)
+
+        if '--banh' in sys.argv:
+            run("finishIntro();closeSheet();clearInterval(patienceInterval)")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                call('Emulation.setEmulatedMedia',features=[{'name':'prefers-reduced-motion','value':'no-preference'}])
+                run("""db=newGame();db.starterSpun=db.introSeen=true;db.settings.motion=innerWidth>320;
+                    db.completedShifts=2;db.menu=suggestMenu();db.shift=plannedShift(3,()=>.1);
+                    db.shift.regular=[];db.fridgeGrams={};db.currencies.fish=0;
+                    advanceShift(db.shift.partyAt+4);go('home');paintShiftHud();$('shiftHud').children[1].click()""")
+                assert run("""['rig-head','rig-root','rig-body','rig-leg-l','rig-leg-r','rig-arm-l','rig-arm-r','rig-ear-l','rig-ear-r','rig-tail'].every(id=>$('banhPortrait').shadowRoot.getElementById(id))&&
+                        !!$('munHelp')&&$('toast').hidden&&$('sheet').scrollWidth<=$('sheet').clientWidth+1""")
+                assert run("!!$('banhPortrait').shadowRoot.getElementById('rig-head').getAnimations().length===db.settings.motion")
+                shot('banh-loan-'+str(w))
+                assert run("window.offered=quickQuote();document.querySelector('.quickBuy').click();db.mun.loan===offered.cost&&pendingOrders().every(o=>!Object.keys(o.short).length)")
+                run("""db=newGame();db.introSeen=db.starterSpun=true;grant('fish');db.menu=['fish'];
+                    db.fridgeGrams={};db.currencies.fish=500;go('market');document.querySelector('.quickStock').click()""")
+                assert run("!!$('banhRig')&&$('sheet').scrollWidth<=$('sheet').clientWidth+1")
+                shot('banh-market-'+str(w))
+                assert run("window.lineBefore=$('banhLine').textContent;$('banhRig').click();$('banhLine').textContent!==lineBefore")
+                assert run("document.querySelector('.banhCall footer button:last-child').click();db.currencies.fish===500&&!fridgeUsed()")
+                assert run("showQuick();db.fridgeGrams.ca_tuoi=50;document.querySelector('.quickBuy').click();db.currencies.fish===500&&!!$('banhRig')")
+                assert run("""window.offered=quickQuote();window.payButton=document.querySelector('.quickBuy');payButton.click();payButton.click();
+                    offered.cost===Math.round(items.ca_tuoi.price*150/500*1.4)&&db.currencies.fish===500-offered.cost&&grams('ca_tuoi')===200""")
+                print('Banh',w,'OK')
+            sys.exit(0)
+        if '--economy' in sys.argv:
+            run("finishIntro();closeSheet()")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                print('economy',w,run((root/'check_economy.js').read_text(encoding='utf8')))
+            sys.exit(0)
+        if '--weather' in sys.argv:
+            run("finishIntro();closeSheet();db.starterSpun=true;go('home')")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                print('weather',w,run((root/'check_weather.js').read_text(encoding='utf8')))
+                wait_for("$('kitchen')?.dataset.ready==='1'")
+                run("""$('kitchen').contentDocument.querySelector('[onclick="toggleWindow()"]').dispatchEvent(new MouseEvent('click'))""")
+                wait_for("document.querySelectorAll('.skyDemand').length===6")
+                assert run("$('sheet').scrollWidth<=$('sheet').clientWidth+1")
+                before=run("save();[db.weather,db.weatherPicks]")
+                run("window.beforeWeatherReload=true;location.reload()")
+                wait_for("!window.beforeWeatherReload && "+ready)
+                assert run("[db.weather,db.weatherPicks]")==before
+            sys.exit(0)
 
         if '--river' in sys.argv:
             scripts=json.loads(subprocess.check_output(['node',str(root/'assets/market3d/test_routes.js'),'--json']))
@@ -587,7 +635,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         assert run("$('bottom').lastElementChild.click();route==='shop' && $('bottom').lastElementChild.matches('.active') && !Object.hasOwn(pages,'history')")
         time.sleep(.8)
         print('catalog',run('[goods.length,new Set(goods.map(g=>g[3])).size,thumbs.length,thumbs.filter(x=>!x||x.includes("undefined")).length]'))
-        assert run('thumbs.length===192&&new Set(goods.map(g=>g[3])).size===192')
+        assert run('thumbs.length===193&&new Set(goods.map(g=>g[3])).size===193&&thumbs[goods.findIndex(g=>g[3]==="harvest")].includes("#ffce48")')
         assert run("openHallDecor();$('stockGrid').children.length===9&&!document.querySelector('.preview').offsetHeight")
         assert run("document.querySelectorAll('.subcats button')[1].click();$('stockGrid').children[1].click();$('stockGrid').children.length===3&&db.look.hall_lamp==='hall_lamp_1'&&!owns('hall_lamp_2')")
         assert run("chooseGroup(0);!$('decorPreview').offsetHeight&&document.querySelector('.preview').offsetHeight>0")

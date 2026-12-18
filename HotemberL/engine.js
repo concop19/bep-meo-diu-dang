@@ -20,6 +20,7 @@ const RecipeInventoryEngine=(()=>{
  function matchForgeDishes(slots){
   if(!Array.isArray(slots)||slots.length<2)return []
   const selSet=new Set(slots)
+  const available=new Set(ensureUnlockedIngredients())
   const scored=[]
   for(const r of dishCatalog){
    const reqSlugs=(r[5]||[]).map(x=>x[0])
@@ -32,7 +33,7 @@ const RecipeInventoryEngine=(()=>{
    if(reqHits>=2||(reqHits>=1&&allHits>=2)){
     const key='d_'+r[0]
     const reqCoverage=reqSlugs.length?reqHits/reqSlugs.length:0
-    const allReqOwned=reqSlugs.every(sl=>selSet.has(sl)||isIngUnlocked(sl))
+    const allReqOwned=reqSlugs.every(sl=>selSet.has(sl)||available.has(sl))
     scored.push({key,stars:r[2],hits:reqHits*3+allHits+(allReqOwned?2:0)+reqCoverage*2,owned:!!db.recipes[key]})
    }
   }

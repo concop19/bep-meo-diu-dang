@@ -87,6 +87,7 @@ def compile_real_data():
             'price': price, 'vndKg': vnd_kg,
             'pack': pack_g,
             'prep': prep_mode,
+            **{k: x[k] for k in ('warming_score', 'cooling_score', 'hydration_score', 'thermogenic_score')},
             'gi': round(x.get('glycemic_index') or 0),
             'kcal': round(x.get('energy_density') or 0)
         }
@@ -268,6 +269,14 @@ body,body>div.studio-shell,#phoneFrame{display:block!important;width:100%!import
 #chefQuip:after{content:'';position:absolute;bottom:-8px;left:calc(50% - 6px);width:12px;height:12px;border:solid #ad632e;border-width:0 2px 2px 0;background:#fff9e9;transform:rotate(45deg)}
 </style></head>''').replace('</body>', '<script>const weatherSkies=' + js(weathers) + ';</script><script>' + read('assets/lottie.min.js') + '</script><script>' + read('kitchen.js') + '</script></body>')
 
+# Keep the collection apron identical in the studio, shop and hall.
+wardrobe_match = re.search(r'const wardrobe = (.*);', kitchen)
+wardrobe_data = json.loads(wardrobe_match[1])
+wardrobe_data['outfits']['harvest'] = (
+    '<g style="filter:hue-rotate(155deg)">' + wardrobe_data['outfits']['fish_apron'] +
+    '</g><path d="M160 202l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1Z" fill="#ffce48" stroke="#704625" stroke-width="2"/>'
+)
+kitchen = kitchen[:wardrobe_match.start(1)] + js(wardrobe_data) + kitchen[wardrobe_match.end(1):]
 items, dish_catalog, id_to_slug, dish_steps = compile_real_data()
 from starter import starter_kits
 kits = starter_kits(items, dish_catalog, {k: v['vndKg']/1000 for k, v in items.items()}, slugify)
@@ -345,6 +354,10 @@ scripts.append('const marketArt=' + js(market_art))
 comic_frames = ['data:image/webp;base64,' + base64.b64encode((root / 'assets/intro-comic' / f'{i}.webp').read_bytes()).decode() for i in range(1, 19)]
 scripts.append('const comicFrames=' + js(comic_frames))
 scripts.append('const munArt=' + js(read(studio+'characters/dai-ca-mun.svg')))
+scripts.append('const banhArt=' + js(read(studio+'characters/cau-banh.svg')))
+scripts.append(read('banh.js'))
+scripts.append(read('weather.js'))
+scripts.append(read('economy.js'))
 scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'audio', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'shift', 'playtest', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')

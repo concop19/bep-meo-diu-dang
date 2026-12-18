@@ -216,7 +216,7 @@ function goMarketForShiftMissing(){
  const rep=shiftPrepReport()
  marketTab='owned'
  Object.entries(rep.shortIngs).forEach(([sl,diff])=>{
-  if(!isIngUnlocked(sl))ensureUnlockedIngredients().push(sl)
+  if(!isIngUnlocked(sl)){marketTab='unlock';return}
   const step=buyTiers(sl)[0],add=Math.ceil(diff/step)*step
   marketCart[sl]=Math.max(marketCart[sl]||0,add)
  })
@@ -244,7 +244,10 @@ function endRealShift(){
  const snap={number:sh.number||1,served:sh.served,maxGuests:sh.maxGuests,perfect:sh.perfect,fish:sh.fish,bell:sh.bell,xp:sh.xp,reviews:sh.reviews.slice(0,3)}
  logTestShift(sh)
  if(snap.served&&db.completedShifts<2)db.slowStart=(db.slowStart||0)+Math.max(0,sh.shown-sh.served)
- if(snap.served)db.completedShifts=(db.completedShifts||0)+1
+ if(snap.served){
+  db.completedShifts=(db.completedShifts||0)+1
+  Object.assign(db,rollWeather(db))
+ }
  db.shift=makeShift(snap.number)
  focusedDiner=null;seatIndex=0
  munEnd(snap)
@@ -421,6 +424,7 @@ function hall(){
  </div>${sh.active&&sh.rush?`<div class="rushBanner">✨ Giờ ăn đông khách! Toàn bộ đơn nhận <b>+20% Tip Cá</b></div>`:''}`
  const peekCatHtml=mascot('chef',104,{outfit:db.look.outfit,headwear:db.look.headwear,prop:null,expr:'happy',noShadow:true,cls:'hallPeekRig'})
  const hallSky=weatherSkies[currentWeather().id]||weatherSkies.sunny
+ const special=db.signature&&db.menu?.includes(db.signature)&&getDish(db.signature)
  const passBg=uiSvg('hall_pass_window','passArt').replaceAll('__HALL_SKY__',hallSky)
  const themeCls=`hallTheme_${db.look.floor||'floor-1'} hallWall_${db.look.wall||'wall-1'} hallTbl_${db.look.table||'table-1'} hallChr_${db.look.chair||'chair-1'}`
  const oSlot=o&&!demo?queue().indexOf(o):-1
@@ -428,7 +432,7 @@ function hall(){
  <div class="hallButtons">${action}${o&&!demo&&!o.group?btn(tr('❌ Từ chối','❌ Decline'),`handleDeclineOrder(${oSlot})`):''}${btn(demo?'Quầy · '+demo.line.length+' khách':guests.some(g=>!visitPending(g)&&db.unlockedCustomers.includes(g.id)&&!list.some(a=>a.guest===g.id)&&freePlace({guest:g.id}))?tr('Đón khách','Seat Guest'):tr('Về quầy','Counter'),'hallNext()')}</div></section>`
  return head('Sảnh quán',btn('Về bếp',"go('home')",'chip'))+shiftBar+infoBar+
  `<div class="beautyBanner"><span>✨ <b>${bt.name}</b> (+${Math.round(bt.tipChance*100)}% Tip)</span><small>⭐ ${tr('Uy tín','Rep')} <b>${ar.rep}</b> · ${ar.label}</small></div>`+
- `<div class="hallScene ${themeCls}">${hallDecorSvg(db.look,sh.open)}<div class="passWindow">${passBg}<div class="passCatClip">${peekCatHtml}</div>${uiSvg('hall_pass_counter','passFg')}${demo?'<b class="passTip">THỬ</b>':btn('+'+tips()*6+' Cá','collect()','passTip')}</div>
+ `${special&&signatureDish(special)?`<div class="signatureSign">👑 ${tr('Món Tủ','Signature')} · ${esc(special.name)} · +15%</div>`:''}<div class="hallScene ${themeCls}">${hallDecorSvg(db.look,sh.open)}<div class="passWindow">${passBg}<div class="passCatClip">${peekCatHtml}</div>${uiSvg('hall_pass_counter','passFg')}${demo?'<b class="passTip">THỬ</b>':btn('+'+tips()*6+' Cá','collect()','passTip')}</div>
  <div class="hallStats"><b>${demo?'Ca thử':ico('fish',15)+' '+db.currencies.fish+'　'+ico('bell',15)+' '+db.currencies.bell}</b><b>${list.length} / ${totalCap} chỗ</b></div>
  <div class="hallDoor"></div>${room}</div>${demo?'':GuestTrafficEngine.attractionCardHtml()+meoReviewPanel()}`
 }

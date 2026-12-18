@@ -80,6 +80,8 @@ function applyImportSave(rawText){
    ledger:Array.isArray(parsed.ledger)?parsed.ledger:[],
    unlockedIngredients:Array.isArray(parsed.unlockedIngredients)?parsed.unlockedIngredients:undefined
   }
+  db.separateUnlocks=!!parsed.separateUnlocks
+  db.weatherPicks=parsed.weatherPicks
   migrateDiner();save();closeSheet();go('home')
   toast(tr('Khôi phục Save thành công! Chào mừng trở lại, '+db.player.name,'Save restored! Welcome back, '+db.player.name))
  }catch{
