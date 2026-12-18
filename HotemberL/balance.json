@@ -73,7 +73,7 @@
  ],
  "vndPerFish": 2200,
  "markup": 2,
- "starBonus": [0,5,20,40,60],
+ "starBonus": [0,3,12,25,36],
  "labor": 5,
  "startFish": 150,
  "seatPrices": [
@@ -85,7 +85,7 @@
  "draw10": 1170,
  "drawBell": 2,
  "drawBell10": 18,
- "express": 1.4,
+ "express": 1.7,
  "partyChance": 0.7,
  "partyBonus": 20,
  "reserve": 70,

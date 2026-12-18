@@ -73,11 +73,13 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                     db.fridgeGrams={};db.currencies.fish=500;go('market');document.querySelector('.quickStock').click()""")
                 assert run("!!$('banhRig')&&$('sheet').scrollWidth<=$('sheet').clientWidth+1")
                 shot('banh-market-'+str(w))
+                assert run("document.querySelector('.banhTotal').textContent.includes('170%')")
                 assert run("window.lineBefore=$('banhLine').textContent;$('banhRig').click();$('banhLine').textContent!==lineBefore")
+                assert run("$('banhRig').click();$('banhLine').textContent.includes('70%')")
                 assert run("document.querySelector('.banhCall footer button:last-child').click();db.currencies.fish===500&&!fridgeUsed()")
                 assert run("showQuick();db.fridgeGrams.ca_tuoi=50;document.querySelector('.quickBuy').click();db.currencies.fish===500&&!!$('banhRig')")
                 assert run("""window.offered=quickQuote();window.payButton=document.querySelector('.quickBuy');payButton.click();payButton.click();
-                    offered.cost===Math.round(items.ca_tuoi.price*150/500*1.4)&&db.currencies.fish===500-offered.cost&&grams('ca_tuoi')===200""")
+                    offered.cost===Math.round(items.ca_tuoi.price*150/500*1.7)&&db.currencies.fish===500-offered.cost&&grams('ca_tuoi')===200""")
                 print('Banh',w,'OK')
             sys.exit(0)
         if '--economy' in sys.argv:
@@ -358,6 +360,22 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 shot('stall-busy-'+str(w))
                 run("db.marketPassUntil=Date.now()+150")
                 wait_for("document.querySelector('.mktPayBtn').getAttribute('onclick')==='openMarket3D()'")
+            sys.exit(0)
+        if '--brief' in sys.argv:
+            run("finishIntro();closeSheet();clearInterval(patienceInterval)")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                run("db=newGame();db.starterSpun=db.introSeen=true;db.settings.motion=false;go('home');openShiftPrepCheck();$('toast').hidden=true")
+                assert run("document.querySelector('.briefCover').offsetHeight>0&&$('menuRows').clientHeight>100")
+                assert run("document.querySelector('.briefCover').textContent.includes(nextForgeGoal(4))")
+                wait_for("Array.from(document.querySelectorAll('#menuRows img')).slice(0,6).every(img=>img.complete)")
+                shot('shift-cover-'+str(w))
+                run("document.querySelector('.briefCover').click()")
+                assert run("!$('briefBody').hidden&&document.querySelectorAll('.briefItem').length===6&&$('briefBody').scrollWidth<=$('briefBody').clientWidth+1")
+                assert run("$('menuFooter').inert&&document.elementFromPoint(innerWidth/2,innerHeight-18).closest('#briefBody')!==null")
+                shot('shift-news-'+str(w))
+                print('brief',w,run((root/'check_brief.js').read_text(encoding='utf8')))
+                shot('target-dish-'+str(w))
             sys.exit(0)
         if '--menu' in sys.argv:
             run("finishIntro();claimStarterBox();clearInterval(patienceInterval)")

@@ -41,21 +41,21 @@ function rollWeather(state,keepSky=false,random=Math.random){
    if(!--n)break
   }
  }
- take(2,c=>stocked.has(c.id)&&usable.has(c.id))
- take(2,c=>owned.has(c.id)&&!stocked.has(c.id)&&usable.has(c.id))
- take(1,c=>!owned.has(c.id)&&c.rare)
- take(1,c=>!owned.has(c.id)&&c.near)
+ take(1,c=>stocked.has(c.id)&&usable.has(c.id))
+ take(1,c=>owned.has(c.id)&&!stocked.has(c.id)&&usable.has(c.id))
+ take(2,c=>!owned.has(c.id)&&c.rare)
+ take(2,c=>!owned.has(c.id)&&c.near)
  if(picks.length<6)take(6-picks.length,c=>c.near)
  if(picks.length<6)take(6-picks.length,()=>true)
  return {weather:w.id,weatherPicks:picks}
 }
 function weatherPct(id){
  if(!db.weatherPicks?.includes(id))return 0
- return 5*Math.round(6*weatherFit(items[id],currentWeather()))
+ return 5*Math.round(3*weatherFit(items[id],currentWeather()))
 }
 function weatherBonus(d){
  const bonuses=Object.keys(d.req).map(weatherPct).filter(Boolean)
- return bonuses.length?Math.min(50,Math.max(...bonuses)+10*(bonuses.length-1)):0
+ return bonuses.length?Math.min(25,Math.max(...bonuses)+5*(bonuses.length-1)):0
 }
 function weatherTag(pct){
  return pct?' '+currentWeather().icon+' +'+pct+'%':''

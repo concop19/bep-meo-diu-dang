@@ -9,10 +9,11 @@ function paintBanh(host){
  }
 }
 function banhLine(){
+ const fee=Math.round((BALANCE.express-1)*100)
  const lines=[
   tr('A lô, Bảnh nghe! Bếp thiếu gì, tớ giao đúng từng gram.','Bảnh here! I’ll send exactly the grams you need.'),
   tr('Túi nhỏ hay đơn lớn, Bảnh tính đúng một chuyến thôi!','A pinch or a party order, it all goes in one trip!'),
-  tr('Giá gốc cộng 40% công giao. Tớ gói hàng nhé?','Market price plus 40% delivery. Shall I pack it?')
+  tr(`Giá gốc cộng ${fee}% công giao. Tớ gói hàng nhé?`,`Market price plus ${fee}% delivery. Shall I pack it?`)
  ]
  const bubble=$('banhLine')
  const n=(Number(bubble.dataset.index||0)+1)%lines.length

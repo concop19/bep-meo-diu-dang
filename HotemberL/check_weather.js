@@ -18,7 +18,7 @@
   }
   const d=getDish('d_'+weatherRecipes.get(db.weatherPicks[0])[0][0])
   grant(d.key)
-  check(servicePrice(d)>d.base&&weatherBonus(d)<=50,'price')
+  check(servicePrice(d)>d.base&&weatherBonus(d)<=25,'price')
   db.counter.queue[0]={guest:guests[0].id,recipe:d.key,strikes:0}
   const before=db.currencies.fish
   const entry=resolveOrder(0,2)

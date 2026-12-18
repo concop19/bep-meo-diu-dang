@@ -358,6 +358,7 @@ scripts.append('const banhArt=' + js(read(studio+'characters/cau-banh.svg')))
 scripts.append(read('banh.js'))
 scripts.append(read('weather.js'))
 scripts.append(read('economy.js'))
+scripts.append(read('briefing.js'))
 scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'audio', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'shift', 'playtest', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')

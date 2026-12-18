@@ -3,8 +3,7 @@ function dishStars(d){return db.recipes[d.key]?.stars||d.stars}
 function signatureDish(d){return db.signature===d.key&&dishStars(d)===5}
 function servicePrice(d){
  const base=d.base+BALANCE.starBonus[dishStars(d)-1]
- const tier=db.shift?.active?shiftTier():dinerTier()
- return Math.round(base*(1+weatherBonus(d)/100)*(signatureDish(d)?1.15:1)*(1+.025*tier))
+ return Math.round(base*(100+weatherBonus(d)+(signatureDish(d)?15:0))/100)
 }
 function dishMargin(d){return servicePrice(d)-d.cogs}
 function priceSummary(d){
@@ -81,25 +80,32 @@ function ingredientInfo(id){
  const dishes=(weatherRecipes.get(id)||[]).map(r=>getDish('d_'+r[0]))
  const near=d=>Object.keys(d.req).every(k=>k===id||available.has(k))
  const extra=dishCatalog.filter(r=>r[17]?.includes(id)&&!r[5].some(([k])=>k===id))
- dishes.sort((a,b)=>Number(near(b))-Number(near(a))||dishMargin(b)-dishMargin(a))
- show(items[id].name,`<p>${ingredientStats(id)}${weatherTag(weatherPct(id))} · ${dishes.filter(near).length} ${tr('đủ loại sau khi mở','possible after unlock')}</p>`+
- btn(owned?tr('Mua thêm','Restock'):tr('Mở tại chợ','Unlock at market'),`lot('${id}')`,'cta')+
- (owned&&items[id].price?btn(tr('Dùng để đập hộp','Use in forge'),`closeSheet();forgeSlots=['${id}'];drawTab='forge';go('draw')`,'line'):'')+
+ dishes.sort((a,b)=>Number(near(b))-Number(near(a))||Number(!!db.recipes[a.key])-Number(!!db.recipes[b.key])||dishMargin(b)-dishMargin(a))
+ show(items[id].name,`<p>${ingredientGain(id,available)}${weatherTag(weatherPct(id))}</p><div class="briefCollection">${collectionHint()}</div>`+
+ btn(owned?tr('Mua thêm','Restock'):tr('Mở tại chợ','Unlock at market')+' · '+unlockCost(id)+' 🐟',`lot('${id}')`,'cta')+
+ (owned&&items[id].price?btn(tr('Dùng để đập hộp','Use in forge'),`closeSheet();forgeTarget=null;forgeSlots=['${id}'];drawTab='forge';go('draw')`,'line'):'')+
  economicsList(dishes)+(extra.length?`<details class="ecoDetails"><summary>${tr('Phụ liệu để ghép','Additional forge matches')} · ${extra.length}</summary>${economicsList(extra.map(r=>getDish('d_'+r[0])))}</details>`:''))
 }
 function prepareForge(key){
  const d=getDish(key)
  if(!d||!unlockedDish(d)||forgeRun||gachaSpin)return
- forgeSlots=Object.keys(d.req).filter(id=>items[id].price).slice(0,3)
+ forgeTarget=canTarget(d)?key:null
+ forgeSlots=targetSlots(d).slice(0,forgeTarget?4:3)
  drawTab='forge';go('draw')
 }
 function forgeShortcut(d){
  if(db.recipes[d.key]||!d.key.startsWith('d_')||!unlockedDish(d))return ''
- const slots=Object.keys(d.req).filter(id=>items[id].price).slice(0,3)
+ if(canTarget(d))return btn(tr('Ghép đích danh món này','Target this dish'),`prepareForge('${d.key}')`,'cta')
+ const slots=targetSlots(d).slice(0,3)
  if(slots.length<2||!forgePool(slots).some(c=>c.key===d.key))return ''
  return btn(tr('Xem tổ hợp đập hộp','Preview forge'),`prepareForge('${d.key}')`,'line')
 }
-function forgePool(slots){
+function forgePool(slots,target=null){
+ if(target){
+  const d=getDish(target)
+  if(!canTarget(d)||targetSlots(d).join()!==slots.join())return []
+  return [{key:target,name:d.name,stars:d.stars}]
+ }
  const all=forgeCandidates(slots)
  const fresh=all.filter(c=>!db.recipes[c.key])
  const pool=fresh.length?fresh:all

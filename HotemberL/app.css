@@ -2169,3 +2169,27 @@ body:not(.still) .cookPeek[data-side=right] .peekFace{transform:rotate(10deg)}
 .ecoList button{display:grid;gap:3px;padding:9px;background:#fffaf1;border:1px solid #e5cba5;border-radius:10px;color:#513221;text-align:left;overflow-wrap:anywhere}
 .ecoList small{color:#386534;font-weight:700}
 .menuFoil .menuStrategy{width:100%;margin:4px 0 0;padding:4px 8px;border-radius:8px;color:#ffe9a7;border:1px solid #dfbf75;background:#153a32;font:inherit}
+.menuBar #menuCount{margin-left:auto;padding:3px 9px}
+.briefCover{display:flex;align-items:stretch;text-align:left;padding:0;background:#fff3d5;color:#553321;flex:none;box-shadow:0 2px 5px #59301255}
+.briefCover img{width:23%;height:82px;object-fit:cover;object-position:center 70%}
+.briefCover span{display:grid;min-width:0;line-height:1.25;align-content:center;gap:2px;padding:4px 10px}
+.briefCover b,.briefCover em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.briefCover small{color:#30715e;font-weight:800}
+.briefCover em{font-style:normal;font-size:.85em;color:#a4441c}
+#briefBody{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;z-index:2;background:#fff7e7;padding:0 14px 16px}
+.briefBack{min-height:47px;color:#874222}
+.briefSky{position:relative;height:100px;overflow:hidden;border-radius:16px}
+.briefSky img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.briefSky h2{position:absolute;inset:auto 0 0;padding:24px 10px 8px;margin:0;background:linear-gradient(transparent,#301d11c4);color:white}
+.briefItem,.briefFeature{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 0;border-bottom:1px dashed #ddb98a}
+.briefItem strong{margin-left:auto;white-space:nowrap;color:#28674e}
+.briefFeature .dishPhoto,.briefFeature .food{flex:none}
+.briefCollection{padding:9px 11px;background:#edf3dc;border:1px solid #c4d1a7;color:#365c43;border-radius:12px;margin:8px 0;text-align:left;font-size:.93em}
+.briefCollection .line{color:#285e47;background:#fff9ec}
+.mktGain{font-size:.78em;color:#306644}
+.forgeSlotRow:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-height:700px){
+ .briefCover img{height:70px}
+ .briefCover span{font-size:.93em;gap:0}
+ #menuPlanner #menuPicks:has(>:nth-child(7)){max-height:137px}
+}

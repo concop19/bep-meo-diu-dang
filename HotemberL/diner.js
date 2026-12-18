@@ -145,7 +145,7 @@ function openWeatherPicker(){
   ${db.weatherPicks.map(id=>`<div class="skyDemand" onclick="ingredientInfo('${id}')">
    ${art(id,36)}<div><b>${esc(items[id].name)}</b><br><small>${unlocked.has(id)?grams(id)+' g':tr('Chưa mở','Locked')} · ${weatherRecipes.get(id).length} ${tr('món','dishes')}</small></div>
    <strong>+${weatherPct(id)}%</strong></div>`).join('')}
-  <p>${tr('Giá món tăng theo mức cao nhất. Mỗi nguyên liệu hợp thời tiết tiếp theo cộng 10 điểm phần trăm, tối đa 50%.','Dish prices use the highest bonus plus 10 percentage points per extra match, up to 50%.')}</p>`)
+  <p>${tr('Giá món tăng theo mức cao nhất. Mỗi nguyên liệu hợp thời tiết tiếp theo cộng 5 điểm phần trăm, tối đa 25%.','Dish prices use the highest bonus plus 5 percentage points per extra match, up to 25%.')}</p>`)
 }
 const flavors=['Mặn','Ngọt','Chua','Cay']
 const tastes=g=>g.taste.map((n,i)=>flavors[i]+' '+n).join(' · ')

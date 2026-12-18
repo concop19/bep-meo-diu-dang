@@ -108,7 +108,7 @@ function unlockMarketIng(id){
  save()
  setBearAnim('deal',tr(`Đã mở khóa ${items[id].name}! Giờ cháu có thể mua sỉ hoặc Đập Hộp Món Ăn đó!`,`Unlocked ${items[id].name}! Ready to buy or fuse in the Dish Box!`))
  render(true)
- toast(`🔓 ${tr('Đã mở khóa','Unlocked')} ${items[id].name}!`)
+ ingredientInfo(id)
 }
 
 function cartTotals(){
@@ -270,13 +270,15 @@ function marketStageHtml(){
 function stock(ids){
  if(!ids.length)return `<section class="card"><p>${marketTab==='owned'?tr('Không có nguyên liệu đã mở phù hợp bộ lọc.','No unlocked ingredients match.'):tr('Bạn đã mở khóa toàn bộ nguyên liệu trong mục này!','All ingredients in this filter are unlocked!')}</p></section>`
  if(marketTab==='unlock'){
-  return '<div class="mktGrid">'+ids.slice(0,marketShown).map(k=>{
+  const owned=new Set(ensureUnlockedIngredients())
+  return '<div class="briefCollection">'+collectionHint()+'</div><div class="mktGrid">'+ids.slice(0,marketShown).map(k=>{
    const p=unlockCost(k)
    return `<article class="mktTile lockedIng">
     <button class="mktTileBody" onclick="ingredientInfo('${k}')">
      ${art(k,58)}
      <b>${items[k].name}${weatherTag(weatherPct(k))}</b>
      <small class="mktStock">${ingredientStats(k)}</small>
+     <small class="mktGain">${ingredientGain(k,owned)}</small>
     </button>
     <div class="mktTileFoot">
      <span class="mktPrice">${ico('fish',13)} ${p} ${tr('Cá','Fish')}</span>
@@ -318,10 +320,16 @@ const categories=[...new Set(Object.values(items).map(x=>x.category))]
 let catFilter='',query=''
 function listing(){
  const unlockedSet=new Set(ensureUnlockedIngredients())
+ const order=new Map()
+ if(marketTab==='unlock')for(const id of weatherRecipes.keys()){
+  if(unlockedSet.has(id))continue
+  const {rare,possible}=linkedDishes(id,unlockedSet)
+  order.set(id,rare.length*10+possible.length)
+ }
  return stock(Object.keys(items).filter(k=>{
   const matchTab=marketTab==='owned'?unlockedSet.has(k):!unlockedSet.has(k)
   return matchTab&&(!catFilter||catFilter===items[k].category)&&items[k].name.toLowerCase().includes(query.toLowerCase())
- }).sort((a,b)=>weatherPct(b)-weatherPct(a)))
+ }).sort((a,b)=>weatherPct(b)-weatherPct(a)||(order.get(b)||0)-(order.get(a)||0)))
 }
 let marketShown=36
 function refreshGoods(reset=false){

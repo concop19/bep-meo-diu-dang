@@ -47,15 +47,11 @@ function openShiftPrepCheck(preferred){
  menuPageSize=36
  draftMenu=preferred&&db.recipes[preferred]&&unlockedDish(getDish(preferred))?[preferred]:[]
  show(tr('Thực đơn ca mới','Plan this shift'),`<div id="menuPlanner">
-  <div class="menuBar"><b>${tr('Ca','Shift')} ${ensureShift().number+1}</b><span>${currentWeather().icon} ${currentWeather().name} · ${guestRangeText()} ${tr('khách','guests')}</span></div>
+  <div class="menuBar"><b>${tr('Tin ca','Shift')} ${ensureShift().number+1}</b><span>${guestRangeText()} ${tr('khách','guests')}</span><b id="menuCount" aria-live="polite"></b></div>
+  ${shiftNews()}
   <section class="menuLeather">
    <div class="menuBinding"><i></i><i></i><i></i></div>
    <div class="menuFoil">
-    <div class="menuMast">
-     <div class="menuSeal">${mascot('chef',70,{expr:'joy',noShadow:true})}</div>
-     <div><strong>MENU</strong><small>✦　${tr('BẾP MÈO','CAT KITCHEN')}　✦</small></div>
-     <b id="menuCount" aria-live="polite"></b>
-    </div>
     <div id="menuPicks"></div>
     <select class="menuStrategy" aria-label="${tr('Cách gợi ý','Suggestion mode')}" onchange="draftMenu=suggestMenu(this.value);paintMenu()">
      ${[['auto','Gợi ý cân bằng','Balanced'],['profit','Lợi nhuận cao nhất','Highest profit'],['weather','Hợp thời tiết','Weather'],['stock','Tận dụng tồn kho','Use stock'],['stars','Ưu tiên nhiều sao','Most stars']].map(([v,vi,en])=>`<option value="${v}">${tr(vi,en)}</option>`).join('')}

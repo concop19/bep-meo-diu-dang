@@ -56,7 +56,7 @@
   upgrade(k)
   check(db.recipes[k].stars===5&&servicePrice(d)>start,'upgrade')
   chooseSignature(k);fit('signature')
-  check(servicePrice(d)===Math.round((d.base+60)*(1+weatherBonus(d)/100)*1.15),'signature price')
+  check(servicePrice(d)===Math.round((d.base+36)*(115+weatherBonus(d))/100),'signature price')
   check(demandWeight(k,guests.find(g=>g.vip&&!g.course))>demandWeight(k,guests[0]),'VIP weight')
   closeSheet()
   db.fridgeGrams={...d.req}

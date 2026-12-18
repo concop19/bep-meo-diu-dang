@@ -123,6 +123,7 @@ function renderIngredientBook(){
   <div class="capTrack"><div class="capFill" style="width:${pct}%"></div></div>
   <small>${tr('Quay Nguyên liệu tại Máy Quay hoặc mở khóa ở Chợ để lấp đầy bộ sưu tập & làm phôi Đập Hộp!','Spin Ingredient Gacha or unlock items in the Market to complete your book & fuse dishes!')}</small>
  </section>
+ <div class="briefCollection">${collectionHint()}</div>
  ${collectionRewards(unlocked.size)}
  ${btn(tr('Chỉ thiếu một loại','One ingredient away'),'missingIdeas()','line')}
  <div class="filterChips">${btn(tr('Tất cả','All'),"ingBookCat='';render(true)",'chip'+(!ingBookCat?' on':''))}${catsList.map(c=>btn(c,`ingBookCat='${c}';render(true)`,'chip'+(ingBookCat===c?' on':''))).join('')}</div>
@@ -475,7 +476,7 @@ function buyFeatured(k,cost){
  if(pay(cost,'spice')){grant(k,false);render(true);toast('🎉 Đã đổi thành công '+book[k][0]+'!')}
 }
 
-let drawTab='ing',forgeSlots=[],forgeUseSpice=false,forgeRaf=null,forgeRun=null,forgeLastTs=0
+let drawTab='ing',forgeTarget=null,forgeSlots=[],forgeUseSpice=false,forgeRaf=null,forgeRun=null,forgeLastTs=0
 const ING_POOLS=(()=>{
  const p3=[],p4=[],p5=[]
  for(const [slug,it] of Object.entries(items)){
@@ -674,6 +675,7 @@ function startForgeAnim(ok,stars,onDone){
 }
 function toggleForgeSlot(id){
  if(forgeRun)return
+ forgeTarget=null
  const idx=forgeSlots.indexOf(id)
  if(idx>=0)forgeSlots.splice(idx,1)
  else if(forgeSlots.length<3)forgeSlots.push(id)
@@ -695,14 +697,14 @@ function forgeCandidates(slots){
 function forgeSuccessRate(slots){
  if(slots.length<2)return 0
  if(db.forgePity>=3)return 100
- const base=slots.length===3?86:68
+ const base=slots.length>=3?86:68
  const bonus=(db.forgePity||0)*10+(forgeUseSpice&&db.currencies.spice>=5?15:0)
  return Math.min(100,base+bonus)
 }
 function doForgeDish(){
  if(gachaSpin||forgeRun)return
  if(forgeSlots.length<2)return toast(tr('Chọn ít nhất 2 nguyên liệu phôi để đập hộp!','Pick at least 2 ingredients to forge!'))
- const cands=forgePool(forgeSlots)
+ const cands=forgePool(forgeSlots,forgeTarget)
  if(!cands.length)return toast(tr('Chưa có món ăn nào khớp tổ hợp phôi này, hãy đổi nguyên liệu khác!','No dishes match these ingredients — try another combo!'))
  if(forgeSlots.some(id=>!isIngUnlocked(id)||availableGrams(id)<50))return toast(tr('Cần 50 g còn trống mỗi loại','Need 50 g available per ingredient'))
  const rate=forgeSuccessRate(forgeSlots)
@@ -725,6 +727,7 @@ function doForgeDish(){
    else earnCurrency('spice',shards,tr('Đập trùng món 5★','Duplicate 5★ Dish'))
    spiceGain=3;earnCurrency('spice',3,tr('Đập trùng món ăn','Duplicate Forge Dish'))
   }else grant(picked.key,false)
+  forgeTarget=null
   db.forgePity=0
  }else{
   db.forgePity=(db.forgePity||0)+1
@@ -761,7 +764,7 @@ function switchDrawTab(tab){
 function renderForgeBox(){
  if(db.currencies.spice<5||db.forgePity>=3)forgeUseSpice=false
  const unlocked=ensureUnlockedIngredients().filter(k=>items[k]?.price>0)
- const cands=forgePool(forgeSlots),rate=forgeSuccessRate(forgeSlots)
+ const cands=forgePool(forgeSlots,forgeTarget),rate=forgeSuccessRate(forgeSlots)
  const rCounts=[1,2,3,4,5].map(st=>cands.filter(c=>c.stars===st).length)
  return `<section class="gachaStage forgeStage charge${forgeSlots.length}" onclick="skipForgeAnim()">
    ${drawScenery()}
@@ -770,8 +773,11 @@ function renderForgeBox(){
    <div id="forgeHint" class="gachaHint" hidden></div>
   </section>
   <section class="card forgeBoxCard">
-   <div class="row"><b>${tr('Nguyên liệu','Ingredients')}</b><small>${tr('Chọn 2–3 loại','Pick 2–3 items')}</small></div>
-   <div class="forgeSlotRow">${[0,1,2].map(i=>{
+   <div class="briefCollection">${collectionHint()}
+    ${collectionLevel()?btn(tr('Chọn món muốn ghép','Choose a target'),'targetedRecipes()','line'):btn(tr('Tìm nguyên liệu còn thiếu','Find missing ingredients'),'missingIdeas()','line')}</div>
+   ${forgeTarget?`<b>🎯 ${esc(getDish(forgeTarget).name)}</b><small>${tr('Thành công sẽ nhận đúng món này. Đổi nguyên liệu để quay lại ghép ngẫu nhiên.','Success awards this dish. Change ingredients for a random result.')}</small>`:
+    `<div class="row"><b>${tr('Nguyên liệu','Ingredients')}</b><small>${tr('Chọn 2–3 loại','Pick 2–3 items')}</small></div>`}
+   <div class="forgeSlotRow">${(forgeSlots.length===4?[0,1,2,3]:[0,1,2]).map(i=>{
     const sl=forgeSlots[i]
     return sl?`<button class="forgeSlot filled" onclick="toggleForgeSlot('${sl}')">${ingSvg(sl,38)}<small>${items[sl].name}</small><i>×</i></button>`
              :`<button class="forgeSlot empty" onclick="document.querySelector('.forgeIngGrid').scrollIntoView({block:'start'})"><span>＋</span><small>${i===2?tr('Tùy chọn','Optional'):tr('Chọn','Pick')}</small></button>`
@@ -783,6 +789,7 @@ function renderForgeBox(){
     <small>${tr('Mỗi lượt dùng 50 g mỗi loại. Trượt 3 lần, lượt sau chắc chắn thành công.','Uses 50 g each. Guaranteed after 3 misses.')} (${db.forgePity||0}/3)</small>
     <label class="forgeBuffChk"><input type="checkbox" ${forgeUseSpice?'checked':''} ${db.currencies.spice<5||db.forgePity>=3?'disabled':''} onchange="if(!forgeRun){forgeUseSpice=this.checked;render(true)}"> ${tr(`Dùng <b>5 ✨ Gia vị</b> (+15% thành công · đang có ${db.currencies.spice})`,`Use <b>5 ✨ Spice</b> (+15% success · own ${db.currencies.spice})`)}</label>
    </div>
+   ${forgeSlots.filter(id=>availableGrams(id)<50).map(id=>btn(tr('Mua thêm ','Restock ')+items[id].name,`lot('${id}')`,'chip')).join('')}
    ${forgeSlots.length<2?btn(tr('Chọn nguyên liệu','Choose ingredients'),"document.querySelector('.forgeSlot.empty').click()",'cta'):btn(`${tr('Đập hộp','Forge dish')} · 50 🐟`,'doForgeDish()','cta')}
   </section>
   <div class="gachaDivider"><span>${tr(`Nguyên liệu đã mở (${unlocked.length})`,`Pick Catalysts from Unlocked Ingredients (${unlocked.length})`)}</span></div>
@@ -892,9 +899,9 @@ function roll(c,n,t){
  const reveal=()=>{
   playGachaSfx('reveal',bestStars)
   render(true)
-  const html=`<div class="pullGrid">${pulls.map(p=>`<section class="card ${rarityClass(p.stars)} pullItem">
+  const html=`<div class="pullGrid">${pulls.map(p=>`<section onclick="ingredientInfo('${p.id}')" class="card ${rarityClass(p.stars)} pullItem">
    ${ingSvg(p.id,46)}
-   <div><b>${p.name}</b><small>${'★'.repeat(p.stars)} · ${p.known?tr(`+200g & +${p.spiceGain} gia vị`,`+200g & +${p.spiceGain} spice`):tr('✨ Mở khóa & +300g vào Tủ!','✨ Unlocked & +300g to Fridge!')}</small></div>
+   <div><b>${p.name}</b><small>${ingredientGain(p.id,new Set(ensureUnlockedIngredients()))}</small><small>${'★'.repeat(p.stars)} · ${p.known?tr(`+200g & +${p.spiceGain} gia vị`,`+200g & +${p.spiceGain} spice`):tr('✨ Mở khóa & +300g vào Tủ!','✨ Unlocked & +300g to Fridge!')}</small></div>
   </section>`).join('')}</div>${btn(tr('🔨 Đem đi Đập Hộp Món Ăn →','🔨 Fuse in Dish Forge Box →'),"closeSheet();drawTab='forge';go('draw')",'cta')}${btn(tr('Đóng','Close'),'closeSheet()','line')}`
   show(pulls.length>1?tr(`🎉 Kết quả quay ${pulls.length} Nguyên liệu`,`🎉 ${pulls.length} Ingredients Pulled`):tr('🎉 Nguyên liệu nhận được','🎉 Ingredient Pulled'),html)
  }
