@@ -29,6 +29,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
    return out['result'].get('value')
   def size(w,h):call('Emulation.setDeviceMetricsOverride',width=w,height=h,deviceScaleFactor=1,mobile=False)
   def shot(name):
+   if '--no-shots' in sys.argv:return
    time.sleep(.24)
    (preview/(name+'.png')).write_bytes(base64.b64decode(call('Page.captureScreenshot')['data']))
   def page(f):
@@ -131,7 +132,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
    run('opt.motion=false')
    for i in range(36,len(scripts),24):
     assert run(json.dumps(scripts[i:i+24])+'.every(test=>[30,60].every(hz=>[0,.15].every(lag=>playTrial(test,hz,lag))))')
-   print('864 X5 replays + 864 with 150 ms latency passed',flush=True)
+   print('864 four-stage replays + 864 with 150 ms latency passed',flush=True)
    run('opt.motion=true;seed=0;build();start()')
    # Simulate 10+5+3 wall seconds without advancing physics.
    assert run('''(()=>{
@@ -161,8 +162,8 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
    }''')
    metrics=[]
    for i in range(18):
-    metrics.extend(run(f'''seed={i};build();start();Array.from({{length:5}},(_,j)=>inspectRow(Math.floor((j+.5)*route.size)))'''))
-   print('X5 stage samples max triangles, active nodes, materials, draw calls',list(map(max,zip(*metrics))),flush=True)
+    metrics.extend(run(f'''seed={i};build();start();Array.from({{length:stageCount}},(_,j)=>inspectRow(Math.floor((j+.5)*route.size)))'''))
+   print('Stage samples max triangles, active nodes, materials, draw calls',list(map(max,zip(*metrics))),flush=True)
    for w,h in [(320,640),(360,800)]:
     size(w,h)
     run("world.resize();$('left').click();$('big').click();seed=0;menu()")
@@ -254,7 +255,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
    print('block, water, retry, skip, traffic, pointer and keyboard cases passed')
   if mode=='live':
    size(320,640);page('play.html')
-   assert run("route.long&&route.goal===80&&$('clock').textContent==='00:00'")
+   assert run("route.long&&route.goal===64&&$('clock').textContent==='00:00'")
    run("$('start').click()")
    time.sleep(10)
    ms=run("$('pause').click();duration()")

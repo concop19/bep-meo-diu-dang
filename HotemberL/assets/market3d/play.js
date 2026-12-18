@@ -6,6 +6,11 @@ const opt={sound:false,motion:true,large:false}
 const params=new URLSearchParams(location.search)
 const diner=parent!==window&&params.get('diner')==='1'
 let entered=false
+function chooseNextRoute(previous){
+ seed=randomRoute(D.routes.length,previous)
+ $('routes').value=seed
+ if(diner)parent.postMessage({type:'river_route',index:seed},'*')
+}
 function enterMarket(won){
  if(!diner||entered)return
  entered=true
@@ -268,7 +273,7 @@ function buildChunk(slice,before){
 
 function hud(){
  const stage=route.rows[player.z].stage||0
- $('stage').textContent=route.long?'Chặng '+(stage+1)+'/5':'Chuyến nhanh'
+ $('stage').textContent=route.long?'Chặng '+(stage+1)+'/'+stageCount:'Chuyến nhanh'
  document.querySelector('.rail').classList.toggle('stages',route.long)
  weather.change(route.weather[stage],route.rows[player.z+1]?.river?.direction)
  $('distance').textContent=player.z+' / '+route.goal
@@ -427,9 +432,20 @@ function finish(kind){
  $('again').textContent=won?'Chuyến tiếp theo':skipped?'Về chọn tuyến':'Thử lại'
  $('alt').textContent=won?'Đi lại tuyến này':'Đi thẳng tới chợ'
  $('alt').hidden=skipped;$('back').hidden=skipped
- $('again').onclick=()=>{if(skipped)return menu();if(won)seed=(seed+1)%D.routes.length;$('routes').value=seed;build();start()}
+ $('again').onclick=()=>{
+  if(skipped)return menu()
+  if(won)seed=(seed+1)%D.routes.length
+  else chooseNextRoute(seed)
+  $('routes').value=seed
+  build();start()
+ }
+ if(!won&&!skipped){
+  $('again').textContent='Thử lại · Tuyến mới'
+  $('result').textContent='Ví và tủ vẫn nguyên vẹn. Thử một tuyến khác hoặc đi thẳng tới chợ.'
+ }
  if(diner){
   $('resultZone').textContent=route.name
+  $('back').hidden=true
   if(won){
    $('result').textContent='+'+player.fish+' Cá'+(player.discount?' · Giảm '+player.discount+'% tại sạp':'')
    $('again').textContent='Vào sạp Bác Gấu'
@@ -475,6 +491,7 @@ async function boot(){
  if(diner){
   document.body.classList.add('diner')
   document.querySelector('#menu small').textContent='CHỢ VEN SÔNG'
+  $('pause').setAttribute('aria-label','Tạm dừng')
   $('length').value='long'
   $('skip').onclick=()=>enterMarket(false)
   $('audioOn').checked=opt.sound=params.get('sound')==='1'
@@ -483,7 +500,11 @@ async function boot(){
  }
  world=await openMarketScene($('road'))
  for(let j=0;j<D.routes.length;j++)$('routes').add(new Option((j+1)+' · '+D.routes[j][1],j))
- seed=Math.min(17,Math.max(0,(parseInt(location.hash.slice(1))||1)-1));$('routes').value=seed
+ if(diner)chooseNextRoute(Number(params.get('previous')??-1))
+ else{
+  seed=Math.min(D.routes.length-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1))
+  $('routes').value=seed
+ }
  $('length').onchange=menu
  $('routes').onchange=e=>{seed=+e.target.value;if(!diner)location.hash=seed+1;menu()}
  $('debug').onchange=()=>{$('bounds').hidden=!$('debug').checked;if(route)draw()}
@@ -498,7 +519,12 @@ async function boot(){
  onkeydown=e=>{if(e.key==='Escape')pause();if(mode==='play'&&directions[e.key]){e.preventDefault();if(!e.repeat)move(e.key)}}
  addEventListener('pagehide',pause)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
- build();window.ready=true
+ build()
+ if(diner){
+  start()
+  if(document.hidden)pause()
+ }
+ window.ready=true
  let lastWidth=0,lastHeight=0
  world.engine.runRenderLoop(()=>{
   if(document.hidden)return

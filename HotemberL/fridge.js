@@ -33,7 +33,7 @@ const trays=[
 const fruitArt={dua:[104,691],chanh:[393,691],tao:[105,783],xoai:[393,782],mo:[105,870],cam:[393,870],coc:[105,957],chuoi:[393,956],dau_tay:[104,1046]}
 bins[7].ids=Object.keys(fruitArt).concat(bins[7].ids.filter(id=>!fruitArt[id]))
 function itemIcon(id){
- return ingSvg(id,40)
+ return ingSvg(id,60)
 }
 let drawer
 function shelfButton(b,i){
@@ -46,11 +46,12 @@ function shelfButton(b,i){
 }
 function fridge(){
  return head(tr('Tủ lạnh của tôi','My Fridge'))+
- jitTip('fridge','Mẹo Tủ Lạnh 5 Cấp','Tủ lạnh chỉ lưu trữ những nguyên liệu bạn đang có (gram). Nếu tủ đầy, bạn có thể thanh lý bớt nguyên liệu lấy lại 40% Cá hoặc nâng cấp Tủ lạnh!','Fridge Tip','Your Fridge only shows stocked ingredients (grams). If space runs out, sell surplus ingredients back for 40% Fish or upgrade your Fridge!')+
  fridgeCapBar()+
  `<div class="fridgeQuery"><input type="search" id="fridgeSearch" aria-label="Tìm ngăn hoặc nguyên liệu" placeholder="${tr('Tìm đồ đang có trong tủ…','Search stocked ingredients…')}" oninput="filterBins()"></div>
- <div class="icebox">${bins.map(shelfButton).join('')}<div id="binHint" aria-live="polite"></div></div>
- <div class="fridgeTools">${link(tr('Chợ mua sỉ','Market'),'market','chip')}${fridgeUsed()>0?btn(tr('🧹 Thanh lý (40%)','🧹 Sell 40%'),'openFridgeCleaner()','chip sellBtn'):''}${btn(tr('🧺 Sách Nguyên Liệu','🧺 Ingredient Book'),"recipeTab='ingredients';go('recipes')",'chip')}${btn(tr('🚶 Đi Chợ 3D','🚶 3D Run'),'openMarket3D()','chip')}</div>`+rescue()
+ <div class="fridgeFrame"><div class="icebox">${bins.map(shelfButton).join('')}<div id="binHint" aria-live="polite"></div></div></div>
+ <div class="fridgeTools">${link(tr('Chợ mua sỉ','Market'),'market','chip')}${fridgeUsed()>0?btn(tr('🧹 Thanh lý (40%)','🧹 Sell 40%'),'openFridgeCleaner()','chip sellBtn'):''}${btn(tr('🧺 Sách Nguyên Liệu','🧺 Ingredient Book'),"recipeTab='ingredients';go('recipes')",'chip')}${btn(tr('🚶 Đi Chợ 3D','🚶 3D Run'),'openMarket3D()','chip')}</div>`+
+ jitTip('fridge','Mẹo Tủ Lạnh 5 Cấp','Tủ lạnh chỉ lưu trữ những nguyên liệu bạn đang có (gram). Nếu tủ đầy, bạn có thể thanh lý bớt nguyên liệu lấy lại 40% Cá hoặc nâng cấp Tủ lạnh!','Fridge Tip','Your Fridge only shows stocked ingredients (grams). If space runs out, sell surplus ingredients back for 40% Fish or upgrade your Fridge!')+
+ rescue()
 }
 function filterBins(){
  const q=fold($('fridgeSearch').value)
@@ -80,6 +81,17 @@ function openBin(index){
  ${btn('Đóng ngăn','closeSheet()','line')}</div>`)
  $('itemSearch').value=fold(bin.title).includes(fold(q))?'':q
  listBin()
+ if(db.settings.motion){
+  const src=document.querySelector('.bin'+index).getBoundingClientRect()
+  const panel=document.querySelector('.binPanel'),dst=panel.getBoundingClientRect()
+  const dx=src.left+src.width/2-dst.left-dst.width/2
+  const dy=src.top+src.height/2-dst.top-dst.height/2
+  panel.animate([
+   {transform:`translate(${dx}px,${dy}px) scale(.24)`,opacity:0},
+   {transform:'scale(1.035)',opacity:1,offset:.76},
+   {transform:'scale(1)',opacity:1}
+  ],{duration:390,easing:'cubic-bezier(.18,.74,.3,1)'})
+ }
 }
 function visibleItems(){
  const q=fold($('itemSearch').value)

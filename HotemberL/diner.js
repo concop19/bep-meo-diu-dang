@@ -62,14 +62,19 @@ function refreshCounter(){
  const door=document.querySelector('.shiftToggle')
  if(door){
   const open=ensureShift().open
-  door.textContent=open?tr('Đóng cửa','Close'):tr('Mở cửa','Open')
+  door.textContent=open?tr('Đóng cửa','Close'):ensureShift().active?tr('Đơn','Orders'):tr('Mở cửa','Open')
+  if(!open)document.querySelector('.inviteGuest')?.remove()
   door.classList.toggle('on',!open)
  }
  animateService()
  scheduleHallArrival()
 }
+function counterWait(o){
+ const {left,tone}=patienceInfo(o)
+ return {visitKey:[o.guest,o.arrival,o.fur].join("-"),left,tone}
+}
 function counterDiners(){
- return counterGuests().map(o=>({id:o.guest,visitKey:[o.guest,o.arrival,o.fur].join("-"),seat:queue().indexOf(o),name:guest(o.guest).name,dish:getDish(o.recipe).name,animation:guestAnimation(o.guest,o.fur)}))
+ return counterGuests().map(o=>({id:o.guest,...counterWait(o),seat:queue().indexOf(o),name:guest(o.guest).name,dish:getDish(o.recipe).name,animation:guestAnimation(o.guest,o.fur)}))
 }
 function reviewRequest(i){
  $('toast').hidden=true
@@ -108,7 +113,7 @@ function kitchenQueue(){
  show(tr('Món chờ nấu','Cooking queue')+' · '+accepted.length,
   (accepted.length?accepted.map(o=>card(o,true)).join(''):`<p>${tr('Chưa có món chờ nấu.','No accepted orders yet.')}</p>`)+
   (pending.length?`<h3>${tr('Chờ xác nhận','New requests')}</h3>`+pending.map(o=>card(o,false)).join(''):'')+
-  (!demo&&!ensureShift().open?btn(tr('Mở cửa','Open diner'),'toggleRealShift()','cta'):'')+
+  (!demo&&!ensureShift().active?btn(tr('Mở cửa','Open diner'),'toggleRealShift()','cta'):'')+
   link(tr('Xem sảnh','View hall'),'hall','line'))
 }
 function home(){
@@ -122,7 +127,7 @@ function home(){
   ${munButton()}
   ${done?btn(tr('Tổng kết ca','Summary'),'endRealShift()','chip on'):btn(sh.open?tr('Đóng cửa','Close'):sh.active?tr('Đơn','Orders'):tr('Mở cửa','Open'),'toggleRealShift()','chip shiftToggle '+(sh.open?'':'on'))}
   ${!sh.open?btn(tr('📋 Kho','📋 Prep'),'openShiftPrepCheck()','chip'):''}
-  ${sh.open&&!counterGuests().length&&sh.served+hallOrders().length<sh.maxGuests?btn(tr('🔔 Mời khách','🔔 Invite'),'ringBell()','chip'):''}
+  ${sh.open&&!counterGuests().length&&sh.served+hallOrders().length<sh.maxGuests?btn(tr('🔔 Mời khách','🔔 Invite'),'ringBell()','chip inviteGuest'):''}
   ${!sh.open&&!db.starterSpun?btn(tr('🎁 4/7','🎁 4/7'),'openStarterBox()','chip on'):''}
   ${link(tr('Sảnh','Hall'),'hall','chip')}
   ${link(tr('Sách','Books'),'recipes','chip')}

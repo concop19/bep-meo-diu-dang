@@ -404,13 +404,13 @@ function startGachaSpin(bestStars,onDone){
  const catEl=document.querySelector('.gachaCat')
  const hintEl=$('gachaHint')
  if(catEl)catEl.classList.add('cheering')
- if(hintEl){hintEl.textContent='✨ Đang xào quả cầu bí kíp... (chạm để bỏ qua)';hintEl.hidden=false}
+ if(hintEl){hintEl.textContent=tr('Chạm để bỏ qua','Tap to skip');hintEl.hidden=false}
  let shufflePlayed=false,winPlayed=false
  const finish=()=>{
   if(rig)rig.setAttribute('transform','')
   if(crank)crank.setAttribute('transform','translate(90 144) rotate(0)')
   if(drop)drop.setAttribute('opacity','0')
-  if(catEl)catEl.classList.remove('cheering')
+  catEl?.classList.remove('cheering','delighted')
   if(hintEl)hintEl.hidden=true
   onDone()
  }
@@ -443,7 +443,7 @@ function startGachaSpin(bestStars,onDone){
   }
   // Phase 3 (1.38..1.88s): Winning capsule pops out of the dispenser chute!
   if(t>=1.38){
-   if(!winPlayed){winPlayed=true;playGachaSfx('drop')}
+   if(!winPlayed){winPlayed=true;catEl?.classList.add('delighted');playGachaSfx('drop')}
    const u=Math.min(1,(t-1.38)/.46)
    const bounceY=u<.55?(175+u/.55*26):(201-Math.sin((u-.55)/.45*Math.PI)*10)
    const sc=.35+Math.min(1,u*1.7)*.85
@@ -595,7 +595,7 @@ function startForgeAnim(ok,stars,onDone){
  const orbs=$('forgeOrbs'),burst=$('forgeBurst'),smoke=$('forgeSmoke'),hint=$('forgeHint')
  const catEl=document.querySelector('.forgeStage .gachaCat')
  if(catEl)catEl.classList.add('cheering')
- if(hint){hint.textContent=tr('🔨 Đang mở hộp… (chạm để bỏ qua)','🔨 Charging & cracking box... (tap to skip)');hint.hidden=false}
+ if(hint){hint.textContent=tr('Chạm để bỏ qua','Tap to skip');hint.hidden=false}
  playForgeSfx('charge')
  let cracked=false,ended=false
  const finish=()=>{
@@ -606,7 +606,7 @@ function startForgeAnim(ok,stars,onDone){
   if(orbs)orbs.setAttribute('opacity','0')
   if(burst)burst.setAttribute('opacity','0')
   if(smoke)smoke.setAttribute('opacity','0')
-  if(catEl)catEl.classList.remove('cheering')
+  catEl?.classList.remove('cheering','delighted','oops')
   if(hint)hint.hidden=true
   onDone()
  }
@@ -644,7 +644,7 @@ function startForgeAnim(ok,stars,onDone){
   }
   // Phase 3 (1.25..1.85s): Rarity Burst (Win) or Puffed Smoke (Fail)
   else{
-   if(!ended){ended=true;playForgeSfx(ok?'win':'fail',stars)}
+   if(!ended){ended=true;catEl?.classList.add(ok?'delighted':'oops');playForgeSfx(ok?'win':'fail',stars)}
    const u=Math.min(1,(t-1.25)/.60)
    if(crate)crate.setAttribute('transform','')
    if(ok){
@@ -805,7 +805,7 @@ function draw(){
   <section class="gachaStage" onclick="skipGachaSpin()">
    ${drawScenery()}
    <div class="gachaMachineWrap">${gachaMachineSvg()}</div>
-   <div class="gachaCat">${mascot('taster',122,{noShadow:true})}</div>
+   <div class="gachaCat">${mascot('taster',122,{noShadow:true,expr:'happy'})}</div>
    <div id="gachaHint" class="gachaHint" hidden></div>
   </section>
   <section class="gachaScroll">
@@ -833,12 +833,12 @@ function draw(){
   <div class="rollRow1">
    ${btn(`${ico('fish',16)} ${p1} ${tr('Cá','Fish')}${gv?' 🎟':''}`,"roll('fish',BALANCE.draw,1)",'gBtn gold')}
    ${btn(`${ico('ticket',16)} 1 ${tr('Vé','Ticket')}`,"roll('ticket',1,1)",'gBtn mint')}
-   ${btn(`${ico('bell',16)} 5 ${tr('Chuông','Bells')}`,"roll('bell',5,1)",'gBtn coral')}
+   ${btn(`${ico('bell',16)} ${BALANCE.drawBell||2} ${tr('Chuông','Bells')}`,"roll('bell',BALANCE.drawBell||2,1)",'gBtn coral')}
   </div>
   <div class="gachaDivider"><span>${tr('QUAY 10 LẦN','SPIN ×10')}</span></div>
   <div class="rollRow10">
    ${btn(`<em class="tagSave">${gv?'-'+Math.round(gv.pct*100)+'%':'-10%'}</em><span class="gBtnMain">${ico('fish',18)} ${p10} ${tr('Cá','Fish')}</span>`,"roll('fish',BALANCE.draw10,10)",'gBtn gold big')}
-   ${btn(`<em class="tagSave">-10%</em><span class="gBtnMain">${ico('bell',18)} 45 ${tr('Chuông','Bells')}</span>`, "roll('bell',45,10)",'gBtn red big')}
+   ${btn(`<em class="tagSave">-10%</em><span class="gBtnMain">${ico('bell',18)} ${BALANCE.drawBell10||18} ${tr('Chuông','Bells')}</span>`,"roll('bell',BALANCE.drawBell10||18,10)",'gBtn red big')}
   </div>`})()}`}
   ${ftueBanner('draw')}
   ${btn(tr('📖 Xem Sách Công Thức & Nguyên Liệu','📖 Open Recipe & Ingredient Books'),"go('recipes')",'cta')}
@@ -853,6 +853,7 @@ function pickGachaIng(tier){
 function roll(c,n,t){
  if(c==='fish'&&!canUpgrade())return
  if(c==='fish')n=t===10?BALANCE.draw10:BALANCE.draw
+ if(c==='bell')n=t===10?(BALANCE.drawBell10||18):(BALANCE.drawBell||2)
  if(gachaSpin||forgeRun)return
  const gv=c==='fish'?bestVoucher('draw'):null
  const finalCost=gv?Math.max(1,Math.round(n*(1-gv.pct))):n

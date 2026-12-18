@@ -1784,7 +1784,25 @@ body.still .memoryBubble,body.still .memoryCta,body.still .thoughtDots i{animati
 .cookTicket{position:sticky;top:0;z-index:3;min-height:60px;padding:7px 9px;gap:8px;background:#fff8e9;border-bottom:2px solid #e3bc83;box-shadow:0 4px 8px #65300b22}
 .backKitchen{background:#fff0d3;border:1px solid #dfb67c;border-radius:15px;display:flex;align-items:center;gap:4px;font:700 25px/1 sans-serif;min-height:41px}
 .backKitchen span{font-size:13px}
-.ticketDish{flex:1;line-height:1.22;overflow-wrap:anywhere}
+.ticketDish{flex:1;line-height:1.22;overflow-wrap:anywhere;position:relative;min-width:0}
+.cookPeek{position:absolute;inset:50% -5px auto;transform:translateY(-50%);height:54px;display:flex;align-items:center;gap:3px;padding:3px 5px 4px 3px;border:1px solid #bc8854;border-radius:16px;box-shadow:0 2px 3px #6e381b24;background:#fff3d9;color:#532f1c;touch-action:none;user-select:none;cursor:grab;overflow:hidden;animation:peekIn .23s ease-out}
+.cookPeek:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:#c4873c;animation:peekTime 4s linear forwards;transform-origin:left}
+.cookPeek>*{pointer-events:none}
+.peekFace{flex:none;width:43px;height:43px;border-radius:50%;overflow:hidden;background:#ffe0ab}
+.peekFace .pet{max-width:none;margin:-4px 0 0 -18px}
+.peekInfo{flex:1;min-width:0;font-size:12px;line-height:1.3;font-weight:700}
+.peekInfo strong{display:block;text-align:center;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:13px}
+.peekWays{display:flex;gap:4px;font-size:11px;white-space:nowrap;margin-top:1px}
+.peekWays button{pointer-events:auto;flex:1;min-width:0;padding:0 1px;height:28px;border-radius:9px;background:#ffe3cb;color:#873914;box-shadow:inset 0 -2px #c4873c55;font-weight:750}
+.peekWays button:last-child{background:#23704e;color:white;box-shadow:inset 0 -2px #14462e}
+.cookPeek[data-side=right]{background:#daf4d8;border-color:#468357}
+.cookPeek[data-side=left]{background:#ffe0cf;border-color:#b65939}
+.peekFace{transition:transform .15s ease-out}
+body:not(.still) .cookPeek[data-side=left] .peekFace{transform:rotate(-10deg)}
+body:not(.still) .cookPeek[data-side=right] .peekFace{transform:rotate(10deg)}
+.cookPeek.resolved:after{display:none}
+@keyframes peekIn{from{transform:translateY(-30%);opacity:0}}
+@keyframes peekTime{to{transform:scaleX(0)}}
 .ticketDish b{font-size:1.12em}
 .ticketDish small{margin-top:4px;font-weight:650}
 #dishWait{--tone:#28704e;min-width:70px;text-align:center;color:var(--tone);border-radius:12px;padding:4px 7px 7px;line-height:1.15;background:linear-gradient(var(--tone),var(--tone)) left bottom/var(--wait) 4px no-repeat,#edf3dc;font-variant-numeric:tabular-nums}
@@ -1824,6 +1842,14 @@ body.still .memoryBubble,body.still .memoryCta,body.still .thoughtDots i{animati
 .prepSurface .woodBoard :is(.portion,.whole,.reserve){filter:drop-shadow(0 2px 0 #823b2088) drop-shadow(0 6px 4px #66280a66)}
 .prepSurface .portionText{margin-top:32px;background:#fff8e6;border-radius:14px;padding:9px 10px;justify-content:center;text-align:center;box-shadow:0 2px 5px #71331933}
 .prepSurface .directPrepCard{padding:18px 14px;background:#fff6df;box-shadow:0 7px #9e5c31,0 12px 14px #52271455}
+.wholePortion button{position:relative;display:grid;justify-items:center;align-items:center;width:100%;padding:0 0 4px;gap:12px;touch-action:manipulation}
+.wholePortion button:before{content:'';position:absolute;top:8%;width:86%;height:67%;border-radius:50%;border:2px solid #92724e;background:radial-gradient(ellipse,#fffdf3 36%,#f5e3c6 57%,#ceaa80 58%,#fff5da 60%,#fffdf4 64%,#65978a 65% 66%,#fff7e1 67%);box-shadow:0 5px #ddc3a1,0 7px #906342,0 13px 12px #753d243d}
+.wholePortion .ingSvg{width:95%;height:clamp(122px,21dvh,184px);filter:drop-shadow(0 7px 3px #582c1e42)}
+.wholePortion .portionHint{position:relative;color:#58341c;background:#fff7e5;border:1px solid #b78452;border-radius:20px;padding:7px 16px;font-size:14px;font-weight:750;box-shadow:0 2px 3px #67351926}
+.wholePortion button:disabled{cursor:default;opacity:1}
+.wholePortion button:disabled .portionHint{background:#ecf7de;color:#276043;border-color:#658a52}
+.wholePortion button:disabled .ingSvg{animation:portionTaken .32s ease-out}
+@keyframes portionTaken{45%{transform:translateY(-8px) rotate(-4deg)}}
 .prepActions{margin:auto 0 0;text-align:center}
 .prepActions small{margin-top:6px;color:#603619;font-weight:650}
 @media(max-height:680px){#prepWorkspace{gap:6px;padding:7px 10px 10px}.prepSurface .woodBoard{padding:19px 6px}.prepSurface{margin-top:6px}.prepTask{padding:6px 11px}.prepActions .cta{margin:2px 0}}
@@ -2057,3 +2083,57 @@ body.still .memoryBubble,body.still .memoryCta,body.still .thoughtDots i{animati
 .raceHud.floating .raceHudLeft{min-width:0}
 .raceHud.floating .raceHudLeft :is(b,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .raceHud.floating:not([hidden]) + #market3dFrame{top:calc(60px + env(safe-area-inset-top));height:calc(100% - 60px - env(safe-area-inset-top))}
+
+/* Cold cabinet and ingredient trays */
+.fridgeFrame{overflow:hidden;border-radius:22px;box-shadow:0 2px 0 #b88451,0 5px 12px #72431b24;margin:8px 3px 12px;background:#f9e4c6}
+.fridgeFrame .icebox{width:109%;margin:-6% 0 -4% -9%}
+.fridgeFrame .binArt{width:100%;height:100%;object-position:center 40%}
+.fridgeFrame .binLabel{font-size:2.9cqw;padding:2px 3px;border-radius:7px}
+.fridgeFrame .binLabel small{font-size:2.5cqw}
+.fridgeFrame .stocked .binLabel{background:#f6ffe9;box-shadow:0 0 0 1.5px #719959,0 2px 4px #50311838}
+.fridgeFrame .stocked small{color:#356338;font-weight:700}
+.fridgeFrame .bin.match .binLabel{background:#ffe59d}
+#binList .stockedRow{grid-column:auto;justify-content:flex-start;padding:7px;gap:6px;border:1px solid #dfbf94;border-radius:16px;box-shadow:0 2px 0 #ead2b4;background:linear-gradient(#fff2d6,#fffdf7 55%)}
+#binList .ingMain{flex-direction:column;width:100%;text-align:center;gap:4px}
+#binList .ingSvg{width:100%;height:clamp(66px,21cqw,92px);filter:drop-shadow(0 4px 2px #7040152b)}
+#binList .ingMeta b{font-size:14px}
+#binList .ingMeta small{font-size:12px;line-height:1.35;margin-top:3px}
+#binList .stockedBtns{justify-content:center}
+#binList .emptyBinCard{grid-column:1/-1}
+.ingBookPic{width:100%}
+.ingBookPic .ingSvg,.drawPage .forgeIngBtn .ingSvg,.forgeSlot.filled .ingSvg{display:flex;width:100%;height:clamp(48px,16cqw,76px)}
+.drawPage .forgeIngGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fridgeFrame.arriving{animation:cabinetPop .52s cubic-bezier(.18,.75,.32,1) both;transform-origin:48% 44%}
+@keyframes cabinetPop{
+ from{transform:perspective(700px) rotateY(-20deg) scale(.32);opacity:.25}
+ 65%{transform:perspective(700px) rotateY(2deg) scale(1.055);opacity:1}
+ 84%{transform:scale(.985)}
+ to{transform:none}
+}
+
+/* Direct the cat's attention toward the machine or the lid. */
+.gachaStage .gachaCat{transform-origin:50% 96%}
+.gachaStage .gachaCat [id$="rig-head"]{transform-box:fill-box;transform-origin:50% 88%}
+.gachaStage .gachaCat [id$="rig-tail"]{transform-box:fill-box;transform-origin:14% 91%}
+.gachaStage .gachaCat [id$="rig-arm-l"]{transform-box:fill-box;transform-origin:85% 20%}
+ .gachaCat:not(.cheering){animation:kittenWait 3.6s ease-in-out infinite}
+ .gachaCat [id$="rig-tail"]{animation:tailWatch 1.25s ease-in-out infinite alternate}
+ .gachaCat [id$="rig-head"]{animation:watchBall 3.6s ease-in-out infinite}
+ .forgeStage .gachaCat [id$="rig-head"]{animation-name:watchLid}
+ .gachaCat [id$="rig-arm-l"]{animation:hopefulPaw 3.6s ease-in-out infinite}
+ .gachaStage .gachaCat.cheering{animation:leanIn .46s ease-in-out infinite alternate}
+ .gachaCat.cheering [id$="rig-head"]{animation-duration:.72s}
+ .gachaCat.cheering [id$="rig-tail"]{animation-duration:.21s}
+ .gachaStage .gachaCat.delighted{animation:rewardHop .49s ease-out both}
+ .gachaStage .gachaCat.oops{animation:littleStart .55s ease-out both}
+ .gachaCat.delighted:before,.gachaCat.delighted:after{content:'✦';position:absolute;top:20%;left:0;font: bold 26px/1 serif;color:#fff5a2;text-shadow:0 1px 3px #de7000;animation:starLift .5s both}
+ .gachaCat.delighted:after{left:auto;right:1%;top:35%}
+@keyframes kittenWait{0%,55%,100%{transform:none}25%,75%{transform:translateY(-2%) rotate(-2deg)}84%{transform:translate(-3%,1%) rotate(-4deg)}}
+@keyframes watchBall{0%,100%{rotate:0deg}24%,45%{rotate:-9deg;translate:-4% -2%}70%,85%{rotate:4deg;translate:-5% 1%}}
+@keyframes watchLid{0%,100%{rotate:-3deg}32%,65%{rotate:-12deg;translate:-7% 5%}78%{rotate:2deg;translate:0 -3%}}
+@keyframes hopefulPaw{0%,55%,100%{rotate:0deg}66%,84%{rotate:14deg}74%{rotate:8deg}}
+@keyframes tailWatch{from{rotate:-8deg}to{rotate:12deg}}
+@keyframes leanIn{from{transform:rotate(-3deg)}to{transform:translate(-6%,3%) rotate(-7deg)}}
+@keyframes rewardHop{0%{transform:scale(1.04,.93)}42%{transform:translateY(-13%) rotate(5deg)}82%{transform:scale(1.05,.95)}100%{transform:none}}
+@keyframes littleStart{30%{transform:translate(8%,-4%) rotate(9deg)}75%{transform:translateY(4%) rotate(-3deg)}}
+@keyframes starLift{from{transform:scale(.3)}to{transform:translateY(-18px) scale(1.2);opacity:0}}

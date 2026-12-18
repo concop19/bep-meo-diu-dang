@@ -97,7 +97,7 @@ function patienceInfo(o){
  return {max,left:Math.ceil(left),ratio,tone}
 }
 function patienceRingHtml(o,slotIdx){
- if(!o||demo)return ''
+ if(!o||demo||finishingOrder(o))return ''
  const pi=patienceInfo(o)
  const dash=(pi.ratio*62.83).toFixed(1)
  return `<span class="patClock ${pi.tone}" data-pat-slot="${slotIdx}" title="Thời gian chờ còn ${pi.left}s">
@@ -111,7 +111,7 @@ function startPatienceTicker(){
 }
 function activeRacingGuests(){
  if(demo||!ensureShift().active)return []
- return queue().filter(o=>o&&(o.place||ensureShift().open)).sort((a,b)=>(a.patienceLeft??999)-(b.patienceLeft??999))
+ return queue().filter(o=>o&&!finishingOrder(o)&&(o.place||ensureShift().open)).sort((a,b)=>(a.patienceLeft??999)-(b.patienceLeft??999))
 }
 function marketRaceHudHtml(floating=false){
  const list=activeRacingGuests()
@@ -147,7 +147,7 @@ function tickPatience(){
  const changed=advanceShift(1)
  paintShiftHud()
  if(changed&&$('shade').hidden){
-  if(route==='home')animateService()
+  if(route==='home')refreshCounter()
   if(route==='orders'||route==='hall')render(true)
  }
  if(sh.elapsed%5===0)save()
@@ -160,7 +160,10 @@ function tickPatience(){
    o.patienceMax=orderPatienceMax(getDish(o.recipe),guest(o.guest))
    o.patienceLeft=o.patienceMax
   }
-  // Tick for seated guests or guests waiting while doors are open (1.0x real-time while racing to market!)
+  if(finishingOrder(o)){
+   if(i===activeCookIdx)paintDishWait(o)
+   continue
+  }
 
   const speed=(i===activeCookIdx&&o.place&&o.prep)?0.5:1.0
   o.patienceLeft=Math.max(0,o.patienceLeft-speed)
@@ -178,7 +181,7 @@ function tickPatience(){
    if(em)em.textContent=pi.left
   }
  }
- if($('shiftCards')&&changed)shiftPanel()
+ if($('shiftCards')&&changed&&!shiftFinished())shiftPanel()
  updateRaceHud()
  for(const expiredSlot of expired){
   const res=declineOrder(expiredSlot,'timeout')
@@ -186,8 +189,13 @@ function tickPatience(){
    toast(tr(`⏰ ${res.guest.name} chờ quá lâu nên bỏ đi! (${res.repLoss} Uy tín · Giảm tần suất khách)`,`⏰ ${res.guest.name} left after waiting too long! (${res.repLoss} Rep · Slower traffic)`))
    if(route==='river')updateRaceHud()
    else if(route!=='cook'||expiredSlot===activeCookIdx)render(true)
-   else if($('shiftCards'))shiftPanel()
+   else if($('shiftCards')&&!shiftFinished())shiftPanel()
   }
+ }
+ if(expired.length)syncCookPeek()
+ if(route==='home'&&$('kitchen')?.dataset.ready){
+  const waits=counterGuests().map(counterWait)
+  if(waits.length)$('kitchen').contentWindow.postMessage({counterWaits:waits},'*')
  }
 }
 function shiftPrepReport(){
@@ -407,7 +415,7 @@ function hall(){
   ${munButton()}
   ${btn(sh.open?`Đang mở · ${sh.served}/${sh.maxGuests}`:sh.active?'Đơn trong ca':'Mở cửa Ca','toggleRealShift()',sh.open?'shiftOpen':'shiftClosed')}
   ${!sh.open?btn(tr('📋 Kiểm kho','📋 Check Stock'),'openShiftPrepCheck()','chip'):''}
-  ${btn(`${ico('bell',15)} Mời khách`,'ringBell()','bellBtn')}
+  ${sh.open?btn(`${ico('bell',15)} Mời khách`,'ringBell()','bellBtn'):''}
   ${btn(tr('🎨 Trang trí Sảnh','🎨 Decorate Hall'),'openHallDecor()','chip')}
   ${shiftFinished()?btn('Tổng kết Ca','endRealShift()','chip'):''}
  </div>${sh.active&&sh.rush?`<div class="rushBanner">✨ Giờ ăn đông khách! Toàn bộ đơn nhận <b>+20% Tip Cá</b></div>`:''}`

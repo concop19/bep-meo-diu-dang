@@ -55,11 +55,14 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
 
         if '--river' in sys.argv:
             scripts=json.loads(subprocess.check_output(['node',str(root/'assets/market3d/test_routes.js'),'--json']))
-            inputs=next(t['inputs'] for t in scripts if t['long'] and t['prizes'] and not t['index'] and not t['delay'])
+            paths={t['index']:t['inputs'] for t in scripts if t['long'] and t['prizes'] and not t['delay']}
             run("finishIntro();closeSheet();db.starterSpun=true;go('fridge')")
             for w,h,motion,reduced in [(320,640,0,False),(360,800,1,True),(360,800,1,False)]:
                 size(w,h)
                 call('Emulation.setEmulatedMedia',features=[{'name':'prefers-reduced-motion','value':'reduce' if reduced else 'no-preference'}])
+                previous=run("db.lastRiverRoute")
+                if not motion:
+                    run("clearInterval(patienceInterval);db.shift=plannedShift(1);db.shift.regular=[100];queue()[0]={guest:guests[0].id,recipe:'fish',place:[0,0],patienceMax:95,patienceLeft:95}")
                 before=run("db.settings.motion="+str(motion)+";db.marketPassUntil=0;openMarket3D();db.currencies.fish")
                 for _ in range(150):
                     frames=call('Page.getFrameTree')['frameTree'].get('childFrames',[])
@@ -70,30 +73,43 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                             if game('window.ready'):break
                     time.sleep(.2)
                 else:raise AssertionError(frames)
-                assert game("diner&&$('length').value==='long'&&route.goal===80&&$('routes').length===18")
+                assert game("diner&&mode==='play'&&$('menu').hidden&&route.long&&route.goal===4*route.size&&$('routes').length===18&&$('stage').textContent==='Chặng 1/4'")
+                index,goal=game('[seed,route.goal]')
+                assert previous!=index and 64<=goal<=88
+                wait_for(f"db.lastRiverRoute==={index}")
+                assert game("document.documentElement.scrollWidth<=innerWidth&&$('wallet').scrollWidth<=$('wallet').clientWidth")
                 assert game('opt.motion') == (bool(motion) and not reduced)
-                shot('x5-menu-'+str(w))
+                shot('river-start-'+str(w))
                 if not motion:
-                    game("$('start').click();move('ArrowUp');step(.24)")
-                    shot('x5-walk')
-                    game("pause();$('skip').click()")
+                    assert run("tickPatience();$('raceSec').textContent==='94s'&&$('market3dFrame').getBoundingClientRect().top>=$('raceHud').getBoundingClientRect().bottom")
+                    game("move('ArrowUp');step(.24)")
+                    shot('river-walk')
+                    assert game("pause();!$('routes').offsetWidth&&!$('length').offsetWidth&&$('skip').offsetWidth>0")
+                    game("$('skip').click()")
                 elif reduced:
-                    game("start();player.fish=10;finish('car');$('alt').click()")
+                    for reason in ['car','water','edge']:
+                        assert game(f"player.fish=10;player.discount=10;finish('{reason}');$('back').hidden&&mode==='end'")
+                        assert game(f"$('again').click();seed!=={index}&&mode==='play'&&player.z===0&&!player.fish&&!player.discount&&t===0")
+                        index=game('seed')
+                        wait_for(f"db.lastRiverRoute==={index}")
+                    game("finish('car');$('alt').click()")
                 else:
-                    result=game('''(()=>{ $('start').click()
-                     for(const [key,secs] of '''+json.dumps(inputs)+'''){
+                    result=game('''(()=>{ t=0
+                     for(const [key,secs] of '''+json.dumps(paths[index])+'''){
                       if(key!=='wait')move(key)
                       for(let i=0,n=Math.ceil(60*secs);i<n&&mode==='play';i++)step(secs/n)
                      }
                      return [mode,player.z,player.fish,player.discount]})()''')
-                    assert result[:2]==['end',80] and result[2]>0 and result[3]==10,result
-                    shot('x5-win')
+                    assert result==['end',goal,50,10],result
+                    shot('river-win')
                     game("$('again').click();$('again').click()")
                 wait_for("route==='market'&&hasMarketPass()")
+                if not motion:
+                    run("queue()[0]=null;db.shift=makeShift()")
                 gain=run('db.currencies.fish')-before
                 assert gain==(result[2] if motion and not reduced else 0),gain
                 assert run("db.vouchers.some(v=>v.code==='BRIDGE10'&&v.pct===.1)")==bool(gain)
-                print('X5',w,h,motion,reduced,gain,flush=True)
+                print('River',w,h,motion,reduced,gain,flush=True)
             sys.exit(0)
         fixture="window.fishFixture=()=>{db=newGame();db.starterSpun=true;db.introSeen=true;db.fridgeGrams={ca_tuoi:500};grant('fish');db.menu=['fish'];db.unlockedIngredients.push('rau_cu','ca_rot','tao','xoai');seatIndex=0;db.shift=plannedShift(1);db.shift.regular=[];queue()[0]={guest:guests[0].id,recipe:'fish',arrival:1,strikes:0,patienceLeft:75,patienceMax:75};db.shift.shown=1};fishFixture();go('orders')"
         if '--fur' in sys.argv:
@@ -135,6 +151,98 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 shot('slice-drag')
             touch('Cancel' if cancel else 'End')
             time.sleep(.1)
+        if '--closing' in sys.argv:
+            run("finishIntro();closeSheet();clearInterval(patienceInterval);"+fixture)
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                run("""fishFixture();db.settings.motion=false;db.counter.tables=[2,1,0,0,0,0]
+                    db.fridgeGrams.ca_tuoi=1000
+                    db.shift.regular=[db.shift.duration]
+                    db.shift.elapsed=db.shift.duration-1
+                    current().place=[0,0];current().patienceLeft=0.5
+                    queue()[2]={...current(),place:[0,1],arrival:2,patienceLeft:1}
+                    db.shift.shown=2;go('cook');current().prep.cut=[200];putInPot()
+                    current().prep.taste=[3,1,2,0];window.pot=$('potScene');tickPatience()""")
+                assert run("!db.shift.open&&db.shift.active&&hallOrders().length===2&&!shiftFinished()"),run("[db.shift.open,hallOrders().length,db.history.map(h=>h.reason)]")
+                assert run("db.shift.shown===2&&pot.isConnected&&current().prep.stage===2&&current().prep.taste[0]===3")
+                assert run("endRealShift();ringBell();db.shift.active&&db.shift.shown===2&&!db.history.length")
+                run("for(let i=0;i<125;i++)tickPatience();save();db=JSON.parse(localStorage.getItem(key));migrateDiner();go('hall')")
+                assert run("hallOrders().length===2&&!db.history.length&&!shiftFinished()&&$('view').scrollWidth<=$('view').clientWidth")
+                shot('closing-hall-'+str(w))
+                assert run("seatIndex=0;go('cook');serve();db.shift.served===1&&hallOrders().length===1&&!shiftFinished()")
+                assert run("closeSheet();shiftPanel();$('shiftCards').querySelector('button').click();current()===queue()[2]&&route==='cook'")
+                assert run("current().prep.cut=[200];putInPot();current().prep.taste=[3,1,2,0];serve();db.shift.served===2&&shiftFinished()")
+                assert run("endRealShift();endRealShift();db.completedShifts===1&&!db.shift.active&&db.history.length===2")
+                run("closeSheet();fishFixture();current().place=[0,0];current().patienceLeft=1;db.shift.regular=[100];go('hall');tickPatience()")
+                assert run("!hallOrders().length&&db.history[0].reason==='timeout'")
+                print('closing',w,'ok',flush=True)
+            sys.exit(0)
+        if '--cook-arrivals' in sys.argv:
+            call('Emulation.setTouchEmulationEnabled',enabled=True)
+            run("finishIntro();closeSheet();clearInterval(patienceInterval);"+fixture)
+            def finger(kind,point=None):
+                call('Input.dispatchTouchEvent',type='touch'+kind,touchPoints=[dict(x=point[0],y=point[1])] if point else [])
+            def center(selector):
+                return run(f"(()=>{{const r=document.querySelector('{selector}').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}})()")
+            def tap_choice(side):
+                finger('Start',center('.peekWays button[data-choice='+side+']'))
+                finger('End')
+                time.sleep(.12)
+            def choose(dx,cancel=False):
+                x,y=center('.peekFace')
+                finger('Start',(x,y))
+                finger('Move',(x+dx,y))
+                finger('Cancel' if cancel else 'End')
+                time.sleep(.1)
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                run("fishFixture();db.settings.motion=innerWidth>320;db.counter.tables=[2,1,0,0,0,0];current().place=[0,0];db.shift.regular=[1,100];go('cook');window.cooking=current();window.board=document.querySelector('.woodBoard');board.scrollIntoView({block:'center'})")
+                x,y=center('.woodBoard svg')
+                dy=run("document.querySelector('.woodBoard svg').getBoundingClientRect().height/2-1")
+                finger('Start',(x,y-dy))
+                assert run("tickPatience();window.firstGuest=cookPeek.order;board.stroke!=null&&board.isConnected")
+                finger('Move',(x,y+dy))
+                finger('End')
+                time.sleep(.15)
+                shot('cook-arrival-'+str(w))
+                assert run("current()===cooking&&current().prep.lines[0]&&$('view').scrollWidth===$('view').clientWidth")
+                choose(-55,True)
+                choose(8)
+                assert run("!firstGuest.place&&queue().includes(firstGuest)")
+                if w==320:tap_choice('right')
+                else:choose(55)
+                assert run("!!firstGuest.place&&current()===cooking&&board.isConnected")
+                wait_for("!cookPeek")
+                run("cooking.prep.cut[0]=200;putInPot();$('jar0').click();$('activePourer').scrollIntoView({block:'center'})")
+                finger('Start',center('#activePourer'))
+                run("notifyGuestArrival([queueGuest()]);window.secondGuest=cookPeek.order")
+                time.sleep(.55)
+                finger('End')
+                assert run("current()===cooking&&cooking.prep.taste[0]>0")
+                shot('pot-arrival-'+str(w))
+                if w==320:tap_choice('left')
+                else:choose(-60)
+                assert run("!queue().includes(secondGuest)&&current()===cooking&&selectedJar===0")
+                wait_for("!cookPeek")
+                run("db.counter.tables[2]=1;window.potGuest=queueGuest();notifyGuestArrival([potGuest]);window.salt=cooking.prep.taste[0]")
+                time.sleep(.3)
+                tap_choice('right')
+                assert run("!!potGuest.place&&current()===cooking&&selectedJar===0&&cooking.prep.taste[0]===salt"),run("[potGuest.place,selectedJar,cooking.prep.taste[0],salt,cookPeek?.node.innerText,freePlace(potGuest)]")
+                wait_for("!cookPeek")
+                run("window.partyGuest=queueGuest(true);window.lastGuest=queueGuest();notifyGuestArrival([partyGuest,lastGuest])")
+                choose(-55)
+                assert run("queue().includes(partyGuest)")
+                wait_for("cookPeek?.order===lastGuest")
+                choose(55)
+                assert run("!lastGuest.place&&queue().includes(lastGuest)")
+                wait_for("!cookPeek")
+                run("notifyGuestArrival([lastGuest])")
+                wait_for("!cookPeek",6)
+                assert run("queue().includes(lastGuest)&&!lastGuest.place&&current()===cooking")
+                assert run("notifyGuestArrival([lastGuest]);lastGuest.patienceLeft=1;tickPatience();!cookPeek&&!queue().includes(lastGuest)&&current()===cooking")
+                assert run("notifyGuestArrival([partyGuest]);go('home');!cookPeek&&!document.querySelector('.cookPeek')")
+                print('cook arrivals',w,'ok',flush=True)
+            sys.exit(0)
         if '--chef' in sys.argv:
             run("finishIntro();closeSheet();db.starterSpun=true;go('home')")
             wait_for("$('kitchen').dataset.ready&&$('kitchen').contentWindow.eval('chefHome')")
@@ -228,6 +336,25 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 shot('menu-seven-'+str(w))
                 assert run("document.querySelector('.menuClear').click();!draftMenu.length")
                 assert run("document.querySelector('.menuTools button:nth-child(2)').click();draftMenu.join()===db.menu.join()")
+            sys.exit(0)
+        if '--whole-portion' in sys.argv:
+            run('finishIntro();closeSheet();clearInterval(patienceInterval)')
+            run(fixture)
+            call('Emulation.setTouchEmulationEnabled',enabled=True)
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                run("fishFixture();admit(current());grant('d_10131383');current().recipe='d_10131383';db.fridgeGrams={...getDish(current().recipe).req};go('cook');selectPrep(2);$('toast').hidden=true")
+                assert run("grams('hanh_tim')===60&&!!$('directPrep2').querySelector('.ingSvg svg')&&$('view').scrollWidth<=$('view').clientWidth")
+                shot('whole-portion-'+str(w))
+                x,y=run("(()=>{const r=document.querySelector('.wholePortion .ingSvg').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
+                call('Input.dispatchTouchEvent',type='touchStart',touchPoints=[dict(x=x,y=y)])
+                call('Input.dispatchTouchEvent',type='touchEnd',touchPoints=[])
+                wait_for("current().prep.cut[2]===60")
+                assert run("grams('hanh_tim')===60&&$('toPotBtn').hidden&&document.querySelector('.wholePortion button').disabled")
+                assert run("selectPrep(0);$('directPrep0').querySelector('button').click();selectPrep(1);$('directPrep1').querySelector('button').click();selectPrep(2);!!document.querySelector('.wholePortion button:disabled svg')&&!$('toPotBtn').hidden")
+                shot('whole-ready-'+str(w))
+                assert run("$('toPotBtn').click();current().prep.stage===2")
+                print('whole portion',w,'ok',flush=True)
             sys.exit(0)
         if '--prep' in sys.argv:
             run('finishIntro();closeSheet();clearInterval(patienceInterval)')
@@ -505,7 +632,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         assert run("$('itemSearch').value='xoai';listBin();visibleItems().join()==='xoai'")
         assert run("openEconomyModal();document.querySelectorAll('.ecoCard').length===4&&ensureLedger().length>=0")
         assert run("closeSheet();db.currencies.fish=5000;buyHallDecor('hall_lamp_2');db.look.hall_lamp==='hall_lamp_2'")
-        assert run("go('draw');let beforeDraw=db.currencies.fish;roll('fish',260,1);beforeDraw-db.currencies.fish===260&&db.draws===1&&ensureUnlockedIngredients().length>=8")
+        assert run("go('draw');let beforeDraw=db.currencies.fish;roll('fish',BALANCE.draw,1);beforeDraw-db.currencies.fish===BALANCE.draw&&BALANCE.draw===130&&db.draws===1&&ensureUnlockedIngredients().length>=8")
         assert run("skipGachaSpin();closeSheet();switchDrawTab('forge');toggleForgeSlot('ca_tuoi');toggleForgeSlot('rau_cu');forgeCandidates(forgeSlots).length>0 && !!document.querySelector('.charge2 .catStand')")
         assert run("let fishBeforeForge=db.currencies.fish,spiceBeforeForge=db.currencies.spice;db.currencies.spice=0;forgeUseSpice=true;doForgeDish();db.currencies.fish===fishBeforeForge")
         run("forgeUseSpice=false;db.currencies.spice=spiceBeforeForge")

@@ -80,8 +80,10 @@
   620,
   620
  ],
- "draw": 260,
- "draw10": 2340,
+ "draw": 130,
+ "draw10": 1170,
+ "drawBell": 2,
+ "drawBell10": 18,
  "express": 1.4,
  "partyChance": 0.7,
  "partyBonus": 20,

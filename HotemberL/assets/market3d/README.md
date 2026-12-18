@@ -7,21 +7,21 @@ Bản duyệt ngày 14/12/2026 cho Bếp Mèo Dịu Dàng. Giải nén cả thư
 - [Mở cảnh Blender](ChoVenSong.blend) · Chọn **Chợ ven sông • Bộ mẫu** để sửa mẫu, **Ngày mở chợ** để xem phối cảnh. Trong cảnh thứ hai nhấn Numpad 0 để vào camera, F12 để dựng hình. Xem [ảnh dựng](preview/ChoVenSong.png) và [clip qua bè](preview/qua-be.mp4).
 - [Danh mục máy đọc](catalog.json) · Có vai trò, khu, kích thước thiết kế, loại va chạm, biến thể, đường dẫn. Ảnh từng mẫu chia thành 7 bảng từ [sheet0](preview/sheet0.png) đến [sheet6](preview/sheet6.png).
 
-## Chuyến dài X5 và Chuyến nhanh
+## Chuyến dài 4 chặng và Chuyến nhanh
 
-Trong [Bếp Mèo Dịu Dàng](../../index.html), nút **Đi chợ 3D** mở X5 trong khung trò chơi. Khi về đích, bấm **Vào sạp Bác Gấu** để nhận số Cá và vé giảm giá đã nhặt. Đi thẳng sẽ vào sạp mà không nhận thưởng. Mở riêng `play.html` vẫn là chế độ thử, không cập nhật ví. Chạy `python check.py --river` từ thư mục `HotemberL` để kiểm tra kết nối với quán.
+Trong [Bếp Mèo Dịu Dàng](../../index.html), bấm **Đi chợ 3D** để vào ngay một tuyến ngẫu nhiên trong 18 tuyến. Game nhớ tuyến vừa chơi và loại tuyến đó khỏi lần chọn tiếp theo, kể cả khi bấm **Thử lại** sau khi thua. Mỗi lượt mới bắt đầu từ sân với 0 Cá và chưa có vé.
 
-Mở [bản chơi](play.html), chọn chế độ rồi chọn một trong 18 tuyến. Chuyến dài X5 là mặc định. Ở tuyến 01, sân nằm ở hàng 0, bờ nghỉ ở 16, 32, 48 và 64, cổng ở 80. Bờ nghỉ cho phép chờ an toàn. Thử lại sẽ đưa mèo về sân. Chuyến nhanh giữ bản đồ, tốc độ xe và bè gốc, thêm đồng hồ và một kiểu thời tiết.
+Chuyến dài có 4 chặng, tổng cộng 64–88 bước tiến. Tuyến 01 có bờ nghỉ ở hàng 16, 32 và 48, cổng ở hàng 64. Năm phần quà trên bờ cho tối đa 50 Cá, gồm hai phần ở chặng 2. Vé giảm 10% nằm ở chặng 3. Khi về đích, bấm **Vào sạp Bác Gấu** để nhận quà. Chọn **Nghỉ → Đi thẳng tới chợ** để bỏ qua và không nhận quà. Đồng hồ chờ món của khách trong quán vẫn chạy khi đi chợ.
 
-Cả hai chế độ tính cả thời gian chờ và trôi bè. Bấm Nghỉ hoặc Esc để tạm dừng. Khi ẩn trang, trò chơi tự nghỉ. Bấm Tiếp tục để chơi tiếp. Đổi tuyến hoặc chế độ trong menu bắt đầu lượt mới. Khi thua hoặc bỏ qua, quà của lượt đó trở về 0.
+Bản [chơi riêng](play.html) vẫn cho chọn tuyến và chế độ để thử, không cập nhật ví. Chuyến nhanh giữ độ dài và tốc độ gốc. Bấm Nghỉ hoặc Esc để tạm dừng đồng hồ chuyến đi. Khi ẩn trang, trò chơi tự nghỉ. Bấm Tiếp tục để chơi tiếp.
 
-Xem [bảng so sánh và kết quả kiểm thử](X5_REPORT.md), [mưa](preview/x5-rain-360.png), [sương](preview/x5-fog-320.png) và [đêm](preview/x5-night-360.png).
+Chạy `python check.py --river` từ thư mục `HotemberL` để kiểm tra kết nối với quán. [Báo cáo X5](X5_REPORT.md) lưu kết quả bản 5 chặng trước đây.
 
 ### Chỉnh luật và hiệu ứng
 
 - Trong `lanes.js`, giữ `goals` làm mốc gốc. `stages()` xếp cụm hoàn chỉnh và chèn hàng nghỉ cho vừa từng chặng. Cổng chiếm bước cuối cùng. Danh sách `themes` ưu tiên cụm riêng cho từng vùng. Quà nằm trên bờ, phiếu ở nhánh bên chặng 3. Trạng thái đã nhặt thuộc hàng, độc lập với lưới hiển thị.
-- Điều chỉnh `boosts` và `cap` để đổi vận tốc, rồi chạy lại cả hai bộ thử. Làn đèn X5 dành 3 giây xe dừng, trong đó 2,5 giây báo đi và 0,5 giây báo chuyển pha. Khoảng cách 8,6 ô giữ xe ngoài lối đi khi dừng. Thời gian chạy bằng khoảng cách chia cho vận tốc. Đèn và xe dùng chung chu kỳ. Làn đôi dành thêm 0,4 giây cho bước thứ hai.
-- Trong `climate`, mỗi chuỗi ứng với một tuyến. Năm ký tự là thời tiết năm chặng. Chuyến nhanh dùng ký tự đầu. Các mã gồm `s` nắng, `c` mây, `w` gió, `r` mưa, `f` sương, `a` sau mưa. `weather.js` điều khiển màu, âm thanh và hạt. Chỉnh mẫu số 3 trong phép tính `blend` để thay số giây chuyển cảnh. Giờ trong ngày lấy từ dữ liệu tuyến.
+- Điều chỉnh `boosts` và `cap` để đổi vận tốc, rồi chạy lại cả hai bộ thử. Làn đèn của chuyến dài dành 3 giây xe dừng, trong đó 2,5 giây báo đi và 0,5 giây báo chuyển pha. Khoảng cách 8,6 ô giữ xe ngoài lối đi khi dừng. Thời gian chạy bằng khoảng cách chia cho vận tốc. Đèn và xe dùng chung chu kỳ. Làn đôi dành thêm 0,4 giây cho bước thứ hai.
+- Trong `climate`, mỗi chuỗi ứng với một tuyến. Bốn ký tự là thời tiết bốn chặng. Chuyến nhanh dùng ký tự đầu. Các mã gồm `s` nắng, `c` mây, `w` gió, `r` mưa, `f` sương, `a` sau mưa. `weather.js` điều khiển màu, âm thanh và hạt. Chỉnh mẫu số 3 trong phép tính `blend` để thay số giây chuyển cảnh. Giờ trong ngày lấy từ dữ liệu tuyến.
 - Trong `play.js`, `duration()` dùng mili giây từ `performance.now()`. `timeText()` định dạng phút và giây. Giữ thời gian vật lý `t` riêng. `chunkSize` mặc định 4 hàng. Khi khung hình chậm liên tục, trò chơi giảm hạt và chi tiết xa trước khi giảm độ phân giải lớp 3D. Chữ và phím điều khiển giữ độ phân giải gốc.
 - Các tham số này nằm ngoài tệp sinh tự động. Không cần dựng lại Blender hoặc sửa `catalog.js`. Chạy `node test_routes.js` và `python check_assets.py game` từ thư mục này sau khi chỉnh.
 
@@ -65,4 +65,4 @@ python check_assets.py media
 python check_assets.py clip
 ~~~
 
-Các phép thử đọc lại 310 GLB trong Blender, kiểm tra màu, pháp tuyến, độ dài quaternion, thời gian keyframe, SVG và hai định dạng âm thanh. Đã dựng 155 mẫu bằng WebGL. Bộ tìm đường kiểm tra 432 trường hợp cho mỗi chế độ. Chrome giữ 36 lượt phát lại gốc và thử thêm 864 lượt X5 ở 30 và 60 Hz, sau đó lặp lại với độ trễ đầu vào 150 ms. Xem báo cáo X5 để phân biệt số đo trên máy tính và mục tiêu Android.
+Các phép thử đọc lại 310 GLB trong Blender, kiểm tra màu, pháp tuyến, độ dài quaternion, thời gian keyframe, SVG và hai định dạng âm thanh. Đã dựng 155 mẫu bằng WebGL. Bộ tìm đường kiểm tra 432 trường hợp cho mỗi chế độ. Chrome giữ 36 lượt phát lại gốc và thử thêm 864 lượt 4 chặng ở 30 và 60 Hz, sau đó lặp lại với độ trễ đầu vào 150 ms. Cần kiểm tra riêng trên Android để đánh giá tốc độ thực tế.

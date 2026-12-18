@@ -62,6 +62,7 @@ function closeSheet(){$('shade').hidden=true;$('sheet').innerHTML='';cleanup()}
 function show(title,html){
  AudioEngine?.play('sfx_ui_sheet_open',{volume:0.55})
  $('shade').hidden=false
+ syncCookPeek()
  $('sheet').innerHTML=row(`<h2>${title}</h2>`,btn('×','closeSheet()','round'))+html
  $('sheet').scrollTop=0;cleanup();pets($('sheet'))
 }

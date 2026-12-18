@@ -145,6 +145,13 @@ addEventListener('load',()=>{
   addEventListener('message',e=>{
     if(e.source!==parent)return
     if(e.data.setWeather){applyKitchenWeather(e.data.setWeather);return}
+    if(e.data.counterWaits){
+      for(const wait of e.data.counterWaits){
+        const actor=guestPlayers.find(a=>a.visitKey===wait.visitKey)
+        if(actor)paintCounterWait(actor,wait)
+      }
+      return
+    }
     if(e.data.serviceChange){changeGuests(e.data);return}
     if(!e.data.look)return
     const {outfit,headwear,fridge,chair,table,pot,motion,weather:wId}=e.data.look
@@ -194,7 +201,14 @@ function placeGuests(diners,motion){
   layer.replaceChildren()
   diners.forEach((diner,index)=>mountGuest(diner,guestPositions[diners.length][index],motion))
 }
-function mountGuest({id,visitKey=id,seat,name,dish,animation},[cx,width],motion){
+function paintCounterWait(actor,{left,tone}){
+    if(!actor.clock)return
+    const color=tone==='crit'?'#b72f26':tone==='warn'?'#98500b':'#23644c'
+    actor.clock.setAttribute('color',color)
+    actor.clock.querySelector('text').textContent=left+'s'
+    actor.group.setAttribute('aria-label',actor.label+' · '+left+'s')
+}
+function mountGuest({id,visitKey=id,seat,name,dish,animation,left,tone},[cx,width],motion){
     const layer=$('waitingGuests')
     const y=476-width*.68
     const group=document.createElementNS(layer.namespaceURI,'g')
@@ -226,6 +240,17 @@ function mountGuest({id,visitKey=id,seat,name,dish,animation},[cx,width],motion)
     group.dataset.seat=seat
     const player=lottie.loadAnimation({container:wrap,renderer:'svg',animationData:animation,loop:true,autoplay:motion})
     const actor={id,visitKey,group,player,cx,width,size:width}
+    if(Number.isFinite(left)){
+      const clock=document.createElementNS(layer.namespaceURI,'g')
+      clock.setAttribute('transform','translate('+width/2+' '+(width*.07-14)+') scale('+width/142+')')
+      clock.innerHTML=`<rect x="-28" y="-13" width="56" height="26" rx="13" fill="currentColor" stroke="#fff8e4" stroke-width="2"/>
+        <g fill="none" stroke="#fff8e4" stroke-width="1.8" stroke-linecap="round"><circle cx="-15" r="6"/><path d="M-15 -3V0L-12 2"/></g>
+        <text x="8" y="5.5" text-anchor="middle" style="font: bold 16px Arial,sans-serif;fill:#fffdf3;font-variant-numeric:tabular-nums"></text>`
+      group.append(clock)
+      actor.clock=clock
+      actor.label=group.getAttribute('aria-label')
+      paintCounterWait(actor,{left,tone})
+    }
     guestPlayers.push(actor)
     return actor
 }
@@ -252,6 +277,7 @@ function changeGuests({diners,motion,serviceChange}){
   if(actor){
    remaining.delete(key)
    actor.group.dataset.seat=d.seat
+   paintCounterWait(actor,d)
    plan(actor,x,width,i*65)
   }else{
    actor=mountGuest(d,[480,width],motion)
@@ -260,6 +286,7 @@ function changeGuests({diners,motion,serviceChange}){
  })
  let leaving=0
  for(const actor of remaining.values()){
+  actor.clock?.remove()
   layer.prepend(actor.group)
   plan(actor,-90,actor.size,leaving++*120,true)
  }

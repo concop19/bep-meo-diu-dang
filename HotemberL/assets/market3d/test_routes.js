@@ -2,7 +2,12 @@
 const assert=require('node:assert/strict')
 global.window=global
 require('./catalog.js')
-const {marketLayout,contact,rafts,cars,deck}=require('./lanes.js')
+const {marketLayout,contact,rafts,cars,deck,randomRoute}=require('./lanes.js')
+for(let previous=-1;previous<18;previous++){
+ const count=previous<0?18:17
+ const picks=Array.from({length:count},(_,i)=>randomRoute(18,previous,()=>(i+.5)/count))
+ assert.deepEqual(picks,marketData.routes.map((_,i)=>i).filter(i=>i!==previous))
+}
 let suite=[]
 function plan(route,prizes,delay){
  const rows=route.rows,inputs=[]
@@ -65,10 +70,10 @@ for(let i=0;i<18;i++){
   if(!j)suite.push(p)
  }
 }
-const expected=[80,90,90,80,85,80,95,95,85,100,95,95,95,100,100,95,110,90]
+const expected=[64,72,72,64,68,64,76,76,68,80,76,76,76,80,80,76,88,72]
 for(const [i,goal] of expected.entries()){
  const route=marketLayout(marketData,i,true),rows=route.rows
- assert.equal(marketLayout(marketData,i).goal*5,goal)
+ assert.equal(marketLayout(marketData,i).goal*4,goal)
  assert.equal(route.goal,goal)
  assert.equal(rows.length,goal+1)
  assert.deepEqual(route,marketLayout(marketData,i,true))
@@ -76,10 +81,11 @@ for(const [i,goal] of expected.entries()){
  assert.equal(rows.filter(r=>r.prize?.ticket&&r.stage===2).length,1)
  assert.equal(rows.filter(r=>r.prize).length,6)
  assert(new Set(route.weather).size>=2)
- for(let j=0;j<5;j++){
-  const chunk=rows.slice(1+j*goal/5,1+(j+1)*goal/5)
-  assert.equal(chunk.at(-1).type,j===4?'z':'.')
-  assert.equal(chunk.filter(r=>r.prize&&!r.prize.ticket).length,1)
+ assert.equal(route.weather.length,4)
+ for(let j=0;j<4;j++){
+  const chunk=rows.slice(1+j*goal/4,1+(j+1)*goal/4)
+  assert.equal(chunk.at(-1).type,j===3?'z':'.')
+  assert.equal(chunk.filter(r=>r.prize&&!r.prize.ticket).length,j===1?2:1)
   for(const r of chunk)if(r.traffic){
    const {spacing,length,speed,period}=r.traffic
    assert(speed<=2.6)
@@ -90,5 +96,5 @@ for(const [i,goal] of expected.entries()){
  for(let j=0;j<12;j++)for(const prizes of [false,true])suite.push(plan(route,prizes,j*.25))
 }
 if(process.argv.includes('--json'))process.stdout.write(JSON.stringify(suite))
-else console.log('Max X5 wait in seconds:',Math.max(...suite.filter(p=>p.long).map(p=>p.maxWait)),'432 quick + 432 X5 timing checks passed. Longest scripted route in seconds:',Math.max(...suite.map(p=>p.seconds)))
+else console.log('Max wait in seconds:',Math.max(...suite.filter(p=>p.long).map(p=>p.maxWait)),'432 quick + 432 four-stage timing checks passed. Longest scripted route in seconds:',Math.max(...suite.map(p=>p.seconds)))
 

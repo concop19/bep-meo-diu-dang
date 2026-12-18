@@ -10,6 +10,7 @@ function go(p){
  if(typeof introState==='object'&&introState.open&&route!=='home')finishIntro(true)
  if(location.hash!=='#'+route)history.pushState({from},'','#'+route)
  render()
+ if(route==='fridge'&&from!==route)document.querySelector('.fridgeFrame')?.classList.add('arriving')
 }
 function render(keep=false){
  const y=keep?$('view').scrollTop:0
@@ -39,7 +40,7 @@ function render(keep=false){
  else stopGachaAnim()
  if(route==='market')mountMarketStage()
  else stopMarketStage()
- paintShiftHud();cleanup();pets($('view'))
+ paintShiftHud();pets($('view'));syncCookPeek();cleanup()
  if($('kitchen'))$('kitchen').srcdoc=kitchen
  $('view').scrollTop=y;save()
  AudioEngine?.syncScene?.()

@@ -209,7 +209,8 @@ function openMarket3D(){
  go('river')
 }
 function riverRun(){
- return `${marketRaceHudHtml(true)}<iframe id="market3dFrame" title="${tr('Đi chợ qua sông','River run')}" src="./assets/market3d/play.html?diner=1&sound=${db.settings.sound?1:0}&large=${db.settings.large?1:0}&motion=${db.settings.motion?1:0}"  onload="this.contentWindow.focus()"></iframe>
+ const previous=Number.isInteger(db.lastRiverRoute)?db.lastRiverRoute:-1
+ return `${marketRaceHudHtml(true)}<iframe id="market3dFrame" title="${tr('Đi chợ qua sông','River run')}" src="./assets/market3d/play.html?diner=1&previous=${previous}&sound=${db.settings.sound?1:0}&large=${db.settings.large?1:0}&motion=${db.settings.motion?1:0}" onload="this.contentWindow.focus()"></iframe>
   <button class="riverBack" aria-label="${tr('Quay lại','Back')}" onclick="closeMarket3D()">‹</button>`
 }
 function closeMarket3D(){
@@ -236,6 +237,10 @@ function handleMarketBridge(data){
 }
 addEventListener('message',e=>{
  if(route!=='river'||e.source!==$('market3dFrame')?.contentWindow)return
+ if(e.data?.type==='river_route'&&Number.isInteger(e.data.index)){
+  db.lastRiverRoute=e.data.index
+  save()
+ }
  if(e.data?.type==='river_step')AudioEngine.play('sfx_jar_pick_bench',{rate:.72,volume:.22,cooldown:125})
  if(e.data?.type==='river_exit')closeMarket3D()
  if(e.data?.type==='market_arrived')handleMarketBridge(e.data)
@@ -364,6 +369,13 @@ function cookingTicket(o,g,d){
 function paintDishWait(o){
  const timer=$('dishWait')
  if(!timer||!o)return
+ if(finishingOrder(o)){
+  timer.className=''
+  timer.querySelector('small').textContent=tr('Cuối ca','Closing')
+  timer.querySelector('strong').textContent='∞'
+  timer.style.setProperty('--wait','100%')
+  return
+ }
  const pi=patienceInfo(o)
  timer.className=pi.tone
  timer.querySelector('strong').textContent=Math.floor(pi.left/60)+':'+String(pi.left%60).padStart(2,'0')
@@ -434,6 +446,18 @@ function directPrepMeta(id){
  if(cat==='Ngũ cốc & Tinh bột'||cat==='Đậu & Hạt')return {ic:'🌾',vi:'Đong phần',en:'Portion',subVi:'Hạt / mì / ngũ cốc — đong chuẩn gram',subEn:'Grains / noodles — portion directly'}
  return {ic:'🥄',vi:'Múc đủ',en:'Scoop',subVi:'Gia vị / đồ đong — không cần cắt thớt',subEn:'Spice / pantry — scoop directly'}
 }
+function wholePortion(id,i,amount,target){
+ const ready=amount===target
+ return `<div class="wholePortion" id="directPrep${i}">
+  <button type="button" aria-label="${esc(items[id].name)} · ${target} g" onclick="doDirectPrep(${i},${target})" ${ready?'disabled':''}>
+   ${art(id,280)}
+   <span class="portionHint" role="status">${portionHint(ready,target)}</span>
+  </button>
+ </div>`
+}
+function portionHint(ready,target){
+ return ready?'✓ '+tr(`Đã lấy ${target} g`,`Prepared ${target} g`):tr(`Chạm để lấy ${target} g`,`Tap to take ${target} g`)
+}
 function directPrepBoard(id,i,amount,target){
  const done=amount>0,m=directPrepMeta(id),d=getDish(current().recipe),sm=stationOf(d)
  return `<div class="directPrepCard ${done?'done':''}" id="directPrep${i}">
@@ -449,7 +473,13 @@ function doDirectPrep(i,target){
  AudioEngine?.playDirectPrep(reqs[i]?.[0])
  o.prep.cut[i]=target
  finishIngredient(o,i)
- if($('directPrep'+i))$('directPrep'+i).querySelector('button').textContent='✓ '+target+' g'
+ const button=$('directPrep'+i)?.querySelector('button')
+ if(!button)return
+ const hint=button.querySelector('.portionHint')
+ if(hint){
+  hint.textContent=portionHint(true,target)
+  button.disabled=true
+ }else button.textContent='✓ '+target+' g'
 }
 function cook(){
  const o=current()
@@ -506,7 +536,7 @@ function cook(){
    ${direct?'':`<div id="cutFeedback" role="status">${p.cut[i]?cutVerdict(p.cut[i],n,i):`<div class="cutHint">${seasonArt.knife||''} ${tr('Kéo dao từ mép này sang mép kia','Swipe from edge to edge')}</div>`}</div>`}
    <div class="prepTask" aria-live="polite"><div><b>${esc(items[k].name)}</b><small>${tr('Có sẵn','Available')} · ${total} g</small></div>
     <div><small>${tr('Cần lấy','Target')}</small><strong>${n} g</strong></div></div>
-   <div class="prepSurface">${direct?directPrepBoard(k,i,p.cut[i],n):sliceBoard(k,i,p.cut[i],total,n)}</div>
+   <div class="prepSurface">${total===n?wholePortion(k,i,p.cut[i],n):direct?directPrepBoard(k,i,p.cut[i],n):sliceBoard(k,i,p.cut[i],total,n)}</div>
    <div class="prepActions">
     <button id="toPotBtn" class="cta readyPulse" ${allReady?'':'hidden'} onclick="putInPot()">${tr(sm.toBtnVi,sm.toBtnEn)}</button>
     ${db.recipes[o.recipe].stars>=3?btn(tr('★ Nấu tự động','★ Auto Cook'),'serve(true)','chip'):''}

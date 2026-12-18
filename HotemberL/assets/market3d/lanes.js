@@ -1,28 +1,34 @@
 /* One unit = one cell. Positive x is screen right, z advances to the market. */
 // Independent of the generated catalog. One weather code per stage.
 const goals=[16,18,18,16,17,16,19,19,17,20,19,19,19,20,20,19,22,18]
-const climate=['scrwa','swcra','fswra','wscwa','cfswa','scras','arcws','swcra','wrswa',
- 'swcfa','scwra','acrwa','swars','arwcw','swwra','wcraw','cfsfw','carca']
-const boosts=[1.1,1.2,1.3,1.4,1.5]
+const climate=['scrw','swcr','fswr','wscw','cfsw','scra','arcw','swcr','wrsw',
+ 'swcf','scwr','acrw','swar','arwc','swwr','wcra','cfsf','carc']
+const boosts=[1.16,1.26,1.37,1.47]
+const stageCount=boosts.length
 const cap=2.6
+function randomRoute(count,previous,random=Math.random){
+ if(!Number.isInteger(previous)||previous<0||previous>=count)return Math.floor(random()*count)
+ const pick=Math.floor(random()*(count-1))
+ return pick>=previous?pick+1:pick
+}
 function stages(data,index,seq){
  const size=goals[index],result=[]
  const lengths=Object.fromEntries(data.mods.map(([key,,pattern])=>[key,pattern.length]))
  // Retain the original opening, then remix local landmarks with new hazards.
  const themes=['BCDEG','CFIGK','EJHMO','NCFQD','BGQFN','KILCN']
  const theme=themes[data.zones.findIndex(z=>z[0]===data.routes[index][0])]
- for(let stage=0;stage<5;stage++){
-  let space=size-(stage===4?1:0)
+ for(let stage=0;stage<stageCount;stage++){
+  let space=size-(stage===stageCount-1?1:0)
   const keys=[]
   function add(k){
    if(lengths[k]<=space){keys.push(k);space-=lengths[k]}
   }
   if(!stage)for(const k of seq)add(k)
   else{
-   const feature=['','C','J','F','K'][stage]
+   const feature=['','C','J',index%2?'F':'K'][stage]
    add(feature)
    add(theme[(index+stage)%theme.length])
-   const pool=seq.replace(/[AT]/g,'')+theme+['','BI','DE','NI','IL'][stage]
+   const pool=seq.replace(/[AT]/g,'')+theme+['','BI','DE','NIL'][stage]
    for(let n=0;n<pool.length&&space>=3;n++){
     const k=pool[(n+stage*3+index)%pool.length]
     if(k!==keys.at(-1))add(k)
@@ -69,16 +75,19 @@ function marketLayout(data,index,long=false){
     const side=key==='O'||type==='u'||type==='v'
     if(side||type==='b')row.deck=side?-1.5:-.5
     if('rlu'.includes(type))row.river={side,direction:type==='l'?-1:1,speed:.85+(z%3)*.095,phase:z*.38}
+    if(long&&row.river)row.river.speed*=1.05
    }
    rows.push(row)
   }
  }
- rows.push({type:'z',z:rows.length,blocks:[],group:sequence.length,stage:long?4:0})
+ rows.push({type:'z',z:rows.length,blocks:[],group:sequence.length,stage:long?stageCount-1:0})
  if(long){
-  for(let stage=0;stage<5;stage++){
+  for(let stage=0;stage<stageCount;stage++){
    const rest=rows.filter(r=>r.stage===stage&&r.type==='.')
    const fish=rest[Math.floor(rest.length*.65)]
    fish.prize={x:((index+stage*3)%5)-2,ticket:false,taken:false}
+   // Keep all five fish pickups on safe banks in the shorter journey.
+   if(stage===1)rest[0].prize={x:index%3-1,ticket:false,taken:false}
    if(stage===2)rest[1].prize={x:index%2?-2:2,ticket:true,taken:false}
   }
  }
@@ -119,5 +128,5 @@ function contact(row,x,t){
  if('brlu'.includes(row.type))return {reason:'water'}
  return {}
 }
-if(typeof module!=='undefined')module.exports={marketLayout,cars,rafts,contact,deck}
+if(typeof module!=='undefined')module.exports={marketLayout,cars,rafts,contact,deck,randomRoute}
 
