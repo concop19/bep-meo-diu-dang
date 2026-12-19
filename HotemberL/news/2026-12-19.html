@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ee">
+  <title>Bác Sĩ Mèo gợi ý: Chùm ngây tươi ngon, GI thấp tốt cho sức khỏe · Bếp Mèo Dịu Dàng</title>
+  <style>
+    :root {
+      --paper: #fff9ee;
+      --paper-warm: #fff0ce;
+      --ink: #513221;
+      --ink-soft: #7f5d44;
+      --terra: #ae4e2b;
+      --terra-dark: #893c20;
+      --border: #e5cba5;
+      --leaf: #52754b;
+      --leaf-bg: #edf5e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(ellipse at 50% 0%, #fff9e9, #f2e2ca);
+      color: var(--ink);
+      font: 15px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding: 16px 14px 40px;
+    }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      font-family: Cambria, Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--terra);
+      text-decoration: none;
+    }
+    .date-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 0 #d1a5734a, 0 8px 20px #7a4a2114;
+    }
+    .hero {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .dr-cat {
+      flex: none;
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #fff2d6, #f7d9ab);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+      margin-bottom: 4px;
+    }
+    h1, h2, h3 {
+      font-family: Cambria, Georgia, serif;
+      line-height: 1.25;
+      margin: 0;
+    }
+    h1 { font-size: 1.42rem; color: var(--ink); }
+    h2 { font-size: 1.15rem; margin-bottom: 10px; color: var(--ink); }
+    h3 { font-size: 1.02rem; color: var(--ink); }
+    p { margin: 8px 0; }
+    .buff-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #fff0ce, #fce1b5);
+      border: 1px solid #e2b982;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+    .buff-banner strong {
+      display: block;
+      color: var(--terra-dark);
+      font-size: 0.98rem;
+    }
+    .buff-banner span {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .buff-pill {
+      flex: none;
+      background: linear-gradient(#cf7746, var(--terra));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--terra-dark);
+      white-space: nowrap;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .metric {
+      background: #fffdf7;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .metric b {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--terra);
+    }
+    .metric small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--leaf-bg);
+      color: var(--leaf);
+      border: 1px solid #cbe0c1;
+    }
+    .tag.warm {
+      background: var(--paper-warm);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .dish-card {
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--ink-soft);
+      background: var(--paper-warm);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+    .dish-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .quiz-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font: inherit;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s, transform 0.12s;
+    }
+    .quiz-opt:hover { background: #fdf0d5; }
+    .quiz-opt:active { transform: scale(0.985); }
+    .opt-key {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--paper-warm);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 750;
+      font-size: 0.82rem;
+      color: var(--terra);
+    }
+    .quiz-opt.correct {
+      background: var(--leaf-bg);
+      border-color: var(--leaf);
+      color: #294624;
+    }
+    .quiz-opt.wrong {
+      background: #fcebe6;
+      border-color: var(--terra);
+      color: var(--terra-dark);
+    }
+    .quiz-feedback {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--paper-warm);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .footer-cta {
+      text-align: center;
+      margin-top: 16px;
+    }
+    .back-btn {
+      display: inline-block;
+      background: linear-gradient(#cf7746, var(--terra));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--terra-dark), 0 6px 12px #91502533;
+    }
+    .foot-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: 14px;
+    }
+    @media (max-width: 440px) {
+      .hero { flex-direction: column; }
+      .buff-banner { flex-direction: column; align-items: flex-start; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar">
+      <a class="brand" href="../index.html">🐾 Bếp Mèo Dịu Dàng</a>
+      <span class="date-badge">📅 19/12/2026</span>
+    </nav>
+
+    <section class="card">
+      <div class="hero">
+        <div class="dr-cat" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52">
+            <circle cx="32" cy="35" r="21" fill="#f7c88a" stroke="#513221" stroke-width="2.4"/>
+            <path d="M15 24 L13 10 L25 18 Z" fill="#f7c88a" stroke="#513221" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M49 24 L51 10 L39 18 Z" fill="#f7c88a" stroke="#513221" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="24" cy="34" r="5" fill="#fff9ee" stroke="#513221" stroke-width="2"/>
+            <circle cx="40" cy="34" r="5" fill="#fff9ee" stroke="#513221" stroke-width="2"/>
+            <line x1="29" y1="34" x2="35" y2="34" stroke="#513221" stroke-width="2"/>
+            <circle cx="24" cy="34" r="2" fill="#513221"/>
+            <circle cx="40" cy="34" r="2" fill="#513221"/>
+            <path d="M29 42 Q32 45 35 42" fill="none" stroke="#513221" stroke-width="2" stroke-linecap="round"/>
+            <rect x="26" y="13" width="12" height="7" rx="2" fill="#fff9ee" stroke="#513221" stroke-width="1.8"/>
+            <path d="M32 14.5 V18.5 M30 16.5 H34" stroke="#ae4e2b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="kicker">Bản Tin Dinh Dưỡng · Bác Sĩ Mèo</span>
+          <h1>Bác Sĩ Mèo gợi ý: Chùm ngây tươi ngon, GI thấp tốt cho sức khỏe</h1>
+        </div>
+      </div>
+
+      <div class="buff-banner">
+        <div>
+          <strong>🥬 Nguyên liệu vàng hôm nay: Chùm ngây</strong>
+          <span>Mã nguyên liệu: <code>chum_ngay</code> · Áp dụng 24 giờ</span>
+        </div>
+        <span class="buff-pill">+30% Tip Cá 🐟</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🩺 Góc Dinh Dưỡng Bác Sĩ Mèo</h2>
+      <div class="tags">
+        <span class="tag">✓ GI rất thấp (15)</span>
+        <span class="tag warm">Tính bình (trung tính)</span>
+        <span class="tag warm">🥬 Rau củ</span>
+      </div>
+      <p>Chào các đầu bếp nhỏ của Bếp Mèo Dịu Dàng! Sáng nay ghé chợ sớm, Bác Sĩ Mèo chọn ngay <strong>Chùm ngây</strong> (nhóm Rau củ) làm nguyên liệu vàng trong ngày. Với <strong>GI rất thấp (15)</strong>, nguyên liệu này giải phóng năng lượng êm dịu, hạn chế tăng đường huyết đột ngột sau bữa ăn.</p>
+      <p>Về thành phần dưỡng chất, 100g Chùm ngây cung cấp khoảng <strong>64 kcal</strong>, có <strong>9.4g đạm thực vật</strong> nhẹ bụng, chứa <strong>2.0g chất xơ</strong> hỗ trợ tiêu hóa và làm chậm hấp thu đường. Theo cân bằng âm dương bữa ăn, nguyên liệu này mang <strong>tính bình (trung tính)</strong>, dễ hài hòa với nhiều loại nguyên liệu khác, phù hợp với hầu hết thể trạng thực khách.</p>
+      <p>Khi đứng bếp chế biến <strong>Chùm ngây</strong>, Bác Sĩ Mèo khuyên cháu ưu tiên cách nấu <em>hấp, luộc, nấu canh hoặc xào nhanh ít dầu</em> và nêm nhạt vừa miệng để giữ trọn vi chất. Nhờ lượng Natri tự nhiên thấp, món từ Chùm ngây cực kỳ ghi điểm với thực khách cao huyết áp hoặc đang ăn nhạt.</p>
+      <div class="metrics" aria-label="Giá trị dinh dưỡng trên 100g">
+        <div class="metric"><b>15</b><small>Chỉ số GI</small></div>
+        <div class="metric"><b>64 kcal</b><small>Năng lượng / 100g</small></div>
+        <div class="metric"><b>9.4g</b><small>Chất đạm</small></div>
+        <div class="metric"><b>2.0g</b><small>Chất xơ</small></div>
+        <div class="metric"><b>337mg</b><small>Kali</small></div>
+        <div class="metric"><b>9mg</b><small>Natri</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🍲 Món Ngon Gợi Ý Dùng Chùm ngây</h2>
+      <article class="dish-card">
+        <div class="dish-top">
+          <h3>Canh Rau Chùm Ngây Mướp Hương</h3>
+          <span class="pill">⏱ 30 phút</span>
+        </div>
+        <p>Vị rau chùm ngây nhẹ nhàng như rau ngót nên mình thấy nấu mướp hương và thịt băm rất hợp. Đây là loại rau quý có nhiều sắt, chất xơ, chất chống oxy...</p>
+        <div class="dish-meta">
+          <span>🔥 274 kcal/phần</span>
+          <span>💪 Đạm 15.4g</span>
+          <span>🌿 Xơ 1.9g</span>
+        </div>
+      </article>
+      <article class="dish-card">
+        <div class="dish-top">
+          <h3>Canh rau chùm ngây nấu tôm thịt</h3>
+          <span class="pill">⏱ 30 phút</span>
+        </div>
+        <p>Món rau siêu bổ dưỡng, thanh mát và ngon miệng dành cho gia đình</p>
+        <div class="dish-meta">
+          <span>🔥 236 kcal/phần</span>
+          <span>💪 Đạm 24.3g</span>
+          <span>🌿 Xơ 1.5g</span>
+        </div>
+      </article>
+      <article class="dish-card">
+        <div class="dish-top">
+          <h3>Mì rau chùm ngây xào tôm nấm</h3>
+          <span class="pill">⏱ 15 phút</span>
+        </div>
+        <p>Cảm ơn cô @Becky Spain - Quản lý cấp cao của Cookpad về món ăn này. Do kết hợp thêm với nấm rơm cho hợp với thử thách nên món này giống phiên bản c...</p>
+        <div class="dish-meta">
+          <span>🔥 304 kcal/phần</span>
+          <span>💪 Đạm 26.2g</span>
+          <span>🌿 Xơ 2.0g</span>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="card" id="quiz-card">
+      <h2>🎯 Mini-Quiz Hôm Nay (+20 Cá · +1 Vé Bí Kíp)</h2>
+      <p class="quiz-q">Chỉ số Đường huyết (GI) của Chùm ngây thuộc nhóm nào?</p>
+      <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>GI thấp (GI = 15, an toàn ở mức ≤ 55)</span></button>
+      <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>GI trung bình (56 – 69)</span></button>
+      <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>GI cao (từ 70 trở lên)</span></button>
+
+      <div class="quiz-feedback" id="quiz-feedback" role="status"></div>
+    </section>
+
+    <div class="footer-cta">
+      <a class="back-btn" href="../index.html#daily">Quay lại Bếp Mèo nhận thưởng 🐾</a>
+    </div>
+    <p class="foot-note">Bản tin tự động cập nhật mỗi sáng 06:00 (UTC+7) · Học Viện Dinh Dưỡng Bác Sĩ Mèo</p>
+  </main>
+
+  <script>
+    (function () {
+      var data = {"correctIndex": 0, "explanation": "Chính xác! Chùm ngây có chỉ số GI = 15 (≤ 55), thuộc nhóm đường huyết thấp giúp cung cấp năng lượng bền bỉ."};
+      var buttons = document.querySelectorAll('.quiz-opt');
+      var fb = document.getElementById('quiz-feedback');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = Number(btn.getAttribute('data-idx'));
+          buttons.forEach(function (b) {
+            b.classList.remove('correct', 'wrong');
+          });
+          if (idx === data.correctIndex) {
+            btn.classList.add('correct');
+            fb.innerHTML = '<strong>🎉 Chính xác!</strong> ' + data.explanation;
+          } else {
+            btn.classList.add('wrong');
+            fb.innerHTML = '<strong>🐾 Suýt đúng rồi!</strong> Thử chọn lại đáp án khác cùng Bác Sĩ Mèo nhé.';
+          }
+          fb.classList.add('show');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
