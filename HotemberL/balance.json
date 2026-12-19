@@ -96,6 +96,7 @@
  "reserve": 70,
  "collect": 0.35,
  "eating": 24,
+ "pickupPrices": [200, 620, 620],
  "fridgePrices": [
   0,
   390,

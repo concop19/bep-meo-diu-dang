@@ -330,7 +330,7 @@ const AudioEngine = (() => {
  }
 
  function syncScene() {
-  if (!enabled() || document.hidden) {
+  if (!enabled() || document.hidden || document.getElementById('washGame')) {
    stopBgm()
    stopAmbience()
    return
@@ -432,6 +432,7 @@ const AudioEngine = (() => {
  }, true)
 
  return {
+  washContext:ensureCtx,
   play,
   syncScene,
   unlock,

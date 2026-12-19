@@ -72,13 +72,20 @@ function cookDemoOrder(target){
 function paintService(){
  const host=$('serviceDemo')
  if(!demo){
-   const list=$('kitchen').dataset.walking?[]:counterGuests()
-   host.innerHTML=(ensureShift().active?'':btn('Thử đón khách','startService()','openDemo'))+
+   const list=$('kitchen').dataset.walking?[]:windowGuests()
+   const atWindow=list.some(o=>o.pickup)
+   host.innerHTML=pickupSign()+(ensureShift().active?'':btn('Thử đón khách','startService()','openDemo'))+
     `<div class="sceneFit liveRequests">${list.map((o,i)=>{
      const x=[[],[28],[28,68],[26,53,78],[22,42,63,83]][list.length][i]
      const dish=getDish(o.recipe)
+     if(atWindow){
+      if(o===handoff?.order)return ''
+      const label=o.pickup?tr('Mang về','To go'):tr('Ăn tại quán','Dine in')
+      return `<button class="requestBubble windowOrder ${list.length<=2?'namedOrder':''}" data-index="${i}" style="left:${x}%" onclick="reviewRequest(${queue().indexOf(o)})" aria-label="${label} · ${esc(guest(o.guest).name)} · ${esc(dish.name)}">${servedDish(o.recipe,31)}${list.length<=2?'<span>'+esc(dish.name)+'</span>':''}<b>${o.pickup?'🛍️':'🍽️'}</b></button>`
+     }
      return `<button class="requestBubble" style="left:${x}%" onclick="reviewRequest(${queue().indexOf(o)})" aria-label="${esc(dish.name)}">${dishImg(o.recipe,38)}${list.length<=2?'<span>'+dish.name+'</span>':''}</button>`
     }).join('')}</div>`
+   if(atWindow)alignWindowOrders()
    return
  }
  const list=atCounter(),o=list[demo.index],waiting=demo.line.length-list.length

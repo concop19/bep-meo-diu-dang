@@ -281,7 +281,7 @@ items, dish_catalog, id_to_slug, dish_steps = compile_real_data()
 from starter import starter_kits
 kits = starter_kits(items, dish_catalog, {k: v['vndKg']/1000 for k, v in items.items()}, slugify)
 
-css = read('app.css').replace('assets/food.png', 'data:image/png;base64,' + base64.b64encode((root / 'assets/food.png').read_bytes()).decode())
+css = '\n'.join(read(name+'.css') for name in ('app','service','wash')).replace('assets/food.png', 'data:image/png;base64,' + base64.b64encode((root / 'assets/food.png').read_bytes()).decode())
 css = css.replace('assets/fridge.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/fridge/shell.jpg').read_bytes()).decode())
 css = css.replace('assets/cook_bench_bg.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/seasoning/cook_bench_bg.jpg').read_bytes()).decode())
 if (root / 'assets/market/market_bg.jpg').exists():
@@ -361,7 +361,7 @@ scripts.append(read('economy.js'))
 scripts.append(read('briefing.js'))
 scripts.append(read('rotation.js'))
 scripts.append(read('guidance.js'))
-scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'audio', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'shift', 'playtest', 'start')]
+scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'audio', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'service', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'shift', 'wash_art', 'wash', 'playtest', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('HotemberL/index.html', len(cats), 'characters', len(items), 'ingredients', len(dish_catalog), 'dishes')

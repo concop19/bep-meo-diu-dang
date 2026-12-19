@@ -136,6 +136,7 @@ function munClose(){
    ${tr('Số món đã mở đủ loại nguyên liệu','Recipes with all types unlocked')} · ${Object.keys(munRecipes).filter(k=>unlockedDish(getDish(k))).length}/50</div>`+
    btn(tr('Mở sổ của Mun','Read cookbook'),"closeSheet();recipeTab='mun';go('recipes')",'cta'))
  }
+ if(visit&&db.wash&&$('shade').hidden)openWash()
  save();AudioEngine.syncScene()
 }
 function munPay(){

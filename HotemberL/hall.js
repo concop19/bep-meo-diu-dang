@@ -145,6 +145,7 @@ function tickPatience(){
  const sh=ensureShift()
  if(document.hidden||demo||!sh.active||$('munDialog')?.open)return
  const changed=advanceShift(1)
+ paintMeals()
  paintShiftHud()
  if(changed&&$('shade').hidden){
   if(route==='home')refreshCounter()
@@ -165,7 +166,7 @@ function tickPatience(){
    continue
   }
 
-  const speed=(i===activeCookIdx&&o.place&&o.prep)?0.5:1.0
+  const speed=(i===activeCookIdx&&readyToCook(o)&&o.prep)?0.5:1.0
   o.patienceLeft=Math.max(0,o.patienceLeft-speed)
   if(o.patienceLeft<=0){expired.push(i);continue}
   if(i===activeCookIdx)paintDishWait(o)
@@ -181,7 +182,10 @@ function tickPatience(){
    if(em)em.textContent=pi.left
   }
  }
- if($('shiftCards')&&changed&&!shiftFinished())shiftPanel()
+ if($('shiftCards')&&changed){
+  if(shiftFinished())render(true)
+  else shiftPanel()
+ }
  updateRaceHud()
  for(const expiredSlot of expired){
   const res=declineOrder(expiredSlot,'timeout')
@@ -194,7 +198,7 @@ function tickPatience(){
  }
  if(expired.length)syncCookPeek()
  if(route==='home'&&$('kitchen')?.dataset.ready){
-  const waits=counterGuests().map(counterWait)
+  const waits=windowGuests().map(counterWait)
   if(waits.length)$('kitchen').contentWindow.postMessage({counterWaits:waits},'*')
  }
 }
@@ -245,6 +249,7 @@ function endRealShift(){
  logTestShift(sh)
  if(snap.served&&db.completedShifts<2)db.slowStart=(db.slowStart||0)+Math.max(0,sh.shown-sh.served)
  if(snap.served){
+  db.wash=newWash(sh.bowls??snap.served)
   settleRotation(sh)
   db.completedShifts=(db.completedShifts||0)+1
   Object.assign(db,rollWeather(db))
@@ -252,6 +257,7 @@ function endRealShift(){
  db.shift=makeShift(snap.number)
  focusedDiner=null;seatIndex=0
  munEnd(snap)
+ save()
  if(munPending()){save();render(true);return}
  render(true)
  const r=hallRating()||5.0
@@ -274,11 +280,12 @@ function endRealShift(){
   ${munButton()}
   ${db.completedShifts===2&&db.slowStart>=2&&!db.settings.assist?panel(tr('Có khách đã bỏ về. Bật sơ chế nhanh và thêm 15 giây chờ từ ca 3?','Some guests left. Enable quick prep and 15 extra seconds from shift 3?')+btn(tr('Bật trợ giúp','Enable assist'),'db.settings.assist=true;save();this.disabled=true;this.textContent="✓"','chip')):''}
   ${db.playtest?.shifts.length===5?btn(tr('Tải kết quả 5 ca','Download five shifts'),'downloadTest()','chip'):''}
-  ${btn('Mở Ca mới ngay','closeSheet();toggleRealShift()','cta')}
+  ${db.wash?btn(tr('Dọn quán','Clean up'),'openWash()','cta'):btn('Mở Ca mới ngay','closeSheet();toggleRealShift()','cta')}
   ${btn('Về Gian Bếp',"closeSheet();go('home')",'line')}
  `)
 }
 function freePlace(o){
+ if(o.takeaway)return
  const levels=hallTables()
  for(let i=0;i<6;i++){
    if(specialTable(i)!==guest(o.guest).vip)continue
@@ -288,13 +295,16 @@ function freePlace(o){
  }
 }
 function admit(o){
- if(!o||o.place)return
+ if(!o||o.place||o.takeaway)return
  const sh=ensureShift()
  if(!demo&&sh.active&&sh.served+hallOrders().length>=sh.maxGuests)return toast(tr('Ca đã đủ khách','Shift full'))
  const place=freePlace(o)
  if(!place)return toast(tr('Hết bàn phù hợp. Hãy phục vụ khách hoặc mở thêm bàn.','No suitable table available.'))
  if(!demo&&!sh.active)return openShiftPrepCheck()
- if(!demo){o.outside=false;o.patienceLeft=o.patienceMax=orderPatienceMax()}
+ if(!demo){
+  o.outside=false
+  if(!finishingOrder(o))o.patienceLeft=o.patienceMax=orderPatienceMax()
+ }
  o.place=place
  arriving=focusedDiner=o
  AudioEngine?.play('sfx_order_accept_slip',{volume:0.82})
@@ -381,7 +391,7 @@ function hallTable(t,i,list){
    const o=list[idx],front=j===3
    const position=`left:${50+dx}%;top:${50+dy}%;--walkX:${50-x-dx*.42}cqw;--walkY:${(94-y)*1.33-dy*.266}cqw`
    const seated=!demo&&ensureShift().eating?.find(x=>x.place[0]===i&&x.place[1]===j)
-   if(seated)return `<div class="hallGuest seat${j}" style="${position}">${icon(seated.guest,72,front,seated.fur)}<span>🥢</span></div>`
+   if(seated)return diningSeat(seated,j,position,front)
    if(!o)return `<i class="hallChair" style="${position}"></i>`
    const g=guest(o.guest),dish=getDish(o.recipe),qSlot=queue().indexOf(o)
    return `<button aria-label="${g.name} · ${dish.name}" onclick="pickSeat(${idx})" class="hallGuest seat${j} ${front?'near':''} ${o===focusedDiner?'picked':''} ${o===arriving?'entering':''}" style="${position}">
@@ -420,7 +430,7 @@ function hall(){
  const sh=ensureShift(),totalCap=hallTotalSeats(),bt=beautyTier(),ar=arrivalRate()
  const shiftBar=demo?'':`<div class="hallShiftBar">
   ${munButton()}
-  ${btn(sh.open?`Đang mở · ${sh.served}/${sh.maxGuests}`:sh.active?'Đơn trong ca':'Mở cửa Ca','toggleRealShift()',sh.open?'shiftOpen':'shiftClosed')}
+  ${btn(sh.open?`Đang mở · ${sh.served}/${sh.maxGuests}`:sh.active?'Đã đóng cửa':'Mở cửa Ca','toggleRealShift()',sh.open?'shiftOpen':'shiftClosed')}
   ${!sh.open?btn(tr('📋 Kiểm kho','📋 Check Stock'),'openShiftPrepCheck()','chip'):''}
   ${sh.open?btn(`${ico('bell',15)} Mời khách`,'ringBell()','bellBtn'):''}
   ${btn(tr('🎨 Trang trí Sảnh','🎨 Decorate Hall'),'openHallDecor()','chip')}
@@ -437,6 +447,6 @@ function hall(){
  return head('Sảnh quán',btn('Về bếp',"go('home')",'chip'))+shiftBar+infoBar+
  `<div class="beautyBanner"><span>✨ <b>${bt.name}</b> (+${Math.round(bt.tipChance*100)}% Tip)</span><small>⭐ ${tr('Uy tín','Rep')} <b>${ar.rep}</b> · ${ar.label}</small></div>`+
  `${special&&signatureDish(special)?`<div class="signatureSign">👑 ${tr('Món Tủ','Signature')} · ${esc(special.name)} · +15%</div>`:''}<div class="hallScene ${themeCls}">${hallDecorSvg(db.look,sh.open)}<div class="passWindow">${passBg}<div class="passCatClip">${peekCatHtml}</div>${uiSvg('hall_pass_counter','passFg')}${demo?'<b class="passTip">THỬ</b>':btn('+'+tips()*6+' Cá','collect()','passTip')}</div>
- <div class="hallStats"><b>${demo?'Ca thử':ico('fish',15)+' '+db.currencies.fish+'　'+ico('bell',15)+' '+db.currencies.bell}</b><b>${list.length} / ${totalCap} chỗ</b></div>
+ <div class="hallStats"><b>${demo?'Ca thử':ico('fish',15)+' '+db.currencies.fish+'　'+ico('bell',15)+' '+db.currencies.bell}</b><b>${list.length+(demo?0:sh.eating?.length||0)} / ${totalCap} chỗ</b></div>
  <div class="hallDoor"></div>${room}</div>${demo?'':GuestTrafficEngine.attractionCardHtml()+meoReviewPanel()}`
 }

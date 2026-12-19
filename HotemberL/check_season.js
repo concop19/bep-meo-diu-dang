@@ -50,10 +50,10 @@ for(let n=1;n<=(config?.shifts??30);n++){
   tickPatience()
   if(pendingOrders().some(o=>Object.keys(o.short).length)||sh.regular.length&&!db.menu.some(k=>portions(k)))replenish()
   for(const o of pendingOrders().sort((a,b)=>a.patienceLeft-b.patienceLeft)){
-   if(!o.place&&freePlace(o))admit(o)
+   if(!o.takeaway&&!o.place&&freePlace(o))admit(o)
   }
   if(!pendingOrders().includes(cooking)){
-   cooking=hallOrders().sort((a,b)=>a.patienceLeft-b.patienceLeft)[0]
+   cooking=kitchenOrders().sort((a,b)=>a.patienceLeft-b.patienceLeft)[0]
    if(!cooking)continue
    route='cook';seatIndex=queue().indexOf(cooking)
    if(journey&&!RecipeInventoryEngine.validateDishStock(cooking.recipe).ok){
@@ -84,6 +84,8 @@ for(let n=1;n<=(config?.shifts??30);n++){
  journey?.beforePay(sh)
  endRealShift()
  if(munPending())munSettle()
+ // The headless economy simulation assumes a completed untimed cleanup.
+ if(db.wash)washPayout(db.wash)
  check(db.completedShifts===n&&db.mun.shifts===n,'empty shift '+JSON.stringify({n,sh,mun:db.mun,completed:db.completedShifts,fish:db.currencies.fish,fridge:db.fridgeGrams}))
  db=JSON.parse(JSON.stringify(db));migrateDiner()
  peakBytes=Math.max(peakBytes,new TextEncoder().encode(JSON.stringify(db)).length)

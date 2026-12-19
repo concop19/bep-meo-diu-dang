@@ -17,6 +17,14 @@ Mở index.html bằng Chrome hoặc Edge. Bản HTML chơi ngoại tuyến, d�
 
 Chạy python HotemberL/build.py từ thư mục river để ghép HTML. Cần customer và files. Thư mục legacy chứa mã giao diện cũ và không được đóng gói. Chạy python HotemberL/check.py với Chrome trên Windows và websocket-client để kiểm tra bằng hồ sơ tạm. Ảnh mới ở game-preview. Thư mục preview là ảnh của bản cũ.
 
+## Dọn quán sau ca
+
+Sau tổng kết, chọn **Dọn quán** hoặc quay về bếp và dọn sau. Quán giữ trạng thái đóng cho đến khi người chơi dọn xong, chọn thực đơn và tự mở cửa. Ca trống bỏ qua bước này. Ca chỉ bán mang về cần gom giấy và lau quầy. Mỗi đơn ăn tại bàn được phục vụ thành công tạo một tô. Với ca đang chơi từ bản cũ chưa lưu loại đơn, phần đã phục vụ trước khi cập nhật được tính là ăn tại bàn.
+
+Kéo tô lên nhau để tạo combo rồi đưa vào bồn. Chà từng tô, giữ hoặc kéo đến vòi nước, sau đó kéo lên kệ. Quét vụn và lau vết bẩn bằng cách vuốt. Nâng cấp dụng cụ tại Cửa hàng bếp. Chill không giới hạn thời gian. Đồng hồ cao điểm bắt đầu từ lần chạm hợp lệ đầu tiên và vẫn chạy nếu rời màn hình. Hết giờ chỉ mất thưởng nhân đôi.
+
+Tệp `wash.js` điều khiển lượt dọn, `wash_art.js` vẽ dụng cụ và `wash.css` định dạng màn chơi. `db.wash` lưu tiến độ. Dọn xong nhận 2 EXP và 2 Cá cộng 1 Cá mỗi tô, tối đa 14 Cá trước nhân đôi. Combo tính điểm riêng. Ca kế tiếp được cộng 5% vào tiền tip trước khi làm tròn và tăng tương đối 5% cơ hội gặp VIP đủ điều kiện. Chạy `python check.py --wash` để thử thao tác chạm, ca hỗn hợp, ca 12 tô và tải lại trang.
+
 ## Học viện Bác Sĩ Mèo
 
 Mở mục **Bác sĩ Mèo**, chọn một trong bốn thẻ chứng chỉ. Trong ba khóa mới, xem bài mở đầu và chọn chặng trên bản đồ. Chạm hình nhỏ để đổi tranh lớn và lời giải thích ngay trong bảng. Chặng 4 của Gút có trò đi chợ. Tăng huyết áp và Tim mạch cho phép đọc bài rồi sang chặng tiếp theo, không cần chơi trò chơi. Chặng cuối cho phép khám phá mâm cơm và nhận thưởng. Có thể rời khóa để học xen kẽ. Mỗi kỳ thi có 3 vòng, mỗi vòng 10 câu. Cần đúng ít nhất 24 câu.

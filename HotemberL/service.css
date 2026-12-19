@@ -1,0 +1,48 @@
+.windowSign,.windowLine{position:absolute;right:10px;top:94px;background:#345d50;color:#fff9e9;font-size:12px;font-weight:800;border:2px solid #ecc18b;padding:7px 9px;border-radius:14px;box-shadow:0 2px #9d643d}
+.windowLine{top:132px;background:#fff7e6;color:#744528}
+.room:has(.windowSign) .openDemo{top:135px}
+.windowOrder{bottom:64%;padding:2px;border-radius:13px;width:clamp(32px,12%,44px)}
+.windowOrder .servedDish{max-width:100%;height:auto;aspect-ratio:1}
+.windowOrder.namedOrder{width:max-content;max-width:38cqw;padding:3px 6px}
+.windowOrder b{position:absolute;right:-5px;bottom:-5px;background:#fff2cf;border-radius:50%;font-size:13px;line-height:17px}
+.windowOrder:after{z-index:-1}
+.mealPlate{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);border-radius:50%;background:#fffdf4;border:2px solid #fae3bd;box-shadow:0 2px 2px #713f2480;pointer-events:none;z-index:1;width:8cqw;height:6cqw;display:grid;place-content:center}
+.mealPlate>*{transform:scale(var(--portion,1));transition:transform .42s}
+.tier2 .plate0{left:30%}.tier2 .plate1{left:70%}
+.tier3 .plate0{top:43%}.tier3 .plate1{left:25%}.tier3 .plate2{left:75%}.tier3 .plate3{top:69%;z-index:1}
+.mealPlate .servedDish{width:7cqw;height:7cqw}
+.mealPlate .servedDish .dishPhoto{width:100%;height:100%}
+.mealPlate .servedDish .food{width:100%}
+.tier3 .mealPlate .servedDish{width:6cqw;height:6cqw}
+.tier3 .eatingCat.near .mealClock{top:5%;right:94%}
+.mealClock{position:absolute;top:0;left:90%;font-size:10px;line-height:16px;padding:0 4px;border-radius:10px;background:#345d50;color:#fff8d9}
+.near .mealClock,.seat2 .mealClock{left:auto;right:88%}
+.satisfied .mealClock{background:#bc5145;font-size:15px}
+.eatingCat .pet svg{overflow:visible}
+.eatingCat .biteHead,.eatingCat .biteMouth ellipse,.eatingCat .sipPaw,.eatingCat .restPaw{transform-box:fill-box;transform-origin:center}
+.restPaw{translate:0 14%}
+body:not(.still) .satisfied .restPaw{animation:thankChef .8s both}
+@keyframes thankChef{0%,75%{translate:0 14%}25%,55%{translate:0 -10%}40%{translate:0 0}}
+body:not(.still) .eatingCat.near .pet{animation:shoulderDip var(--bite) ease-in-out infinite}
+@keyframes shoulderDip{0%,42%,100%{translate:0 0}20%{translate:0 -4%}}
+body:not(.still) .eatingCat .biteHead{animation:takeBite var(--bite) infinite ease-in-out}
+body:not(.still) .eatingCat .biteMouth ellipse{animation:chewBite var(--bite) infinite ease-in-out}
+body:not(.still) .bites3 .biteMouth ellipse{animation-name:quickBite}
+body:not(.still) .eatingCat .sipPaw{animation:sipDrink calc(var(--bite)*2) infinite ease-in-out}
+body:not(.still) .eatingCat.satisfied .pet{animation:leaveSeat 1s both}
+@keyframes takeBite{0%,84%,100%{translate:0 0;rotate:0deg}20%{translate:0 13%;rotate:var(--tilt)}36%,56%,72%{translate:0 -2%}46%,64%{translate:0 3%;rotate:var(--tilt)}}
+@keyframes chewBite{0%,20%,41%,62%,100%{scale:1 .08}30%,51%{scale:1 1}}
+@keyframes quickBite{0%,18%,36%,54%,72%,100%{scale:1 .08}27%,45%,63%{scale:1 1}}
+@keyframes sipDrink{0%,78%,100%{translate:0 25%}88%{translate:0 -6%;rotate:-9deg}}
+@keyframes leaveSeat{0%{translate:0 0}30%{translate:0 -7%}100%{translate:0 32%;opacity:0}}
+.mealReceipt{position:fixed;z-index:62;bottom:84px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;color:#fff8dc;background:#325748;border:2px solid #ffd798;border-radius:20px;padding:8px 14px;box-shadow:0 4px 12px #51291044}
+.mealFlight{position:fixed;pointer-events:none;z-index:85;width:74px;height:74px;display:grid;place-items:center;filter:drop-shadow(0 5px 4px #713e3040)}
+.servedDish{position:relative;width:var(--size);height:var(--size);border-radius:50%;overflow:hidden;background:#fff4dc}
+.servedDish .dishPhoto{position:absolute;inset:0;background:transparent;border:none;box-shadow:none;border-radius:50%}
+.servedDish .dishPhoto img{font-size:0}
+.servedDish .food+.food{display:none}
+.mealFlight b{position:absolute;font-size:64px;animation:packMeal .75s both}
+.puff{position:absolute;inset:12px;border-radius:50%;background:#fff7df;box-shadow:22px 6px #fff3dc,-21px 7px #fff8ef,0 -18px #fff9eb;animation:puffMeal .5s both}
+@keyframes puffMeal{to{scale:1.9;opacity:0}}
+@keyframes packMeal{0%,32%{scale:0}70%,100%{scale:1}}
+

@@ -52,7 +52,7 @@ const RecipeInventoryEngine=(()=>{
   })
   const prepScore=ingDetails.length?Math.round(ingDetails.reduce((s,x)=>s+x.score,0)/ingDetails.length):100
   const taste=p.taste||[0,0,0,0],target=g?.taste||[2,1,1,0]
-  const flavScores=target.slice(0,flavorCount(o)).map((t,i)=>{
+  const flavScores=target.map((t,i)=>{
    const diff=Math.abs((taste[i]||0)-t)
    if(diff<=tol)return 100
    return Math.max(0,Math.round(100-((diff-tol)/1.8)*100))

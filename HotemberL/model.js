@@ -135,7 +135,7 @@ function newGame(){
  currencies:{fish:BALANCE.startFish,bell:5,ticket:1,spice:0},cat:{xp:0,skills:[0,0,0,0]},
  ...kit,separateUnlocks:true,starterIndex,starterSpun:false,unlockedCustomers:guests.slice(0,3).map(g=>g.id),
  customersBond:{},customerReturn:{},certificates:[],
- counter:{tables:[2,0,2,0,0,0],queue:[null,null],pity:0,lure:false,extra:false,blessing:0},
+ counter:{pickupLevel:1,tables:[2,0,2,0,0,0],queue:[null,null],pity:0,lure:false,extra:false,blessing:0},
  shift:makeShift(0),
  owned:[...baseOwned],
  look:{...baseLook},
@@ -324,6 +324,7 @@ function declineOrder(slotIdx,reason='decline'){
   sh.reviews.unshift({guest:g.name,dish:d?d.name:o.recipe,grade:0})
  }
  queue()[slotIdx]=null
+ if(o.pickup)fillPickup()
  reconcileShorts()
  save()
  return {repLoss,wasSeated,guest:g,dish:d}
@@ -358,7 +359,7 @@ function resolveOrder(i,grade,ev=null){
  const base=servicePrice(d)*(o.strikes?.8:1)
  baseFish=Math.round(base)
  const getsTip=!o.strikes&&(perfect||Math.random()<Math.min(.45,(favorite?.12:0)+s[3]*.02+bt.tipChance*.08))
- tipFish=getsTip?Math.round(base*.15):0
+ tipFish=getsTip?Math.round(base*.15*(sh.clean?1.05:1)):0
  fish=baseFish+tipFish
  if(c.blessing)c.blessing--
  if(perfect&&g.vip)c.blessing=3
@@ -394,6 +395,7 @@ function resolveOrder(i,grade,ev=null){
  if(grade||entry.left){
   queue()[i]=null
   recordShiftService(o,grade)
+  if(o.pickup)fillPickup()
  }
  else delete o.prep
  if(grade)earnXP(grade*10)

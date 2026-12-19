@@ -88,7 +88,13 @@
   grant('fish');db.fridgeGrams={...getDish(meals[0]).req,ca_tuoi:500}
   go('hall');toggleRealShift();draftMenu=['fish',meals[0]];startMenuShift()
   check(queue()[1]?.guest===who&&meals.includes(queue()[1].recipe)&&!queue()[1].place,'visit '+id+JSON.stringify([queue(),db.welcome,db.menu,db.counter.tables,db.fridgeGrams]))
-  admit(queue()[1]);check(route==='home'&&queue()[1].place,'accepted '+id)
+  const vip=queue()[1]
+  if(vip.takeaway){
+   check(vip.pickup===1&&kitchenOrders().includes(vip),'VIP takeaway '+id)
+  }else{
+   admit(vip)
+   check(route==='home'&&vip.place,'VIP seated '+id)
+  }
  }
  check(!db.welcome.length,'pending')
  check(JSON.stringify(db).length<50000,'save size')

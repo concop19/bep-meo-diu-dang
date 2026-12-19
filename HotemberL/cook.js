@@ -379,7 +379,7 @@ function market(){
 const required=o=>Object.entries(getDish(o.recipe).req)
 function stationOf(d){return d?.stationMeta||STATION_META[d?.station||'pot']||STATION_META.pot}
 function cookingTicket(o,g,d){
- const table=o.place?tr('Bàn ','Table ')+(o.place[0]+1):tr('Quầy','Counter')
+ const table=orderLocation(o)
  return `<header class="cookTicket">
   <button class="backKitchen" onclick="go('home')" aria-label="${tr('Về gian bếp','Back to kitchen')}">‹ <span>${tr('Bếp','Home')}</span></button>
   <div class="ticketDish"><b>${esc(d.name)}</b><small>${esc(g.name)} · ${table}</small></div>
@@ -508,7 +508,7 @@ function cook(){
    panel(tr('Hiện chưa có món nào chờ nấu. Về Gian bếp hoặc bấm Mời khách để nhận đơn mới nhé!','No order waiting to cook yet. Return to Kitchen or invite a guest!'))+
    btn(tr('Về Gian bếp','Back to Kitchen'),"go('home')",'cta')
  }
- if(!o.place&&ensureShift().active)return orders()
+ if(!readyToCook(o)&&ensureShift().active)return orders()
  const d=getDish(o.recipe),g=guest(o.guest),sm=stationOf(d)
  const title=cookingTicket(o,g,d)
  const chk=RecipeInventoryEngine.validateDishStock(o.recipe)
@@ -566,7 +566,9 @@ function cook(){
 }
 function season(i,d){const t=current().prep.taste;t[i]=Math.max(0,Math.min(5,+(t[i]+d).toFixed(1)));render(true)}
 function serve(auto=false){
- const o=current(),p=o.prep,g=guest(o.guest),d=getDish(o.recipe),sm=stationOf(d),a=required(o)
+ const o=current()
+ if(!o||route!=='cook'||(ensureShift().active&&!readyToCook(o)))return
+ const p=o.prep,g=guest(o.guest),d=getDish(o.recipe),sm=stationOf(d),a=required(o)
  if(!p||(auto?db.recipes[o.recipe].stars<3:p.stage!==2))return
  const chk=RecipeInventoryEngine.validateDishStock(o.recipe)
  if(!chk.ok){toast(tr('🚫 Thiếu nguyên liệu trong tủ lạnh! Không thể phục vụ.','🚫 Missing ingredients in Fridge! Cannot serve.'));return render()}
@@ -579,9 +581,10 @@ function serve(auto=false){
  const beforeTypes=db.servedTypes.length
  const h=resolveOrder(queue().indexOf(o),grade,ev)
  if(o.place)focusedDiner=hallOrders()[0]||null
- go(o.place?'home':'orders')
+ const delivered=grade&&ensureShift().active&&readyToCook(o)
+ if(!delivered)go(o.place?'home':'orders')
  const sh=ensureShift(),shiftDone=shiftFinished()
- const over=g.taste.slice(0,flavorCount(o)).map((n,i)=>p.taste[i]-n>tol?FLAVOR_LABELS[i].toLowerCase():null).filter(Boolean)
+ const over=g.taste.map((n,i)=>p.taste[i]-n>tol?FLAVOR_LABELS[i].toLowerCase():null).filter(Boolean)
  const dLine=guestDialogue(g,'serve_'+grade,{dish:d,over,left:h.left})
  const scoreTone=ev.totalScore>=85?'ok':ev.totalScore>=60?'warn':'bad'
  const ingBreakdown=`<div class="scoreIngList">${ev.ingDetails.map(x=>`<span class="scoreIngPill ${x.tier}">${x.name}: ${x.actual}/${x.need}g · <b>${x.score}đ</b></span>`).join('')}</div>`
@@ -596,13 +599,14 @@ function serve(auto=false){
  const payBreakdown=grade
   ? `<b>+${h.baseFish||h.fish} ${tr('Cá','Fish')}</b>${h.tipFish?` + <b class="tipTag">+${h.tipFish} ${tr('Cá Tip ✨','Tip ✨')}</b>`:''}　+${10*grade} EXP　+${grade} ♥${h.bell?`　+${h.bell} 🔔`:''}${h.ticket?`　+${h.ticket} 🎟`:''}`
   : (h.left?tr('Khách đã rời quầy.','Guest left the counter.'):tr('Còn một cơ hội. Hãy cắt chuẩn gram & nêm đúng vị hơn nhé!','One more try — slice closer to target & season accurately!'))
- show(['Chưa đạt','Đạt chuẩn','Hoàn hảo'][grade]+` · ${ev.totalScore}đ`,
+ const report=delivered?(title,html)=>serveScene(o,h,title,html):show
+ report(['Chưa đạt','Đạt chuẩn','Hoàn hảo'][grade]+` · ${ev.totalScore}đ`,
   `<div class="serveHero">${icon(g.id,96,false,o.fur)}${dishImg(o.recipe,76,'serveDish')}</div>
    <div class="serveMetaRow"><span class="stationBadge st-${sm.id}">${sm.icon} ${tr(sm.nameVi,sm.nameEn)}</span>${p.acted?`<small>✨ ${tr('Kỹ thuật chuẩn (+5đ)','Pro technique (+5pts)')}</small>`:''}</div>
    ${grade&&(weatherBonus(d)||(!hadVariety&&sh.varietyPrize))?`<div class="saleNews">${weatherTag(weatherBonus(d))} ${weatherBonus(d)?tr('giá theo thời tiết','weather price'):''} ${!hadVariety&&sh.varietyPrize?tr('🌿 Đủ vị!','🌿 Variety!')+' +'+sh.varietyPrize+' 🐟':''}</div>`:''}
    ${db.servedTypes.length>beforeTypes?`<div class="saleNews">🌱 ${tr('Lần đầu bán','First sale')} · ${db.servedTypes.slice(beforeTypes).map(id=>esc(items[id].name)).join(', ')}</div>`:''}
    ${scoreCard}
-   <div class="serveSpeech">“${esc(dLine)}”</div>`+tasteChart(g.taste.slice(0,flavorCount(o)),p.taste,tol)+panel(payBreakdown+(sh.active&&sh.rush?' · ✨ +20% Giờ Đông Khách':''))+(shiftDone?btn('Xem Tổng kết Ca','endRealShift()','cta'):btn('Về quầy','closeSheet()','cta')))
+   <div class="serveSpeech">“${esc(dLine)}”</div>`+tasteChart(g.taste,p.taste,tol)+panel(payBreakdown+(sh.active&&sh.rush?' · ✨ +20% Giờ Đông Khách':''))+(shiftDone?btn('Xem Tổng kết Ca','endRealShift()','cta'):btn('Về quầy','closeSheet()','cta')))
  AudioEngine?.play(grade===2?'sfx_serve_perfect_win':grade===1?'sfx_serve_good_ok':'sfx_serve_fail_retry',{volume:0.88})
 }
 
@@ -639,6 +643,7 @@ function rescue(){
   'acceptSupply('+offer.cost+')','line')
 }
 function acceptSupply(cost){
+ if(db.wash)return openWash()
  const offer=supplyOffer()
  if(!offer||cost!==offer.cost)return
  if(Number.isInteger(offer.orderSlot)&&queue()[offer.orderSlot]){

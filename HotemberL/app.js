@@ -53,12 +53,19 @@ function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(
 function pets(el){
  el.querySelectorAll('[data-cat]').forEach(node=>{
  const src=guestAnimation(node.dataset.cat,Number(node.dataset.fur),node.dataset.back==='1')
+ const eating=node.closest(".eatingCat")
+ if(eating)diningPose(src)
  const a=lottie.loadAnimation({container:node,renderer:'svg',loop:true,autoplay:db.settings.motion,animationData:src})
+ if(eating)mountBite(node)
  library.push([node,a])
  })
 }
 function cleanup(){library=library.filter(([node,a])=>{if(node.isConnected)return true;a.destroy();return false})}
-function closeSheet(){$('shade').hidden=true;$('sheet').innerHTML='';cleanup()}
+function closeSheet(){
+ const washing=$('washGame')
+ $('shade').hidden=true;$('sheet').innerHTML='';cleanup()
+ if(washing)AudioEngine.syncScene()
+}
 function show(title,html){
  AudioEngine?.play('sfx_ui_sheet_open',{volume:0.55})
  $('shade').hidden=false

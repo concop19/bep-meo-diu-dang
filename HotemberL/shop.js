@@ -138,6 +138,7 @@ function buyHallDecor(id){
 function shop(){
  const bt=beautyTier()
  return head(tr('Cửa hàng bếp','Kitchen Shop'),wallet())+
+ btn(tr('Dụng cụ vệ sinh','Cleaning tools'),'washShop()','line')+
  `<div class="beautyBanner"><span>✨ ${tr('Độ đẹp quán:','Shop Beauty:')} <b>${bt.name} (${bt.score})</b></span><small>+${Math.round(bt.tipChance*100)}% ${tr('cơ hội Tip','Tip chance')} · +${Math.round(bt.tipBonus*100)}% ${tr('giá trị Tip','Tip bonus')}</small></div>`+
  jitTip('shop','Mẹo Cửa Hàng Bếp','Mua đồ trang trí & nội thất Sảnh tăng Độ Đẹp Quán — giúp khách dễ bo thêm tiền Tip (+% cơ hội & giá trị Tip) và nâng cấp Tủ lạnh lên tới 25kg!','Shop Tip','Owned decor boosts Shop Beauty — increasing both Customer Tip Chance & Tip Bonus, plus Fridge upgrades up to 25kg!')+
  `<div id="departments"></div><section class="preview">${room}<small id="trying"></small></section><div id="stockGrid" class="grid"></div><div id="decorPreview"></div><div id="checkout"></div>`
@@ -238,6 +239,7 @@ addEventListener('message',e=>{
   if($('kitchen').dataset.walking)sendGuests()
   return
  }
+ if(route==='home'&&e.data.counterReady){alignWindowOrders();handBagAtWindow();return}
  if(route==='home'&&e.data.serviceDone){finishService(e.data.serviceDone);return}
  if(route==='home'&&demo){
   if(Number.isInteger(e.data.seat))selectDiner(e.data.seat)

@@ -1,6 +1,3 @@
-function flavorCount(o){
- return ensureShift().active?Math.max(2,Math.min(4,getDish(o.recipe).stars||2)):4
-}
 function quietKitchen(o){
  const sh=ensureShift()
  return sh.active&&!o.group&&!sh.help&&!pendingOrders().some(x=>x.group)&&
@@ -32,7 +29,7 @@ function identifyJars(){
 function suggestJar(){
  const o=current()
  if(!o?.prep||level()<3)return
- const target=guest(o.guest).taste.slice(0,flavorCount(o))
+ const target=guest(o.guest).taste
  const idx=target.findIndex((t,i)=>flavorStatus(o.prep.taste[i],t)==='under')
  if(idx<0)return tasteBroth()
  toast(tr('Thử lọ ','Try ')+spiceMeta[jarIndex(o,idx)].name)
@@ -113,9 +110,9 @@ function potStage(o,g,d){
  if(!p.dropped)selectedJar=null
  const dishObj=d||getDish(o.recipe)
  const sm=stationOf(dishObj)
- const allOk=g.taste.slice(0,flavorCount(o)).every((target,idx)=>flavorStatus(p.taste[idx],target)==='ok')
+ const allOk=g.taste.every((target,idx)=>flavorStatus(p.taste[idx],target)==='ok')
 
- const bubbles=flavors.slice(0,flavorCount(o)).map((name,i)=>{
+ const bubbles=flavors.map((name,i)=>{
   const v=p.taste[i],t=g.taste[i],st=flavorStatus(v,t)
   const left=Math.max(0,(t-tol)/5*100),right=Math.min(100,(t+tol)/5*100)
   return `<div class="fBubble fGauge ${st}" id="fg${i}">
@@ -127,7 +124,7 @@ function potStage(o,g,d){
   </div>`
  }).join('')
 
- const jars=spiceMeta.slice(0,flavorCount(o)).map((m,i)=>`<button type="button" class="spiceJar benchJar ${selectedJar===i?'picked':''}" id="jar${i}" data-spice="${i}" onclick="selectJar(${i})">
+ const jars=spiceMeta.map((m,i)=>`<button type="button" class="spiceJar benchJar ${selectedJar===i?'picked':''}" id="jar${i}" data-spice="${i}" onclick="selectJar(${i})">
   <span class="jarArt">${seasonImg(m.key)}</span>
   <span class="jarTag"><b>${m.name}</b></span>
  </button>`).join('')
@@ -401,7 +398,7 @@ function syncFlavorRow(i,wasOk){
    burst._t=setTimeout(()=>burst.hidden=true,900)
   }
  }
- const allOk=g.taste.slice(0,flavorCount(o)).every((target,idx)=>flavorStatus(o.prep.taste[idx],target)==='ok')
+ const allOk=g.taste.every((target,idx)=>flavorStatus(o.prep.taste[idx],target)==='ok')
  const statusEl=$('potStatus')
  if(statusEl){
   statusEl.textContent=allOk?'✨ Chuẩn vị hoàn hảo!':`Đang nêm ${flavors[i]}…`
@@ -534,7 +531,7 @@ function tasteBroth(){
  const o=current(),g=guest(o.guest)
  if(!o?.prep)return
  const hints=[]
- flavors.slice(0,flavorCount(o)).forEach((name,i)=>{
+ flavors.forEach((name,i)=>{
   const st=flavorStatus(o.prep.taste[i],g.taste[i])
   if(st==='under')hints.push('thiếu '+name.toLowerCase())
   else if(st==='over')hints.push('hơi dư '+name.toLowerCase())

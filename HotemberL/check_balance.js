@@ -1,6 +1,7 @@
 (()=>{
 const check=(b,s)=>{if(!b)throw Error(s)}
 clearInterval(patienceInterval)
+chooseTakeaway=()=>false
 db=newGame();db.introSeen=true;db.settings.motion=false;go('home')
 openStarterBox();revealStarterBox();claimStarterBox()
 check(draftMenu.length===0,'empty menu')
@@ -19,10 +20,14 @@ ringBell();ringBell();check(sh.rings===1,'bell cooldown')
 go('cook')
 check(current()===a&&a.prep&&$('view').scrollWidth<=$('view').clientWidth+1,'cook from menu')
 a.prep.cut=required(a).map(x=>x[1]);a.prep.taste=guest(a.guest).taste.slice();a.prep.stage=2
+const seasoningView=document.createElement('div')
+seasoningView.innerHTML=potStage(a,guest(a.guest),getDish(a.recipe))
+check(seasoningView.querySelectorAll('.benchJar[data-spice]').length===4,'four jars in the starter shift')
 serve()
 check(sh.served===1&&sh.eating.length===1,'eat')
-closeSheet();advanceShift(24);check(!sh.eating.length,'free chair')
+closeSheet();advanceShift(diningSeconds(a.guest));check(!sh.eating.length,'free chair')
 db=newGame();db.starterSpun=true;db.completedShifts=2;db.menu=suggestMenu()
+db.settings.motion=false
 db.shift=sh=plannedShift(3,()=>.1)
 sh.regular=[];db.fridgeGrams={};db.currencies.fish=0
 advanceShift(sh.partyAt+4)
@@ -39,6 +44,8 @@ for(const o of pendingOrders()){
  o.prep.cut=required(o).map(x=>x[1]);o.prep.taste=guest(o.guest).taste.slice();o.prep.stage=2
  serve();closeSheet()
 }
+check(!shiftFinished(),'wait for party to finish eating')
+advanceShift(40)
 check(sh.bonus===20&&sh.served===3&&shiftFinished(),'whole party bonus')
 check(Object.values(db.fridgeGrams).every(n=>n>=0),'negative stock')
 endRealShift();check(!ensureShift().active&&db.completedShifts===3,'settled')
@@ -98,10 +105,11 @@ for(let n=1;n<=30;n++){
  const order=pendingOrders()[0]
  check(!!order,'scheduled guest '+n)
  order.place=freePlace(order)
- check(order.place&&flavorCount(order)===2,'seat and two flavors')
+ check(order.place,'seat')
  for(const [k,v] of required(order))gain(k,-v)
  resolveOrder(queue().indexOf(order),2)
  sh.open=false;sh.regular=[]
+ advanceShift(40)
  const beforePay=db.currencies.fish
  const prevSky=db.weather
  endRealShift()

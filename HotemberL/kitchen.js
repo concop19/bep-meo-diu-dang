@@ -170,6 +170,7 @@ addEventListener('load',()=>{
     }
     $('potHotspot').style.filter=pot==='blue'?'hue-rotate(175deg)':pot==='steel'?'grayscale(1)':''
     placeGuests(e.data.diners,motion)
+    if(e.data.home)parent.postMessage({counterReady:true},'*')
     chefHome=e.data.home===true
     chefEnglish=e.data.english===true
     chefMotion=motion
@@ -204,14 +205,15 @@ function placeGuests(diners,motion){
   layer.replaceChildren()
   diners.forEach((diner,index)=>mountGuest(diner,guestPositions[diners.length][index],motion))
 }
-function paintCounterWait(actor,{left,tone}){
+function paintCounterWait(actor,{left,tone,closed}){
     if(!actor.clock)return
+    actor.clock.style.display=closed?'none':''
     const color=tone==='crit'?'#b72f26':tone==='warn'?'#98500b':'#23644c'
     actor.clock.setAttribute('color',color)
     actor.clock.querySelector('text').textContent=left+'s'
     actor.group.setAttribute('aria-label',actor.label+' · '+left+'s')
 }
-function mountGuest({id,visitKey=id,seat,name,dish,animation,left,tone},[cx,width],motion){
+function mountGuest({id,visitKey=id,seat,name,dish,animation,left,tone,closed},[cx,width],motion){
     const layer=$('waitingGuests')
     const y=476-width*.68
     const group=document.createElementNS(layer.namespaceURI,'g')
@@ -252,7 +254,7 @@ function mountGuest({id,visitKey=id,seat,name,dish,animation,left,tone},[cx,widt
       group.append(clock)
       actor.clock=clock
       actor.label=group.getAttribute('aria-label')
-      paintCounterWait(actor,{left,tone})
+      paintCounterWait(actor,{left,tone,closed})
     }
     guestPlayers.push(actor)
     return actor
