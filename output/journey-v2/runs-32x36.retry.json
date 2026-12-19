@@ -1,0 +1,876 @@
+[
+  {
+    "case": 4,
+    "seed": 2741,
+    "firstBlock": 12,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 12,
+        "need": 300,
+        "free": 140,
+        "cleared": 200
+      },
+      {
+        "turn": 13,
+        "need": 250,
+        "free": 110,
+        "cleared": 200
+      },
+      {
+        "turn": 14,
+        "need": 350,
+        "free": 50,
+        "cleared": 300
+      },
+      {
+        "turn": 15,
+        "need": 310,
+        "free": 110,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "seed": 107470,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 110,
+        "free": 100,
+        "cleared": 100
+      },
+      {
+        "turn": 8,
+        "need": 360,
+        "free": 330,
+        "cleared": 100
+      },
+      {
+        "turn": 9,
+        "need": 460,
+        "free": 430,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "seed": 107470,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 160,
+        "free": 70,
+        "cleared": 100
+      },
+      {
+        "turn": 9,
+        "need": 460,
+        "free": 390,
+        "cleared": 100
+      },
+      {
+        "turn": 10,
+        "need": 300,
+        "free": 90,
+        "cleared": 300
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "seed": 107470,
+    "firstBlock": 6,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 6,
+        "need": 60,
+        "free": 50,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 7,
+    "seed": 212199,
+    "firstBlock": 13,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 13,
+        "need": 360,
+        "free": 30,
+        "cleared": 400
+      }
+    ]
+  },
+  {
+    "case": 2,
+    "seed": 421657,
+    "firstBlock": 6,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 6,
+        "need": 200,
+        "free": 0,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 2,
+    "seed": 631115,
+    "firstBlock": 9,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 9,
+        "need": 150,
+        "free": 70,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "seed": 735844,
+    "firstBlock": 14,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 14,
+        "need": 300,
+        "free": 90,
+        "cleared": 300
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "seed": 840573,
+    "firstBlock": 5,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 5,
+        "need": 130,
+        "free": 60,
+        "cleared": 100
+      },
+      {
+        "turn": 6,
+        "need": 610,
+        "free": 60,
+        "cleared": 600
+      }
+    ]
+  },
+  {
+    "case": 1,
+    "seed": 1050031,
+    "firstBlock": 8,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 8,
+        "need": 300,
+        "free": 160,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "seed": 1050031,
+    "firstBlock": 8,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 8,
+        "need": 500,
+        "free": 100,
+        "cleared": 400
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 1154760,
+    "firstBlock": 36,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 36,
+        "need": 100,
+        "free": 30,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 1468947,
+    "firstBlock": 13,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 13,
+        "need": 300,
+        "free": 40,
+        "cleared": 300
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "seed": 1573676,
+    "firstBlock": 29,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 29,
+        "need": 110,
+        "free": 40,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "seed": 1678405,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 300,
+        "free": 160,
+        "cleared": 200
+      },
+      {
+        "turn": 10,
+        "need": 200,
+        "free": 40,
+        "cleared": 200
+      },
+      {
+        "turn": 11,
+        "need": 200,
+        "free": 90,
+        "cleared": 200
+      },
+      {
+        "turn": 13,
+        "need": 60,
+        "free": 0,
+        "cleared": 100
+      },
+      {
+        "turn": 16,
+        "need": 60,
+        "free": 40,
+        "cleared": 100
+      },
+      {
+        "turn": 18,
+        "need": 180,
+        "free": 130,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 1678405,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 200,
+        "free": 30,
+        "cleared": 200
+      },
+      {
+        "turn": 10,
+        "need": 100,
+        "free": 0,
+        "cleared": 100
+      },
+      {
+        "turn": 11,
+        "need": 300,
+        "free": 50,
+        "cleared": 300
+      },
+      {
+        "turn": 12,
+        "need": 300,
+        "free": 100,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "seed": 1678405,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 200,
+        "free": 30,
+        "cleared": 200
+      },
+      {
+        "turn": 10,
+        "need": 100,
+        "free": 50,
+        "cleared": 100
+      },
+      {
+        "turn": 11,
+        "need": 300,
+        "free": 100,
+        "cleared": 200
+      },
+      {
+        "turn": 12,
+        "need": 300,
+        "free": 50,
+        "cleared": 300
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "seed": 1678405,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 200,
+        "free": 170,
+        "cleared": 100
+      },
+      {
+        "turn": 10,
+        "need": 300,
+        "free": 0,
+        "cleared": 300
+      },
+      {
+        "turn": 11,
+        "need": 100,
+        "free": 0,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 1783134,
+    "firstBlock": 10,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 10,
+        "need": 340,
+        "free": 20,
+        "cleared": 400
+      },
+      {
+        "turn": 11,
+        "need": 150,
+        "free": 0,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "seed": 1783134,
+    "firstBlock": 15,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 15,
+        "need": 40,
+        "free": 0,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 1887863,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 400,
+        "free": 0,
+        "cleared": 400
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "seed": 1992592,
+    "firstBlock": 11,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 11,
+        "need": 250,
+        "free": 50,
+        "cleared": 200
+      },
+      {
+        "turn": 12,
+        "need": 260,
+        "free": 20,
+        "cleared": 300
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "seed": 2306779,
+    "firstBlock": 27,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 27,
+        "need": 140,
+        "free": 40,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "seed": 2306779,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 40,
+        "free": 10,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 2411508,
+    "firstBlock": 9,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 9,
+        "need": 150,
+        "free": 0,
+        "cleared": 200
+      },
+      {
+        "turn": 17,
+        "need": 100,
+        "free": 30,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "seed": 2411508,
+    "firstBlock": 11,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 11,
+        "need": 360,
+        "free": 240,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 7,
+    "seed": 2411508,
+    "firstBlock": 14,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 14,
+        "need": 360,
+        "free": 320,
+        "cleared": 100
+      },
+      {
+        "turn": 15,
+        "need": 360,
+        "free": 270,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 2,
+    "seed": 2516237,
+    "firstBlock": 6,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 6,
+        "need": 300,
+        "free": 20,
+        "cleared": 300
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "seed": 2516237,
+    "firstBlock": 6,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 6,
+        "need": 150,
+        "free": 130,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "seed": 2516237,
+    "firstBlock": 9,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 9,
+        "need": 200,
+        "free": 0,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "seed": 2516237,
+    "firstBlock": 6,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 6,
+        "need": 200,
+        "free": 20,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "seed": 2620966,
+    "firstBlock": 8,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 8,
+        "need": 100,
+        "free": 0,
+        "cleared": 100
+      },
+      {
+        "turn": 10,
+        "need": 300,
+        "free": 50,
+        "cleared": 300
+      },
+      {
+        "turn": 34,
+        "need": 320,
+        "free": 40,
+        "cleared": 300
+      },
+      {
+        "turn": 36,
+        "need": 180,
+        "free": 80,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "seed": 2620966,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 60,
+        "free": 0,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 7,
+    "seed": 2620966,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 60,
+        "free": 0,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "seed": 2620966,
+    "firstBlock": 8,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 8,
+        "need": 160,
+        "free": 30,
+        "cleared": 200
+      },
+      {
+        "turn": 28,
+        "need": 250,
+        "free": 0,
+        "cleared": 300
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "seed": 2725695,
+    "firstBlock": 6,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 6,
+        "need": 360,
+        "free": 0,
+        "cleared": 400
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 2725695,
+    "firstBlock": 25,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 25,
+        "need": 150,
+        "free": 30,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 2,
+    "seed": 2830424,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 200,
+        "free": 100,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "seed": 2830424,
+    "firstBlock": 10,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 10,
+        "need": 150,
+        "free": 20,
+        "cleared": 200
+      },
+      {
+        "turn": 12,
+        "need": 300,
+        "free": 140,
+        "cleared": 200
+      },
+      {
+        "turn": 13,
+        "need": 350,
+        "free": 40,
+        "cleared": 400
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "seed": 2830424,
+    "firstBlock": 10,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 10,
+        "need": 150,
+        "free": 20,
+        "cleared": 200
+      },
+      {
+        "turn": 12,
+        "need": 200,
+        "free": 40,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "seed": 2830424,
+    "firstBlock": 7,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 7,
+        "need": 200,
+        "free": 0,
+        "cleared": 200
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 2935153,
+    "firstBlock": 9,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 9,
+        "need": 210,
+        "free": 50,
+        "cleared": 200
+      },
+      {
+        "turn": 15,
+        "need": 150,
+        "free": 80,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 3039882,
+    "firstBlock": 26,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 26,
+        "need": 110,
+        "free": 70,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "seed": 3039882,
+    "firstBlock": 32,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 32,
+        "need": 80,
+        "free": 70,
+        "cleared": 100
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "seed": 3144611,
+    "firstBlock": 12,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 12,
+        "need": 150,
+        "free": 60,
+        "cleared": 100
+      },
+      {
+        "turn": 16,
+        "need": 400,
+        "free": 60,
+        "cleared": 400
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "seed": 3144611,
+    "firstBlock": 8,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 8,
+        "need": 500,
+        "free": 120,
+        "cleared": 400
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "seed": 3144611,
+    "firstBlock": 10,
+    "completed": 36,
+    "recoveries": [
+      {
+        "turn": 10,
+        "need": 350,
+        "free": 150,
+        "cleared": 200
+      },
+      {
+        "turn": 12,
+        "need": 150,
+        "free": 100,
+        "cleared": 100
+      },
+      {
+        "turn": 13,
+        "need": 500,
+        "free": 10,
+        "cleared": 500
+      }
+    ]
+  }
+]

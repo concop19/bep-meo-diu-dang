@@ -3,7 +3,7 @@ function dishStars(d){return db.recipes[d.key]?.stars||d.stars}
 function signatureDish(d){return db.signature===d.key&&dishStars(d)===5}
 function servicePrice(d){
  const base=d.base+BALANCE.starBonus[dishStars(d)-1]
- return Math.round(base*(100+weatherBonus(d)+(signatureDish(d)?15:0))/100)
+ return Math.round(base*(100+weatherBonus(d)+(signatureDish(d)?15:0))*tasteCycle(d.key).price/10000)
 }
 function dishMargin(d){return servicePrice(d)-d.cogs}
 function priceSummary(d){
@@ -33,7 +33,7 @@ function foodVipChance(menu){
 }
 function demandWeight(k,g){
  const d=getDish(k)
- return (1+weatherBonus(d)*.03)*(signatureDish(d)?1.6:1)*(g.vip&&!g.course&&dishStars(d)>=4?2:1)
+ return (tasteCycle(k).weight/100)*(1+weatherBonus(d)*.03)*(signatureDish(d)?1.6:1)*(g.vip&&!g.course&&dishStars(d)>=4?2:1)
 }
 function collectionDiscount(n=db.unlockedIngredients?.length||0){
  return [50,100,200,300,Object.keys(items).length].filter(t=>n>=t).length*2
@@ -81,7 +81,7 @@ function ingredientInfo(id){
  const near=d=>Object.keys(d.req).every(k=>k===id||available.has(k))
  const extra=dishCatalog.filter(r=>r[17]?.includes(id)&&!r[5].some(([k])=>k===id))
  dishes.sort((a,b)=>Number(near(b))-Number(near(a))||Number(!!db.recipes[a.key])-Number(!!db.recipes[b.key])||dishMargin(b)-dishMargin(a))
- show(items[id].name,`<p>${ingredientGain(id,available)}${weatherTag(weatherPct(id))}</p><div class="briefCollection">${collectionHint()}</div>`+
+ show(items[id].name,(owned?usageGuide(id):'')+`<p>${owned?'':ingredientGain(id,available)}${weatherTag(weatherPct(id))}</p><div class="briefCollection">${collectionHint()}</div>`+
  btn(owned?tr('Mua thêm','Restock'):tr('Mở tại chợ','Unlock at market')+' · '+unlockCost(id)+' 🐟',`lot('${id}')`,'cta')+
  (owned&&items[id].price?btn(tr('Dùng để đập hộp','Use in forge'),`closeSheet();forgeTarget=null;forgeSlots=['${id}'];drawTab='forge';go('draw')`,'line'):'')+
  economicsList(dishes)+(extra.length?`<details class="ecoDetails"><summary>${tr('Phụ liệu để ghép','Additional forge matches')} · ${extra.length}</summary>${economicsList(extra.map(r=>getDish('d_'+r[0])))}</details>`:''))

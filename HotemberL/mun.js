@@ -80,25 +80,33 @@ function munTotal(m){return BALANCE.debt.slice(m.paid).reduce((a,b)=>a+b,0)+m.ar
 function munRewards(m){
  if(m.paid!==6||m.arrears||m.phase==='done')return
  m.phase='done'
- for(const id of Object.keys(munRecipes))grant(id)
+ for(const id of Object.keys(munRecipes))grant(id,false)
+ m.giftNotice=true
  AudioEngine.play('sfx_mun_debt_free_50')
 }
 function munEnd(snap){
  const m=db.mun
  if(!m||!snap.served||m.statement)return
  m.shifts++
- const collect=Math.min(m.arrears,Math.floor(snap.fish*BALANCE.collect),Math.max(0,db.currencies.fish-BALANCE.reserve))
- if(collect&&pay(collect,'fish','Mun · Trả dần'))m.arrears-=collect
  const due=m.shifts%5===0
  const principal=due?(BALANCE.debt[m.paid]||0):0
  const extra=due?munLoanDue(m):0
- if(principal)m.paid++
- if(due)m.loan=0
- const payment=Math.min(principal+extra,Math.max(0,db.currencies.fish-BALANCE.reserve))
- if(payment)pay(payment,'fish','Mun · Kỳ 5 ca')
- m.arrears+=principal+extra-payment
- if(principal||extra||collect)m.statement={principal,extra,paid:payment+collect,served:snap.served,fish:snap.fish}
+ const collect=Math.min(m.arrears,Math.floor(snap.fish*BALANCE.collect),munCash())
+ if(principal||extra||collect)m.statement={visit:true,principal,extra,collect,served:snap.served,fish:snap.fish}
+}
+function munCash(){return Math.max(0,db.currencies.fish-BALANCE.reserve)}
+function munSettle(){
+ const m=db.mun,st=m?.statement
+ if(!st?.visit)return
+ const due=st.principal+st.extra+st.collect,amount=Math.min(due,munCash())
+ if(amount&&!pay(amount,'fish','Mun · Giấy nợ'))return
+ if(st.principal)m.paid++
+ if(st.extra)m.loan=0
+ m.arrears+=st.principal+st.extra-amount
+ delete m.statement
  munRewards(m)
+ save()
+ return {amount,short:due-amount}
 }
 function canUpgrade(){
  if(!db.mun?.arrears)return true
@@ -110,13 +118,29 @@ function munButton(){
  return btn('📜 '+(!m?'Mun':m.arrears?'Mun · '+m.arrears:m.phase==='done'&&!m.loan?'Mun ✓':'Mun '+m.shifts%5+'/5'),'munOpen()','chip munChip')
 }
 function munClose(){
+ if(db.mun?.statement?.visit)return
+ clearTimeout(munExitTimer)
+ munObserver?.disconnect()
+ const visit=$('munDialog')?.classList.contains('munVisit')
  if(db.mun){delete db.mun.statement;delete db.mun.changed}
  $('munDialog')?.close()
+ if(visit){
+  $('munDialog').classList.remove('munVisit','moving','leaving')
+  $('munDialog').removeAttribute('style')
+  $('munDialog').replaceChildren()
+  render(true)
+ }
+ if(db.mun?.giftNotice){
+  delete db.mun.giftNotice
+  show(tr('🐾 Bí kíp nhà Mun','🐾 Mun’s cookbook'),`<div class="rankNote" id="munGift"><b>${tr('🎁 Đã nhận 50 công thức!','🎁 50 recipes unlocked!')}</b><p>${tr('“Sen đã trả đủ nợ rồi! Cất cuốn sổ này nhé. Mở một món, chạm vào nguyên liệu còn khóa rồi ghé chợ tìm mua.”','“All paid up! Pick a recipe and tap a locked ingredient to find it at the market.”')}</p>
+   ${tr('Số món đã mở đủ loại nguyên liệu','Recipes with all types unlocked')} · ${Object.keys(munRecipes).filter(k=>unlockedDish(getDish(k))).length}/50</div>`+
+   btn(tr('Mở sổ của Mun','Read cookbook'),"closeSheet();recipeTab='mun';go('recipes')",'cta'))
+ }
  save();AudioEngine.syncScene()
 }
 function munPay(){
  const m=db.mun
- if(!m)return
+ if(!m||munPending())return
  const amount=munTotal(m)
  if(!amount||!pay(amount,'fish','Mun · Tất toán'))return
  m.loan=m.arrears=0;m.paid=6
@@ -133,6 +157,7 @@ function munOpen(confirm=false){
   document.body.append(box)
  }
  const m=db.mun,t=tr,st=m?.statement,due=!!st,total=m?munTotal(m):0
+ if(st?.visit)return munVisit(box,st)
  const title=due?t('Sổ cuối ca','Shift statement'):t('Đại Ca Mun','Boss Mun')
  const line=(label,n)=>`<div class="munLine"><span>${label}</span><b>${n} ${tr('Cá','Fish')}</b></div>`
  let body=''
@@ -156,11 +181,82 @@ function munOpen(confirm=false){
  box.scrollTop=0
 }
 
+let munObserver,munExitTimer
+function munVisit(box,st){
+ if(route!=='home')return go('home')
+ const room=document.querySelector('.room')
+ const fit=()=>{
+  const {x,y,width,height}=room.getBoundingClientRect()
+  Object.assign(box.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'})
+ }
+ munObserver?.disconnect()
+ munObserver=new ResizeObserver(fit)
+ munObserver.observe(room)
+ fit()
+ const motion=db.settings.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ const due=st.principal+st.extra+st.collect,amount=Math.min(due,munCash()),short=due-amount
+ const fish=tr(' Cá',' Fish')
+ box.className='munVisit'+(motion?' moving':'')
+ box.innerHTML=`<div class="munSpeech" id="munTitle"><b>${tr('Đại Ca Mun','Boss Mun')}</b>${st.principal||st.extra?tr('Đến hẹn rồi, sen ơi!','Time to pay up, chef!'):tr('Trả dần chút nhé, sen!','A little off the tab, chef!')}</div>
+ <div class="munWalker"><div id="munActor"></div></div>
+ <button id="munBill" onclick="munHandOver()">
+ <strong>${tr('GIẤY NỢ','IOU')} · ${due}${fish}</strong>
+ ${[ [st.principal,tr('Kỳ ','Period ')+(db.mun.paid+1)], [st.extra,tr('Vay + lãi','Loan + interest')],[st.collect,tr('Trả dần','Arrears')] ].filter(([v])=>v).map(([v,k])=>k+' · '+v).join(' / ')}
+ <span>${tr('Ví','Wallet')} ${db.currencies.fish} · ${tr('Giữ vốn','Reserve')} ${BALANCE.reserve}</span>
+ ${short?`<em>${tr('Ghi nợ thêm ','Carry over ')}${short}${fish}</em>`:''}
+ <b>${amount?tr('Trả ','Pay ')+amount+fish:tr('Xin khất','Ask for time')}</b></button>`
+ paintMun($('munActor'),'visit')
+ if(!box.open)box.showModal()
+ AudioEngine.syncScene()
+}
+function munHandOver(){
+ const box=$('munDialog'),bill=$('munBill')
+ if(!bill||!box.open)return
+ const result=munSettle()
+ if(!result)return
+ bill.remove()
+ document.querySelector('.homeTop .walletHud').outerHTML=wallet()
+ const fight=result.short>0,actor=$('munActor'),moving=box.classList.contains('moving')
+ actor.replaceWith(actor.cloneNode(false))
+ paintMun($('munActor'),fight?'angry':'grin')
+ const done=db.mun.phase==='done'&&!munTotal(db.mun)
+ $('munTitle').innerHTML=fight?`<b>${tr('Đại Ca Mun','Boss Mun')}</b>${tr('Nhớ đấy! Còn nợ ','Still owe me ')}${db.mun.arrears}${tr(' Cá!',' Fish!')}`:
+ `<b>${tr('Hề hề… Giỏi lắm, sen!','Hehe… Good work, chef!')}</b>${done?tr('Sạch nợ rồi!','All paid up!'):db.mun.arrears?tr('Cứ thế mà trả nhé!','Keep it up!'):tr('Đúng hẹn, có uy tín!','Right on time!')}`
+ if(fight){
+  box.insertAdjacentHTML('beforeend',`<div class="munDust"><div>${Array.from({length:12},(_,i)=>`<i style="--a:${i*30}deg"></i>`).join('')}</div><strong>${tr('OÀNH!','POW!')}</strong><b>${tr('BỐP!','BAM!')}</b></div>`)
+ }else box.insertAdjacentHTML('beforeend','<div class="munHearts">♥ ✦ ♥</div>')
+ AudioEngine.play(fight?'sfx_forge_fail_smoke':'sfx_cat_chef_meow_happy')
+ box.insertAdjacentHTML('beforeend',`<button class="chip munBye" onclick="munClose()">${tr('Tiếp tục','Continue')} ›</button>`)
+ box.querySelector('.munBye').focus()
+ munExitTimer=setTimeout(()=>{
+  if(!moving)return munClose()
+  box.classList.add('leaving')
+  munExitTimer=setTimeout(munClose,850)
+ },3200)
+}
+function munGrin(svg){
+ const glasses=svg.querySelector('#glasses')
+ glasses.style.cssText='animation:none;transform:translateY(-67px)'
+ glasses.nextElementSibling.setAttribute('d','M120 100Q148 106 168 87M248 87Q266 104 294 99')
+ svg.querySelector('#eyes').innerHTML=[146,272].map(x=>`<g transform="translate(${x} 141)" stroke="#281c21" stroke-width="5">
+ <path d="M-34 0Q-8 -42 32 0Z" fill="#fffdf7"/><path d="M-7 0Q0 -17 8 0Z"/>
+ <path d="M-30 6Q0 12 28 6" fill="none" stroke-width="3"/></g>`).join('')
+ svg.querySelector('#mouth').innerHTML=`<path d="M140 169Q208 181 279 167Q267 214 211 216Q157 213 140 169Z" fill="#fffdf2" stroke="#392329" stroke-width="5"/>
+ <path d="M151 186Q212 195 271 184L263 195Q208 204 161 196Z" fill="#40262b" stroke="none"/>
+ <path d="M170 173L176 205M194 175L196 213M219 175L218 214M244 173L239 210M143 162Q132 171 141 177M276 160Q287 167 280 176" stroke="#40262b" stroke-width="3" fill="none"/>`
+}
+
 function paintMun(host,mood,paid=0){
  const root=host.attachShadow({mode:'open'})
  const mode=mood==='collect'?'collect':'waving'
  root.innerHTML=munArt.replace('<svg ',`<svg class="${mode} ${mood}" `).replace('100 Cá',mode==='collect'?paid+' Cá':'').replace('width="400" height="466"','width="100%" height="100%"')
  const svg=root.querySelector('svg')
+ if(mood==='grin')munGrin(svg)
+ if(mood==='angry')svg.querySelector('#mouth').innerHTML='<path d="M190 184Q209 164 231 184" fill="none" stroke-width="6"/>'
+ if(mood==='visit'){
+  svg.style.overflow='visible'
+  svg.querySelector('#rig-arm-r').style.cssText='animation:none;transform:rotate(107deg)'
+ }
  if(mood==='loan'||mood==='done'){
   const mouth=svg.querySelector('#mouth')
   if(mouth)mouth.innerHTML='<path d="M188 164Q211 174 234 163Q214 212 188 164" fill="#702b33" stroke-width="3"/><path d="M201 180Q211 175 222 180Q212 192 201 180" fill="#ff9183" stroke="none"/>'

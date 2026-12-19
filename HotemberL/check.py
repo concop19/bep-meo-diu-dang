@@ -361,6 +361,44 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 run("db.marketPassUntil=Date.now()+150")
                 wait_for("document.querySelector('.mktPayBtn').getAttribute('onclick')==='openMarket3D()'")
             sys.exit(0)
+        if '--guidance' in sys.argv:
+            run("finishIntro();closeSheet();clearInterval(patienceInterval)")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                def capture_guide(label):
+                    run("$('toast').hidden=true")
+                    assert run("[$('sheet'),$('briefBody')].filter(Boolean).every(e=>e.scrollWidth<=e.clientWidth+1)"),label
+                    shot('guide-'+label+'-'+str(w))
+                print('guidance',w,run((root/'check_guidance.js').read_text(encoding='utf8')))
+                capture_guide('mun')
+                assert run("go('market');unlockMarketIng(guideFixture.id);!!document.querySelector('.usageGuide')&&db.lastDiscovery===guideFixture.id")
+                capture_guide('ingredient')
+                assert run("document.querySelector('.usageGuide .cta').click();!!$('marketReceipt')&&marketCart[guideFixture.id]>0")
+                assert run("checkoutCart();document.querySelector('.usageGuide .cta').click();draftMenu.includes(guideFixture.recipe)")
+                capture_guide('relief')
+                assert run("document.querySelector('.reliefCard').textContent.includes('60%')&&!!document.querySelector('.reliefHint')")
+                assert run("document.querySelector('.rankNote [onclick*=showUnserved]').click();!!document.querySelector('.briefItem')")
+                assert run("document.querySelector('.briefItem').click();!!document.querySelector('.usageGuide')")
+                assert run("openShiftPrepCheck();toggleBrief(true);document.querySelector('.reliefCard .line').click();$('sheet').textContent.includes('Nhập bù theo gói')")
+                assert run("$('sheet').querySelector('.cta').click();cartTotals().entries.length>0&&route==='market'")
+                assert run("checkoutCart();menuRules().need===menuRules().target&&suggestMenu('newTypes').length>=3")
+                run("closeSheet();go('market');db.fridgeGrams={[guideFixture.other]:fridgeCap()};marketCart={[guideFixture.id]:250};checkoutCart()")
+                assert run("document.querySelector('.spaceCard').textContent.includes('250 g')")
+                capture_guide('space')
+                assert run("document.querySelector('.spaceCard .cta').click();document.querySelector('.sellBtn').click();document.querySelector('.liqOpts button').click();fridgeFree()===100&&!!document.querySelector('.liqWarn')")
+                assert run("document.querySelector('.sellBtn').click();document.querySelectorAll('.liqOpts button')[1].click();fridgeFree()===350")
+                assert run("$('sheet').querySelector('.cta').click();!!$('marketReceipt')&&marketCart[guideFixture.id]===250")
+                assert run("checkoutCart();fridgeFree()===100&&grams(guideFixture.id)===250")
+                assert run("db.menu=[guideFixture.recipe];db.fridgeGrams={[guideFixture.other]:fridgeCap()};window.q=quickQuote();buyQuick(q.cost,q.loan);!!document.querySelector('.spaceCard')")
+                assert run("queue()[0]={recipe:guideFixture.recipe};availableGrams(guideFixture.other)<grams(guideFixture.other)&&liquidateIngredient(guideFixture.other,fridgeCap()).left===getDish(guideFixture.recipe).req[guideFixture.other]")
+            sys.exit(0)
+        if '--rotation' in sys.argv:
+            run("finishIntro();closeSheet();clearInterval(patienceInterval)")
+            for w,h in [(320,640),(360,800)]:
+                size(w,h)
+                print('rotation',w,run((root/'check_rotation.js').read_text(encoding='utf8')))
+                shot('rotation-'+str(w))
+            sys.exit(0)
         if '--brief' in sys.argv:
             run("finishIntro();closeSheet();clearInterval(patienceInterval)")
             for w,h in [(320,640),(360,800)]:
@@ -368,7 +406,9 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 run("db=newGame();db.starterSpun=db.introSeen=true;db.settings.motion=false;go('home');openShiftPrepCheck();$('toast').hidden=true")
                 assert run("document.querySelector('.briefCover').offsetHeight>0&&$('menuRows').clientHeight>100")
                 assert run("document.querySelector('.briefCover').textContent.includes(nextForgeGoal(4))")
-                wait_for("Array.from(document.querySelectorAll('#menuRows img')).slice(0,6).every(img=>img.complete)")
+                assert run("!$('briefBody').hidden")
+                run("toggleBrief(false)")
+                wait_for("Array.from(document.querySelectorAll('#menuRows img')).slice(0,6).every(img=>img.complete)",30)
                 shot('shift-cover-'+str(w))
                 run("document.querySelector('.briefCover').click()")
                 assert run("!$('briefBody').hidden&&document.querySelectorAll('.briefItem').length===6&&$('briefBody').scrollWidth<=$('briefBody').clientWidth+1")
@@ -383,6 +423,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 size(w,h)
                 run("db=newGame();db.starterSpun=db.introSeen=true;go('home');openShiftPrepCheck();$('toast').hidden=true")
                 assert run("!draftMenu.length&&document.querySelectorAll('.menuPick').length===7")
+                run("toggleBrief(false)")
                 shot('menu-cover-'+str(w))
                 for star in range(1,6):
                     assert run(f"$('menuRatings').children[{star}].click();document.querySelectorAll('.menuPick').length===Object.values(db.recipes).filter(r=>r.stars==={star}).length")
@@ -394,8 +435,9 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 assert run("draftMenu.length===4&&$('sheet').scrollWidth<=$('sheet').clientWidth+1&&$('menuRows').clientHeight>100")
                 shot('menu-picked-'+str(w))
                 assert run("document.querySelector('.startMenu').click();db.shift.active&&db.menu.length===4")
-                run("db.shift=makeShift();db.served=350;db.counter.queue=[];Object.values(db.recipes).forEach((r,i)=>r.stars=i%5+1);openShiftPrepCheck();$('toast').hidden=true")
-                assert run("menuLimit()===7&&$('menuPicks').children.length===7")
+                run("db.shift=makeShift();db.served=350;db.counter.queue=[];db.rankFloor=4;Object.values(db.recipes).forEach((r,i)=>r.stars=i%5+1);openShiftPrepCheck();$('toast').hidden=true")
+                assert run("menuLimit()===14&&$('menuPicks').children.length===14")
+                run("toggleBrief(false)")
                 for star in range(1,6):
                     assert run(f"filterMenu({star});document.querySelector('.menuPick').click();db.recipes[draftMenu.at(-1)].stars==={star}")
                 assert run("filterMenu(0);document.querySelector('.menuSuggest').click();draftMenu.length===7&&$('menuRows').clientHeight>90")
@@ -465,6 +507,64 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 assert run("$('prepNext').click();!!$('directPrep1')")
                 assert run("$('directPrep1').querySelector('button').click();!$('toPotBtn').hidden&&current().prep.cut.every(n=>n>0)")
             sys.exit(0)
+        if '--journey' in sys.argv:
+            import csv
+            run("finishIntro();closeSheet();clearInterval(patienceInterval)")
+            policy=(root/'check_journey.js').read_text(encoding='utf8')
+            driver=(root/'check_season.js').read_text(encoding='utf8').replace('SPEED_FACTOR','journeyConfig.speed')
+            run(policy+'\nfunction simulateJourney(journeyConfig){return '+driver+'\n}')
+            def option(flag,default):
+                return int(sys.argv[sys.argv.index(flag)+1]) if flag in sys.argv else default
+            seeds=option('--seeds',12)
+            shifts=option('--shifts',36)
+            cases=[('delivery',1,0,0),('stock',1,0,.75),('weather',1,.8,.75),('explore',1,.8,.75),('explore',1.35,.8,.75),('explore',.75,.8,.75),('explore',1,.35,.45),('casual',1.35,.35,.45),('explore',1,.8,.75)]
+            folder=root.parent/'output'/'journey-v2'
+            folder.mkdir(parents=True,exist_ok=True)
+            dest=folder/f'runs-{seeds}x{shifts}.csv'
+            if '--long-journey' in sys.argv:
+                dest=folder/(('guided-' if '--guided' in sys.argv else 'long-')+f'{seeds}x{shifts}.csv')
+                cases=[cases[3]]
+            if '--retry-blocked' in sys.argv:
+                with dest.open(encoding='utf8') as f:
+                    blocked={(int(r['case']),int(r['seed'])):int(r['blocked']) for r in csv.DictReader(f) if r['blocked']}
+                report=[]
+                with dest.open(encoding='utf8') as f:
+                    records=list(csv.DictReader(f))
+                combined=[r for r in records if not r['blocked']]
+                for (case,seed),turn in blocked.items():
+                    name,speed,read,visit=cases[case]
+                    cfg=dict(case=case,policy=name,speed=speed,read=read,visit=visit,cross=.85,seed=seed,shifts=shifts,recover=True)
+                    result=run('simulateJourney('+json.dumps(cfg)+')')
+                    rows=result.pop('rows')
+                    completed=len(rows)
+                    cfg.pop('recover')
+                    combined.extend({**cfg,**row,'blocked':result.get('blocked',''),'reason':result.get('reason','')} for row in rows)
+                    report.append(dict(case=case,seed=seed,firstBlock=turn,completed=completed,**result))
+                dest.with_suffix('.retry.json').write_text(json.dumps(report,indent=2),encoding='utf8')
+                with dest.with_suffix('.recovered.csv').open('w',encoding='utf8',newline='') as f:
+                    writer=csv.DictWriter(f,fieldnames=list(records[0]))
+                    writer.writeheader()
+                    writer.writerows(combined)
+                print(len(report),'retested',sum(r['completed']==shifts for r in report),'finished')
+                sys.exit(0)
+            with dest.open('w',encoding='utf8',newline='') as f:
+                writer=None
+                for i in range(seeds):
+                    for case,(name,speed,read,visit) in enumerate(cases):
+                        cfg=dict(case=case,policy=name,speed=speed,read=read,visit=visit,cross=.85,seed=2741+i*104729,shifts=shifts)
+                        if '--long-journey' in sys.argv:cfg.update(recover=True,guided='--guided' in sys.argv)
+                        result=run('simulateJourney('+json.dumps(cfg)+')')
+                        if result.get('blocked'):print('blocked',cfg,result['blocked'],result['reason'],flush=True)
+                        for row in result['rows'] or [{}]:
+                            record={**cfg,**row,'blocked':result.get('blocked',''),'reason':result.get('reason','')}
+                            if writer is None:
+                                writer=csv.DictWriter(f,fieldnames=list(record))
+                                writer.writeheader()
+                            writer.writerow(record)
+                    print(i+1,seeds,flush=True)
+                    f.flush()
+            print(dest)
+            sys.exit(0)
         if '--season' in sys.argv:
             run("finishIntro()")
             for speed in [1.35,-1.35,1,.75]:
@@ -507,8 +607,16 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                 time.sleep(1)
                 wait_for(ready)
                 assert run("db.mun.shifts===5&&munPending()&&$('munDialog').open")
+                time.sleep(1.3)
+                assert run("(()=>{const b=$('munBill'),r=b.getBoundingClientRect();return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()")
                 shot('mun-due-'+str(w))
-                assert run("munClose();!munPending()&&db.mun.arrears===180")
+                assert run("db.currencies.fish===140&&!!$('munBill')")
+                assert run("$('munBill').click();!munPending()&&db.mun.arrears===180&&db.currencies.fish===70")
+                shot('mun-dust-'+str(w))
+                assert run("munClose();db.mun=munNew();db.mun.shifts=4;db.currencies.fish=500;munEnd({served:1,fish:100});munOpen();$('munBill').click();db.currencies.fish===250")
+                shot('mun-grin-'+str(w))
+                wait_for("!$('munDialog').open")
+                assert run("db.currencies.fish===250&&!munPending()")
             sys.exit(0)
         if '--lesson-preview' in sys.argv:
             size(360,800)

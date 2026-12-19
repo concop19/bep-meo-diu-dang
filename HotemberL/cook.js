@@ -60,7 +60,7 @@ function buy(id,n){
   toast(tr('🌉 Hãy vượt qua Game Đi Chợ 3D trước khi mua nguyên liệu!','🌉 Cross the 3D Market Run before buying!'))
   return
  }
- if(fridgeUsed()+n>fridgeCap()){AudioEngine?.play('sfx_not_enough_coin',{volume:0.7});toast(`Tủ lạnh đầy (còn trống ${fridgeFree().toLocaleString('vi-VN')} g)! Nâng cấp Tủ lạnh ở Cửa hàng nhé.`);return}
+ if(fridgeUsed()+n>fridgeCap()){AudioEngine?.play('sfx_not_enough_coin',{volume:0.7});return showSpace(n,'buy')}
  if(spendCurrency('fish',packPrice(id,n),'Mua nhanh '+items[id].name)){AudioEngine?.play('sfx_buy_item_checkout',{volume:0.8});gain(id,n);render(true);toast(label(id))}
 }
 let marketCart={},marketUnit='retail',marketTab='owned',returnToCook=false
@@ -105,10 +105,12 @@ function unlockMarketIng(id){
  if(mv&&finalP)consumeVoucher(mv.id)
  AudioEngine?.play('sfx_buy_item_checkout',{volume:0.8})
  ensureUnlockedIngredients().push(id)
+ db.lastDiscovery=id
  save()
  setBearAnim('deal',tr(`Đã mở khóa ${items[id].name}! Giờ cháu có thể mua sỉ hoặc Đập Hộp Món Ăn đó!`,`Unlocked ${items[id].name}! Ready to buy or fuse in the Dish Box!`))
  render(true)
  ingredientInfo(id)
+ $('sheet').querySelector('.row')?.insertAdjacentHTML('afterend',`<div class="saleNews"><b>${tr('✨ Đã mở','✨ New ingredient')} · ${esc(items[id].name)}</b><div>${nextRankText(dinerTier())}</div></div>`)
 }
 
 function cartTotals(){
@@ -154,8 +156,8 @@ function checkoutCart(){
  if(c.entries.some(([id])=>!isIngUnlocked(id)))return toast(tr("Hãy mở khóa trước","Unlock first"))
  if(!c.entries.length){setBearAnim('wave',tr('Bấm dấu + trên nguyên liệu để bác Gấu gói vào giỏ nhé!','Tap + on any ingredient to pack your basket!'));return toast(tr('Chọn ít nhất 1 nguyên liệu vào giỏ nhé!','Add at least 1 ingredient to cart!'))}
  if(fridgeUsed()+c.gramsSum>fridgeCap()){
-  setBearAnim('worry')
-  toast(tr(`Tủ lạnh không đủ chỗ (cần ${c.gramsSum.toLocaleString('vi-VN')} g, còn trống ${fridgeFree().toLocaleString('vi-VN')} g)!`,`Fridge full (need ${c.gramsSum}g, free ${fridgeFree()}g)!`))
+  setBearAnim('worry',tr('Tủ chật rồi, mình dọn chỗ nhé!','Let’s make space in the fridge!'))
+  showSpace(c.gramsSum,'cart')
   return
  }
  if(c.finalCost>0&&!spendCurrency('fish',c.finalCost,'Chợ Mua Sỉ ('+c.entries.length+' món)')){
@@ -176,6 +178,9 @@ function checkoutCart(){
  if($('marketReceipt'))closeSheet()
  setBearAnim('cheer')
  toast(tr(`🛒 Đã nhập +${c.gramsSum.toLocaleString('vi-VN')} g vào Tủ lạnh (-${c.finalCost} Cá)!`,`🛒 Added +${c.gramsSum}g to Fridge (-${c.finalCost} Fish)!`))
+ if(!returnToCook&&!ensureShift().active&&route==='market'&&db.lastDiscovery&&c.entries.some(([id])=>id===db.lastDiscovery)&&!db.servedTypes.includes(db.lastDiscovery)){
+  ingredientInfo(db.lastDiscovery)
+ }
  if(returnToCook){
   returnToCook=false
   db.marketPassUntil=0
@@ -202,7 +207,7 @@ function cartBoxHtml(receipt=false){
  const summary=`<button class="basketInfo" onclick="openMarketReceipt()">${ico('skill_fridge',25)}<span>
   <b>${tr('Giỏ','Basket')} · ${c.gramsSum} g ›</b><small>${tr('Tủ trống','Free')} ${fridgeFree()} g</small></span></button>`
  const action=!pass?btn(tr('Qua sông đi chợ','Cross the river'),'openMarket3D()','cta mktPayBtn'):
-  over?btn(tr('Dọn tủ','Make space'),'openFridgeCleaner()','cta mktPayBtn'):
+  over?btn(tr('Dọn tủ','Make space')+' · '+(c.gramsSum-fridgeFree())+' g',`showSpace(${c.gramsSum},'cart')`,'cta mktPayBtn'):
   `<button class="cta mktPayBtn" onclick="checkoutCart()" ${c.entries.length?'':'disabled'}>${tr('Thanh toán','Checkout')} · ${total}</button>`
  return `${receipt&&c.pct?`<p>${tr('Giảm','Discount')} ${Math.round(c.pct*100)}% · <s>${c.rawCost}</s> → ${total}</p>`:''}
  <div class="marketPay">${receipt?'':summary}${action}</div>`
@@ -570,6 +575,8 @@ function serve(auto=false){
  const ev=RecipeInventoryEngine.evaluateDishScore(o,g,d)
  const grade=ev.grade,tol=ev.tol
  if(grade||o.strikes)a.forEach(([k],i)=>gain(k,-Math.max(0,a[i][1]-(o.delivery?.[k]||0))))
+ const hadVariety=ensureShift().varietyPrize
+ const beforeTypes=db.servedTypes.length
  const h=resolveOrder(queue().indexOf(o),grade,ev)
  if(o.place)focusedDiner=hallOrders()[0]||null
  go(o.place?'home':'orders')
@@ -592,6 +599,8 @@ function serve(auto=false){
  show(['Chưa đạt','Đạt chuẩn','Hoàn hảo'][grade]+` · ${ev.totalScore}đ`,
   `<div class="serveHero">${icon(g.id,96,false,o.fur)}${dishImg(o.recipe,76,'serveDish')}</div>
    <div class="serveMetaRow"><span class="stationBadge st-${sm.id}">${sm.icon} ${tr(sm.nameVi,sm.nameEn)}</span>${p.acted?`<small>✨ ${tr('Kỹ thuật chuẩn (+5đ)','Pro technique (+5pts)')}</small>`:''}</div>
+   ${grade&&(weatherBonus(d)||(!hadVariety&&sh.varietyPrize))?`<div class="saleNews">${weatherTag(weatherBonus(d))} ${weatherBonus(d)?tr('giá theo thời tiết','weather price'):''} ${!hadVariety&&sh.varietyPrize?tr('🌿 Đủ vị!','🌿 Variety!')+' +'+sh.varietyPrize+' 🐟':''}</div>`:''}
+   ${db.servedTypes.length>beforeTypes?`<div class="saleNews">🌱 ${tr('Lần đầu bán','First sale')} · ${db.servedTypes.slice(beforeTypes).map(id=>esc(items[id].name)).join(', ')}</div>`:''}
    ${scoreCard}
    <div class="serveSpeech">“${esc(dLine)}”</div>`+tasteChart(g.taste.slice(0,flavorCount(o)),p.taste,tol)+panel(payBreakdown+(sh.active&&sh.rush?' · ✨ +20% Giờ Đông Khách':''))+(shiftDone?btn('Xem Tổng kết Ca','endRealShift()','cta'):btn('Về quầy','closeSheet()','cta')))
  AudioEngine?.play(grade===2?'sfx_serve_perfect_win':grade===1?'sfx_serve_good_ok':'sfx_serve_fail_retry',{volume:0.88})

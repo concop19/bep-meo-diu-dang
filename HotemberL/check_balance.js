@@ -108,8 +108,9 @@ for(let n=1;n<=30;n++){
  check(prevSky!==db.weather,'sky did not change '+n)
  const forecast=JSON.stringify([db.weather,db.weatherPicks])
  db=JSON.parse(localStorage.getItem(key));migrateDiner()
+ check(beforePay===db.currencies.fish,'manual debt payment')
+ if(munPending()){munSettle();munClose()}
  if(n%5===0)payments.push(beforePay-db.currencies.fish)
- if(munPending())munClose()
  closeSheet()
  const after=db.currencies.fish
  endRealShift()

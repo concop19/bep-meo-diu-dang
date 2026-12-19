@@ -175,9 +175,7 @@ const GuestTrafficEngine=(()=>{
  const TIERS=BALANCE.guests.map((maxGuests,i)=>({
   tier:i+1,nameVi:['Quán nhỏ','Quán quen','Quán xinh','Quán sang','Bếp trưởng'][i],
   nameEn:['Newcomer','Local favorite','Charming diner','Bistro','Master chef'][i],
-  maxGuests,vipChance:[0,.08,.18,.28,.38][i],
-  nextVi:i===4?'Đã đạt hạng cao nhất':'Hạng tiếp theo · '+BALANCE.thresholds[i+1]+' món đã phục vụ',
-  nextEn:i===4?'Top tier':'Next rank · '+BALANCE.thresholds[i+1]+' dishes served'
+  maxGuests,vipChance:[0,.08,.18,.28,.38][i]
  }))
  function getAttractionBreakdown(){
   const lv=typeof level==='function'?level():1
@@ -225,7 +223,7 @@ const GuestTrafficEngine=(()=>{
     <div class="tBarTrack"><i style="width:${Math.round(pts/max*100)}%"></i></div>
     <b>${pts}/${max}</b>
    </div>`).join('')}</div>
-   <small class="trafficNext">💡 ${tr(p.nextVi,p.nextEn)}</small>
+   <small class="trafficNext">💡 ${nextRankText(p.tier-1)}</small>
   </section>`
  }
 

@@ -245,6 +245,7 @@ function endRealShift(){
  logTestShift(sh)
  if(snap.served&&db.completedShifts<2)db.slowStart=(db.slowStart||0)+Math.max(0,sh.shown-sh.served)
  if(snap.served){
+  settleRotation(sh)
   db.completedShifts=(db.completedShifts||0)+1
   Object.assign(db,rollWeather(db))
  }
@@ -256,12 +257,15 @@ function endRealShift(){
  const r=hallRating()||5.0
  const revHtml=snap.reviews.length?snap.reviews.map(rv=>`<div class="revItem"><b>${rv.guest}</b> <span class="revStars">${rv.grade===2?'★★★★★':rv.grade===1?'★★★★☆':'★★☆☆☆'}</span><small>${rv.dish}</small></div>`).join(''):'<small>Chưa có đánh giá trong ca này.</small>'
  show(`Tổng kết Ca #${snap.number}`,`
+  ${sh.relief?`<div class="reliefCard">${reliefText()}</div>`:''}
+  ${sh.varietyPrize?`<div class="rankNote">🌿 ${tr('Thưởng đa dạng','Variety bonus')} +${sh.varietyPrize} 🐟</div>`:''}
   <div class="shiftGrid">
    <div><small>Phục vụ</small><b>${snap.served} / ${snap.maxGuests}</b></div>
    <div><small>Hoàn hảo</small><b>${snap.perfect} món</b></div>
    <div><small>Doanh thu</small><b>${ico('fish',15)} +${snap.fish}</b></div>
    <div><small>Thưởng thêm</small><b>${ico('bell',15)} +${snap.bell} · +${snap.xp} EXP</b></div>
   </div>
+  ${snap.served?`<div class="rankNote"><b>${currentWeather().icon} ${tr('Ca tới','Next shift')} · ${currentWeather().name}</b><div>${nextRankText(dinerTier())}</div></div>`:''}
   <section class="card reviewCard">
    <div class="row"><b>${ico('star',16)} MèoReview · ${r.toFixed(1)} ★</b><small>${r>=4.5?'Quán Hot (+25% tốc độ)':''}</small></div>
    ${r>=4.5&&db.history.length>=3?`<div class="hotStamp">${uiSvg('stamp_hot')}</div>`:''}

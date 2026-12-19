@@ -29,8 +29,9 @@ function ingredientGain(id,owned){
 function shiftNews(){
  const owned=new Set(ensureUnlockedIngredients()),w=currentWeather()
  const leads=db.weatherPicks.map(id=>({id,...linkedDishes(id,owned)}))
- const opportunity=leads.filter(c=>!owned.has(c.id)).sort((a,b)=>b.rare.length-a.rare.length||b.possible.length-a.possible.length)[0]
- const ready=Object.keys(db.recipes).map(getDish).filter(d=>d&&!academyMeals.has(d.key)&&weatherBonus(d)&&portions(d.key))
+ const opportunity=leads.filter(c=>!owned.has(c.id)&&c.possible.length).sort((a,b)=>Number(unlockCost(b.id)<=db.currencies.fish)-Number(unlockCost(a.id)<=db.currencies.fish)||b.rare.length-a.rare.length||b.possible.length-a.possible.length)[0]
+ const rules=menuRules()
+ const ready=rules.ready.map(getDish).filter(d=>d&&!academyMeals.has(d.key)&&weatherBonus(d)&&portions(d.key))
  ready.sort((a,b)=>dishMargin(b)-dishMargin(a))
  const featured=ready[0]
  const title=featured?`+${weatherBonus(featured)}% · ${esc(featured.name)}`:
@@ -42,17 +43,30 @@ function shiftNews(){
   <img src="${weatherSkies[w.id]}" alt=""><span><small>${w.icon} ${w.name} · ${w.temp}　${tr('Xem tin ›','Details ›')}</small>
   <b>${title}</b><em>${subtitle}</em><small>${nextForgeGoal(owned.size)}</small></span></button>
   <section id="briefBody" hidden>
-   <button class="briefBack" onclick="toggleBrief(false)">‹ ${tr('Trở lại thực đơn','Back to menu')}</button>
-   <div class="briefSky"><img src="${weatherSkies[w.id]}" alt=""><h2>${w.icon} ${w.name} · ${w.temp}</h2></div>
+   <div class="briefSky"><img src="${weatherSkies[w.id]}" alt="">
+    <span>${tr('BẢN TIN BẾP MÈO','KITCHEN NEWS')}　•　${tr('CA','SHIFT')} ${ensureShift().number+1}</span>
+    <h2>${w.icon} ${w.name} · ${w.temp}</h2>
+   </div>
+   ${newsRibbon(rules)}
+   ${prepMessage(rules)}
+   ${db.lastDiscovery&&items[db.lastDiscovery]&&!db.servedTypes?.includes(db.lastDiscovery)?`<button class="newsFind" onclick="ingredientInfo('${db.lastDiscovery}')">${art(db.lastDiscovery,38)}<span>${tr('Vừa mở · Thử nấu với ','Just unlocked · Cook with ')}<b>${esc(items[db.lastDiscovery].name)}</b></span><strong>›</strong></button>`:''}
+   <div class="newsLead">${tr(['Nắng lên rồi, khách thèm món thanh mát!','Mây ghé ngang, đổi vị cho khách nhé!','Sương còn đọng, bếp mình lên lửa thôi!','Mưa tí tách, khách muốn ăn gì ấm bụng!','Tuyết rơi rồi, nấu món nóng hổi nào!','Ngoài kia gió lớn, trong bếp thơm lừng!','Chiều nay mình thử món mới nhé!'][WEATHER_LIST.indexOf(w)],'A fresh forecast for your kitchen!')}</div>
+   <div class="newsHint">${tr('Dùng 1 trong 6 loại bên dưới để tăng giá bán. Kết hợp nhiều loại được tối đa +25% trong ca này.','Use featured ingredients to earn up to +25% per dish this shift.')}</div>
    ${featured?`<div class="briefFeature">${dishImg(featured.key,56)}<div><b>${esc(featured.name)}</b><small>${priceSummary(featured)} · ${portions(featured.key)} ${tr('phần','servings')}</small></div></div>
-    ${btn(tr('Chọn món hợp thời tiết','Suggest weather menu'),'applyBriefMenu()','cta')}`:
+    `:
     `<p>${tr('Chưa có món hợp thời tiết đủ hàng. Bạn vẫn bán các món khác với giá thường.','No featured dishes in stock. Other dishes sell at regular prices.')}</p>`}
+   ${pick?`<button class="newsFind" onclick="ingredientInfo('${pick.id}')">${art(pick.id,49)}<span><small>${tr('THỬ NGUYÊN LIỆU MỚI','NEW INGREDIENT')} · +${weatherPct(pick.id)}%</small><b>${esc(items[pick.id].name)} · ${unlockCost(pick.id)} 🐟</b>${ingredientGain(pick.id,owned)}</span><strong>›</strong></button>`:''}
+   ${rotationNews()}
    <div class="briefCollection">${collectionHint()}</div>
    <h3>${tr('Khách thích gì ca này?','What guests want')}</h3>
    ${leads.map(({id})=>`<button class="briefItem" onclick="ingredientInfo('${id}')">
      ${art(id,36)}<span><b>${esc(items[id].name)}</b><small>${owned.has(id)?grams(id)+' g':tr('Mở','Unlock')+' · '+unlockCost(id)+' 🐟'}</small>
      <small>${ingredientGain(id,owned)}</small></span><strong>+${weatherPct(id)}% ›</strong></button>`).join('')}
    ${btn(tr('Chỉ thiếu một loại','One type away'),'missingIdeas()','line')}
+   <div class="newsActions">
+    <button class="briefBack" onclick="toggleBrief(false)">${tr('Tự chọn món','Pick dishes')}</button>
+    ${featured?btn(tr('Chọn theo thời tiết','Weather menu'),'applyBriefMenu()','cta'):btn(tr('Gợi ý thực đơn','Suggest menu'),'toggleBrief(false);draftMenu=suggestMenu();paintMenu()','line')}
+   </div>
   </section>`
 }
 function toggleBrief(open){
@@ -60,6 +74,7 @@ function toggleBrief(open){
  for(const el of $('menuPlanner').children)if(el.id!=='briefBody')el.inert=open
  $('sheet').scrollTop=0
  if(open)$('briefBody').scrollTop=0
+ if(open&&db.settings.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('briefBody').animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:240})
 }
 function applyBriefMenu(){
  toggleBrief(false)

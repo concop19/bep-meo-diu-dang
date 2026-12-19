@@ -131,7 +131,7 @@ function newGame(){
  const starterIndex=Math.floor(Math.random()*starterKits.length)
  const kit=starterContents(starterIndex)
 
- return {version:1,mun:munNew(),player:{id:crypto.randomUUID(),name:'Chủ quán',created:Date.now()},
+ return {version:1,rankFloor:0,servedTypes:[],reliefServed:0,mun:munNew(),player:{id:crypto.randomUUID(),name:'Chủ quán',created:Date.now()},
  currencies:{fish:BALANCE.startFish,bell:5,ticket:1,spice:0},cat:{xp:0,skills:[0,0,0,0]},
  ...kit,separateUnlocks:true,starterIndex,starterSpun:false,unlockedCustomers:guests.slice(0,3).map(g=>g.id),
  customersBond:{},customerReturn:{},certificates:[],
@@ -252,6 +252,7 @@ function ensureUnlockedIngredients(){
  }
  const set=new Set(db.unlockedIngredients.filter(k=>Object.hasOwn(items,k)))
  if(!db.separateUnlocks)for(const k of Object.keys(db.recipes||{})){
+  if(munRecipes[k])continue
   const d=getDish(k)
   if(d)Object.keys(d.req).forEach(sl=>set.add(sl))
  }
@@ -379,6 +380,7 @@ function resolveOrder(i,grade,ev=null){
  db.served++;r.shards+=grade
  adjustReputation(perfect?1:.5,'Phục vụ '+d.name+` (${score}đ)`)
  if(sh.active){
+  recordMenuSale(sh,id)
   sh.served++;sh.fish+=fish;sh.bell+=bell;sh.xp+=grade*10;if(perfect)sh.perfect++
   sh.reviews.unshift({guest:g.name,dish:d.name,grade,score,returnPct})
  }

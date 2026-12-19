@@ -891,6 +891,7 @@ function roll(c,n,t){
    earnCurrency('spice',spiceGain,tr('Quay trùng nguyên liệu ','Duplicate Ingredient ')+it.name)
   }else{
    ensureUnlockedIngredients().push(sl)
+   db.lastDiscovery=sl
    gain(sl,300)
   }
   pulls.push({id:sl,name:it.name,stars:tier,known,spiceGain})
@@ -899,7 +900,8 @@ function roll(c,n,t){
  const reveal=()=>{
   playGachaSfx('reveal',bestStars)
   render(true)
-  const html=`<div class="pullGrid">${pulls.map(p=>`<section onclick="ingredientInfo('${p.id}')" class="card ${rarityClass(p.stars)} pullItem">
+  const fresh=pulls.find(p=>!p.known)
+  const html=(fresh?btn(tr('🍽 Cách dùng ','🍽 Use ')+esc(fresh.name),`ingredientInfo('${fresh.id}')`,'line'):'')+`<div class="pullGrid">${pulls.map(p=>`<section onclick="ingredientInfo('${p.id}')" class="card ${rarityClass(p.stars)} pullItem">
    ${ingSvg(p.id,46)}
    <div><b>${p.name}</b><small>${ingredientGain(p.id,new Set(ensureUnlockedIngredients()))}</small><small>${'★'.repeat(p.stars)} · ${p.known?tr(`+200g & +${p.spiceGain} gia vị`,`+200g & +${p.spiceGain} spice`):tr('✨ Mở khóa & +300g vào Tủ!','✨ Unlocked & +300g to Fridge!')}</small></div>
   </section>`).join('')}</div>${btn(tr('🔨 Đem đi Đập Hộp Món Ăn →','🔨 Fuse in Dish Forge Box →'),"closeSheet();drawTab='forge';go('draw')",'cta')}${btn(tr('Đóng','Close'),'closeSheet()','line')}`

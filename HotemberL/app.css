@@ -1688,6 +1688,50 @@ body.still .memoryBubble,body.still .memoryCta,body.still .thoughtDots i{animati
 
 #munDialog{box-sizing:border-box;margin:auto;width:min(94vw,390px);max-height:93dvh;padding:16px 18px;border:2px solid #774326;border-radius:24px;background:linear-gradient(#fff9ee,#f9edda);color:#513221;text-align:center;font:600 15px/1.4 system-ui;box-shadow:0 14px 50px #35242a44;overflow:auto;overscroll-behavior:contain}
 #munDialog::backdrop{background:#27181899}
+#munDialog.munVisit{position:fixed;inset:auto;margin:0;padding:0;border:none;border-radius:0;box-shadow:none;max-width:none;max-height:none;overflow:hidden;background:linear-gradient(#54281133,transparent 68%);container-type:size}
+#munDialog.munVisit::backdrop{background:#39200b22}
+body:has(.munVisit[open]) .room>:not(iframe,.homeTop){visibility:hidden}
+.munWalker{position:absolute;top:calc(min(107cqw,59cqh) - min(65.43cqw,36.35cqh));clip-path:inset(-10% -10% 22%);width:min(72%,40cqh);left:50%;translate:-50%;filter:drop-shadow(0 5px 3px #51270842)}
+#munActor{aspect-ratio:400/466}
+.munSpeech,#munBill,.munBye,.munHearts{position:absolute;left:50%;translate:-50%;white-space:nowrap}
+.munVisit::before{content:"";position:absolute;z-index:1;top:min(107cqw,59cqh);left:8%;width:84%;height:2.4cqw;background:linear-gradient(#ffe6bc 25%,#d7aa78 30% 75%,#ad7853 80%);border-radius:9px;box-shadow:0 2px 2px #6f3e2429}
+.munVisit:has(.munDust)::before{display:none}
+.munSpeech{bottom:79%;background:#fff8eb;border:2px solid #b36739;box-shadow:0 4px #70370d30;border-radius:18px;padding:7px 16px;font-size:min(4cqw,2.6cqh)}
+.munSpeech b{display:block;color:#a74123;font-size:1.12em}
+#munBill{z-index:2;top:min(99cqw,52cqh);width:max-content;max-width:94%;white-space:normal;display:grid;gap:3px;padding:10px 18px;background:repeating-linear-gradient(#fff9e9 0 21px,#f5e5c9 21px 22px);border:2px solid #b47b49;box-shadow:0 5px #d7b383,0 10px 16px #51270855;border-radius:5px;color:#704527;font:600 min(3.9cqw,2.35cqh)/1.35 system-ui}
+#munBill strong{font-size:1.26em;color:#963e23;border-bottom:1px dashed #a96246}
+#munBill em{color:#ab3518}
+#munBill b,.munBye{background:#a84122;color:white;padding:6px 15px;border-radius:20px;font-size:1.12em}
+.munBye{bottom:4%}
+.munHearts{top:24%;color:#ed5262;font-size:8cqw;letter-spacing:5cqw;text-shadow:0 2px white}
+.munDust{position:absolute;inset:31% 0 17%;display:grid;place-items:center;pointer-events:none}
+.munDust div{width:min(76cqw,44cqh);aspect-ratio:.97;position:relative;border-radius:50%;background:#fff2d6;filter:drop-shadow(0 4px 2px #8c502b99)}
+.munDust i{position:absolute;left:29%;top:25%;width:42%;height:50%;background:radial-gradient(circle at 45% 68%,#fff2d6 46%,#fffcef 69%,#d4a979 71%);border-radius:50%;transform:rotate(var(--a)) translateY(-77%)}
+.munDust strong,.munDust b{position:absolute;top:10%;left:7%;rotate:-16deg;color:#ffdb49;font:1000 italic min(11cqw,7cqh) system-ui;-webkit-text-stroke:1.5px #712b22;text-shadow:1px 4px #782617}
+.munDust b{top:61%;left:59%;rotate:14deg;color:#ff9162}
+.moving .munWalker{animation:munWalk .95s ease-out both}
+.moving #munActor{animation:munHop .24s ease-in-out 4}
+.moving:has(#munBill) .munSpeech{animation:munPresent .32s .9s both}
+.moving #munBill{animation:munOffer .32s .9s both}
+@keyframes munOffer{from{visibility:hidden;opacity:0;transform:translateY(-32px) rotate(-9deg)}}
+.moving .munHearts{animation:munJoy 1s ease-out 3 both}
+.munVisit:has(.munDust) .munWalker{opacity:0}
+.moving:has(.munDust) .munWalker{animation:munScuffle 2.7s both}
+@keyframes munScuffle{0%,100%{opacity:1}12%,88%{opacity:0;transform:translateY(20%)}}
+.moving .munDust{animation:munCloud 2.7s both}
+.moving .munDust div{animation:munBrawl .22s infinite alternate}
+.moving .munDust i:nth-child(odd){animation:munPuff .18s infinite alternate}
+.moving .munDust :is(b,strong){animation:munPresent .3s 6 alternate}
+.moving .munDust b{animation-delay:.34s}
+.moving.leaving .munWalker{opacity:1;animation:munWalk .82s ease-in reverse both}
+.leaving :is(.munSpeech,.munHearts){visibility:hidden}
+@keyframes munWalk{from{transform:translateX(150%)}to{transform:none}}
+@keyframes munHop{50%{transform:translateY(-5%) rotate(-4deg)}}
+@keyframes munPresent{from{opacity:0;scale:.65;transform:translateY(18px)}}
+@keyframes munJoy{from{opacity:0;transform:translateY(50px)}60%{opacity:1}to{opacity:0;transform:translateY(-32px)}}
+@keyframes munBrawl{from{transform:translate(-6%,5%) rotate(-12deg)}to{transform:translate(6%,-5%) rotate(14deg)}}
+@keyframes munPuff{to{scale:1.17}}
+@keyframes munCloud{0%,100%{opacity:0;scale:.4}10%,85%{opacity:1;scale:1}}
 #munDialog h3,#munDialog p{margin:8px 0}
 #munDialog details{font-size:13px;text-align:left;margin-top:14px}
 #munDialog summary{cursor:pointer}
@@ -2193,3 +2237,47 @@ body:not(.still) .cookPeek[data-side=right] .peekFace{transform:rotate(10deg)}
  .briefCover span{font-size:.93em;gap:0}
  #menuPlanner #menuPicks:has(>:nth-child(7)){max-height:137px}
 }
+
+/* Illustrated shift bulletin */
+#briefBody{z-index:4;background:linear-gradient(#ffedc8,#fff9ed 42%);padding-bottom:0}
+#briefBody .briefSky{margin:0 -14px 12px;height:clamp(112px,19vh,175px);border-radius:0 0 27px 27px;box-shadow:0 4px #ebbf7b}
+.briefSky span{position:absolute;top:12px;left:14px;background:#fff7de;color:#733716;font-size:11px;font-weight:900;letter-spacing:1px;border-radius:20px;padding:6px 11px}
+#briefBody .briefSky h2{padding:30px 16px 12px;font-size:1.5em;text-shadow:0 2px 4px #301905}
+.newsLead{font-weight:900;color:#883916;margin:6px 0}
+.newsHint,.cycleNote,.rankNote,.newsFind{font-size:.9em;line-height:1.4}
+.newsFind,.rankNote,.cycleNote,.saleNews{display:block;text-align:left;border-radius:16px;margin:10px 0;padding:10px 12px;background:#fffefa;border:1px solid #e6c699;box-shadow:0 3px #69360e0b}
+.newsFind,.saleNews{background:#e1f3db;color:#255843;border-color:#a6cead}
+.newsFind{width:100%;display:flex;align-items:center;gap:9px}
+.newsFind span{flex:1}
+.newsFind b,.newsFind small{display:block}
+.newsFind b{font-size:1.1em}
+.newsFind strong{font-size:1.7em}
+.rankNote{background:#ffeab7;color:#603019}
+.rankNote small,.cycleNote summary,.cycleLabel{color:#8b3919;font-weight:750}
+.rankNote small{display:block;border-top:1px dashed #cd9c64;padding-top:5px;margin-top:6px}
+.cycleNote div,.lowNote{margin:5px 0}
+.cycleNote strong,.lowNote{color:#a23e24}
+.newsActions{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;margin:12px -14px 0;padding:9px 12px max(9px,env(safe-area-inset-bottom));background:#fff7e8;box-shadow:0 -4px 15px #5129121a;z-index:1}
+.newsActions button{flex:1;margin:0;font-size:.92em;padding:9px 5px}
+.newsActions button:last-child{flex:1.6}
+#menuFooter .chip{flex-shrink:0}
+
+.rankRibbon,.restRibbon{display:block;width:100%;margin:8px 0;background:#ffe295;color:#733512;border:1px dashed #bd7233;border-radius:12px;padding:9px 10px;font-size:.95em;font-weight:800;text-align:left}
+.restRibbon{background:#ffebda;color:#90301e}
+.menuPick.resting{background:#f7e7d8;border-style:dashed}
+.menuPick.resting .plateThumb{opacity:.55}
+#briefBody .briefItem span{min-width:0;overflow-wrap:anywhere}
+#briefBody .newsFind small,.rankNote small{font-size:.92em}
+#briefBody .briefFeature,.newsFind span{overflow-wrap:anywhere}
+
+/* Pantry and progression notices */
+.spaceCard,.usageGuide,.reliefCard{margin:10px 0;padding:12px;border-radius:18px;background:#e5f1eb;border:1px solid #accbbd;color:#214f40;line-height:1.4;overflow-wrap:anywhere;box-shadow:0 3px #532c0d0c}
+.reliefCard{background:#ffebcf;border-color:#e6bc83;color:#803e1e}
+.spaceCard{background:#e1f2fb;color:#234e61;border-color:#acd1da;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center}
+.spaceCard p,.spaceCard button{grid-column:1/-1;margin:0}
+.usageGuide small,.spaceCard small,.reliefCard small{display:block;color:inherit;margin-top:4px}
+.usageGuide .briefFeature{border-color:#9ab8a7}
+.usageGuide p{margin:7px 0}
+.usageGuide .cta,.reliefCard .line{margin:7px 0 0}
+.reliefHint{color:#863b1d;background:#ffeed4;border-radius:10px;font-weight:800;font-size:.86em;padding:5px 7px;margin-bottom:4px;width:100%}
+#menuFooter:has(.reliefHint){max-height:29%}

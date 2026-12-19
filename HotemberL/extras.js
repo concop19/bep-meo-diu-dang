@@ -80,6 +80,8 @@ function applyImportSave(rawText){
    ledger:Array.isArray(parsed.ledger)?parsed.ledger:[],
    unlockedIngredients:Array.isArray(parsed.unlockedIngredients)?parsed.unlockedIngredients:undefined
   }
+  db.servedTypes=parsed.servedTypes
+  db.rankFloor=parsed.rankFloor
   db.separateUnlocks=!!parsed.separateUnlocks
   db.weatherPicks=parsed.weatherPicks
   migrateDiner();save();closeSheet();go('home')
