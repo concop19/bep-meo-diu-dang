@@ -270,13 +270,9 @@ function washDefs(){
 function wcLabel(x,y,text,width=106,color='#fff7dc'){
  return `<g transform="translate(${x} ${y})"><rect x="${-width/2}" y="-13" width="${width}" height="26" rx="13" fill="${color}" stroke="#855338" stroke-width="1.6"/><text y="5" class="wcText">${text}</text></g>`
 }
-function wcPolish(id,p,previous){
- const dx=p.x-previous.x,dy=p.y-previous.y
- const tilt=db.settings.motion?Math.max(-18,Math.min(18,dx*2)):0
+function wcPolish(id){
  const bubbles=id==='sponge'?washFoam(-24,-15,1)+washFoam(18,-24,4)+washFoam(28,6,2):''
- const streaks=db.settings.motion&&Math.hypot(dx,dy)>2?
-  `<g transform="rotate(${Math.atan2(dy,dx)*180/Math.PI})" stroke="white" stroke-linecap="round" opacity=".8"><path d="M-57-13H-25M-50 9H-27" stroke-width="4"/><path d="M-66-4H-39" stroke-width="2"/></g>`:''
- return `<g transform="translate(${p.x} ${p.y})">${streaks}<g transform="rotate(${tilt})">${washProp(id,0,0,1.06)}${bubbles}</g></g>`
+ return `<g display="none" stroke="white" stroke-linecap="round" opacity=".8"><path d="M-57-13H-25M-50 9H-27" stroke-width="4"/><path d="M-66-4H-39" stroke-width="2"/></g><g>${washProp(id,0,0,1.06)}${bubbles}</g>`
 }
 function wcIllustration(key,x,y,width,angle=0){
  return `<image href="${tableArt[key]}" x="${x-width/2}" y="${y-width*7/18}" width="${width}" height="${width*7/9}" transform="rotate(${angle} ${x} ${y})"/>`
@@ -316,6 +312,7 @@ function wcThing(o,x,y){
  if(o.kind==='paper'||o.kind==='bone')return washProp(o.kind,x,y,.95)
  return wcRepeat(Math.min(4,o.count),i=>washPic(o.kind,x,y-i*7,o.dish?90:46,'dirty',o.angle))+(o.count>1?wcLabel(x,y+14,'×'+o.count,44):'')
 }
+const wcWetPatch=([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*39})"><ellipse rx="36" ry="16" fill="#6fbacb" opacity=".29"/><path d="M-23-6h29M12 7h12" stroke="white" stroke-width="3" stroke-linecap="round"/></g>`
 function wcFloor(w){
  const dry=w.stage==='dry',fan=dry||w.stage==='fan'
  return `<rect width="340" height="420" fill="url(#wcTile)"/>
@@ -323,7 +320,7 @@ function wcFloor(w){
  <rect x="87" y="386" width="166" height="42" rx="12" fill="#78b39c" stroke="#366e63" stroke-width="4"/>
  <path d="M0 405H87M253 405H340" stroke="#814a2c" stroke-width="31"/>
  <text x="170" y="410" class="wcText" style="fill:white">↓ ${tr('CỬA RA','EXIT')} ↓</text>
- <g id="wcWet">${w.wet.map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*39})"><ellipse rx="36" ry="16" fill="#6fbacb" opacity=".29"/><path d="M-23-6h29M12 7h12" stroke="white" stroke-width="3" stroke-linecap="round"/></g>`).join('')}</g>
+ <g id="wcWet">${w.wet.map(wcWetPatch).join('')}</g>
  ${fan?'':washDirt(w)}
  <g id="wcDust">${w.dust.map(d=>`<g data-dust="${d.id}" transform="translate(${d.x} ${d.y})"><ellipse cy="8" rx="23" ry="11" fill="#865731" opacity=".25"/>${wcRepeat(12,i=>`<circle cx="${Math.cos(i*2.4)*i*1.9}" cy="${Math.sin(i*2.4)*i*1.35}" r="${11-i*.7}" fill="${['#927562','#ba9981','#786457'][i%3]}"/>`)}<path d="M-16-6l6 2M3 2l4-4M10 12l9-3" stroke="#ffc24f" stroke-width="5" stroke-linecap="round"/></g>`).join('')}</g>
  ${washPic('fan',170,42,87,dry)}

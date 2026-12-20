@@ -171,7 +171,7 @@ const wcDryMs=8000
 function mountWash(w){
  const svg=$('washScene'),play=$('washPlay'),cursor=$('washCursor'),clock=$('washClock')
  const alive=()=>svg.isConnected&&db.wash===w
- let drag=null,selected='',lastSound=0,lastSave=0,flowFrame,blink=0
+ let drag=null,selected='',lastSound=0,drawFrame=0,updateWear,flowFrame,blink=0
  function sparkle(x,y){
   const fx=$('washFx')
   fx.innerHTML=washProp('star',x,y,1.3)+washProp('star',x+22,y-15,.65)+washProp('star',x-19,y+10,.5)
@@ -191,6 +191,8 @@ function mountWash(w){
   $('washTrail').innerHTML=(w.n?names:[tr('Dọn quầy','Counter')]).map((s,i)=>`<span class="${i===phase?'here':i<phase?'past':''}">${i<phase?'✓':i+1} · ${s}</span>`).join('')
   $('washHint').textContent=wcGuide(w)
   play.innerHTML=phase===0?wcTable(w):phase===1?wcSink(w):wcFloor(w)
+  const wear=play.querySelector('#wcWear')
+  updateWear=wear?mountScrub(w,wear):null
   const labels={cloth:tr('Khăn lau','Cloth'),sponge:tr('Bọt biển','Sponge'),broom:tr('Chổi quét','Broom'),mop:tr('Cây lau','Mop'),fan:tr('Quạt','Fan'),lemon:tr('Xà phòng','Soap'),tap:tr('Vòi nước','Tap'),rack:tr('Kệ úp','Rack'),bowl:tr('Bát đĩa','Dishes'),trash:tr('Rác','Scraps')}
   const tools=phase===0?(w.stage==='sort'?w.n?['trash','bowl']:['trash']:['cloth','sponge']):phase===1?['bowl','lemon','sponge','tap','rack']:['broom','mop','fan']
   const active=toolFor()||({soap:'lemon',fan:'fan',dry:'fan',take:'bowl',rinse:w.tap?'bowl':'tap',cold:w.tap?'bowl':'tap',rack:'rack',coldRack:'rack'}[w.stage])
@@ -213,11 +215,13 @@ function mountWash(w){
  function tick(){
   if(!alive())return
   const s=Math.ceil(washLeft(w))
-  clock.textContent=w.mode==='rush'?(s>0?s+'s ×2':tr('Thưởng ×1','Reward ×1')):'Chill'
+  const label=w.mode==='rush'?(s>0?s+'s ×2':tr('Thưởng ×1','Reward ×1')):'Chill'
+  if(clock.textContent!==label)clock.textContent=label
   if(w.stage==='dry')updateDry()
   if(alive())setTimeout(tick,220)
  }
  function change(stage){
+  cancelAnimationFrame(drawFrame);drawFrame=0
   drag=null;selected='';cursor.replaceChildren();cancelAnimationFrame(flowFrame)
   w.stage=stage;w.marks=[]
   if(stage!=='soapTable')w.gloss=[]
@@ -235,7 +239,7 @@ function mountWash(w){
   }
  }
  function pos(e){
-  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(drag?.matrix||svg.getScreenCTM().inverse())
   return {x:p.x,y:p.y}
  }
  const near=(p,x,y,r)=>washNear(p,{x,y},r)
@@ -254,6 +258,9 @@ function mountWash(w){
    w.dust=w.dust.filter(d=>d.y<409)
   }
   if(!w.dust.length){washSound('shine');change('mop');return}
+  drag.dustDirty=true
+ }
+ function drawDust(){
   for(const node of $('wcDust').children){
    const d=w.dust.find(v=>v.id===+node.dataset.dust)
    if(d)node.setAttribute('transform',`translate(${d.x} ${d.y})`)
@@ -263,8 +270,8 @@ function mountWash(w){
  }
  function rub(p){
   if(!scrubLine(w,drag,p))return
-  if(!washCovered(w)){
-   $('wcWear').innerHTML=scrubLayer(w)
+  if(!washCovered(w,drag.dots)){
+   drag.wearDirty=true
    return
   }
   washSound('shine')
@@ -295,42 +302,65 @@ function mountWash(w){
   drag=held;drag.kind=w.stage;drag.flowStart=0
   $('wcDish').setAttribute('transform',`translate(${held.last.x} ${held.last.y}) scale(.52)`)
  }
+ // Track every turn for scoring, but touch the SVG at most once per frame.
+ function drawDrag(){
+  drawFrame=0
+  if(!drag||!alive())return
+  const {x,y}=drag.last
+  if(drag.kind==='tool'&&!drag.entered){
+   cursor.style.visibility='hidden'
+  }else if(['sort','tool','take','cold'].includes(drag.kind)){
+   cursor.style.visibility=''
+   cursor.setAttribute('transform',`translate(${x} ${y})`)
+   if(drag.polish&&db.settings.motion){
+    const [streaks,pad]=cursor.children
+    const dx=x-drag.drawn.x,dy=y-drag.drawn.y
+    streaks.setAttribute('display',Math.hypot(dx,dy)>2?'inline':'none')
+    streaks.setAttribute('transform',`rotate(${Math.atan2(dy,dx)*180/Math.PI})`)
+    pad.setAttribute('transform',`rotate(${Math.max(-18,Math.min(18,dx*2))})`)
+   }
+  }else $('wcDish').setAttribute('transform',`translate(${x} ${y}) scale(.54)`)
+  drag.drawn=drag.last
+  if(drag.wearDirty){updateWear();drag.wearDirty=false}
+  if(drag.dustDirty){drawDust();drag.dustDirty=false}
+ }
  function move(e){
   if(!drag||drag.id!==e.pointerId||!alive())return
   const p=pos(e),{kind}=drag
-  if(kind==='sort'){
-   cursor.innerHTML=wcThing(drag.item,p.x,p.y)
-  }else if(kind==='tool'){
+  if(kind==='tool'){
    const id=toolFor()
    if(!id)return
    const inScene=p.y>=0&&p.y<=420
-   if(!inScene){drag.entered=false;drag.stroke=null;drag.last=p;return}
+   if(!inScene){drag.entered=false;drag.stroke=null;drag.last=p;if(!drawFrame)drawFrame=requestAnimationFrame(drawDrag);return}
    if(!drag.entered){drag.last=p;drag.entered=true}
-   const table=w.stage==='cloth'||w.stage==='soapTable'
-   cursor.innerHTML=table?wcPolish(id,p,drag.last):washSprites[id]?washPic(id,p.x,p.y-(id==='broom'||id==='mop'?24:0),id==='broom'||id==='mop'?98:75):washProp(id,p.x,p.y)
    if(performance.now()-lastSound>130&&!near(p,drag.last.x,drag.last.y,2)){washSound(id==='sponge'?'bubble':'wipe');lastSound=performance.now()}
    if(w.stage==='sweep')sweep(p)
    else rub(p)
-   if(alive()&&performance.now()-lastSave>220){lastSave=performance.now();save()}
-  }else{
-   if(kind==='take'||kind==='cold'){
-    cursor.innerHTML=washPic((kind==='cold'?w.cold:w.done)%2?'plate':'bowl',p.x,p.y,117,kind==='cold'?'clean':'dirty')
-   }else $('wcDish').setAttribute('transform',`translate(${p.x} ${p.y}) scale(.54)`)
-   if(['rinse','cold'].includes(kind)){
+  }else if(kind==='rinse'||kind==='cold'){
     if(near(p,170,149,49)){
      if(!drag.flowStart){drag.flowStart=performance.now();washSound('water');rinse()}
     }else{
      cancelAnimationFrame(flowFrame);drag.flowStart=0
      if($('wcSud'))$('wcSud').style.opacity=1
     }
-   }
   }
-  if(drag)drag.last=p
+  if(drag&&alive()){
+   drag.last=p
+   if(!drawFrame)drawFrame=requestAnimationFrame(drawDrag)
+  }
  }
  function begin(e,kind,item){
   if(!w.started){w.started=Date.now();save()}
   svg.setPointerCapture(e.pointerId)
-  drag={kind,id:e.pointerId,last:pos(e),item}
+  const last=pos(e)
+  drag={kind,id:e.pointerId,last,drawn:last,item,matrix:svg.getScreenCTM().inverse()}
+  if(kind==='sort')cursor.innerHTML=wcThing(item,0,0)
+  if(kind==='tool'){
+   const id=toolFor(),long=id==='broom'||id==='mop'
+   drag.polish=w.stage==='cloth'||w.stage==='soapTable'
+   cursor.innerHTML=drag.polish?wcPolish(id):washSprites[id]?washPic(id,0,long?-24:0,long?98:75):washProp(id,0,0)
+  }
+  if(kind==='take'||kind==='cold')cursor.innerHTML=washPic((kind==='cold'?w.cold:w.done)%2?'plate':'bowl',0,0,117,kind==='cold'?'clean':'dirty')
   if(item)play.querySelector('[data-thing="'+item.id+'"]').style.visibility='hidden'
   if(kind==='take'||kind==='cold'){
    const pile=$(kind==='take'?'wcLeft':'wcRight')
@@ -370,7 +400,17 @@ function mountWash(w){
  function stop(e,cancel){
   if(!drag||drag.id!==e.pointerId||!alive())return
   const p=pos(e),{kind,item}=drag
+  cancelAnimationFrame(drawFrame);drawFrame=0
+  if(drag.wearDirty)updateWear()
+  if(drag.dustDirty)drawDust()
   drag=null;cursor.replaceChildren();cursor.style.opacity=1;cancelAnimationFrame(flowFrame)
+  if(kind==='tool'){
+   if(w.stage==='mop'){
+    const wet=$('wcWet'),start=wet.childElementCount
+    if(start<w.wet.length)wet.insertAdjacentHTML('beforeend',w.wet.slice(start).map((p,i)=>wcWetPatch(p,start+i)).join(''))
+   }
+   save();return
+  }
   let wrong=false
   if(!cancel){
    if(kind==='sort'){

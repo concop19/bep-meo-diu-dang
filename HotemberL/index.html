@@ -12596,13 +12596,9 @@ function washDefs(){
 function wcLabel(x,y,text,width=106,color='#fff7dc'){
  return `<g transform="translate(${x} ${y})"><rect x="${-width/2}" y="-13" width="${width}" height="26" rx="13" fill="${color}" stroke="#855338" stroke-width="1.6"/><text y="5" class="wcText">${text}</text></g>`
 }
-function wcPolish(id,p,previous){
- const dx=p.x-previous.x,dy=p.y-previous.y
- const tilt=db.settings.motion?Math.max(-18,Math.min(18,dx*2)):0
+function wcPolish(id){
  const bubbles=id==='sponge'?washFoam(-24,-15,1)+washFoam(18,-24,4)+washFoam(28,6,2):''
- const streaks=db.settings.motion&&Math.hypot(dx,dy)>2?
-  `<g transform="rotate(${Math.atan2(dy,dx)*180/Math.PI})" stroke="white" stroke-linecap="round" opacity=".8"><path d="M-57-13H-25M-50 9H-27" stroke-width="4"/><path d="M-66-4H-39" stroke-width="2"/></g>`:''
- return `<g transform="translate(${p.x} ${p.y})">${streaks}<g transform="rotate(${tilt})">${washProp(id,0,0,1.06)}${bubbles}</g></g>`
+ return `<g display="none" stroke="white" stroke-linecap="round" opacity=".8"><path d="M-57-13H-25M-50 9H-27" stroke-width="4"/><path d="M-66-4H-39" stroke-width="2"/></g><g>${washProp(id,0,0,1.06)}${bubbles}</g>`
 }
 function wcIllustration(key,x,y,width,angle=0){
  return `<image href="${tableArt[key]}" x="${x-width/2}" y="${y-width*7/18}" width="${width}" height="${width*7/9}" transform="rotate(${angle} ${x} ${y})"/>`
@@ -12642,6 +12638,7 @@ function wcThing(o,x,y){
  if(o.kind==='paper'||o.kind==='bone')return washProp(o.kind,x,y,.95)
  return wcRepeat(Math.min(4,o.count),i=>washPic(o.kind,x,y-i*7,o.dish?90:46,'dirty',o.angle))+(o.count>1?wcLabel(x,y+14,'×'+o.count,44):'')
 }
+const wcWetPatch=([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*39})"><ellipse rx="36" ry="16" fill="#6fbacb" opacity=".29"/><path d="M-23-6h29M12 7h12" stroke="white" stroke-width="3" stroke-linecap="round"/></g>`
 function wcFloor(w){
  const dry=w.stage==='dry',fan=dry||w.stage==='fan'
  return `<rect width="340" height="420" fill="url(#wcTile)"/>
@@ -12649,7 +12646,7 @@ function wcFloor(w){
  <rect x="87" y="386" width="166" height="42" rx="12" fill="#78b39c" stroke="#366e63" stroke-width="4"/>
  <path d="M0 405H87M253 405H340" stroke="#814a2c" stroke-width="31"/>
  <text x="170" y="410" class="wcText" style="fill:white">↓ ${tr('CỬA RA','EXIT')} ↓</text>
- <g id="wcWet">${w.wet.map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*39})"><ellipse rx="36" ry="16" fill="#6fbacb" opacity=".29"/><path d="M-23-6h29M12 7h12" stroke="white" stroke-width="3" stroke-linecap="round"/></g>`).join('')}</g>
+ <g id="wcWet">${w.wet.map(wcWetPatch).join('')}</g>
  ${fan?'':washDirt(w)}
  <g id="wcDust">${w.dust.map(d=>`<g data-dust="${d.id}" transform="translate(${d.x} ${d.y})"><ellipse cy="8" rx="23" ry="11" fill="#865731" opacity=".25"/>${wcRepeat(12,i=>`<circle cx="${Math.cos(i*2.4)*i*1.9}" cy="${Math.sin(i*2.4)*i*1.35}" r="${11-i*.7}" fill="${['#927562','#ba9981','#786457'][i%3]}"/>`)}<path d="M-16-6l6 2M3 2l4-4M10 12l9-3" stroke="#ffc24f" stroke-width="5" stroke-linecap="round"/></g>`).join('')}</g>
  ${washPic('fan',170,42,87,dry)}
@@ -12745,8 +12742,8 @@ function scrubState(w,dots=wcDots(w)){
  }
  return patches
 }
-function washCovered(w){
- return scrubState(w).every(a=>!a.active||a.done)
+function washCovered(w,dots){
+ return scrubState(w,dots).every(a=>!a.active||a.done)
 }
 function scrubLine(w,drag,p){
  // Discard jitter and count one pass per cell, irrespective of pointer event frequency.
@@ -12762,7 +12759,7 @@ function scrubLine(w,drag,p){
   }
  }
  s.axis={x:ux,y:uy};s.anchor=p
- const dots=wcDots(w),radius=scrubRadius(w)
+ const dots=drag.dots??=wcDots(w),radius=scrubRadius(w)
  const before=scrubState(w,dots)
  let strength=0
  for(const [i,d] of dots.entries()){
@@ -12816,49 +12813,106 @@ function scrubLayer(w){
  const dots=wcDots(w),states=scrubState(w,dots),dish=w.stage==='scrub'||w.stage==='soap',floor=w.stage==='mop'||w.stage==='sweep'
  const clip=dish?'<circle cx="170" cy="285" r="94"/>':floor?'<rect x="3" y="94" width="334" height="288" rx="8"/>':'<rect x="12" y="16" width="316" height="263" rx="32"/>'
  const color=dish?'#c1fbff':floor?'#8bddff':'#ffebae'
- const shine=(w.gloss||[]).map(({xy,power},i)=>{
-  const strength=.38+.5*power/100
-  const points=xy.join(' ')
-  const recent=i===w.gloss.length-1
-  const mid=2*Math.floor(xy.length/4)
-  const starX=(xy[mid]+xy[mid-2])/2,starY=(xy[mid+1]+xy[mid-1])/2
-  const light=recent?`<polyline points="${points}" pathLength="100" class="wcGlint" stroke="white" stroke-width="8" stroke-dasharray="19 110" opacity=".65"/>
-    <g transform="translate(${starX} ${starY-9}) scale(${.56+power/190})"><path d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#fff" stroke="${dish||floor?'#87cedb':'#e4a545'}" stroke-width=".9"/></g>`:''
-
-  return `<g opacity="${recent?1:.34}" stroke-linecap="round" fill="none" stroke-linejoin="round">
-   <polyline points="${points}" stroke="${color}" stroke-width="${scrubRadius(w)*1.65}" opacity="${strength*.58}"/>
-   <polyline points="${points}" stroke="white" stroke-width="${3+power*.035}" transform="translate(0 -6)" opacity="${strength}"/>
-   <polyline points="${points}" stroke="white" stroke-width="2" transform="translate(0 6)" opacity="${strength*.82}"/>${light}</g>`
- }).join('')
- const holes=[],foam=[]
- for(const [i,d] of dots.entries()){
-  const n=w.marks[i]||0,a=states[d.k]
-  if(!n||!a.active||a.done)continue
-  const gray=Math.round(255*(1-n/a.need))
-  holes.push([gray,`<circle cx="${d.x}" cy="${d.y}" r="11" fill="rgb(${gray},${gray},${gray})"/>`])
-  if(['scrub','soapTable'].includes(w.stage)&&i%4===1)
-   foam.push(`<g transform="translate(${d.x} ${d.y-6}) scale(${.32+.24*n/a.need})" opacity=".86">${washFoam(0,0,i)}</g>`)
- }
  const stains=[],feedback=[]
  states.forEach((a,k)=>{
   const [x,y,,b]=w.spots[k]
   if(w.stage==='soapTable'&&w.soil[k]===2)return
-  if(a.done){
-   feedback.push(washProp('star',x,y,.52)+washProp('star',x+14,y-7,.25))
-   return
-  }
-  stains.push(scrubStain(w,k))
+  stains.push(`<g data-stain="${k}">${scrubStain(w,k)}</g>`)
   if(!scouring(w)||!a.active)return
-  const dots=wcRepeat(a.need,i=>`<circle cx="${(i-(a.need-1)/2)*9}" r="3.3" fill="${a.progress*a.need>=i+1?'#69e5bc':a.progress*a.need>i?'#ffc85b':'#ffefd8'}" />`)
-  feedback.push(`<g transform="translate(${x} ${y+b+4})"><rect x="${-(a.need*9+5)/2}" y="-5.5" width="${a.need*9+5}" height="11" rx="5.5" fill="#5d392adb"/>${dots}</g>`)
+  const dots=wcRepeat(a.need,i=>`<circle cx="${(i-(a.need-1)/2)*9}" r="3.3"/>`)
+  feedback.push(`<g data-stars="${k}" display="none">${washProp('star',x,y,.52)+washProp('star',x+14,y-7,.25)}</g>
+   <g data-progress="${k}" transform="translate(${x} ${y+b+4})"><rect x="${-(a.need*9+5)/2}" y="-5.5" width="${a.need*9+5}" height="11" rx="5.5" fill="#5d392adb"/>${dots}</g>`)
  })
- return `<defs><clipPath id="wcSurface">${clip}</clipPath><mask id="wcRub" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="420"><rect width="340" height="420" fill="white"/>${holes.sort((a,b)=>b[0]-a[0]).map(h=>h[1]).join('')}</mask></defs>
- <g mask="url(#wcRub)">${stains.join('')}</g><g clip-path="url(#wcSurface)">${shine}${foam.join('')}</g>${feedback.join('')}`
+ return `<defs><clipPath id="wcSurface">${clip}</clipPath><mask id="wcRub" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="420"><rect width="340" height="420" fill="white"/></mask></defs>
+ <g mask="url(#wcRub)">${stains.join('')}</g><g clip-path="url(#wcSurface)"><g id="wcShine" stroke="${color}" stroke-linecap="round" fill="none" stroke-linejoin="round"></g><g id="wcFoam"></g></g>${feedback.join('')}`
 }
 function washDirt(w){
  return `<g id="wcWear">${scrubLayer(w)}</g>`
 }
 
+// Keep the mask, foam and reflection nodes for the lifetime of this surface.
+function mountScrub(w,root){
+ const dots=wcDots(w),mask=root.querySelector('#wcRub'),foam=root.querySelector('#wcFoam'),shine=root.querySelector('#wcShine')
+ const patches=w.spots.map((_,k)=>({
+  stain:root.querySelector('[data-stain="'+k+'"]'),
+  stars:root.querySelector('[data-stars="'+k+'"]'),
+  bar:root.querySelector('[data-progress="'+k+'"]')
+ }))
+ const cells=[],shades=new Map(),lines=new Map()
+ function updateCell(i,n,need){
+  const old=cells[i]
+  if((old?.n||0)===n)return
+  const {x,y}=dots[i]
+  if(!n){old.hole.remove();old.bubble?.remove();cells[i]=null;return}
+  const gray=Math.round(255*(1-n/need))
+  // Darker holes must be painted last where neighbouring cells overlap.
+  if(!shades.has(gray)){
+   const group=document.createElementNS(root.namespaceURI,'g')
+   group.setAttribute('fill',`rgb(${gray},${gray},${gray})`)
+   const next=[...shades.keys()].filter(v=>v<gray).sort((a,b)=>b-a)[0]
+   mask.insertBefore(group,shades.get(next)||null)
+   shades.set(gray,group)
+  }
+  const cell=cells[i]??={hole:document.createElementNS(root.namespaceURI,'circle')}
+  if(!old){
+   cell.hole.setAttribute('cx',x);cell.hole.setAttribute('cy',y);cell.hole.setAttribute('r',11)
+   if((w.stage==='scrub'||w.stage==='soapTable')&&i%4===1){
+    cell.bubble=document.createElementNS(root.namespaceURI,'g')
+    cell.bubble.innerHTML=washFoam(0,0,i)
+    cell.bubble.setAttribute('opacity','.86')
+    foam.append(cell.bubble)
+   }
+  }
+  cell.n=n
+  shades.get(gray).append(cell.hole)
+  cell.bubble?.setAttribute('transform',`translate(${x} ${y-6}) scale(${.32+.24*n/need})`)
+ }
+ const edge=w.stage==='scrub'||w.stage==='mop'?'#87cedb':'#e4a545'
+ function updateShine(){
+  const paths=w.gloss||[]
+  for(const [path,g] of lines)if(!paths.includes(path)){g.remove();lines.delete(path)}
+  paths.forEach((path,i)=>{
+   const {xy,power}=path,recent=i===paths.length-1
+   let g=lines.get(path)
+   if(!g){
+    g=document.createElementNS(root.namespaceURI,'g')
+    g.innerHTML=`<polyline stroke-width="${scrubRadius(w)*1.65}"/><polyline stroke="white" transform="translate(0 -6)"/><polyline stroke="white" stroke-width="2" transform="translate(0 6)"/>
+     <polyline pathLength="100" class="wcGlint" stroke="white" stroke-width="8" stroke-dasharray="19 110" opacity=".65"/>
+     <g><path d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#fff" stroke="${edge}" stroke-width=".9"/></g>`
+    lines.set(path,g);shine.append(g)
+   }
+   if(g.recent===recent&&g.count===xy.length)return
+   g.recent=recent;g.count=xy.length
+   const [base,top,bottom,glint,star]=g.children
+   const points=xy.join(' '),strength=.38+.5*power/100
+   for(const line of [base,top,bottom,glint])line.setAttribute('points',points)
+   g.setAttribute('opacity',recent?1:.34)
+   base.setAttribute('opacity',strength*.58);top.setAttribute('opacity',strength)
+   top.setAttribute('stroke-width',3+power*.035);bottom.setAttribute('opacity',strength*.82)
+   glint.style.display=star.style.display=recent?'':'none'
+   const mid=2*Math.floor(xy.length/4)
+   star.setAttribute('transform',`translate(${(xy[mid]+xy[mid-2])/2} ${(xy[mid+1]+xy[mid-1])/2-9}) scale(${.56+power/190})`)
+  })
+ }
+ function update(){
+  const states=scrubState(w,dots)
+  states.forEach((a,k)=>{
+   const patch=patches[k]
+   if(!patch.bar||patch.sum===a.sum)return
+   patch.sum=a.sum
+   patch.stain.style.display=patch.bar.style.display=a.done?'none':''
+   patch.stars.setAttribute('display',a.done?'inline':'none')
+   for(let i=0;i<a.need;i++)patch.bar.children[i+1].setAttribute('fill',a.progress*a.need>=i+1?'#69e5bc':a.progress*a.need>i?'#ffc85b':'#ffefd8')
+  })
+  dots.forEach(({k},i)=>{
+   const a=states[k]
+   updateCell(i,a.active&&!a.done?w.marks[i]||0:0,a.need)
+  })
+  updateShine()
+ }
+ update()
+ return update
+}
 
 </script>
 <script>
@@ -13035,7 +13089,7 @@ const wcDryMs=8000
 function mountWash(w){
  const svg=$('washScene'),play=$('washPlay'),cursor=$('washCursor'),clock=$('washClock')
  const alive=()=>svg.isConnected&&db.wash===w
- let drag=null,selected='',lastSound=0,lastSave=0,flowFrame,blink=0
+ let drag=null,selected='',lastSound=0,drawFrame=0,updateWear,flowFrame,blink=0
  function sparkle(x,y){
   const fx=$('washFx')
   fx.innerHTML=washProp('star',x,y,1.3)+washProp('star',x+22,y-15,.65)+washProp('star',x-19,y+10,.5)
@@ -13055,6 +13109,8 @@ function mountWash(w){
   $('washTrail').innerHTML=(w.n?names:[tr('Dọn quầy','Counter')]).map((s,i)=>`<span class="${i===phase?'here':i<phase?'past':''}">${i<phase?'✓':i+1} · ${s}</span>`).join('')
   $('washHint').textContent=wcGuide(w)
   play.innerHTML=phase===0?wcTable(w):phase===1?wcSink(w):wcFloor(w)
+  const wear=play.querySelector('#wcWear')
+  updateWear=wear?mountScrub(w,wear):null
   const labels={cloth:tr('Khăn lau','Cloth'),sponge:tr('Bọt biển','Sponge'),broom:tr('Chổi quét','Broom'),mop:tr('Cây lau','Mop'),fan:tr('Quạt','Fan'),lemon:tr('Xà phòng','Soap'),tap:tr('Vòi nước','Tap'),rack:tr('Kệ úp','Rack'),bowl:tr('Bát đĩa','Dishes'),trash:tr('Rác','Scraps')}
   const tools=phase===0?(w.stage==='sort'?w.n?['trash','bowl']:['trash']:['cloth','sponge']):phase===1?['bowl','lemon','sponge','tap','rack']:['broom','mop','fan']
   const active=toolFor()||({soap:'lemon',fan:'fan',dry:'fan',take:'bowl',rinse:w.tap?'bowl':'tap',cold:w.tap?'bowl':'tap',rack:'rack',coldRack:'rack'}[w.stage])
@@ -13077,11 +13133,13 @@ function mountWash(w){
  function tick(){
   if(!alive())return
   const s=Math.ceil(washLeft(w))
-  clock.textContent=w.mode==='rush'?(s>0?s+'s ×2':tr('Thưởng ×1','Reward ×1')):'Chill'
+  const label=w.mode==='rush'?(s>0?s+'s ×2':tr('Thưởng ×1','Reward ×1')):'Chill'
+  if(clock.textContent!==label)clock.textContent=label
   if(w.stage==='dry')updateDry()
   if(alive())setTimeout(tick,220)
  }
  function change(stage){
+  cancelAnimationFrame(drawFrame);drawFrame=0
   drag=null;selected='';cursor.replaceChildren();cancelAnimationFrame(flowFrame)
   w.stage=stage;w.marks=[]
   if(stage!=='soapTable')w.gloss=[]
@@ -13099,7 +13157,7 @@ function mountWash(w){
   }
  }
  function pos(e){
-  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(drag?.matrix||svg.getScreenCTM().inverse())
   return {x:p.x,y:p.y}
  }
  const near=(p,x,y,r)=>washNear(p,{x,y},r)
@@ -13118,6 +13176,9 @@ function mountWash(w){
    w.dust=w.dust.filter(d=>d.y<409)
   }
   if(!w.dust.length){washSound('shine');change('mop');return}
+  drag.dustDirty=true
+ }
+ function drawDust(){
   for(const node of $('wcDust').children){
    const d=w.dust.find(v=>v.id===+node.dataset.dust)
    if(d)node.setAttribute('transform',`translate(${d.x} ${d.y})`)
@@ -13127,8 +13188,8 @@ function mountWash(w){
  }
  function rub(p){
   if(!scrubLine(w,drag,p))return
-  if(!washCovered(w)){
-   $('wcWear').innerHTML=scrubLayer(w)
+  if(!washCovered(w,drag.dots)){
+   drag.wearDirty=true
    return
   }
   washSound('shine')
@@ -13159,42 +13220,65 @@ function mountWash(w){
   drag=held;drag.kind=w.stage;drag.flowStart=0
   $('wcDish').setAttribute('transform',`translate(${held.last.x} ${held.last.y}) scale(.52)`)
  }
+ // Track every turn for scoring, but touch the SVG at most once per frame.
+ function drawDrag(){
+  drawFrame=0
+  if(!drag||!alive())return
+  const {x,y}=drag.last
+  if(drag.kind==='tool'&&!drag.entered){
+   cursor.style.visibility='hidden'
+  }else if(['sort','tool','take','cold'].includes(drag.kind)){
+   cursor.style.visibility=''
+   cursor.setAttribute('transform',`translate(${x} ${y})`)
+   if(drag.polish&&db.settings.motion){
+    const [streaks,pad]=cursor.children
+    const dx=x-drag.drawn.x,dy=y-drag.drawn.y
+    streaks.setAttribute('display',Math.hypot(dx,dy)>2?'inline':'none')
+    streaks.setAttribute('transform',`rotate(${Math.atan2(dy,dx)*180/Math.PI})`)
+    pad.setAttribute('transform',`rotate(${Math.max(-18,Math.min(18,dx*2))})`)
+   }
+  }else $('wcDish').setAttribute('transform',`translate(${x} ${y}) scale(.54)`)
+  drag.drawn=drag.last
+  if(drag.wearDirty){updateWear();drag.wearDirty=false}
+  if(drag.dustDirty){drawDust();drag.dustDirty=false}
+ }
  function move(e){
   if(!drag||drag.id!==e.pointerId||!alive())return
   const p=pos(e),{kind}=drag
-  if(kind==='sort'){
-   cursor.innerHTML=wcThing(drag.item,p.x,p.y)
-  }else if(kind==='tool'){
+  if(kind==='tool'){
    const id=toolFor()
    if(!id)return
    const inScene=p.y>=0&&p.y<=420
-   if(!inScene){drag.entered=false;drag.stroke=null;drag.last=p;return}
+   if(!inScene){drag.entered=false;drag.stroke=null;drag.last=p;if(!drawFrame)drawFrame=requestAnimationFrame(drawDrag);return}
    if(!drag.entered){drag.last=p;drag.entered=true}
-   const table=w.stage==='cloth'||w.stage==='soapTable'
-   cursor.innerHTML=table?wcPolish(id,p,drag.last):washSprites[id]?washPic(id,p.x,p.y-(id==='broom'||id==='mop'?24:0),id==='broom'||id==='mop'?98:75):washProp(id,p.x,p.y)
    if(performance.now()-lastSound>130&&!near(p,drag.last.x,drag.last.y,2)){washSound(id==='sponge'?'bubble':'wipe');lastSound=performance.now()}
    if(w.stage==='sweep')sweep(p)
    else rub(p)
-   if(alive()&&performance.now()-lastSave>220){lastSave=performance.now();save()}
-  }else{
-   if(kind==='take'||kind==='cold'){
-    cursor.innerHTML=washPic((kind==='cold'?w.cold:w.done)%2?'plate':'bowl',p.x,p.y,117,kind==='cold'?'clean':'dirty')
-   }else $('wcDish').setAttribute('transform',`translate(${p.x} ${p.y}) scale(.54)`)
-   if(['rinse','cold'].includes(kind)){
+  }else if(kind==='rinse'||kind==='cold'){
     if(near(p,170,149,49)){
      if(!drag.flowStart){drag.flowStart=performance.now();washSound('water');rinse()}
     }else{
      cancelAnimationFrame(flowFrame);drag.flowStart=0
      if($('wcSud'))$('wcSud').style.opacity=1
     }
-   }
   }
-  if(drag)drag.last=p
+  if(drag&&alive()){
+   drag.last=p
+   if(!drawFrame)drawFrame=requestAnimationFrame(drawDrag)
+  }
  }
  function begin(e,kind,item){
   if(!w.started){w.started=Date.now();save()}
   svg.setPointerCapture(e.pointerId)
-  drag={kind,id:e.pointerId,last:pos(e),item}
+  const last=pos(e)
+  drag={kind,id:e.pointerId,last,drawn:last,item,matrix:svg.getScreenCTM().inverse()}
+  if(kind==='sort')cursor.innerHTML=wcThing(item,0,0)
+  if(kind==='tool'){
+   const id=toolFor(),long=id==='broom'||id==='mop'
+   drag.polish=w.stage==='cloth'||w.stage==='soapTable'
+   cursor.innerHTML=drag.polish?wcPolish(id):washSprites[id]?washPic(id,0,long?-24:0,long?98:75):washProp(id,0,0)
+  }
+  if(kind==='take'||kind==='cold')cursor.innerHTML=washPic((kind==='cold'?w.cold:w.done)%2?'plate':'bowl',0,0,117,kind==='cold'?'clean':'dirty')
   if(item)play.querySelector('[data-thing="'+item.id+'"]').style.visibility='hidden'
   if(kind==='take'||kind==='cold'){
    const pile=$(kind==='take'?'wcLeft':'wcRight')
@@ -13234,7 +13318,17 @@ function mountWash(w){
  function stop(e,cancel){
   if(!drag||drag.id!==e.pointerId||!alive())return
   const p=pos(e),{kind,item}=drag
+  cancelAnimationFrame(drawFrame);drawFrame=0
+  if(drag.wearDirty)updateWear()
+  if(drag.dustDirty)drawDust()
   drag=null;cursor.replaceChildren();cursor.style.opacity=1;cancelAnimationFrame(flowFrame)
+  if(kind==='tool'){
+   if(w.stage==='mop'){
+    const wet=$('wcWet'),start=wet.childElementCount
+    if(start<w.wet.length)wet.insertAdjacentHTML('beforeend',w.wet.slice(start).map((p,i)=>wcWetPatch(p,start+i)).join(''))
+   }
+   save();return
+  }
   let wrong=false
   if(!cancel){
    if(kind==='sort'){

@@ -45,8 +45,8 @@ function scrubState(w,dots=wcDots(w)){
  }
  return patches
 }
-function washCovered(w){
- return scrubState(w).every(a=>!a.active||a.done)
+function washCovered(w,dots){
+ return scrubState(w,dots).every(a=>!a.active||a.done)
 }
 function scrubLine(w,drag,p){
  // Discard jitter and count one pass per cell, irrespective of pointer event frequency.
@@ -62,7 +62,7 @@ function scrubLine(w,drag,p){
   }
  }
  s.axis={x:ux,y:uy};s.anchor=p
- const dots=wcDots(w),radius=scrubRadius(w)
+ const dots=drag.dots??=wcDots(w),radius=scrubRadius(w)
  const before=scrubState(w,dots)
  let strength=0
  for(const [i,d] of dots.entries()){
@@ -116,46 +116,103 @@ function scrubLayer(w){
  const dots=wcDots(w),states=scrubState(w,dots),dish=w.stage==='scrub'||w.stage==='soap',floor=w.stage==='mop'||w.stage==='sweep'
  const clip=dish?'<circle cx="170" cy="285" r="94"/>':floor?'<rect x="3" y="94" width="334" height="288" rx="8"/>':'<rect x="12" y="16" width="316" height="263" rx="32"/>'
  const color=dish?'#c1fbff':floor?'#8bddff':'#ffebae'
- const shine=(w.gloss||[]).map(({xy,power},i)=>{
-  const strength=.38+.5*power/100
-  const points=xy.join(' ')
-  const recent=i===w.gloss.length-1
-  const mid=2*Math.floor(xy.length/4)
-  const starX=(xy[mid]+xy[mid-2])/2,starY=(xy[mid+1]+xy[mid-1])/2
-  const light=recent?`<polyline points="${points}" pathLength="100" class="wcGlint" stroke="white" stroke-width="8" stroke-dasharray="19 110" opacity=".65"/>
-    <g transform="translate(${starX} ${starY-9}) scale(${.56+power/190})"><path d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#fff" stroke="${dish||floor?'#87cedb':'#e4a545'}" stroke-width=".9"/></g>`:''
-
-  return `<g opacity="${recent?1:.34}" stroke-linecap="round" fill="none" stroke-linejoin="round">
-   <polyline points="${points}" stroke="${color}" stroke-width="${scrubRadius(w)*1.65}" opacity="${strength*.58}"/>
-   <polyline points="${points}" stroke="white" stroke-width="${3+power*.035}" transform="translate(0 -6)" opacity="${strength}"/>
-   <polyline points="${points}" stroke="white" stroke-width="2" transform="translate(0 6)" opacity="${strength*.82}"/>${light}</g>`
- }).join('')
- const holes=[],foam=[]
- for(const [i,d] of dots.entries()){
-  const n=w.marks[i]||0,a=states[d.k]
-  if(!n||!a.active||a.done)continue
-  const gray=Math.round(255*(1-n/a.need))
-  holes.push([gray,`<circle cx="${d.x}" cy="${d.y}" r="11" fill="rgb(${gray},${gray},${gray})"/>`])
-  if(['scrub','soapTable'].includes(w.stage)&&i%4===1)
-   foam.push(`<g transform="translate(${d.x} ${d.y-6}) scale(${.32+.24*n/a.need})" opacity=".86">${washFoam(0,0,i)}</g>`)
- }
  const stains=[],feedback=[]
  states.forEach((a,k)=>{
   const [x,y,,b]=w.spots[k]
   if(w.stage==='soapTable'&&w.soil[k]===2)return
-  if(a.done){
-   feedback.push(washProp('star',x,y,.52)+washProp('star',x+14,y-7,.25))
-   return
-  }
-  stains.push(scrubStain(w,k))
+  stains.push(`<g data-stain="${k}">${scrubStain(w,k)}</g>`)
   if(!scouring(w)||!a.active)return
-  const dots=wcRepeat(a.need,i=>`<circle cx="${(i-(a.need-1)/2)*9}" r="3.3" fill="${a.progress*a.need>=i+1?'#69e5bc':a.progress*a.need>i?'#ffc85b':'#ffefd8'}" />`)
-  feedback.push(`<g transform="translate(${x} ${y+b+4})"><rect x="${-(a.need*9+5)/2}" y="-5.5" width="${a.need*9+5}" height="11" rx="5.5" fill="#5d392adb"/>${dots}</g>`)
+  const dots=wcRepeat(a.need,i=>`<circle cx="${(i-(a.need-1)/2)*9}" r="3.3"/>`)
+  feedback.push(`<g data-stars="${k}" display="none">${washProp('star',x,y,.52)+washProp('star',x+14,y-7,.25)}</g>
+   <g data-progress="${k}" transform="translate(${x} ${y+b+4})"><rect x="${-(a.need*9+5)/2}" y="-5.5" width="${a.need*9+5}" height="11" rx="5.5" fill="#5d392adb"/>${dots}</g>`)
  })
- return `<defs><clipPath id="wcSurface">${clip}</clipPath><mask id="wcRub" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="420"><rect width="340" height="420" fill="white"/>${holes.sort((a,b)=>b[0]-a[0]).map(h=>h[1]).join('')}</mask></defs>
- <g mask="url(#wcRub)">${stains.join('')}</g><g clip-path="url(#wcSurface)">${shine}${foam.join('')}</g>${feedback.join('')}`
+ return `<defs><clipPath id="wcSurface">${clip}</clipPath><mask id="wcRub" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="420"><rect width="340" height="420" fill="white"/></mask></defs>
+ <g mask="url(#wcRub)">${stains.join('')}</g><g clip-path="url(#wcSurface)"><g id="wcShine" stroke="${color}" stroke-linecap="round" fill="none" stroke-linejoin="round"></g><g id="wcFoam"></g></g>${feedback.join('')}`
 }
 function washDirt(w){
  return `<g id="wcWear">${scrubLayer(w)}</g>`
 }
 
+// Keep the mask, foam and reflection nodes for the lifetime of this surface.
+function mountScrub(w,root){
+ const dots=wcDots(w),mask=root.querySelector('#wcRub'),foam=root.querySelector('#wcFoam'),shine=root.querySelector('#wcShine')
+ const patches=w.spots.map((_,k)=>({
+  stain:root.querySelector('[data-stain="'+k+'"]'),
+  stars:root.querySelector('[data-stars="'+k+'"]'),
+  bar:root.querySelector('[data-progress="'+k+'"]')
+ }))
+ const cells=[],shades=new Map(),lines=new Map()
+ function updateCell(i,n,need){
+  const old=cells[i]
+  if((old?.n||0)===n)return
+  const {x,y}=dots[i]
+  if(!n){old.hole.remove();old.bubble?.remove();cells[i]=null;return}
+  const gray=Math.round(255*(1-n/need))
+  // Darker holes must be painted last where neighbouring cells overlap.
+  if(!shades.has(gray)){
+   const group=document.createElementNS(root.namespaceURI,'g')
+   group.setAttribute('fill',`rgb(${gray},${gray},${gray})`)
+   const next=[...shades.keys()].filter(v=>v<gray).sort((a,b)=>b-a)[0]
+   mask.insertBefore(group,shades.get(next)||null)
+   shades.set(gray,group)
+  }
+  const cell=cells[i]??={hole:document.createElementNS(root.namespaceURI,'circle')}
+  if(!old){
+   cell.hole.setAttribute('cx',x);cell.hole.setAttribute('cy',y);cell.hole.setAttribute('r',11)
+   if((w.stage==='scrub'||w.stage==='soapTable')&&i%4===1){
+    cell.bubble=document.createElementNS(root.namespaceURI,'g')
+    cell.bubble.innerHTML=washFoam(0,0,i)
+    cell.bubble.setAttribute('opacity','.86')
+    foam.append(cell.bubble)
+   }
+  }
+  cell.n=n
+  shades.get(gray).append(cell.hole)
+  cell.bubble?.setAttribute('transform',`translate(${x} ${y-6}) scale(${.32+.24*n/need})`)
+ }
+ const edge=w.stage==='scrub'||w.stage==='mop'?'#87cedb':'#e4a545'
+ function updateShine(){
+  const paths=w.gloss||[]
+  for(const [path,g] of lines)if(!paths.includes(path)){g.remove();lines.delete(path)}
+  paths.forEach((path,i)=>{
+   const {xy,power}=path,recent=i===paths.length-1
+   let g=lines.get(path)
+   if(!g){
+    g=document.createElementNS(root.namespaceURI,'g')
+    g.innerHTML=`<polyline stroke-width="${scrubRadius(w)*1.65}"/><polyline stroke="white" transform="translate(0 -6)"/><polyline stroke="white" stroke-width="2" transform="translate(0 6)"/>
+     <polyline pathLength="100" class="wcGlint" stroke="white" stroke-width="8" stroke-dasharray="19 110" opacity=".65"/>
+     <g><path d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#fff" stroke="${edge}" stroke-width=".9"/></g>`
+    lines.set(path,g);shine.append(g)
+   }
+   if(g.recent===recent&&g.count===xy.length)return
+   g.recent=recent;g.count=xy.length
+   const [base,top,bottom,glint,star]=g.children
+   const points=xy.join(' '),strength=.38+.5*power/100
+   for(const line of [base,top,bottom,glint])line.setAttribute('points',points)
+   g.setAttribute('opacity',recent?1:.34)
+   base.setAttribute('opacity',strength*.58);top.setAttribute('opacity',strength)
+   top.setAttribute('stroke-width',3+power*.035);bottom.setAttribute('opacity',strength*.82)
+   glint.style.display=star.style.display=recent?'':'none'
+   const mid=2*Math.floor(xy.length/4)
+   star.setAttribute('transform',`translate(${(xy[mid]+xy[mid-2])/2} ${(xy[mid+1]+xy[mid-1])/2-9}) scale(${.56+power/190})`)
+  })
+ }
+ function update(){
+  const states=scrubState(w,dots)
+  states.forEach((a,k)=>{
+   const patch=patches[k]
+   if(!patch.bar||patch.sum===a.sum)return
+   patch.sum=a.sum
+   patch.stain.style.display=patch.bar.style.display=a.done?'none':''
+   patch.stars.setAttribute('display',a.done?'inline':'none')
+   for(let i=0;i<a.need;i++)patch.bar.children[i+1].setAttribute('fill',a.progress*a.need>=i+1?'#69e5bc':a.progress*a.need>i?'#ffc85b':'#ffefd8')
+  })
+  dots.forEach(({k},i)=>{
+   const a=states[k]
+   updateCell(i,a.active&&!a.done?w.marks[i]||0:0,a.need)
+  })
+  updateShine()
+ }
+ update()
+ return update
+}

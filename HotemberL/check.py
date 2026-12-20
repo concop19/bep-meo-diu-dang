@@ -97,11 +97,17 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                             swipe((x,y),hold=.15)
                             swipe((x,y),(x+3,y),(x-2,y+2),(x,y))
                             assert run('db.wash.marks.length===0'),run('db.wash.marks')
-                            swipe(*points[:2])
+                            run("window.rubMask=$('wcRub');window.rubStain=document.querySelector('[data-stain]')")
+                            swipe(points[0],(x,y),points[1])
                             stage(step)
+                            assert run("""rubMask===$('wcRub')&&rubStain.isConnected&&
+                                rubMask.querySelectorAll('circle').length===db.wash.marks.filter(Boolean).length&&
+                                $('wcShine').children.length===db.wash.gloss.length""")
                             assert run('Math.max(...db.wash.marks.map(n=>n||0).filter(Boolean))===1&&db.wash.gloss.length>0')
                             assert run(f'''wcDots(db.wash).every((d,i)=>!db.wash.marks[i]||
                                 Math.hypot(Math.max(0,Math.abs(d.x-{x})-{span}),d.y-{y})<=scrubRadius(db.wash)+1)''')
+                            if step=='mop':
+                                assert run("$('wcWet').childElementCount===db.wash.wet.length&&db.wash.wet.length>0")
                             shot('polish-'+step+'-'+str(w))
                             points=points[1:]
                         swipe(*points)
@@ -142,6 +148,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
                     if i==0:
                         run("window.beforeRub=JSON.stringify(db.wash.marks);closeSheet();db=JSON.parse(localStorage.getItem(key));migrateDiner();toggleRealShift()")
                         assert run("beforeRub===JSON.stringify(db.wash.marks)&&!db.shift.active")
+                        assert run("$('wcRub').querySelector('circle')!==null&&$('wcShine').children.length>0")
                         tool('sponge')
                     if i==0:shot('polish-scrub-'+str(w))
                     scour('scrub')
