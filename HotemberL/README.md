@@ -21,9 +21,19 @@ Chạy python HotemberL/build.py từ thư mục river để ghép HTML. Cần c
 
 Sau tổng kết, chọn **Dọn quán** hoặc quay về bếp và dọn sau. Quán giữ trạng thái đóng cho đến khi người chơi dọn xong, chọn thực đơn và tự mở cửa. Ca trống bỏ qua bước này. Ca chỉ bán mang về cần gom giấy và lau quầy. Mỗi đơn ăn tại bàn được phục vụ thành công tạo một tô. Với ca đang chơi từ bản cũ chưa lưu loại đơn, phần đã phục vụ trước khi cập nhật được tính là ăn tại bàn.
 
-Kéo tô lên nhau để tạo combo rồi đưa vào bồn. Chà từng tô, giữ hoặc kéo đến vòi nước, sau đó kéo lên kệ. Quét vụn và lau vết bẩn bằng cách vuốt. Nâng cấp dụng cụ tại Cửa hàng bếp. Chill không giới hạn thời gian. Đồng hồ cao điểm bắt đầu từ lần chạm hợp lệ đầu tiên và vẫn chạy nếu rời màn hình. Hết giờ chỉ mất thưởng nhân đôi.
+Mỗi bàn đã có khách ăn được dọn riêng, giữ nguyên số bàn trong sảnh. Bát đĩa vào rổ xanh, giấy bẩn và xương vào rổ đỏ. Có thể xếp chồng để tính combo. Lấy khăn lau vết thức ăn rồi dùng miếng chà xà phòng tẩy mỡ. Quầy bán mang về cũng dùng hai lượt lau.
 
-Tệp `wash.js` điều khiển lượt dọn, `wash_art.js` vẽ dụng cụ và `wash.css` định dạng màn chơi. `db.wash` lưu tiến độ. Dọn xong nhận 2 EXP và 2 Cá cộng 1 Cá mỗi tô, tối đa 14 Cá trước nhân đôi. Combo tính điểm riêng. Ca kế tiếp được cộng 5% vào tiền tip trước khi làm tròn và tăng tương đối 5% cơ hội gặp VIP đủ điều kiện. Chạy `python check.py --wash` để thử thao tác chạm, ca hỗn hợp, ca 12 tô và tải lại trang.
+Kéo từng chiếc từ chồng bên trái vào bồn. Nhấn chai nước rửa, dùng miếng chà, mở vòi và giữ dưới dòng nước cho hết bọt. Đặt sang bên phải. Khi hết chồng bẩn, mở nước lạnh, tráng từng chiếc rồi úp bên trái. Chọn chổi, quét từng cụm bụi ra cửa phía dưới, dùng cây lau nhà rồi bật quạt. Phải chờ 8 giây cho sàn khô. Người chơi tự mở ca tiếp theo.
+
+Nâng cấp dụng cụ tại Cửa hàng bếp. Chill không tính giờ. Giờ cao điểm cho 30 giây cộng 12 giây mỗi chiếc và 6 giây cho mỗi bàn sau bàn đầu tiên, hoặc 20 giây nếu chỉ bán mang về. Thời gian bắt đầu từ thao tác đầu tiên, vẫn chạy nếu rời màn hình. Hết giờ chỉ mất thưởng nhân đôi.
+
+Mỗi lượt chà để lại một dải phản sáng đúng hướng tay. Chà đi rồi chà ngược lại tính hai lượt, có thể chà vòng liên tục. Các chấm dưới vết bẩn cho biết tiến độ. Khăn lau nước lèo và thức ăn thừa trong 2 lượt. Miếng chà xà phòng xử lý dầu mỡ trong 3 lượt và vết khô trong 4–5 lượt. Bát đĩa dùng bọt biển, sàn dùng cây lau theo cùng quy tắc. Nước rửa chanh sả giảm vết dầu trên bát đĩa còn 2 lượt. Chạm, giữ yên hoặc rung nhẹ không tính lượt.
+
+Tệp `scrub.js` xử lý đường chà và mức sạch theo từng vùng. Tệp `wash.js` điều khiển lượt dọn, `wash_art.js` vẽ dụng cụ và `wash.css` định dạng màn chơi. `db.wash` lưu tiến độ. Dọn xong nhận 2 EXP và 2 Cá cộng 1 Cá mỗi tô, tối đa 14 Cá trước nhân đôi. Combo tính điểm riêng. Ca kế tiếp được cộng 5% vào tiền tip trước khi làm tròn và tăng tương đối 5% cơ hội gặp VIP đủ điều kiện. Chạy `python check.py --wash` để thử thao tác chạm, ca hỗn hợp, ca 12 tô và tải lại trang.
+
+### Mỹ thuật dọn bàn
+
+Mở [bộ sưu tập](assets/table/index.html) để duyệt 60 hình, bấm vào từng mẫu để mở SVG gốc. Chạy `python make_table_art.py` để tạo lại hình và danh mục từ mã vẽ, rồi chạy `python build.py` để nhúng vào game ngoại tuyến. `python check.py --table-art` kiểm tra 60 hình trên Chrome và xuất ảnh tổng hợp. Mỗi bàn lưu mã hình và vị trí để khi quay lại vẫn thấy đúng vật đã chọn. Muỗng và đũa được gom riêng vào rổ xanh, không làm tăng số tô phải rửa.
 
 ## Học viện Bác Sĩ Mèo
 

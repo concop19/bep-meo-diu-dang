@@ -511,7 +511,12 @@ function recordShiftService(o,grade){
  const sh=ensureShift()
  if(!sh.active||!sh.regular)return
  sh.bowls??=Math.max(0,sh.served-(grade?1:0))
- if(grade&&!o.takeaway)sh.bowls++
+ if(grade&&!o.takeaway){
+  sh.bowls++
+  const table=o.place?.[0]??0
+  sh.usedTables??={}
+  sh.usedTables[table]=(sh.usedTables[table]||0)+1
+ }
  if(o.place&&grade){
   const duration=diningSeconds(o.guest)
   sh.eating.push({place:o.place,guest:o.guest,fur:o.fur,recipe:o.recipe,arrival:o.arrival,

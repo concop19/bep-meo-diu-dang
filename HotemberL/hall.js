@@ -249,7 +249,7 @@ function endRealShift(){
  logTestShift(sh)
  if(snap.served&&db.completedShifts<2)db.slowStart=(db.slowStart||0)+Math.max(0,sh.shown-sh.served)
  if(snap.served){
-  db.wash=newWash(sh.bowls??snap.served)
+  db.wash=newWash(sh.bowls??snap.served,sh.usedTables)
   settleRotation(sh)
   db.completedShifts=(db.completedShifts||0)+1
   Object.assign(db,rollWeather(db))

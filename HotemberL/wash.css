@@ -1,23 +1,48 @@
-#sheet:has(#washGame){max-height:100%;padding:12px 14px 15px;background:#fff9eb}
-#washGame{user-select:none;-webkit-user-select:none;touch-action:none}
-.washTop,.washTools>div,#washHint{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.washTop{font-size:1.12em;margin:6px 0}
-#washClock{background:#d9ead7;border:1px solid #9ebd98;color:#365d44;padding:4px 12px;border-radius:18px;font-weight:750}
-.washTrack{height:8px;background:#efdabb;border-radius:8px;margin:8px 0 10px;overflow:hidden}
-.washTrack i{display:block;height:100%;background:#e58045;border-radius:8px}
-#washScene{display:block;height:auto;max-height:calc(100dvh - 206px);aspect-ratio:340/420;border:3px solid #774e36;box-sizing:content-box;width:calc(100% - 6px);border-radius:22px;touch-action:none;cursor:grab;background:#f6cb94}
-#washScene:active{cursor:grabbing}
-#washScene [data-bowl],#washScene [data-trash]{filter:drop-shadow(0 4px 1px #99552442)}
-.wcTag{font:bold 16px "Segoe UI",sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fff3d5;stroke-width:6;stroke-linejoin:round;fill:#623f30}
-#washHint{justify-content:center;line-height:1.25;padding-top:4px;min-height:60px}
-#washHint svg,.washTools svg{flex:none;width:66px}
 .washTools>div{padding:10px 0;border-bottom:1px solid #e5cba5}
 .washTools span{flex:1}
 .washIntro{text-align:center;margin:12px 0;padding:16px 4px;border-radius:20px;background:radial-gradient(ellipse,#fffbea,#f8dbac);border:1px solid #e8c897}
 .washIntro h3{font-size:1.42em;color:#984724;margin:6px 0}
 .washIntro b{font-size:1.18em}
 .washIntro p{margin:5px 0}
-body:not(.still) #wcWater{animation:wcFlow .36s linear infinite}
 body:not(.still) #washPrize svg:not(:nth-child(2)){animation:wcGlow 1.1s ease-in-out infinite alternate}
 @keyframes wcFlow{to{stroke-dashoffset:-44}}
 @keyframes wcGlow{to{transform:scale(.7) rotate(18deg);opacity:.62}}
+
+#sheet:has(#washGame){height:100%;max-height:100%;background:linear-gradient(#fff1cd,#f3cfa2);border-radius:0;padding:0;overflow:hidden}
+#sheet:has(#washGame)>.row{display:none}
+#washGame{display:flex;flex-direction:column;align-items:stretch;gap:6px;height:100%;padding:9px 10px max(10px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:none;color:#603524;font-weight:700}
+.washTop,.washTools>div,#washTrail,#washTools,#washCoach{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.washTop button,#washClock{background:#fffaf0;box-shadow:0 3px #d1955f;border:1px solid #d8a86e;border-radius:17px}
+.washTop button{font-size:27px;line-height:22px;width:36px;height:34px;padding:0 0 4px}
+.washTop b{font-size:1.22em;letter-spacing:-.6px}
+#washClock{font-size:13px;padding:4px 9px;color:#216253;background:#d5efce}
+#washTrail span{flex:1;text-align:center;background:#e8c492;color:#7c543d;border-radius:12px;font-size:12px;padding:6px 1px}
+#washTrail .here{color:white;background:#b54f30;box-shadow:inset 0 -3px #8f391e}
+#washTrail .past{color:#255b4e;background:#aad9b5}
+#washCoach{justify-content:flex-start;padding:0 5px;line-height:1.22;font-size:.96em;min-height:55px}
+#washCoach div{width:54px;height:58px;flex:none}
+#washCoach b{background:#fffcf2;border:2px solid #e0ac71;border-radius:20px;padding:8px 12px;flex:1;position:relative}
+#washCoach b:before{content:"";position:absolute;top:40%;left:-7px;width:10px;height:10px;background:#fffcf2;border:solid #e0ac71;border-width:0 0 2px 2px;transform:rotate(45deg)}
+#washScene{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:grab;border:3px solid #7e4b2f;background:#edbc86;border-radius:23px;box-shadow:0 4px #c28856}
+#washScene:active{cursor:grabbing}
+#washTools{margin-top:4px;justify-content:center;touch-action:none}
+#washTools button{touch-action:none;flex:1;max-width:112px;min-width:0;padding:2px 0 5px;font-size:11px;border:2px solid #dca66b;border-radius:15px;background:#fff5db;box-shadow:0 3px #c28a59}
+#washTools button:disabled{opacity:.7;cursor:default}
+#washTools svg{height:42px;display:block;width:100%;pointer-events:none}
+#washTools .wcReady{background:#fff0a9;border-color:#c87d24;color:#84451e}
+#washTools .wcChosen{border-color:#207963;background:#ddf5c8;box-shadow:0 3px #398777}
+.wcText{font:800 14px 'Segoe UI',sans-serif;text-anchor:middle;fill:#633b27}
+.wcShadow,#washCursor{filter:drop-shadow(0 4px 2px #763f2752)}
+#wcStream path{stroke-dasharray:15 5}
+body:not(.still) #wcStream path{animation:wcFlow .4s linear infinite}
+body:not(.still) .fan-spinning{animation:wcSpin .55s linear infinite}
+body:not(.still) #wcWind{stroke-dasharray:24 16;animation:wcFlow .5s linear infinite}
+body:not(.still) #washFx{animation:wcFlash .44s ease-out infinite}
+body:not(.still) #washTools .wcPrompt{animation:wcNudge .6s ease-in-out 2}
+@keyframes wcSpin{to{transform:rotate(360deg)}}
+@keyframes wcFlash{to{transform:translateY(-16px);opacity:.1}}
+@keyframes wcNudge{50%{transform:translateY(-6px)}}
+@media(max-height:680px){#washGame{gap:4px;padding:6px 8px 9px}#washCoach div{width:43px;height:47px}#washCoach{min-height:47px;font-size:13px}#washCoach b{padding:6px 11px}#washTools svg{height:35px}}
+
+body:not(.still) .wcGlint{animation:wcGlint .68s ease-out forwards}
+@keyframes wcGlint{from{stroke-dashoffset:19}to{stroke-dashoffset:-101;opacity:0}}

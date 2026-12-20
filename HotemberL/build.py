@@ -361,7 +361,13 @@ scripts.append(read('economy.js'))
 scripts.append(read('briefing.js'))
 scripts.append(read('rotation.js'))
 scripts.append(read('guidance.js'))
-scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'audio', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'service', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'shift', 'wash_art', 'wash', 'playtest', 'start')]
+table_art = {}
+for asset in json.loads(read('assets/table/catalog.json')):
+    key = asset['id']
+    data = (root/'assets/table'/(key+'.svg')).read_bytes()
+    table_art[key] = 'data:image/svg+xml;base64,' + base64.b64encode(data).decode('ascii')
+scripts.append('const tableArt=' + js(table_art))
+scripts += [read(p + '.js') for p in ('mun', 'model', 'engine', 'api', 'audio', 'app', 'visuals', 'extras', 'dialogue', 'diner', 'trial', 'service', 'hall', 'slicing', 'seasoning', 'bear_rig', 'cook', 'fridge', 'progress', 'doctor', 'lessons', 'academy', 'shop', 'intro', 'shift', 'wash_art', 'scrub', 'wash', 'playtest', 'start')]
 html = html.replace('<!--JS-->', '\n'.join('<script>\n' + s + '\n</script>' for s in scripts))
 (root / 'index.html').write_text(html, encoding='utf-8')
 print('HotemberL/index.html', len(cats), 'characters', len(items), 'ingredients', len(dish_catalog), 'dishes')

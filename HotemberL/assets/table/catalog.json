@@ -1,0 +1,302 @@
+[
+  {
+    "id": "scrap-xuong-ca",
+    "name": "Xương cá thu",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-xuong-ga",
+    "name": "Xương gà nướng",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-duoi-tom",
+    "name": "Đuôi tôm",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-vo-so",
+    "name": "Vỏ sò điệp",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-cang-cua",
+    "name": "Càng cua",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-trung",
+    "name": "Vỏ trứng vỡ",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-xuong-suon",
+    "name": "Sườn nướng còn xương",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-vo-oc",
+    "name": "Vỏ ốc hương",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-vo-dau",
+    "name": "Vỏ đậu phộng",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-loi-bap",
+    "name": "Cùi bắp",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-loi-tao",
+    "name": "Lõi táo",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-vo-chuoi",
+    "name": "Vỏ chuối",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-dua-hau",
+    "name": "Vỏ dưa hấu",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-vo-cam",
+    "name": "Vỏ cam xoắn",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-chanh",
+    "name": "Chanh đã vắt",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-dau-tay",
+    "name": "Cuống dâu tây",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-la-rau",
+    "name": "Lá rau héo",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-ot",
+    "name": "Cuống ớt",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-vo-hanh",
+    "name": "Vỏ hành tím",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-vo-toi",
+    "name": "Vỏ tỏi",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-la-chuoi",
+    "name": "Lá gói bánh",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-giay-vo",
+    "name": "Khăn giấy vò",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-tui-tra",
+    "name": "Túi trà cũ",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-goi-sot",
+    "name": "Gói tương cà",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-giay-keo",
+    "name": "Vỏ kẹo",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-ly-giay",
+    "name": "Cốc giấy bẹp",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-ong-hut",
+    "name": "Ống hút gập",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-nap-chai",
+    "name": "Nắp chai",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-khay-banh",
+    "name": "Giấy lót bánh",
+    "kind": "scrap"
+  },
+  {
+    "id": "scrap-vo-hop-sua",
+    "name": "Hộp sữa rỗng",
+    "kind": "scrap"
+  },
+  {
+    "id": "bowl-tam-the",
+    "name": "Tô mèo tam thể",
+    "kind": "bowl"
+  },
+  {
+    "id": "bowl-ca-koi",
+    "name": "Tô cá chép",
+    "kind": "bowl"
+  },
+  {
+    "id": "bowl-sen",
+    "name": "Tô sen ngọc",
+    "kind": "bowl"
+  },
+  {
+    "id": "bowl-song",
+    "name": "Tô sóng xanh",
+    "kind": "bowl"
+  },
+  {
+    "id": "bowl-quyt",
+    "name": "Tô quýt mật",
+    "kind": "bowl"
+  },
+  {
+    "id": "bowl-dau",
+    "name": "Tô dâu sữa",
+    "kind": "bowl"
+  },
+  {
+    "id": "bowl-truc",
+    "name": "Tô trúc xanh",
+    "kind": "bowl"
+  },
+  {
+    "id": "bowl-dem",
+    "name": "Tô trời sao",
+    "kind": "bowl"
+  },
+  {
+    "id": "bowl-chan-meo",
+    "name": "Tô chân mèo",
+    "kind": "bowl"
+  },
+  {
+    "id": "bowl-cuc",
+    "name": "Tô cúc vàng",
+    "kind": "bowl"
+  },
+  {
+    "id": "plate-hoa-mai",
+    "name": "Đĩa mai vàng",
+    "kind": "plate"
+  },
+  {
+    "id": "plate-ca",
+    "name": "Đĩa hình cá",
+    "kind": "plate"
+  },
+  {
+    "id": "plate-la-sen",
+    "name": "Đĩa lá sen",
+    "kind": "plate"
+  },
+  {
+    "id": "plate-sushi",
+    "name": "Đĩa sushi gỗ",
+    "kind": "plate"
+  },
+  {
+    "id": "plate-trai-tim",
+    "name": "Đĩa tim đào",
+    "kind": "plate"
+  },
+  {
+    "id": "plate-men-lam",
+    "name": "Đĩa men lam",
+    "kind": "plate"
+  },
+  {
+    "id": "plate-bat-giac",
+    "name": "Đĩa bát giác",
+    "kind": "plate"
+  },
+  {
+    "id": "plate-tai-meo",
+    "name": "Đĩa tai mèo",
+    "kind": "plate"
+  },
+  {
+    "id": "plate-chanh",
+    "name": "Đĩa lát chanh",
+    "kind": "plate"
+  },
+  {
+    "id": "plate-tu-diep",
+    "name": "Đĩa cỏ bốn lá",
+    "kind": "plate"
+  },
+  {
+    "id": "spoon-chan-meo",
+    "name": "Muỗng sứ chân mèo",
+    "kind": "spoon"
+  },
+  {
+    "id": "spoon-go-dua",
+    "name": "Muỗng gỗ dừa",
+    "kind": "spoon"
+  },
+  {
+    "id": "spoon-inox",
+    "name": "Muỗng inox cán ngọc",
+    "kind": "spoon"
+  },
+  {
+    "id": "spoon-men-lam",
+    "name": "Muỗng canh men lam",
+    "kind": "spoon"
+  },
+  {
+    "id": "spoon-trang-sao",
+    "name": "Muỗng trăng sao",
+    "kind": "spoon"
+  },
+  {
+    "id": "chopsticks-tre",
+    "name": "Đũa tre đốt",
+    "kind": "chopsticks"
+  },
+  {
+    "id": "chopsticks-son",
+    "name": "Đũa son hoa mai",
+    "kind": "chopsticks"
+  },
+  {
+    "id": "chopsticks-kham",
+    "name": "Đũa khảm ngọc",
+    "kind": "chopsticks"
+  },
+  {
+    "id": "chopsticks-meo",
+    "name": "Đũa chân mèo",
+    "kind": "chopsticks"
+  },
+  {
+    "id": "chopsticks-tram",
+    "name": "Đũa gỗ trầm",
+    "kind": "chopsticks"
+  }
+]
